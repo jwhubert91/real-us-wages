@@ -206,7 +206,7 @@ export function benchmark(ui,stats){
  }
  const label=ui.info[k].short+(ui.periodLabel?' · '+ui.periodLabel:'')
  const heading=k==='overall'||k==='laborScore'
-  ?`<h3 class="benchmark-rank">${label} <span><b style="color:${ui.color(d)}">#${stats[k].rankOf(d)}</b> of ${stats[k].ranked.length}</span></h3>`
-  :`<h3>${label}</h3>`
+  ?`<h4 class="benchmark-rank">${label} <span><b style="color:${ui.color(d)}">#${stats[k].rankOf(d)}</b> of ${stats[k].ranked.length}</span></h4>`
+  :`<h4>${label}</h4>`
  return `${heading}${bar(d.full,d[k],true)}${bar('Median of '+stats[k].ranked.length+' cities',median,false)}<p>${note}</p>`
 }

@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c1523">
-<title>Real US Wages — Income and home prices across all 50 states</title>
-<meta name="description" content="Compare median income before and after income taxes, home sale prices and ten-year changes across all 50 states and Washington, DC.">
+<title>Real US Wages — Where steady work can buy a home</title>
+<meta name="description" content="Where can an ordinary worker find steady work and buy a home? Compare 116 US cities across all 50 states and Washington, DC on full-time employment, post-tax income and home prices.">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -27,7 +27,31 @@
 </header>
 <main>
  <section id="explore" tabindex="-1" aria-label="City map covering all 50 states and Washington, DC">
+  <div id="intro">
+   <h1>Where can an ordinary worker find steady work and buy a home?</h1>
+   <div class="top-cities">
+    <span id="leaders-label"></span>
+    <div id="leaders" role="group" aria-label="Top-ranked cities overall"></div>
+   </div>
+  </div>
+  <div id="atlas">
   <div id="map-root">
+   <div id="toolbar">
+    <div class="searchbox">
+     <i data-icon="search"></i>
+     <input type="text" placeholder="Search cities" id="search" role="combobox" aria-label="Search cities" aria-controls="suggestions" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+     <kbd>/</kbd><button class="erase" aria-label="Clear search" hidden><i data-icon="x"></i></button>
+     <div id="suggestions" role="listbox" aria-label="Matching cities" hidden></div>
+    </div>
+    <div id="metrics" role="group" aria-label="Map metric">
+     <button data-metric="overall" aria-pressed="false">Overall</button>
+     <button data-metric="ratio" aria-pressed="true">Price-to-income</button>
+     <button data-metric="income" aria-pressed="false">Income</button>
+     <button data-metric="price" aria-pressed="false">Home price</button>
+     <button data-metric="laborScore" aria-pressed="false">Labor health</button>
+    </div>
+   </div>
+   <a class="skip" href="#detail">Skip map markers</a>
    <div id="surface" tabindex="0" role="group" aria-label="Interactive map. Drag to move, or use arrow keys. Use plus and minus to zoom, or hold Control or Command while scrolling.">
     <svg id="base" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
      <defs>
@@ -39,21 +63,6 @@
     <div id="labels" aria-hidden="true"></div>
     <div id="markers"></div>
     <div id="tooltip" aria-hidden="true" hidden></div>
-   </div>
-   <div id="toolbar">
-    <div class="searchbox">
-     <i data-icon="search"></i>
-     <input type="text" placeholder="Search cities" id="search" role="combobox" aria-label="Search cities" aria-controls="suggestions" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false">
-     <kbd>/</kbd><button class="erase" aria-label="Clear search" hidden><i data-icon="x"></i></button>
-     <div id="suggestions" role="listbox" aria-label="Matching cities" hidden></div>
-    </div>
-    <div id="metrics" role="group" aria-label="Map metric">
-     <button data-metric="overall" aria-pressed="false">Overall</button>
-     <button data-metric="ratio" aria-pressed="true"><i data-icon="ratio"></i><span>Price-to-income</span></button>
-     <button data-metric="income" aria-pressed="false"><i data-icon="wallet"></i>Income</button>
-     <button data-metric="price" aria-pressed="false"><i data-icon="house"></i>Home price</button>
-     <button data-metric="laborScore" aria-pressed="false">Labor health</button>
-    </div>
    </div>
    <div class="map-controls">
     <div class="zoom">
@@ -72,11 +81,12 @@
    <a href="#conclusions"><span>Conclusions</span><i data-icon="down"></i></a>
    <a class="rankings-link" href="#ranking"><span><span class="link-prefix">View all </span><span class="city-count"></span>city rankings</span><i data-icon="down"></i></a>
   </div>
-  <aside id="detail" aria-label="Selected city"></aside>
+  <aside id="detail" tabindex="-1" aria-label="Selected city"></aside>
+  </div>
  </section>
  <section id="conclusions" tabindex="-1" aria-labelledby="conclusions-title">
   <div class="findings-head">
-   <h1 id="conclusions-title">Conclusions</h1>
+   <h2 id="conclusions-title">Conclusions</h2>
    <div class="finding-controls">
     <label class="finding-select">
      <select id="finding-metric" aria-label="Conclusions and map metric">
@@ -102,7 +112,7 @@
    </aside>
   </div>
   <p class="outlook-note">The latest surveys describe residents, including people outside the labor force. They can’t predict your chances of finding or keeping a job. Individual income includes part-time workers. The price-to-income ratio doesn’t measure mortgage eligibility.</p>
-  <h2 id="all-findings"></h2>
+  <h3 id="all-findings"></h3>
   <div id="findings" aria-live="polite" aria-atomic="true"></div>
   <div class="findings-footer">
    <p id="finding-note"></p>
@@ -111,12 +121,11 @@
  </section>
  <section id="ranking" tabindex="-1" aria-labelledby="rankings-title">
   <div class="table-head">
-   <div><h1 id="rankings-title">City rankings</h1><p id="table-summary"></p></div>
+   <div><h2 id="rankings-title">City rankings</h2><p id="table-summary"></p></div>
    <div class="time-mode switch" role="group" aria-label="Rankings view"></div>
    <div class="searchbox"><i data-icon="search"></i><input id="filter" type="search" placeholder="Filter by city or state" aria-label="Filter by city or state"></div>
   </div>
   <button id="labor-columns" class="outline" aria-controls="columns rows" hidden></button>
-  <div id="leaders" hidden></div>
   <div class="scroll"><table aria-labelledby="rankings-title">
    <thead><tr id="columns"></tr></thead><tbody id="rows"></tbody>
   </table></div>

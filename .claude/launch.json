@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "real-us-wages",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/serve.mjs", "--no-open"],
+      "port": 8399
+    }
+  ]
+}

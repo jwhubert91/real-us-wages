@@ -24,13 +24,13 @@ The server, tests and offline build use Node’s standard library. No package in
 
 ## Using the map, conclusions and rankings
 
+- The headline states the question the ranking answers: where an ordinary worker can find steady work and buy a home. The three highest-ranked cities sit beside it. Selecting one opens that city in the Overall view.
 - **Post-tax** is the default. It deducts estimated federal, state and applicable local income and employment taxes. Select the tax amount in the city panel for a breakdown. **Pre-tax** uses the published median.
 - **Latest** shows a home price as a multiple of annual income. The panel also shows the share of the price covered by a year’s income. For example, an 8× ratio corresponds to 12.5%.
 - **10-year change** shows the percentage change in the chosen metric. Rising price-to-income ratios indicate falling affordability. The city panel shows the trend and a link to annual figures with total dollar and percentage changes. Select the rank to explore the city distribution.
-- **10-year projection** shows one estimate in future dollars for each city. Select **How this projection works** for the city’s historical growth rates, weights and annual estimates. The CSV includes projected home prices for 2036 and both pre-tax and post-tax income for 2035, or 2034 for cities with five-year surveys.
-- **Conclusions** starts with the selected city’s job and housing outlook. Select **Moving here?** on the map to jump to it. The outlook uses current labor health and affordability even when the chart shows a trend or projection. Overall and labor health use post-tax affordability. Other views follow the selected income basis. Rounded scores below 40, from 40 to 59, and from 60 up indicate weaker, typical and stronger relative conditions. The summary combines these bands without changing the overall score.
+- **Conclusions** starts with the selected city’s job and housing outlook. Select **Moving here?** on the map to jump to it. The outlook uses current labor health and affordability even when the chart shows the past decade’s changes. Overall and labor health use post-tax affordability. Other views follow the selected income basis. Rounded scores below 40, from 40 to 59, and from 60 up indicate weaker, typical and stronger relative conditions. The summary combines these bands without changing the overall score.
 - The work comparison covers all residents aged 25–54, including those outside the labor force. It cannot predict whether an individual newcomer will get or keep a job. The home comparison uses individual income across earners, including part-time workers. It does not estimate mortgage eligibility. The chart and two findings below follow the active view. Each city counts equally, and sorting or filtering the rankings leaves the full comparison group unchanged.
-- Select **Rankings** to sort and filter the full sample. Select a row to return to that city on the map. All three sections share the applicable tax and time selections. Hold Control or Command while scrolling to zoom the map. **Download CSV** includes both income bases, tax components, price history, sources and comparisons for all cities.
+- Select **Rankings** to sort and filter the full sample. Its four tables are Overall, Labor health, Income & prices (the latest figures) and 10-year change. Labor health figures show their survey period only where it differs from the usual year. Select a row to return to that city on the map. All three sections share the applicable tax and time selections. Hold Control or Command while scrolling to zoom the map. **Download CSV** includes both income bases, tax components, price history, sources and comparisons for all cities.
 
 ## Data and assumptions
 
@@ -38,9 +38,13 @@ The server, tests and offline build use Node’s standard library. No package in
 - [Home prices](data/homes/README.md) use Redfin all-home-type three-month medians for September–November 2016 through 2026. New Orleans uses July–September 2026 and approximate historical annual figures from TownRatings.
 - [Tax calculations and sources](data/taxes/README.md) assume a single adult with no dependents, living and working in the city and treating all income as wages. All observations use the same 2025 tax rules. Excludes Social Security, Medicare and other payroll contributions. Earlier post-tax amounts are hypothetical.
 - Each ratio pairs the price and income observation the same number of years before the latest available figures. The 2026 price uses 2025 income for most cities and 2024 income for the three smaller cities. All changes include inflation. The app leaves missing ratios blank.
-- The projection weights each series’ compound annual growth over the past decade at 50%, the past five years at 30% and the past three years at 20%. Each rate uses the first and last available values in that period. Where the 2020 Census figure is missing, the middle income rate uses 2021–2025, four elapsed years. Cities using five-year surveys have a 2019–2024 middle period, and home prices use 2021–2026.
-- Each series grows at its weighted rate for ten years. We round each annual amount to whole dollars before calculating the price-to-income ratio and income share. Post-tax projections extend estimated net income directly. These estimates assume continued growth at historical rates and do not predict changes in tax rules, population or local economic conditions.
 - Each city has equal weight in the sample median. Population ranks are within this sample. Redfin and Census city boundaries can differ.
+
+## Why we removed 10-year projections
+
+Our former model blended recent and longer-term growth rates. For Seattle, it extended estimated median post-tax individual income from $65,862 in 2025 to about $101,000 in 2035. Holding the model’s home price estimate fixed, changing annual income growth from 4.4% to 2.5% flipped the result from improving affordability to worsening affordability.
+
+Interest rates, tech hiring, stock compensation and housing supply can change course. Who moves in or out can shift the median even when existing residents’ pay stays flat. Regression to the mean is plausible after unusually strong growth, but we couldn’t reliably estimate how far or how quickly growth might slow, or how much weight to give each factor. We removed the forecasts from the site and CSV and kept the latest figures and historical changes.
 
 ## Edit and rebuild
 
@@ -68,7 +72,7 @@ Map inputs come from [PublicaMundi](https://github.com/PublicaMundi/MappingAPI/b
 
 ## Labor health
 
-The map, rankings, city comparisons and CSV use one labor snapshot, independent of taxes and housing projections. The score compares only the cities in this dataset. It does not measure pay, job growth, skill mismatch or labor force participation.
+The map, rankings, city comparisons and CSV use one labor snapshot regardless of the selected tax basis or time period. The score compares only the cities in this dataset. It does not measure pay, job growth, skill mismatch or labor force participation.
 
 The bundled inputs in `data/labor/inputs.json` use Census place identifiers and state codes. To refresh them, match the following fields and run `npm run data`, `npm test` and `npm run build`. Update period labels and source links when changing vintages.
 
