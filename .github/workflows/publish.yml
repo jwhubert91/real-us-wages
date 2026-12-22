@@ -1,0 +1,84 @@
+name: Publish Real US Wages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-real-us-wages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'jwhubert91/real-us-wages'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      # The bundle and tests use only Node built-ins and the committed dist files.
+      - name: Build and test
+        run: |
+          npm run build
+          npm test
+          test -s offline/Real-US-Wages.html
+
+      - name: Check out the website
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: jwhubert91/james-hubert-dot-xyz
+          ref: main
+          path: website
+          ssh-key: ${{ secrets.WAGES_SITE_DEPLOY_KEY }}
+          sparse-checkout: public/real-us-wages.html
+          sparse-checkout-cone-mode: false
+
+      - name: Publish the page to the website
+        working-directory: website
+        run: |
+          latest=$(git ls-remote https://github.com/jwhubert91/real-us-wages.git refs/heads/main | cut -f1)
+          test -n "$latest"
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then
+            echo "Skipping a superseded revision."
+            exit 0
+          fi
+          cp ../offline/Real-US-Wages.html public/real-us-wages.html
+          git add -- public/real-us-wages.html
+          if git diff --cached --quiet; then
+            echo "Website already up to date."
+            git push --dry-run origin HEAD:main
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish Real US Wages from ${GITHUB_SHA:0:12}"
+          git push origin HEAD:main
+
+      - name: Verify the live page
+        run: |
+          for attempt in {1..30}; do
+            latest=$(git ls-remote https://github.com/jwhubert91/real-us-wages.git refs/heads/main | cut -f1)
+            if [[ -n "$latest" && "$latest" != "$GITHUB_SHA" ]]; then
+              echo "A newer revision will verify the live page."
+              exit 0
+            fi
+            if curl -fsSL --max-time 10 https://jameshubert.xyz/real-us-wages -o "$RUNNER_TEMP/live.html" &&
+               cmp -s offline/Real-US-Wages.html "$RUNNER_TEMP/live.html"; then
+              echo "Verified https://jameshubert.xyz/real-us-wages"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The live page does not match the tested bundle."
+          exit 1
