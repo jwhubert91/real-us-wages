@@ -121,12 +121,13 @@
  </section>
  <section id="ranking" tabindex="-1" aria-labelledby="rankings-title">
   <div class="table-head">
-   <div><h2 id="rankings-title">City rankings</h2><p id="table-summary"></p></div>
+   <div><h2 id="rankings-title">City rankings</h2></div>
    <div class="time-mode switch" role="group" aria-label="Rankings view"></div>
    <div class="searchbox"><i data-icon="search"></i><input id="filter" type="search" placeholder="Filter by city or state" aria-label="Filter by city or state"></div>
   </div>
+  <p id="table-summary"></p>
   <button id="labor-columns" class="outline" aria-controls="columns rows" hidden></button>
-  <div class="scroll"><table aria-labelledby="rankings-title">
+  <div class="scroll"><table aria-labelledby="rankings-title" aria-describedby="table-summary">
    <thead><tr id="columns"></tr></thead><tbody id="rows"></tbody>
   </table></div>
   <p class="footnote"><span>Select a city to open it on the map. Income comes from the Census Bureau’s American Community Survey and sale prices from Redfin. * New Orleans uses approximate historical prices.</span> <button class="method">See dates and methodology</button></p>

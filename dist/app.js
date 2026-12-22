@@ -15,6 +15,8 @@ const amount=(v,k)=>v==null?'—':k==='ratio'?v.toFixed(1)+'×':k==='share'?v.to
 const laborLabel=d=>['Weak','Below average','Typical','Above average','Strong'][Math.min(4,Math.floor(Math.round(d.laborScore)/20))]
 const laborRate=v=>v.toFixed(1)+'%'
 const workLabel='Worked 35+ hours a week for 50+ weeks'
+// Share of the labor health rank that each measure carries, in percent.
+const laborWeights={fullTime:45,anyWork:25,prime:20,unemployment:10}
 const workDefinition='residents aged 25–54 who usually worked at least 35 hours a week for 50 to 52 weeks in the past 12 months'
 const info={
  overall:{label:'Overall rank',short:'Overall rank'},
@@ -287,10 +289,10 @@ function laborReadout(d){
    <div class="basis"><b style="color:${color(d)}">${laborLabel(d)}</b> · Based on four employment measures</div>
   </div>
   <div class="other-values">
-   ${factor('fullTime',workLabel,45,'Ages 25–54',d.laborPeriod)}
-   ${factor('anyWork','Worked at any point in the past 12 months',25,'Ages 25–54',d.laborPeriod)}
-   ${factor('prime','Employed at the time of the survey',20,'Civilians aged 25–54',d.primePeriod)}
-   ${factor('unemployment','Unemployment',10,'Civilian labor force, ages 16+',d.laborPeriod)}
+   ${factor('fullTime',workLabel,laborWeights.fullTime,'Ages 25–54',d.laborPeriod)}
+   ${factor('anyWork','Worked at any point in the past 12 months',laborWeights.anyWork,'Ages 25–54',d.laborPeriod)}
+   ${factor('prime','Employed at the time of the survey',laborWeights.prime,'Civilians aged 25–54',d.primePeriod)}
+   ${factor('unemployment','Unemployment',laborWeights.unemployment,'Civilian labor force, ages 16+',d.laborPeriod)}
   </div>
   <details class="supplement">
    <summary>Estimates using state data</summary>
@@ -539,7 +541,7 @@ $('#labor-columns').onclick=()=>{
 function renderRows(){
  const short={affordabilityScore:'Affordability rank',anyWork:'Worked in past year',overall:'Overall rank',fullTime:workLabel,prime:'Employed 25–54',broad:'Broad',discouragedPer100:'Discouraged per 100',laborScore:'Labor rank',unemployment:'Jobless',longTerm:'Long-term',underemployment:'Underemployed',city:'City',population:'Population',income:ui.post?'Post-tax':'Income',price:'Price',ratio:'Ratio',share:'Share'}
  const columns=ui.overall?[['overall','Overall rank'],['city','City'],['affordabilityScore','Affordability rank'],['laborScore','Labor health rank'],['income','Post-tax income'],['price','Home price'],['ratio','Price / post-tax income']]:ui.labor?
-  [['laborScore','Labor health rank'],['city','City'],['fullTime',workLabel+' · 45%'],['anyWork','Worked in past 12 months · 25%'],['prime','Employed at survey · 20%'],['unemployment','Unemployment · 10%'],
+  [['laborScore','Labor health rank'],['city','City'],['fullTime',workLabel],['anyWork','Worked in past 12 months'],['prime','Employed at survey'],['unemployment','Unemployment'],
    ...(showEstimates?[['broad','Estimated broad unemployment'],['discouragedPer100','Estimated discouraged per 100'],['longTerm','Estimated long-term unemployment'],['underemployment','Estimated underemployment']]:[])]:[['city','City'],['population','Population'],['income',info.income.short],['price','Home price'],['ratio',info.ratio.short],['share',info.share.short]]
  const basis=ui.post?'estimated post-tax':'pre-tax'
  $('.footnote span').hidden=ui.snapshot
@@ -552,7 +554,7 @@ function renderRows(){
  $('#rankings-title').textContent=ui.overall?'Where to work and buy a home':ui.labor?'Labor health rankings':'City rankings'
  $('#table-summary').textContent=ui.overall?
   `Rank #1 is best among ${places.length} cities. Housing affordability and labor health count equally. Ranks use unrounded scores.`:ui.labor?
-  `Rank #1 is best among ${places.length} cities. The three work measures cover residents aged 25–54. Unemployment covers people aged 16 and older who are working or looking for work. Figures are from ${usualPeriod} unless a cell shows another period.${showEstimates?' The estimates from state data do not affect ranks.':''}`:ui.change?
+  `Rank #1 is best among ${places.length} cities. The rank combines four measures: working 35+ hours a week for 50+ weeks counts for ${laborWeights.fullTime}%, working at any point in the past 12 months for ${laborWeights.anyWork}%, being employed at the time of the survey for ${laborWeights.prime}% and low unemployment for ${laborWeights.unemployment}%. The first three cover residents aged 25–54. Unemployment covers people aged 16 and older who are working or looking for work. Figures are from ${usualPeriod} unless a cell shows another period.${showEstimates?' The estimates from state data do not affect ranks.':''}`:ui.change?
   `Ten-year changes in ${basis} income, home price and the price-to-income ratio. Population is current. A falling ratio means homes became more affordable.`:
   `${places.length} cities across 50 states and DC. The price-to-income ratio divides the median home price by one person’s ${basis} annual income.`
  const indexColumn=ui.snapshot?'':'<th scope="col">'+(by==='city'?'Row':'Rank')+'</th>'
