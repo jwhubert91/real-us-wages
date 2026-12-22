@@ -3,7 +3,7 @@ import { serve } from './serve.mjs'
 import { cities } from '../dist/cities.js'
 import { atlas } from '../dist/atlas.js'
 import { skyline } from '../dist/skyline.js'
-import { changePct, distribution, exportCSV, measures, ordered } from '../dist/metrics.js'
+import { changePct, distribution, exportCSV, measures, ordered, project } from '../dist/metrics.js'
 import { estimateTaxes } from '../dist/taxes.js'
 import './test-taxes.mjs'
 import { readFile } from 'node:fs/promises'
@@ -50,7 +50,23 @@ cities.forEach((c,i)=>{
   assert.equal(net.change.price,gross.change.price)
   assert.ok(net.current.ratio>gross.current.ratio)
   assert.ok(net.current.share<gross.current.share)
+  assert.equal(project(net).current.price,project(gross).current.price)
+  assert.ok(project(net).current.income<project(gross).current.income)
   for(const m of [net,gross]){
+    const projected=project(m)
+    assert.equal(projected.series.length,11)
+    assert.deepEqual(projected.past,m.current)
+    assert.equal(projected.current.priceYear,2036)
+    assert.equal(projected.current.incomeYear,c.incomeYear+10)
+    for(const [i,p] of projected.series.entries()){
+      for(const k of ['income','price']){
+        const expected=m.current[k]*(m.current[k]/m.past[k])**(i/10)
+        assert.ok(Math.abs(p[k]-expected)<.500001)
+      }
+      assert.equal(p.ratio,p.price/p.income)
+      assert.equal(p.share,p.income/p.price*100)
+    }
+    assert.equal(Math.sign(projected.change.ratio),Math.sign(m.change.ratio))
     assert.equal(m.series.length,11)
     assert.equal(m.current.priceYear-m.past.priceYear,10)
     assert.equal(m.current.incomeYear-m.past.incomeYear,10)
@@ -83,6 +99,7 @@ assert.equal(distribution(sample.slice(1),'price').median,7)
 assert.deepEqual(ordered(sample,'price',-1).map(c=>c.price),[11,7,3,1,null])
 const csv=exportCSV(cities)
 assert.equal(csv.split('\n').length,cities.length+1)
+assert.match(csv,/Projected price \/ post-tax income/)
 assert.doesNotMatch(csv,/NaN|undefined|Infinity/)
 assert.match(csv,/Estimated post-tax income/)
 for (const file of ['/', '/index.html','/mark.svg','/style.css','/app.js','/metrics.js','/taxes.js','/cities.js','/icons.js','/map.js','/skyline.js','/landmarks.js','/atlas.js','/fonts/dm-sans.woff2','/fonts/inter.woff2','/../package.json','/data/homes/prices.json']) {

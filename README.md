@@ -16,10 +16,11 @@ The server, tests and offline build use Node’s standard library. No package in
 
 ## Using the map and rankings
 
-- **Pre-tax** uses the published median. **Post-tax** deducts estimated federal, state and applicable local income and employment taxes. Select the tax amount in the city panel for a breakdown.
+- **Post-tax** is the default. It deducts estimated federal, state and applicable local income and employment taxes. Select the tax amount in the city panel for a breakdown. **Pre-tax** uses the published median.
 - **Latest** shows a home price as a multiple of annual income. The panel also shows the share of the price covered by a year’s income. For example, an 8× ratio corresponds to 12.5%.
 - **10-year change** shows the percentage change in the chosen metric. Rising price-to-income ratios indicate falling affordability. The city panel shows the trend and a link to annual figures with total dollar and percentage changes. Select the rank to explore the city distribution.
-- **Rankings** sorts and filters the full sample. Map and ranking views share the same tax and time selections. **Download CSV** includes both income bases, tax components, price history, sources and comparisons for all cities.
+- **10-year projection** extends each city’s price and selected income series at their respective compound annual growth rates over the preceding decade. We round each annual projection to whole dollars before recomputing the ratio and income share. The price year advances to 2036, and income to 2035 or 2034 depending on the original survey. Post-tax mode extrapolates the historical net income series directly. Future taxes and population are not forecast. This is a nominal constant-growth scenario. The CSV includes the projected endpoints for both tax modes.
+- Scroll below the map or select **Rankings** to sort and filter the full sample. Select a row to return to that city on the map. Both sections share tax and time selections. Hold Control or Command while scrolling to zoom the map. **Download CSV** includes both income bases, tax components, price history, sources and comparisons for all cities.
 
 ## Data and assumptions
 

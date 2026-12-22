@@ -14,20 +14,20 @@
 <body>
 <header id="mast">
  <a href="./" class="brand" aria-label="Real US Wages home"><img width="35" height="35" src="mark.svg" alt="">Real US Wages</a>
- <nav aria-label="Views">
-  <button id="show-map" aria-current="page"><i data-icon="map"></i>Map</button>
-  <button id="show-table"><i data-icon="list"></i>Rankings</button>
+ <nav aria-label="Page sections">
+  <a href="#explore"><i data-icon="map"></i>Map</a>
+  <a href="#ranking"><i data-icon="list"></i>Rankings</a>
  </nav>
  <div class="switch" id="tax-mode" role="group" aria-label="Income basis">
-  <button data-tax="pre" aria-pressed="true">Pre-tax</button>
-  <button data-tax="post" aria-pressed="false">Post-tax</button>
+  <button data-tax="post" aria-pressed="true">Post-tax</button>
+  <button data-tax="pre" aria-pressed="false">Pre-tax</button>
  </div>
  <div class="utilities"><button id="sources"><i data-icon="info"></i><span>Methodology</span></button><button id="download" class="outline"><i data-icon="download"></i><span>Download CSV</span></button></div>
 </header>
 <main>
- <section id="explore" aria-label="City map covering all 50 states and Washington, DC">
+ <section id="explore" tabindex="-1" aria-label="City map covering all 50 states and Washington, DC">
   <div id="map-root">
-   <div id="surface" tabindex="0" role="group" aria-label="Interactive map. Drag to move, or use arrow keys. Use plus and minus to zoom.">
+   <div id="surface" tabindex="0" role="group" aria-label="Interactive map. Drag to move, or use arrow keys. Use plus and minus to zoom, or hold Control or Command while scrolling.">
     <svg id="base" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
      <defs>
       <linearGradient id="land" x1="0" x2=".28" y1="0" y2="1"><stop stop-color="#213953"/><stop offset="1" stop-color="#192e46"/></linearGradient>
@@ -62,17 +62,19 @@
    <div id="legend">
     <div class="legend-title"><span id="legend-name"></span><button aria-label="About these values" class="method"><i data-icon="info"></i></button><div class="time-mode switch" role="group" aria-label="Map period"></div></div>
     <div id="scale"></div>
+    <p id="ratio-guide"></p>
    </div>
   </div>
+  <a class="rankings-link" href="#ranking"><i data-icon="list"></i><span>View city rankings</span><i data-icon="down"></i></a>
   <aside id="detail" aria-label="Selected city"></aside>
  </section>
- <section id="ranking" hidden>
+ <section id="ranking" tabindex="-1" aria-labelledby="rankings-title">
   <div class="table-head">
-   <div><h1>City rankings</h1><p id="table-summary"></p></div>
+   <div><h1 id="rankings-title">City rankings</h1><p id="table-summary"></p></div>
    <div class="time-mode switch" role="group" aria-label="Rankings period"></div>
    <div class="searchbox"><i data-icon="search"></i><input id="filter" type="search" placeholder="Filter by city or state" aria-label="Filter by city or state"></div>
   </div>
-  <div class="scroll"><table>
+  <div class="scroll"><table aria-labelledby="rankings-title">
    <thead><tr id="columns"></tr></thead><tbody id="rows"></tbody>
   </table></div>
   <p class="footnote">Select a city to see its history on the map. Income comes from the American Community Survey and sale prices from Redfin. * New Orleans uses approximate historical prices. <button class="method">See dates and methodology</button></p>
@@ -91,7 +93,7 @@
   <h3>Post-tax income</h3>
   <p>We treat the median as wages for one adult living and working in the city all year, filing single with no dependents and taking the standard deduction. We subtract estimated federal, state (or DC) and applicable local income and occupational taxes. Select the tax amount in a city’s post-tax view to see the breakdown.</p>
   <p>These estimates omit Social Security, Medicare, other payroll contributions and most special credits. A person’s actual tax depends on their address, deductions and sources of income. The result estimates income at the median, which can differ from the median across tax returns.</p>
-  <p>For comparability we apply <a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener">2025 tax rules</a> to every year. Earlier post-tax values show what those wages would leave under the same rules. Historical tax laws and brackets differed.</p>
+  <p>For historical comparisons we apply <a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener">2025 tax rules</a> to each observed year. Earlier post-tax values show what those wages would leave under the same rules. Historical tax laws and brackets differed.</p>
   <h3>Income from the American Community Survey</h3>
   <p>The <a target="_blank" rel="noopener" href="https://data.census.gov/table/ACSDT1Y2025.B06011">Census Bureau’s B06011 table</a> covers people age 15 and older with income in the prior 12 months. It includes part-time workers and money income from sources beyond wages. The CSV includes the latest gross income’s 90% margin of error.</p>
   <p>Most cities use one-year estimates from 2015 to 2025. We leave a gap in 2020 because the Census Bureau <a href="https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html" target="_blank" rel="noopener">didn’t publish standard estimates</a> that year. Burlington, Vermont, Charleston, West Virginia, and Cheyenne, Wyoming use five-year estimates ending in 2014 through 2024 for full coverage. Adjacent five-year periods overlap. Compare the endpoints for a change over independent periods.</p>
@@ -100,6 +102,9 @@
   <p>Redfin’s bulk price series is missing for New Orleans. Its 2016–2025 values come from <a target="_blank" rel="noopener" href="https://townratings.com/la/new-orleans/housing">TownRatings</a>, which weights Redfin’s monthly median sale prices by sales volume and rounds them to thousands of dollars. The 2026 median comes from the city’s Redfin page. Its ten-year price and ratio changes are approximate.</p>
   <h3>Ten-year changes</h3>
   <p>We compare the latest figure with its value ten years earlier. Each ratio pairs a home price with the income release one year earlier, or two years earlier for cities using five-year estimates. Dollar changes include inflation. The map and rankings show percentage changes relative to the starting value. Home prices and price-to-income ratios use the sale year on the chart. Select View annual figures to see the exact pairings.</p>
+  <h3>10-year projection</h3>
+  <p>We calculate separate compound annual growth rates for each city’s home prices and income using the two ends of the last decade. We apply those rates to the latest figures for ten more years, then divide each projected price by that year’s projected income. A lower price-to-income ratio means fewer years of income are needed to match the price. A higher ratio means more.</p>
+  <p>Prices extend to 2036 and income to 2035, or 2034 for the three cities with five-year estimates. In post-tax mode we extend the growth of estimated post-tax income directly. We make no prediction about future tax laws. Population stays at its latest value. The projections include inflation and illustrate what would happen if past growth continued. Rapid growth can produce extreme results.</p>
   <h3>Geography and rankings</h3>
   <p>We use <a target="_blank" rel="noopener" href="https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-cities-and-towns.html">Census city population estimates</a> for July 1, 2025, including Washington, DC and Urban Honolulu. City and consolidated city balances are used instead of metropolitan areas. Redfin’s boundaries can differ slightly.</p>
   <p>Larger dots represent bigger populations. Each city has equal weight in the sample median. Ranks use unrounded figures. Color bands use the displayed values and include their lower bound. Income and income growth rank from highest to lowest. Prices, ratios and their changes rank from lowest to highest. Close rankings can fall within survey uncertainty.</p>

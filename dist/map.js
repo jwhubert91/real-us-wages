@@ -40,7 +40,7 @@ export function createMap(cities,ui,select){
  function showTip(i){
   const d=cities[i],p=positions[i]
   if(!p||d===ui.city)return
-  tip.innerHTML=`<strong>${d.full}${ui.change?' · 10-year change':''}</strong>`+['income','price','ratio','share'].map(k=>`<div><span>${ui.info[k].short}</span><b style="color:${k===ui.metric?ui.color(d):'white'}">${ui.format(d[k],k)}</b></div>`).join('')
+  tip.innerHTML=`<strong>${d.full}${ui.periodLabel?' · '+ui.periodLabel:''}</strong>`+['income','price','ratio','share'].map(k=>`<div><span>${ui.info[k].short}</span><b style="color:${k===ui.metric?ui.color(d):'white'}">${ui.format(d[k],k)}</b></div>`).join('')
   tip.hidden=false
   const a=tip.offsetWidth/2,b=tip.offsetHeight/2
   tip.style.left=clip(p.x,a+7,w-a-7)+'px'
@@ -97,7 +97,7 @@ export function createMap(cities,ui,select){
    }
    el.style.cssText=locationStyle(p.x,p.y)+'--hit:'+hit+'px;--size:'+p.r*2+'px;--color:'+ui.color(d)+';'
    el.setAttribute('aria-pressed',d===ui.city)
-   el.setAttribute('aria-label',d.city+', '+d.state+', '+ui.info[ui.metric].label+(ui.change?' 10-year change ':' ')+ui.format(d[ui.metric]))
+   el.setAttribute('aria-label',d.city+', '+d.state+', '+ui.info[ui.metric].label+(ui.periodLabel?' '+ui.periodLabel+' ':' ')+ui.format(d[ui.metric]))
    el.hidden=p.x<0||p.y<0||p.x>w||p.y>h
    if(!el.hidden)occupied.push([p.x-r,p.y-r,p.x+r,p.y+r])
   }
@@ -151,7 +151,7 @@ export function createMap(cities,ui,select){
    for(let [text,x,y,water] of mapText)caption(text,x,y,water?'ocean':'geo')
   }
   labels.innerHTML=markup.join('')
-  surface.style.touchAction=zoom>1?'none':mob?'pan-y':'none'
+  surface.style.touchAction=zoom>1?'none':'pan-y'
   $('#z-in').disabled=zoom>=12;$('#z-out').disabled=zoom<=1
  }
  function limit(){
@@ -184,6 +184,8 @@ export function createMap(cities,ui,select){
   e.preventDefault()
  }
  surface.addEventListener('wheel',e=>{
+  // Ordinary scrolling must reach the rankings even over the map.
+  if(!e.ctrlKey&&!e.metaKey)return
   e.preventDefault()
   const b=surface.getBoundingClientRect()
   magnify(Math.exp(-clip(e.deltaY,-100,100)*(e.ctrlKey ? .012 : .003)),e.clientX-b.left,e.clientY-b.top)

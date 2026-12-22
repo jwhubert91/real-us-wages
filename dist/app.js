@@ -3,7 +3,7 @@ import {icon} from './icons.js'
 import {skyline} from './skyline.js'
 import {createMap} from './map.js'
 import {estimateTaxes,taxSources} from './taxes.js'
-import {metrics,measures,distribution,ordered,censusURL,exportCSV} from './metrics.js'
+import {metrics,measures,project,distribution,ordered,censusURL,exportCSV} from './metrics.js'
 
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 all('i[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon))
@@ -23,9 +23,18 @@ const places=cities.map(d=>({
  period:d.end==='2026-09-30'?'July–September 2026':'September–November 2026',
  tax:estimateTaxes(d),pre:measures(d,false),post:measures(d,true)
 }))
-const ui={city:places.find(d=>d.city==='Seattle'),info,metric:'ratio',post:false,change:false,rankChart:false,format,color}
+const ui={city:places.find(d=>d.city==='Seattle'),info,metric:'ratio',post:$('#tax-mode [aria-pressed=true]').dataset.tax==='post',time:'latest',rankChart:false,format,color,
+ get change(){return this.time==='change'},
+ get projected(){return this.time==='projection'},
+ get periodLabel(){return this.projected?'10-year projection':this.change?'10-year change':''}
+}
 const stats={}
-const breaks=k=>ui.change?info[k].growth:info[k].breaks
+function breaks(k){
+ if(ui.change)return info[k].growth
+ if(ui.projected&&k==='price')return [450000,650000,850000,1200000]
+ if(ui.projected&&k==='income')return ui.post?[52000,57000,65000,75000]:[60000,70000,80000,90000]
+ return info[k].breaks
+}
 function format(v,k=ui.metric){return ui.change?percent(v):amount(v,k)}
 function color(d,k=ui.metric){
  if(d[k]==null)return '#91a6bf'
@@ -40,7 +49,8 @@ function updateMeasures(){
  info.share.short=ui.post?'Net income / price':'Income / price'
  info.income.breaks=ui.post?[31000,36000,41000,48000]:[36000,41000,46000,55000]
  for(const d of places){
-  d.values=ui.post?d.post:d.pre
+  const history=ui.post?d.post:d.pre
+  d.values=ui.projected?project(history):history
   const values=ui.change?d.values.change:d.values.current
   for(const k of [...metrics,'share'])d[k]=values[k]
  }
@@ -61,17 +71,17 @@ function choose(d,find=false){
 function refresh(){
  updateMeasures()
  all('[data-tax]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.tax==='post')===ui.post))
- all('[data-time]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.time==='change')===ui.change))
+ all('[data-time]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.time===ui.time))
  legend();details();map.layout()
- if(!$('#ranking').hidden)renderRows()
+ renderRows()
  if(!list.hidden)suggest()
 }
 for(const btn of all('[data-tax]'))btn.onclick=()=>{ui.post=btn.dataset.tax==='post';refresh()}
 for(const el of all('.time-mode')){
- el.innerHTML='<button data-time="latest" aria-pressed="true">Latest</button><button data-time="change" aria-pressed="false">10-year change</button>'
+ el.innerHTML='<button data-time="latest" aria-pressed="true">Latest</button><button data-time="change" aria-pressed="false">10-year change</button><button data-time="projection" aria-pressed="false">10-year projection</button>'
  el.onclick=e=>{
   const btn=e.target.closest('button')
-  if(btn){ui.change=btn.dataset.time==='change';refresh()}
+  if(btn){ui.time=btn.dataset.time;ui.rankChart=false;refresh()}
  }
 }
 function legend(){
@@ -80,6 +90,8 @@ function legend(){
  const suf=ui.change?'%':k==='ratio'?'×':''
  const ranges=['&lt;'+v[0]+suf,...v.slice(1).map((x,i)=>v[i]+'–'+String(x).replace('$','')+suf),v[3]+suf+'+']
  $('#legend-name').textContent=desc.label
+ $('#ratio-guide').hidden=k!=='ratio'
+ $('#ratio-guide').textContent=ui.change?'Falling ratio = more affordable · Rising ratio = less affordable':'Lower ratio = more affordable relative to income'
  $('#scale').className='bins '+k+(ui.change?' growth':'')
  $('#scale').innerHTML=ranges.map((r,i)=>`<div><span class="dot" style="--color:${colors[i]}"></span>${r}</div>`).join('')
 }
@@ -88,6 +100,7 @@ const link=(href,text)=>`<a target="_blank" rel="noopener" href="${href}">${text
 function secondary(d,k){
  const c=d.values.current
  if(k==='ratio')return (ui.post?'Net income':'Income')+' covers '+amount(c.share,'share')+' of price'
+ if(ui.projected)return 'Projected for '+(k==='price'?c.priceYear:c.incomeYear)
  if(k==='price')return link(d.link,d.period)
  return link(censusURL(d),'Census · '+incomePeriod(d))
 }
@@ -96,6 +109,21 @@ function delta(d,k){
  const good=(k==='income'||k==='share')?value>0:value<0
  const style=value==null||Math.abs(value)<.05?'neutral':good?'better':'worse'
  return `<span class="delta ${style}">${percent(value)}</span>`
+}
+function affordability(d){
+ const n=d.values.change.ratio
+ if(Math.abs(n)<.05)return 'About as affordable'
+ return n<0?'More affordable':'Less affordable'
+}
+function outlookStyle(d){
+ const n=d.values.change.ratio
+ return Math.abs(n)<.05?'neutral':n<0?'better':'worse'
+}
+function movement(d,k){
+ const n=d.values.change[k]
+ const name={income:ui.post?'Post-tax income':'Income',price:'Home price',ratio:'Price-to-income ratio'}[k]
+ const direction=Math.abs(n)<.05?'nearly unchanged':(n<0?'down ':'up ')+Math.abs(n).toFixed(1)+'%'
+ return name+' '+direction+' over the '+(ui.projected?'next':'last')+' 10 years'
 }
 function trendChart(d,k){
  const {series,past,current}=d.values
@@ -113,7 +141,7 @@ function trendChart(d,k){
  const label=p=>k==='income'?p.incomeYear:p.priceYear
  return `<button id="history" aria-label="View annual data for ${d.full}"><svg viewBox="0 0 300 72" preserveAspectRatio="none" aria-hidden="true">
   <path d="M5 8H295M5 36H295M5 64H295" stroke="#30435a" stroke-dasharray="3 4"/>
-  <g stroke="currentColor" stroke-width="2.3" stroke-linecap="round">${lines}</g><g fill="currentColor">${points}</g>
+  <g stroke="currentColor" stroke-width="2.3" stroke-linecap="round" ${ui.projected?'stroke-dasharray="5 4"':''}>${lines}</g><g fill="currentColor">${points}</g>
  </svg><span class="ends"><span>${label(past)} · ${amount(past[k],k)}</span><span>${label(current)} · ${amount(current[k],k)}</span></span></button>`
 }
 function rankChart(d,k){
@@ -128,11 +156,11 @@ function panel(){
  const d=ui.city,k=ui.metric,chart=stats[k].ranked
  $('.distribution').innerHTML=`
   <div class="flex">
-   <button id="trend-tab" aria-pressed="${!ui.rankChart}">10-year trend</button>
+   <button id="trend-tab" aria-pressed="${!ui.rankChart}">${ui.projected?'10-year projection':'10-year trend'}</button>
    <button id="rank-tab" aria-pressed="${ui.rankChart}">Rank ${rank(d,k)} of ${chart.length}</button>
   </div>
   ${ui.rankChart?rankChart(d,k):trendChart(d,k)}
-  <button class="annual-link">View annual figures ${icon('right')}</button>`
+  <button class="annual-link">${ui.projected?'View projected figures':'View annual figures'} ${icon('right')}</button>`
  for(const b of all('.distribution .flex button'))b.onclick=()=>{
   ui.rankChart=b.id==='rank-tab';panel();$('#'+b.id).focus({preventScroll:true})
  }
@@ -165,9 +193,11 @@ function details(){
  </div>
  <div class="readout">
   <div class="lead">
-   <div class="metric-name">${meta.label}${ui.change?' · 10-year change':''}</div>
+   <div class="metric-name">${meta.label}${ui.projected?' · Projected':ui.change?' · 10-year change':''}</div>
    <div class="big ${k!=='ratio'&&!ui.change?'money':''}" style="--color:${color(d)}"><strong>${format(d[k])}</strong>
-   <button class="change-link" aria-label="View ten-year history">${smallValue(k)} <small>${ui.change?'latest':'over 10 years'}</small></button></div>
+   ${ui.change?'<span class="latest-value">Latest '+amount(current[k],k)+'</span>':''}</div>
+   <button class="change-link">${movement(d,k)} ${icon('right')}</button>
+   <div class="outlook ${outlookStyle(d)}">${affordability(d)}${k==='ratio'?' relative to income':' · Ratio '+percent(d.values.change.ratio)}</div>
    <div class="basis">${secondary(d,k)}</div>
    <div class="comparison">${compareText}</div>
    ${d.historyNote&&k!=='income'?'<button class="approx">Approximate price history · Why?</button>':''}
@@ -176,7 +206,7 @@ function details(){
    ${metrics.filter(key=>key!==k).map(key=>`
     <div class="other"><span class="tile">${icon(info[key].icon)}</span><div>${info[key].short}<small>${secondary(d,key)}</small></div>
     <div class="numbers"><b>${format(d[key],key)}</b><small title="${ui.change?'Latest':'10-year change'}">${smallValue(key)}</small></div></div>`).join('')}
-   ${ui.post?`<button class="taxes"><span>Estimated income taxes</span><b>−${cash(d.tax.total)}</b>${icon('right')}</button>`:''}
+   ${ui.projected?`<button class="assumptions">How this projection works ${icon('right')}</button>`:ui.post?`<button class="taxes"><span>Estimated income taxes</span><b>−${cash(d.tax.total)}</b>${icon('right')}</button>`:''}
   </div>
   <div class="distribution"></div>
   <button class="compare">${icon('compare')}Compare cities</button>
@@ -185,7 +215,8 @@ function details(){
  $('#next').onclick=()=>step(1)
  $('.change-link').onclick=historyDialog
  if($('.approx'))$('.approx').onclick=historyDialog
- if(ui.post)$('.taxes').onclick=taxDialog
+ if(ui.projected)$('.assumptions').onclick=historyDialog
+ else if(ui.post)$('.taxes').onclick=taxDialog
  $('.compare').onclick=compare
  panel()
 }
@@ -199,15 +230,8 @@ for(const btn of all('#metrics button'))btn.onclick=()=>{
  all('#metrics button').forEach(el=>el.setAttribute('aria-pressed',el===btn))
  legend();details();map.layout()
 }
-function view(table){
- $('#explore').hidden=table;$('#ranking').hidden=!table
- const first=table?'#show-table':'#show-map',second=table?'#show-map':'#show-table'
- $(first).setAttribute('aria-current','page');$(second).removeAttribute('aria-current')
- if(table){renderRows()}else{map.layout()}
- window.scrollTo(0,0)
-}
-$('#show-table').onclick=()=>view(true)
-$('#show-map').onclick=()=>view(false)
+$('.rankings-link span').textContent='View all '+places.length+' city rankings'
+const atRankings=()=>$('#ranking').getBoundingClientRect().top<window.innerHeight/2
 
 const input=$('#search'),list=$('#suggestions')
 let active=-1,matches=[]
@@ -254,7 +278,7 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#toolbar .sear
 document.addEventListener('focusin',e=>{if(!e.target.closest('#toolbar .searchbox'))closeSearch()})
 document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!$('#modal').open&&e.target.tagName!=='INPUT'&&!e.ctrlKey&&!e.metaKey){
-  e.preventDefault();($('#explore').hidden?$('#filter'):input).focus()
+  e.preventDefault();(atRankings()?$('#filter'):input).focus()
  }
 })
 let by='ratio',dir=1
@@ -262,7 +286,9 @@ function renderRows(){
  const short={city:'City',population:'Population',income:ui.post?'Net':'Income',price:'Price',ratio:'Ratio',share:'Share'}
  const columns=[['city','City'],['population','Population'],['income',info.income.short],['price','Home price'],['ratio',info.ratio.short],['share',info.share.short]]
  const basis=ui.post?'estimated post-tax':'pre-tax'
- $('#table-summary').textContent=ui.change?
+ $('#rankings-title').textContent=ui.projected?'Projected city rankings':'City rankings'
+ $('#table-summary').textContent=ui.projected?
+  `Projected home prices in 2036 and ${basis} income in 2035 (2034 for three cities) if past growth continues. Population stays at its current value.`:ui.change?
   `Ten-year changes in ${basis} income, home price and the price-to-income ratio. Population is current. A falling ratio indicates improved affordability.`:
   `${places.length} cities across 50 states and DC. Each multiple compares a home price with one person’s ${basis} annual income.`
  $('#columns').innerHTML='<th scope="col">'+(by==='city'?'#':'Rank')+'</th>'+columns.map(([k,title])=>`<th class="col-${k}" scope="col" aria-sort="${by===k?(dir>0?'ascending':'descending'):'none'}"><button data-sort="${k}" aria-label="Sort by ${title}"><span class="action-long">${title}</span><span class="action-short">${short[k]}</span>${icon(by===k?(dir===1?'up':'down'):'sort')}</button></th>`).join('')
@@ -272,8 +298,8 @@ function renderRows(){
  $('#rows').innerHTML=sorted.map((d,i)=>subset.has(d)?`
  <tr data-num="${d.rank}">
   <td>${d[by]==null?'—':i+1}</td><td><button class="row-city">${d.city}<span>, ${d.state}</span></button></td><td class="col-population">${int(d.population)}</td>
-  <td>${cell(d,'income')}</td><td>${cell(d,'price')}${ui.change&&d.historyNote?'<sup title="Approximate historical price">*</sup>':''}</td>
-  <td>${ui.change?delta(d,'ratio'):`<span class="table-ratio" style="--color:${color(d,'ratio')};--len:${Math.min(100,d.ratio/25*100).toFixed(2)}%">${format(d.ratio,'ratio')}</span>`}</td>
+  <td>${cell(d,'income')}</td><td>${cell(d,'price')}${ui.time!=='latest'&&d.historyNote?'<sup title="Approximate historical price">*</sup>':''}</td>
+  <td>${ui.change?delta(d,'ratio'):`<span class="table-ratio" style="--color:${color(d,'ratio')};--len:${Math.min(100,d.ratio/25*100).toFixed(2)}%">${format(d.ratio,'ratio')}</span>`}${ui.time!=='latest'?`<small class="ratio-note ${outlookStyle(d)}">${affordability(d)}</small>`:''}</td>
   <td class="col-share">${cell(d,'share')}</td>
  </tr>`:'').join('')||'<tr><td colspan="7" class="no-results">No matching cities.</td></tr>'
 }
@@ -286,7 +312,11 @@ $('#columns').onclick=e=>{
 $('#filter').oninput=renderRows
 $('#rows').onclick=e=>{
  const tr=e.target.closest('tr');if(!tr?.dataset.num)return
- view(false);map.reset();choose(places[tr.dataset.num-1],true)
+ map.reset()
+ choose(places[tr.dataset.num-1],true)
+ $('#detail').scrollTop=0
+ $('#explore').focus({preventScroll:true})
+ $('#explore').scrollIntoView({block:'start'})
 }
 const dialog=$('#modal'),content=$('#dialog-content')
 function showDialog(title,html){
@@ -324,23 +354,26 @@ function historyDialog(){
  }
  const years=p=>p.priceYear+' / '+p.incomeYear
  const note=d.incomePeriod===1?'The Census Bureau did not publish a standard one-year income estimate for 2020.':'Income uses overlapping five-year estimates. Compare periods at least five years apart.'
- const direction=change.ratio==null?'':Math.abs(change.ratio)<.05?'The price-to-income ratio was nearly unchanged.':`Homes became <b>${change.ratio>0?'less':'more'} affordable</b> relative to ${ui.post?'post-tax':'pre-tax'} income. The ratio ${change.ratio>0?'rose':'fell'} ${Math.abs(change.ratio).toFixed(1)}%.`
- showDialog('10-year trend',`<div class="history">
+ const direction=ui.projected?
+  `If past growth continues, homes would become <b>${affordability(d).toLowerCase()}</b> relative to income. ${movement(d,'ratio')}.`:
+  change.ratio==null?'':Math.abs(change.ratio)<.05?'The price-to-income ratio was nearly unchanged.':`Homes became <b>${change.ratio>0?'less':'more'} affordable</b> relative to ${ui.post?'post-tax':'pre-tax'} income. The ratio ${change.ratio>0?'rose':'fell'} ${Math.abs(change.ratio).toFixed(1)}%.`
+ showDialog(ui.projected?'10-year projection':'10-year trend',`<div class="history">
   <h2>${d.full}</h2><p class="takeaway">${direction}</p>
+  ${ui.projected?`<p class="credit">We extend this city’s compound annual growth over the last decade. Home prices grow by ${percent((d.values.rates.price-1)*100)} per year and ${ui.post?'post-tax':'pre-tax'} income by ${percent((d.values.rates.income-1)*100)}. We then divide each projected price by projected income. This scenario assumes steady growth and includes inflation.</p>`:''}
   <table aria-label="Changes over ten years"><thead><tr><th>Change</th><th>${ui.post?'Post-tax':'Income'}</th><th>Home price</th><th>Ratio</th></tr></thead>
   <tbody><tr><td>Total</td>${cols.map(k=>`<td>${diff(k)}</td>`).join('')}</tr>
   <tr><td>Percent</td>${cols.map(k=>`<td>${delta(d,k)}</td>`).join('')}</tr></tbody></table>
-  <p class="credit">Years show sale year / income year. Figures include inflation. ${d.historyNote||''}${ui.post?' We use 2025 tax rules throughout.':''}</p>
-  <table aria-label="Annual history"><thead><tr><th>Years</th><th>${ui.post?'Post-tax':'Income'}</th><th>Home price</th><th>Ratio</th></tr></thead>
+  <p class="credit">Years show sale year / income year. Figures include inflation. ${d.historyNote||''}${ui.post?(ui.projected?' We extend estimated post-tax income growth directly. Future tax rules may differ.':' We use 2025 tax rules throughout.'):''}</p>
+  <table aria-label="${ui.projected?'Annual projection':'Annual history'}"><thead><tr><th>Years</th><th>${ui.post?'Post-tax':'Income'}</th><th>Home price</th><th>Ratio</th></tr></thead>
   <tbody>${series.map(p=>`<tr><td>${years(p)}</td>${cols.map(k=>`<td>${amount(p[k],k)}</td>`).join('')}</tr>`).join('')}</tbody></table>
-  <p class="credit">${note} Dashes indicate unavailable observations.</p>
+  <p class="credit">${ui.projected?'The first row shows the latest figures. All later rows are projections.':note+' Dashes indicate unavailable observations.'}</p>
   <p class="credit">${link(censusURL(d),'Census income')} · ${link(d.link,'Redfin prices')} · ${link(d.historySource,'Price history')}</p></div>`)
 }
 let secondCity=places[0]
 function compare(){
  let first=ui.city,second=secondCity===first?places.find(d=>d!==first):secondCity
  const options=d=>ordered(places,'city',1).map(c=>`<option value="${c.rank}" ${c===d?'selected':''}>${c.full}</option>`).join('')
- showDialog('Compare cities',`<div class="pickers">${[first,second].map((d,i)=>`<div><select aria-label="City ${i+1}">${options(d)}</select>${icon('down')}</div>`).join('')}</div><div id="comparison"></div>`)
+ showDialog(ui.projected?'Compare projections':'Compare cities',`<div class="pickers">${[first,second].map((d,i)=>`<div><select aria-label="City ${i+1}">${options(d)}</select>${icon('down')}</div>`).join('')}</div><div id="comparison"></div>`)
  function update(){
   const pickers=all('.pickers select')
   first=places[pickers[0].value-1];second=places[pickers[1].value-1]
@@ -351,13 +384,13 @@ function compare(){
   const pct=(1-low.values.current.ratio/high.values.current.ratio)*100
   const gap=pct<.5?'less than 1%':Math.round(pct)+'%'
   const row=(label,render)=>`<div class="compare-row"><span>${label}</span><div>${pair.map(d=>`<strong>${render(d)}</strong>`).join('')}</div></div>`
-  const dates=pair.map(d=>d.full+' · Income '+incomePeriod(d)+' · Sales '+d.period).join('<br>')
-  $('#comparison').innerHTML=['ratio','income','price'].map(k=>row(info[k].label+' · 10-year change',d=>`${amount(d.values.current[k],k)} <small>${delta(d,k)}</small>`)).join('')+
+  const dates=pair.map(d=>d.full+' · Income '+(ui.projected?d.values.current.incomeYear:incomePeriod(d))+' · Sales '+(ui.projected?d.values.current.priceYear:d.period)).join('<br>')
+  $('#comparison').innerHTML=['ratio','income','price'].map(k=>row(info[k].label+(ui.projected?' · Next 10 years':' · Last 10 years'),d=>`${amount(d.values.current[k],k)} <small>${delta(d,k)}</small>`)).join('')+
    row((ui.post?'Post-tax income':'Income')+' as a share of price',d=>amount(d.values.current.share,'share'))+
-   (ui.post?row('Estimated income taxes',d=>cash(d.tax.total)):'')+
+   (ui.post&&!ui.projected?row('Estimated income taxes',d=>cash(d.tax.total)):'')+
    row(ui.change?'10-year ratio change rank':'Affordability rank',d=>rank(d))+row('Population',d=>int(d.population))+`
    <p class="takeaway">The price-to-income ratio is ${gap} lower in ${low.full} than in ${high.full}.</p>
-   <p class="credit">${dates}${ui.post?'<br>2025 income tax rules applied to all years.':''}</p><div class="jump">${pair.map(d=>`<button aria-label="View ${d.full} on map" class="outline" data-jump="${d.rank}">${icon('pin')}View on map</button>`).join('')}</div>`
+   <p class="credit">${dates}${ui.projected?'<br>Assumes each city’s historical growth continues.':ui.post?'<br>2025 income tax rules applied to all years.':''}</p><div class="jump">${pair.map(d=>`<button aria-label="View ${d.full} on map" class="outline" data-jump="${d.rank}">${icon('pin')}View on map</button>`).join('')}</div>`
   all('[data-jump]').forEach(el=>el.onclick=()=>{dialog.close();choose(places[+el.dataset.jump-1],true)})
  }
  all('.pickers select').forEach((el,i)=>{
@@ -371,4 +404,4 @@ $('#download').onclick=()=>{
  a.href=URL.createObjectURL(new Blob([exportCSV(cities)],{type:'text/csv;charset=utf-8;'}));a.download='real-us-wages.csv'
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-legend();details();map.layout()
+legend();details();map.layout();renderRows()
