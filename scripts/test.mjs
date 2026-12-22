@@ -115,3 +115,25 @@ for (const file of ['/', '/index.html','/mark.svg','/style.css','/app.js','/metr
   }
 }
 console.log('Verified '+cities.length+' cities, 51 map regions, decade comparisons, CSV, illustrations and local HTTP responses.')
+
+const laborInputs=JSON.parse(await readFile(join(base,'../data/labor/inputs.json')))
+assert.equal(Object.keys(laborInputs.states).length,51)
+assert.equal(Object.keys(laborInputs.cities).length,cities.length)
+const laborOrder=distribution(cities,'laborScore').ranked
+const burden=d=>d.unemployment+d.longTerm+d.underemployment
+const closeEnough=(a,b)=>assert.ok(Math.abs(a-b)<1e-9)
+for(const [i,d] of laborOrder.entries()){
+ const c=laborInputs.cities[d.geoid],s=laborInputs.states[d.state]
+ assert.equal(d.laborPeriod,['5010675','5414600'].includes(d.geoid)?'2020–2024':'2025')
+ assert.equal(c.employed+c.unemployed,c.laborForce)
+ closeEnough(d.unemployment,100*c.unemployed/c.laborForce)
+ closeEnough(d.longTerm,d.unemployment*s.longTermThousands/s.unemployedThousands)
+ closeEnough(d.underemployment,(100-d.unemployment)*(s.u6-s.u5)/(100-s.u5))
+ assert.ok(d.longTerm>=0 && d.longTerm<=d.unemployment && d.underemployment>=0)
+ if(i)assert.ok(burden(laborOrder[i-1])<=burden(d))
+ const points=cities.reduce((sum,p)=>sum+(p===d?0:burden(p)>burden(d)?1:burden(p)===burden(d)?0.5:0),0)
+ closeEnough(d.laborScore,100*points/(cities.length-1))
+}
+assert.match(csv,/Modeled long-term unemployment/)
+assert.match(csv,/Modeled underemployment/)
+console.log('Verified labor inputs, estimates and relative scores for all cities.')

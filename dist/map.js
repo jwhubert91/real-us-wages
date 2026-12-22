@@ -40,7 +40,7 @@ export function createMap(cities,ui,select){
  function showTip(i){
   const d=cities[i],p=positions[i]
   if(!p||d===ui.city)return
-  tip.innerHTML=`<strong>${d.full}${ui.periodLabel?' · '+ui.periodLabel:''}</strong>`+['income','price','ratio','share'].map(k=>`<div><span>${ui.info[k].short}</span><b style="color:${k===ui.metric?ui.color(d):'white'}">${ui.format(d[k],k)}</b></div>`).join('')
+  tip.innerHTML=`<strong>${d.full}${ui.periodLabel?' · '+ui.periodLabel:''}</strong>`+(ui.labor?['laborScore','unemployment','longTerm','underemployment']:['income','price','ratio','share']).map(k=>`<div><span>${ui.info[k].short}</span><b style="color:${k===ui.metric?ui.color(d):'white'}">${ui.format(d[k],k)}</b></div>`).join('')
   tip.hidden=false
   const a=tip.offsetWidth/2,b=tip.offsetHeight/2
   tip.style.left=clip(p.x,a+7,w-a-7)+'px'

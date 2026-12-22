@@ -53,3 +53,17 @@ npm run build
 The offline bundler supports one-line imports of named exports without aliases. Add new modules to its ordered source list before their callers.
 
 Map inputs come from [PublicaMundi](https://github.com/PublicaMundi/MappingAPI/blob/master/data/geojson/us-states.json) and [Natural Earth](https://www.naturalearthdata.com/). D3 geographic projections position the continental states and the Alaska and Hawaii insets.
+
+## Labor health
+
+The map, rankings, city comparisons and CSV use one labor snapshot, independent of taxes and housing projections. The score compares only the cities in this dataset. It does not measure pay, job growth, skill mismatch or labor force participation.
+
+The bundled inputs in `data/labor/inputs.json` use Census place identifiers and state codes. To refresh them, match the following fields and run `npm run data`, `npm test` and `npm run build`. Update period labels and source links when changing vintages.
+
+- Census American Community Survey B23025 fields 003, 004 and 005 give civilian labor force, employed and unemployed counts. Use [2025 one-year data](https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b23025.dat) for 114 cities and [2020–2024 five-year data](https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23025.dat) for Burlington, Vermont and Charleston, West Virginia. Match GEO_ID to 1600000US followed by the seven-digit place identifier.
+- [Bureau of Labor Statistics 2025 geographic profile, table 26](https://www.bls.gov/opub/geographic-profile/2025/home.htm#table26) gives state totals in thousands. Multiply city unemployment by the statewide fraction unemployed for 27 weeks or more.
+- [Bureau of Labor Statistics 2025 state underutilization rates](https://www.bls.gov/lau/stalt25q4.htm) give U-5 and U-6 in percent. Their difference represents involuntary part-time work relative to the expanded labor force. Divide that difference by (100 − U-5) to get the fraction of employed people working part time for economic reasons. Multiply by city employment.
+
+Both state sources exclude October 2025. These two modeled counts assume statewide shares apply locally. All three displayed rates use the city's civilian labor force. Within a state the estimated underemployment rate varies only with the employed share of the labor force. State input rounding, survey sampling error and the different time spans limit precision.
+
+`scripts/labor.mjs` adds unemployment, estimated long-term unemployment and estimated underemployment rates. This intentionally weights long spells twice. Lower sums score higher. The score is 100 times the fraction of other cities with higher sums, counting ties as half. The interface rounds to whole points and labels scores of 0–19 weak, 20–39 below average, 40–59 typical, 60–79 above average and 80–100 strong. Filtering keeps the full comparison group.

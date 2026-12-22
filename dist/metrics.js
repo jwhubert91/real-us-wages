@@ -53,7 +53,7 @@ export function ordered(cities,key,direction){
  })
 }
 export function distribution(cities,key){
- const ranked=ordered(cities,key,key==='income'?-1:1).filter(d=>d[key]!=null)
+ const ranked=ordered(cities,key,['income','laborScore'].includes(key)?-1:1).filter(d=>d[key]!=null)
  const m=Math.floor(ranked.length/2)
  const median=ranked.length?(ranked[m][key]+ranked[Math.floor((ranked.length-1)/2)][key])/2:null
  return {ranked,median}
@@ -76,11 +76,13 @@ export function exportCSV(cities){
   'Gross income / price 10-year change %','Post-tax income / price 10-year change %','American Community Survey source','Redfin source','Historical price source','Coverage notes',
   'Projected income year','Projected gross income in US dollars','Projected post-tax income in US dollars','Projected sale year','Projected home price in US dollars',
   'Projected price / gross income','Projected price / post-tax income','Projected gross income / price %','Projected post-tax income / price %',
+  'City employment survey period','Civilian labor force','Unemployed','City unemployment %','Modeled long-term unemployment (27+ weeks) % of labor force','Modeled underemployment (involuntary part-time) % of labor force','State long-term share of unemployed 2025 %','State involuntary part-time share of employed 2025 %','Relative labor health score out of 100',
   ...years.flatMap(n=>['Income year','Gross income in US dollars','Post-tax income in US dollars (2025 rules)','Sale year','Home price in US dollars','Price / gross income','Price / post-tax income'].map(k=>k+' ('+(n===0?'latest':n===1?'1 year earlier':n+' years earlier')+')'))]
  const data=rows.map(({d,tax,before,after,preProjection:pre,postProjection:post})=>[d.city,d.state,d.rank,d.population,d.censusName,d.geoid,d.incomeYear,d.incomePeriod,d.income,d.moe,
   tax.federal,tax.state,tax.local,tax.total,tax.net,d.price,d.end,decimal(before.current.ratio),decimal(after.current.ratio),decimal(before.current.share),decimal(after.current.share),preRank.get(d.geoid),postRank.get(d.geoid),
   ...[before.change.income,after.change.income,before.change.price,before.change.ratio,after.change.ratio,before.change.share,after.change.share].map(decimal),censusURL(d),d.link,d.historySource,d.historyNote,
   pre.incomeYear,pre.income,post.income,pre.priceYear,pre.price,decimal(pre.ratio),decimal(post.ratio),decimal(pre.share),decimal(post.share),
+  d.laborPeriod,d.laborForce,d.unemployed,...[d.unemployment,d.longTerm,d.underemployment,100*d.durationShare,100*d.partTimeShare].map(decimal),Math.round(d.laborScore),
   ...before.series.flatMap((p,i)=>[p.incomeYear,p.gross,after.series[i].income,p.priceYear,p.price,decimal(p.ratio),decimal(after.series[i].ratio)])])
  return '\uFEFF'+[head,...data].map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n')
 }

@@ -50,6 +50,7 @@
      <button data-metric="ratio" aria-pressed="true"><i data-icon="ratio"></i><span>Price-to-income</span></button>
      <button data-metric="income" aria-pressed="false"><i data-icon="wallet"></i>Income</button>
      <button data-metric="price" aria-pressed="false"><i data-icon="house"></i>Home price</button>
+     <button data-metric="laborScore" aria-pressed="false">Labor health</button>
     </div>
    </div>
    <div class="map-controls">
@@ -71,13 +72,13 @@
  <section id="ranking" tabindex="-1" aria-labelledby="rankings-title">
   <div class="table-head">
    <div><h1 id="rankings-title">City rankings</h1><p id="table-summary"></p></div>
-   <div class="time-mode switch" role="group" aria-label="Rankings period"></div>
+   <div class="time-mode switch" role="group" aria-label="Rankings view"></div>
    <div class="searchbox"><i data-icon="search"></i><input id="filter" type="search" placeholder="Filter by city or state" aria-label="Filter by city or state"></div>
   </div>
   <div class="scroll"><table aria-labelledby="rankings-title">
    <thead><tr id="columns"></tr></thead><tbody id="rows"></tbody>
   </table></div>
-  <p class="footnote">Select a city to see its history on the map. Income comes from the American Community Survey and sale prices from Redfin. * New Orleans uses approximate historical prices. <button class="method">See dates and methodology</button></p>
+  <p class="footnote"><span>Select a city to see its history on the map. Income comes from the American Community Survey and sale prices from Redfin. * New Orleans uses approximate historical prices.</span> <button class="method">See dates and methodology</button></p>
  </section>
 </main>
 <dialog id="modal" aria-labelledby="modal-title">
@@ -105,6 +106,15 @@
   <h3>10-year projection</h3>
   <p>We calculate separate compound annual growth rates for each city’s home prices and income using the two ends of the last decade. We apply those rates to the latest figures for ten more years, then divide each projected price by that year’s projected income. A lower price-to-income ratio means fewer years of income are needed to match the price. A higher ratio means more.</p>
   <p>Prices extend to 2036 and income to 2035, or 2034 for the three cities with five-year estimates. In post-tax mode we extend the growth of estimated post-tax income directly. We make no prediction about future tax laws. Population stays at its latest value. The projections include inflation and illustrate what would happen if past growth continued. Rapid growth can produce extreme results.</p>
+  <section class="labor-method">
+   <h3>Labor health</h3>
+   <p>Higher scores mean fewer people out of work or working fewer hours than they want, relative to the other cities. We add the unemployment rate and the estimated underemployment rate, then add the estimated long-term unemployment rate again so prolonged unemployment counts twice. All three rates use the civilian labor force as the denominator.</p>
+   <p>We rank cities by that sum, from 100 for the lowest to 0 for the highest, spacing ranks evenly and averaging ties. A score of 80 means the city ranks ahead of roughly 80% of this sample. Small differences can reflect sampling error.</p>
+   <h3>How we estimate city rates</h3>
+   <p>City employment and unemployment come from the Census Bureau’s American Community Survey, table B23025, for 2025. Burlington, Vermont and Charleston, West Virginia use 2020–2024 averages. We apply the same statewide shares to cities in each state. Local conditions can differ.</p>
+   <p>For long-term unemployment, we apply the share unemployed for at least 27 weeks among all unemployed people in the state to the city’s unemployed population. See the <a href="https://www.bls.gov/opub/geographic-profile/2025/home.htm#table26" target="_blank" rel="noopener">Bureau of Labor Statistics duration table</a>.</p>
+   <p>Underemployment covers people working part time for economic reasons who want full-time work. It excludes skill mismatch. We multiply city employment by the statewide share working part time involuntarily, calculated as (U-6 − U-5) / (100 − U-5) from <a href="https://www.bls.gov/lau/stalt25q4.htm" target="_blank" rel="noopener">state labor underutilization rates</a>. Both state sources average 2025 excluding October. Published figures are rounded.</p>
+  </section>
   <h3>Geography and rankings</h3>
   <p>We use <a target="_blank" rel="noopener" href="https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-cities-and-towns.html">Census city population estimates</a> for July 1, 2025, including Washington, DC and Urban Honolulu. City and consolidated city balances are used instead of metropolitan areas. Redfin’s boundaries can differ slightly.</p>
   <p>Larger dots represent bigger populations. Each city has equal weight in the sample median. Ranks use unrounded figures. Color bands use the displayed values and include their lower bound. Income and income growth rank from highest to lowest. Prices, ratios and their changes rank from lowest to highest. Close rankings can fall within survey uncertainty.</p>

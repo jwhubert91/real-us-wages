@@ -1,3 +1,4 @@
+import {addLabor} from './labor.mjs'
 import fs from 'node:fs'
 import {geoPath,geoAlbers,geoConicEqualArea,geoArea,geoGraticule} from 'd3-geo'
 const read=file=>JSON.parse(fs.readFileSync(new URL(file,import.meta.url)))
@@ -35,6 +36,7 @@ let cities=places.map(d=>{
    priceHistory:price.history,historySource:price.historySource,
    historyNote:price.historyNote}
 })
+addLabor(cities,read('../data/labor/inputs.json'))
 let dir=new URL('../dist/',import.meta.url)
 fs.writeFileSync(new URL('atlas.js',dir),'export const atlas='+JSON.stringify({us,neighboring,graticule,lakes})+';\n')
 fs.writeFileSync(new URL('cities.js',dir),'export const cities='+JSON.stringify(cities,null,1)+';\n')

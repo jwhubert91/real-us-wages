@@ -43,7 +43,16 @@ export const cities=[
    "2025": 860000,
    "2026": 874366
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 4563744,
+  "unemployed": 317503,
+  "unemployment": 6.957072964653583,
+  "longTerm": 2.2256039104934446,
+  "underemployment": 2.5572051827896476,
+  "durationShare": 0.31990521327014215,
+  "partTimeShare": 0.02748414376321353,
+  "laborScore": 18.260869565217387
  },
  {
   "rank": 2,
@@ -89,7 +98,16 @@ export const cities=[
    "2025": 1030000,
    "2026": 999275
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 2186491,
+  "unemployed": 144393,
+  "unemployment": 6.6038689388614,
+  "longTerm": 1.9597359160170758,
+  "underemployment": 3.8873523067069424,
+  "durationShare": 0.2967557251908397,
+  "partTimeShare": 0.04162219850586979,
+  "laborScore": 10.434782608695647
  },
  {
   "rank": 3,
@@ -135,7 +153,16 @@ export const cities=[
    "2025": 375000,
    "2026": 399710
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 1577086,
+  "unemployed": 116387,
+  "unemployment": 7.379876557143999,
+  "longTerm": 2.1820897461322786,
+  "underemployment": 2.8483388969701204,
+  "durationShare": 0.2956810631229236,
+  "partTimeShare": 0.03075291622481442,
+  "laborScore": 11.304347826086957
  },
  {
   "rank": 4,
@@ -181,7 +208,16 @@ export const cities=[
    "2025": 345000,
    "2026": 327762
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 1294830,
+  "unemployed": 79878,
+  "unemployment": 6.168995157665485,
+  "longTerm": 1.3635736247888648,
+  "underemployment": 3.0586342272474973,
+  "durationShare": 0.22103658536585366,
+  "partTimeShare": 0.03259726603575184,
+  "laborScore": 27.826086956521735
  },
  {
   "rank": 5,
@@ -227,7 +263,16 @@ export const cities=[
    "2025": 457000,
    "2026": 451173
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 933466,
+  "unemployed": 52078,
+  "unemployment": 5.578992700323311,
+  "longTerm": 0.9129260782347236,
+  "underemployment": 3.094134488678623,
+  "durationShare": 0.16363636363636364,
+  "partTimeShare": 0.032769556025369975,
+  "laborScore": 43.47826086956522
  },
  {
   "rank": 6,
@@ -273,7 +318,16 @@ export const cities=[
    "2025": 268000,
    "2026": 273302
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 835220,
+  "unemployed": 56488,
+  "unemployment": 6.763248006513254,
+  "longTerm": 1.4475723803414333,
+  "underemployment": 2.0675520505419454,
+  "durationShare": 0.21403508771929824,
+  "partTimeShare": 0.0221752903907075,
+  "laborScore": 31.304347826086953
  },
  {
   "rank": 7,
@@ -319,7 +373,16 @@ export const cities=[
    "2025": 259000,
    "2026": 252467
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 800701,
+  "unemployed": 48731,
+  "unemployment": 6.086042105604964,
+  "longTerm": 1.3452379654157314,
+  "underemployment": 3.0613382699539917,
+  "durationShare": 0.22103658536585366,
+  "partTimeShare": 0.03259726603575184,
+  "laborScore": 29.565217391304344
  },
  {
   "rank": 8,
@@ -365,7 +428,16 @@ export const cities=[
    "2025": 925000,
    "2026": 949311
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 759052,
+  "unemployed": 47648,
+  "unemployment": 6.277303794733431,
+  "longTerm": 1.8628258398493294,
+  "underemployment": 3.9009446659609344,
+  "durationShare": 0.2967557251908397,
+  "partTimeShare": 0.04162219850586979,
+  "laborScore": 13.913043478260867
  },
  {
   "rank": 9,
@@ -411,7 +483,16 @@ export const cities=[
    "2025": 440000,
    "2026": 469659
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 731580,
+  "unemployed": 39940,
+  "unemployment": 5.459416605155964,
+  "longTerm": 1.2067308044933152,
+  "underemployment": 3.0817645480969142,
+  "durationShare": 0.22103658536585366,
+  "partTimeShare": 0.03259726603575184,
+  "laborScore": 41.73913043478261
  },
  {
   "rank": 10,
@@ -457,7 +538,16 @@ export const cities=[
    "2025": 325000,
    "2026": 324764
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 558429,
+  "unemployed": 28599,
+  "unemployment": 5.121331449477015,
+  "longTerm": 1.1320016161191573,
+  "underemployment": 3.092785199859319,
+  "durationShare": 0.22103658536585366,
+  "partTimeShare": 0.03259726603575184,
+  "laborScore": 49.56521739130435
  },
  {
   "rank": 11,
@@ -503,7 +593,16 @@ export const cities=[
    "2025": 299900,
    "2026": 301631
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 525077,
+  "unemployed": 25956,
+  "unemployment": 4.943274986335338,
+  "longTerm": 1.1924059100527864,
+  "underemployment": 2.90173160568029,
+  "durationShare": 0.24121779859484777,
+  "partTimeShare": 0.03052631578947369,
+  "laborScore": 53.91304347826087
  },
  {
   "rank": 12,
@@ -549,7 +648,16 @@ export const cities=[
    "2025": 524990,
    "2026": 520229
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 633672,
+  "unemployed": 28797,
+  "unemployment": 4.544464644169223,
+  "longTerm": 1.0044929472630144,
+  "underemployment": 3.1115894805791315,
+  "durationShare": 0.22103658536585366,
+  "partTimeShare": 0.03259726603575184,
+  "laborScore": 59.13043478260869
  },
  {
   "rank": 13,
@@ -595,7 +703,16 @@ export const cities=[
    "2025": 1430000,
    "2026": 1339029
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 559085,
+  "unemployed": 33497,
+  "unemployment": 5.991396657037838,
+  "longTerm": 1.7779812598652365,
+  "underemployment": 3.912844749600346,
+  "durationShare": 0.2967557251908397,
+  "partTimeShare": 0.04162219850586979,
+  "laborScore": 20.869565217391305
  },
  {
   "rank": 14,
@@ -641,7 +758,16 @@ export const cities=[
    "2025": 420000,
    "2026": 409703
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 568349,
+  "unemployed": 23777,
+  "unemployment": 4.183521040768964,
+  "longTerm": 1.001374717205337,
+  "underemployment": 2.004528848519478,
+  "durationShare": 0.2393617021276596,
+  "partTimeShare": 0.020920502092050212,
+  "laborScore": 86.08695652173914
  },
  {
   "rank": 15,
@@ -687,7 +813,16 @@ export const cities=[
    "2025": 280000,
    "2026": 284738
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 545976,
+  "unemployed": 27304,
+  "unemployment": 5.00095242281712,
+  "longTerm": 0.9409457520283083,
+  "underemployment": 2.41779124268546,
+  "durationShare": 0.18815331010452963,
+  "partTimeShare": 0.025450689289501584,
+  "laborScore": 65.21739130434783
  },
  {
   "rank": 16,
@@ -733,7 +868,16 @@ export const cities=[
    "2025": 240000,
    "2026": 244822
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 496882,
+  "unemployed": 27345,
+  "unemployment": 5.503318695384417,
+  "longTerm": 0.9472925623202685,
+  "underemployment": 2.572684517193722,
+  "durationShare": 0.1721311475409836,
+  "partTimeShare": 0.02722513089005235,
+  "laborScore": 54.78260869565217
  },
  {
   "rank": 17,
@@ -779,7 +923,16 @@ export const cities=[
    "2025": 1425000,
    "2026": 1698768
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 497675,
+  "unemployed": 29418,
+  "unemployment": 5.911086552468981,
+  "longTerm": 1.754148776543753,
+  "underemployment": 3.9161874327147372,
+  "durationShare": 0.2967557251908397,
+  "partTimeShare": 0.04162219850586979,
+  "laborScore": 21.739130434782606
  },
  {
   "rank": 18,
@@ -825,7 +978,16 @@ export const cities=[
    "2025": 875000,
    "2026": 849384
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 508075,
+  "unemployed": 26396,
+  "unemployment": 5.195295970083157,
+  "longTerm": 1.1429651134182945,
+  "underemployment": 3.421825835474705,
+  "durationShare": 0.22,
+  "partTimeShare": 0.03609341825902335,
+  "laborScore": 40.869565217391305
  },
  {
   "rank": 19,
@@ -871,7 +1033,16 @@ export const cities=[
    "2025": 585000,
    "2026": 588573
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 450699,
+  "unemployed": 18065,
+  "unemployment": 4.00821834528144,
+  "longTerm": 0.917912598156055,
+  "underemployment": 3.3274462128211257,
+  "durationShare": 0.22900763358778625,
+  "partTimeShare": 0.03466386554621848,
+  "laborScore": 66.08695652173913
  },
  {
   "rank": 20,
@@ -917,7 +1088,16 @@ export const cities=[
    "2025": 470000,
    "2026": 450571
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 443326,
+  "unemployed": 16194,
+  "unemployment": 3.652842377843844,
+  "longTerm": 0.6429002585005165,
+  "underemployment": 2.22184220931597,
+  "durationShare": 0.176,
+  "partTimeShare": 0.023060796645702306,
+  "laborScore": 93.04347826086956
  },
  {
   "rank": 21,
@@ -963,7 +1143,16 @@ export const cities=[
    "2025": 270000,
    "2026": 264808
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 382980,
+  "unemployed": 15678,
+  "unemployment": 4.093686354378819,
+  "longTerm": 0.9038008834342846,
+  "underemployment": 2.5159053946910066,
+  "durationShare": 0.22077922077922077,
+  "partTimeShare": 0.026232948583420776,
+  "laborScore": 80.8695652173913
  },
  {
   "rank": 22,
@@ -1009,7 +1198,16 @@ export const cities=[
    "2025": 685000,
    "2026": 700742
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 406918,
+  "unemployed": 29448,
+  "unemployment": 7.2368388717137115,
+  "longTerm": 2.0263148840798393,
+  "underemployment": 2.9923600363963323,
+  "durationShare": 0.28,
+  "partTimeShare": 0.03225806451612903,
+  "laborScore": 13.043478260869568
  },
  {
   "rank": 23,
@@ -1055,7 +1253,16 @@ export const cities=[
    "2025": 254975,
    "2026": 258787
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 325259,
+  "unemployed": 18027,
+  "unemployment": 5.542352402239446,
+  "longTerm": 1.2250626498852435,
+  "underemployment": 3.0790610678554966,
+  "durationShare": 0.22103658536585366,
+  "partTimeShare": 0.03259726603575184,
+  "laborScore": 38.26086956521739
  },
  {
   "rank": 24,
@@ -1101,7 +1308,16 @@ export const cities=[
    "2025": 445000,
    "2026": 449674
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 357175,
+  "unemployed": 21863,
+  "unemployment": 6.121089101980822,
+  "longTerm": 1.4358110239214272,
+  "underemployment": 4.176815950971193,
+  "durationShare": 0.2345679012345679,
+  "partTimeShare": 0.04449152542372882,
+  "laborScore": 19.130434782608695
  },
  {
   "rank": 25,
@@ -1147,7 +1363,16 @@ export const cities=[
    "2025": 834500,
    "2026": 869369
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 409134,
+  "unemployed": 20147,
+  "unemployment": 4.924303528917176,
+  "longTerm": 1.2929735522855155,
+  "underemployment": 2.3091246239016945,
+  "durationShare": 0.26256983240223464,
+  "partTimeShare": 0.024287222808870114,
+  "laborScore": 62.60869565217391
  },
  {
   "rank": 26,
@@ -1193,7 +1418,16 @@ export const cities=[
    "2025": 94500,
    "2026": 97429
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 288590,
+  "unemployed": 34370,
+  "unemployment": 11.909629578294465,
+  "longTerm": 2.2071900376761944,
+  "underemployment": 2.726382862571462,
+  "durationShare": 0.18532818532818532,
+  "partTimeShare": 0.030949839914621125,
+  "laborScore": 0.8695652173912993
  },
  {
   "rank": 27,
@@ -1239,7 +1473,16 @@ export const cities=[
    "2025": 263500,
    "2026": 279797
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 339636,
+  "unemployed": 21187,
+  "unemployment": 6.238149077247406,
+  "longTerm": 0.9646622284403205,
+  "underemployment": 2.585162379630507,
+  "durationShare": 0.15463917525773196,
+  "partTimeShare": 0.02757158006362673,
+  "laborScore": 40
  },
  {
   "rank": 28,
@@ -1285,7 +1528,16 @@ export const cities=[
    "2025": 515000,
    "2026": 509630
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 378495,
+  "unemployed": 20501,
+  "unemployment": 5.416452000686931,
+  "longTerm": 1.411008504380629,
+  "underemployment": 3.135925120832839,
+  "durationShare": 0.2605042016806723,
+  "partTimeShare": 0.03315508021390374,
+  "laborScore": 35.652173913043484
  },
  {
   "rank": 29,
@@ -1331,7 +1583,16 @@ export const cities=[
    "2025": 187500,
    "2026": 178870
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 305889,
+  "unemployed": 17549,
+  "unemployment": 5.737048406448091,
+  "longTerm": 1.009720519534864,
+  "underemployment": 2.1737787579225807,
+  "durationShare": 0.176,
+  "partTimeShare": 0.023060796645702306,
+  "laborScore": 57.391304347826086
  },
  {
   "rank": 30,
@@ -1377,7 +1638,16 @@ export const cities=[
    "2025": 230000,
    "2026": 224837
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 305852,
+  "unemployed": 22067,
+  "unemployment": 7.214927481265448,
+  "longTerm": 1.1686150145711642,
+  "underemployment": 2.358942521662743,
+  "durationShare": 0.1619718309859155,
+  "partTimeShare": 0.025423728813559324,
+  "laborScore": 23.478260869565215
  },
  {
   "rank": 31,
@@ -1423,7 +1693,16 @@ export const cities=[
    "2025": 230000,
    "2026": 229833
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 287144,
+  "unemployed": 17772,
+  "unemployment": 6.189229097595631,
+  "longTerm": 0.992612213765337,
+  "underemployment": 2.3477148088192963,
+  "durationShare": 0.16037735849056603,
+  "partTimeShare": 0.02502606882168926,
+  "laborScore": 45.21739130434783
  },
  {
   "rank": 32,
@@ -1469,7 +1748,16 @@ export const cities=[
    "2025": 355000,
    "2026": 359439
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 297959,
+  "unemployed": 13599,
+  "unemployment": 4.564050758661427,
+  "longTerm": 0.8905464894949126,
+  "underemployment": 3.12409126344403,
+  "durationShare": 0.1951219512195122,
+  "partTimeShare": 0.0327349524815206,
+  "laborScore": 60.86956521739131
  },
  {
   "rank": 33,
@@ -1515,7 +1803,16 @@ export const cities=[
    "2025": 393000,
    "2026": 397212
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 264430,
+  "unemployed": 19791,
+  "unemployment": 7.48440040842567,
+  "longTerm": 2.2210386708209766,
+  "underemployment": 3.850702651090073,
+  "durationShare": 0.2967557251908397,
+  "partTimeShare": 0.04162219850586979,
+  "laborScore": 3.4782608695652195
  },
  {
   "rank": 34,
@@ -1561,7 +1858,16 @@ export const cities=[
    "2025": 320000,
    "2026": 304779
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 275244,
+  "unemployed": 15332,
+  "unemployment": 5.570330325093372,
+  "longTerm": 0.9115085986516427,
+  "underemployment": 3.094418350869033,
+  "durationShare": 0.16363636363636364,
+  "partTimeShare": 0.032769556025369975,
+  "laborScore": 44.34782608695652
  },
  {
   "rank": 35,
@@ -1607,7 +1913,16 @@ export const cities=[
    "2025": 491426,
    "2026": 503884
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 287158,
+  "unemployed": 20378,
+  "unemployment": 7.09644168019,
+  "longTerm": 2.1059096970792845,
+  "underemployment": 3.8668503462887824,
+  "durationShare": 0.2967557251908397,
+  "partTimeShare": 0.04162219850586979,
+  "laborScore": 6.086956521739129
  },
  {
   "rank": 36,
@@ -1653,7 +1968,16 @@ export const cities=[
    "2025": 405000,
    "2026": 413700
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 327523,
+  "unemployed": 15173,
+  "unemployment": 4.632651752701337,
+  "longTerm": 1.164633122187487,
+  "underemployment": 2.1923528332712334,
+  "durationShare": 0.25139664804469275,
+  "partTimeShare": 0.022988505747126436,
+  "laborScore": 71.30434782608695
  },
  {
   "rank": 37,
@@ -1699,7 +2023,16 @@ export const cities=[
    "2025": 290000,
    "2026": 304779
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 293361,
+  "unemployed": 13052,
+  "unemployment": 4.449125821087329,
+  "longTerm": 0.6199601553974147,
+  "underemployment": 1.9010121564391005,
+  "durationShare": 0.13934426229508196,
+  "partTimeShare": 0.019895287958115185,
+  "laborScore": 89.56521739130436
  },
  {
   "rank": 38,
@@ -1745,7 +2078,16 @@ export const cities=[
    "2025": 467460,
    "2026": 464663
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 268969,
+  "unemployed": 13422,
+  "unemployment": 4.990166152976737,
+  "longTerm": 0.8165726432143752,
+  "underemployment": 3.1134300732111213,
+  "durationShare": 0.16363636363636364,
+  "partTimeShare": 0.032769556025369975,
+  "laborScore": 58.26086956521739
  },
  {
   "rank": 39,
@@ -1791,7 +2133,16 @@ export const cities=[
    "2025": 437500,
    "2026": 424692
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 307812,
+  "unemployed": 14799,
+  "unemployment": 4.807804763946825,
+  "longTerm": 1.1508043317957826,
+  "underemployment": 1.9914685195827024,
+  "durationShare": 0.2393617021276596,
+  "partTimeShare": 0.020920502092050212,
+  "laborScore": 72.17391304347827
  },
  {
   "rank": 40,
@@ -1837,7 +2188,16 @@ export const cities=[
    "2025": 450000,
    "2026": 444677
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 268840,
+  "unemployed": 14859,
+  "unemployment": 5.527079303675048,
+  "longTerm": 1.2657433519866523,
+  "underemployment": 3.2747966207759696,
+  "durationShare": 0.22900763358778625,
+  "partTimeShare": 0.03466386554621848,
+  "laborScore": 33.04347826086956
  },
  {
   "rank": 41,
@@ -1883,7 +2243,16 @@ export const cities=[
    "2025": 620000,
    "2026": 679507
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 285964,
+  "unemployed": 11093,
+  "unemployment": 3.87915961449693,
+  "longTerm": 0.9357223426069877,
+  "underemployment": 2.934215127557463,
+  "durationShare": 0.24121779859484777,
+  "partTimeShare": 0.03052631578947369,
+  "laborScore": 74.78260869565217
  },
  {
   "rank": 42,
@@ -1929,7 +2298,16 @@ export const cities=[
    "2025": 280000,
    "2026": 279297
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 274063,
+  "unemployed": 11246,
+  "unemployment": 4.103436071268285,
+  "longTerm": 0.7978903471910554,
+  "underemployment": 2.297521844125864,
+  "durationShare": 0.19444444444444445,
+  "partTimeShare": 0.02395833333333333,
+  "laborScore": 85.21739130434783
  },
  {
   "rank": 43,
@@ -1975,7 +2353,16 @@ export const cities=[
    "2025": 403750,
    "2026": 414699
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 236368,
+  "unemployed": 7508,
+  "unemployment": 3.176402897177283,
+  "longTerm": 0.715106411406404,
+  "underemployment": 2.9650309566862285,
+  "durationShare": 0.225130890052356,
+  "partTimeShare": 0.030623020063357966,
+  "laborScore": 90.43478260869566
  },
  {
   "rank": 44,
@@ -2021,7 +2408,16 @@ export const cities=[
    "2025": 860000,
    "2026": 889355
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 256688,
+  "unemployed": 15875,
+  "unemployment": 6.1845508944711085,
+  "longTerm": 1.83530088566843,
+  "underemployment": 3.904805245587648,
+  "durationShare": 0.2967557251908397,
+  "partTimeShare": 0.04162219850586979,
+  "laborScore": 14.782608695652177
  },
  {
   "rank": 45,
@@ -2067,7 +2463,16 @@ export const cities=[
    "2025": 795000,
    "2026": 838392
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 247634,
+  "unemployed": 15035,
+  "unemployment": 6.071460300281868,
+  "longTerm": 1.801740604377539,
+  "underemployment": 3.9095123247481394,
+  "durationShare": 0.2967557251908397,
+  "partTimeShare": 0.04162219850586979,
+  "laborScore": 17.391304347826086
  },
  {
   "rank": 46,
@@ -2113,7 +2518,16 @@ export const cities=[
    "2025": 350000,
    "2026": 356242
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 270638,
+  "unemployed": 18734,
+  "unemployment": 6.922161706781753,
+  "longTerm": 1.068863204723653,
+  "underemployment": 2.650951090629634,
+  "durationShare": 0.15441176470588236,
+  "partTimeShare": 0.02848101265822785,
+  "laborScore": 25.217391304347824
  },
  {
   "rank": 47,
@@ -2159,7 +2573,16 @@ export const cities=[
    "2025": 411000,
    "2026": 417697
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 198097,
+  "unemployed": 13732,
+  "unemployment": 6.931957576338864,
+  "longTerm": 2.0570980975585753,
+  "underemployment": 3.8736965363103346,
+  "durationShare": 0.2967557251908397,
+  "partTimeShare": 0.04162219850586979,
+  "laborScore": 6.956521739130439
  },
  {
   "rank": 48,
@@ -2205,7 +2628,16 @@ export const cities=[
    "2025": 250000,
    "2026": 247321
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 213258,
+  "unemployed": 10335,
+  "unemployment": 4.846242579410855,
+  "longTerm": 1.0699496603894094,
+  "underemployment": 2.4961636259336077,
+  "durationShare": 0.22077922077922077,
+  "partTimeShare": 0.026232948583420776,
+  "laborScore": 64.34782608695653
  },
  {
   "rank": 49,
@@ -2251,7 +2683,16 @@ export const cities=[
    "2025": 420000,
    "2026": 459667
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 245924,
+  "unemployed": 13065,
+  "unemployment": 5.312616906036011,
+  "longTerm": 1.2814977548517779,
+  "underemployment": 2.8904569576052173,
+  "durationShare": 0.24121779859484777,
+  "partTimeShare": 0.03052631578947369,
+  "laborScore": 46.08695652173913
  },
  {
   "rank": 50,
@@ -2297,7 +2738,16 @@ export const cities=[
    "2025": 450000,
    "2026": 448675
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 244331,
+  "unemployed": 13046,
+  "unemployment": 5.339478003200576,
+  "longTerm": 1.2227812221070022,
+  "underemployment": 3.2812996070319125,
+  "durationShare": 0.22900763358778625,
+  "partTimeShare": 0.03466386554621848,
+  "laborScore": 39.13043478260869
  },
  {
   "rank": 51,
@@ -2343,7 +2793,16 @@ export const cities=[
    "2025": 329950,
    "2026": 324764
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 225845,
+  "unemployed": 12297,
+  "unemployment": 5.444884766100644,
+  "longTerm": 1.2035187364094413,
+  "underemployment": 3.082238246320589,
+  "durationShare": 0.22103658536585366,
+  "partTimeShare": 0.03259726603575184,
+  "laborScore": 42.608695652173914
  },
  {
   "rank": 52,
@@ -2389,7 +2848,16 @@ export const cities=[
    "2025": 245000,
    "2026": 240825
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 212493,
+  "unemployed": 8201,
+  "unemployment": 3.8594212515235795,
+  "longTerm": 0.6891823663434964,
+  "underemployment": 2.5088877543965666,
+  "durationShare": 0.17857142857142858,
+  "partTimeShare": 0.026096033402922755,
+  "laborScore": 86.95652173913044
  },
  {
   "rank": 53,
@@ -2435,7 +2903,16 @@ export const cities=[
    "2025": 132840,
    "2026": 144895
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 191116,
+  "unemployed": 16734,
+  "unemployment": 8.755938801565541,
+  "longTerm": 1.6474588685872449,
+  "underemployment": 2.322224251073623,
+  "durationShare": 0.18815331010452963,
+  "partTimeShare": 0.025450689289501584,
+  "laborScore": 8.695652173913048
  },
  {
   "rank": 54,
@@ -2482,7 +2959,16 @@ export const cities=[
    "2026": 326844
   },
   "historySource": "https://townratings.com/la/new-orleans/housing",
-  "historyNote": "New Orleans uses rounded, sales-weighted monthly medians for 2016–2025 and the Redfin July–September median for 2026. The ten-year change is approximate."
+  "historyNote": "New Orleans uses rounded, sales-weighted monthly medians for 2016–2025 and the Redfin July–September median for 2026. The ten-year change is approximate.",
+  "laborPeriod": "2025",
+  "laborForce": 193758,
+  "unemployed": 10693,
+  "unemployment": 5.5187398713859555,
+  "longTerm": 1.410344633798633,
+  "underemployment": 2.4889689180351433,
+  "durationShare": 0.25555555555555554,
+  "partTimeShare": 0.026343519494204423,
+  "laborScore": 46.95652173913043
  },
  {
   "rank": 55,
@@ -2528,7 +3014,16 @@ export const cities=[
    "2025": 490000,
    "2026": 498638
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 187945,
+  "unemployed": 9791,
+  "unemployment": 5.209502780068637,
+  "longTerm": 1.2219821335963468,
+  "underemployment": 4.217373816988473,
+  "durationShare": 0.2345679012345679,
+  "partTimeShare": 0.04449152542372882,
+  "laborScore": 24.347826086956527
  },
  {
   "rank": 56,
@@ -2574,7 +3069,16 @@ export const cities=[
    "2025": 710000,
    "2026": 588573
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 181295,
+  "unemployed": 4797,
+  "unemployment": 2.645963760721476,
+  "longTerm": 0.4669347813037899,
+  "underemployment": 2.0218906799434793,
+  "durationShare": 0.17647058823529413,
+  "partTimeShare": 0.020768431983385256,
+  "laborScore": 100
  },
  {
   "rank": 57,
@@ -2620,7 +3124,16 @@ export const cities=[
    "2025": 932500,
    "2026": 928327
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 194980,
+  "unemployed": 10047,
+  "unemployment": 5.152836188327008,
+  "longTerm": 1.5291336398565836,
+  "underemployment": 3.947747479888203,
+  "durationShare": 0.2967557251908397,
+  "partTimeShare": 0.04162219850586979,
+  "laborScore": 26.086956521739136
  },
  {
   "rank": 58,
@@ -2666,7 +3179,16 @@ export const cities=[
    "2025": 420000,
    "2026": 399710
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 195342,
+  "unemployed": 5561,
+  "unemployment": 2.846802019023047,
+  "longTerm": 0.6866993160641073,
+  "underemployment": 2.96572920152456,
+  "durationShare": 0.24121779859484777,
+  "partTimeShare": 0.03052631578947369,
+  "laborScore": 93.91304347826087
  },
  {
   "rank": 59,
@@ -2712,7 +3234,16 @@ export const cities=[
    "2025": 342500,
    "2026": 365381
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 185650,
+  "unemployed": 8942,
+  "unemployment": 4.816590358200916,
+  "longTerm": 0.7448335605465334,
+  "underemployment": 2.6243569996678437,
+  "durationShare": 0.15463917525773196,
+  "partTimeShare": 0.02757158006362673,
+  "laborScore": 67.82608695652175
  },
  {
   "rank": 60,
@@ -2758,7 +3289,16 @@ export const cities=[
    "2025": 430000,
    "2026": 429688
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 160554,
+  "unemployed": 16950,
+  "unemployment": 10.557195709854629,
+  "longTerm": 3.132908268859532,
+  "underemployment": 3.7228061550860927,
+  "durationShare": 0.2967557251908397,
+  "partTimeShare": 0.04162219850586979,
+  "laborScore": 0
  },
  {
   "rank": 61,
@@ -2804,7 +3344,16 @@ export const cities=[
    "2025": 572500,
    "2026": 589572
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 166612,
+  "unemployed": 18226,
+  "unemployment": 10.939188053681608,
+  "longTerm": 2.4716157108736687,
+  "underemployment": 2.6500560409106417,
+  "durationShare": 0.22594142259414227,
+  "partTimeShare": 0.02975557917109457,
+  "laborScore": 1.7391304347826098
  },
  {
   "rank": 62,
@@ -2850,7 +3399,16 @@ export const cities=[
    "2025": 640000,
    "2026": 629543
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 163423,
+  "unemployed": 11232,
+  "unemployment": 6.872961578235621,
+  "longTerm": 2.03959069735809,
+  "underemployment": 3.8761520794544397,
+  "durationShare": 0.2967557251908397,
+  "partTimeShare": 0.04162219850586979,
+  "laborScore": 7.826086956521738
  },
  {
   "rank": 63,
@@ -2896,7 +3454,16 @@ export const cities=[
    "2025": 1522500,
    "2026": 1448949
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 172421,
+  "unemployed": 12530,
+  "unemployment": 7.267096235377362,
+  "longTerm": 2.15655241336103,
+  "underemployment": 3.8597473285168435,
+  "durationShare": 0.2967557251908397,
+  "partTimeShare": 0.04162219850586979,
+  "laborScore": 5.21739130434783
  },
  {
   "rank": 64,
@@ -2942,7 +3509,16 @@ export const cities=[
    "2025": 270000,
    "2026": 266254
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 160139,
+  "unemployed": 7233,
+  "unemployment": 4.5167011159055575,
+  "longTerm": 0.9983561917779052,
+  "underemployment": 3.112494495696033,
+  "durationShare": 0.22103658536585366,
+  "partTimeShare": 0.03259726603575184,
+  "laborScore": 60
  },
  {
   "rank": 65,
@@ -2988,7 +3564,16 @@ export const cities=[
    "2025": 810000,
    "2026": 856379
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 167417,
+  "unemployed": 8059,
+  "unemployment": 4.813728593870396,
+  "longTerm": 1.4285015197458903,
+  "underemployment": 3.9618618834995236,
+  "durationShare": 0.2967557251908397,
+  "partTimeShare": 0.04162219850586979,
+  "laborScore": 32.173913043478265
  },
  {
   "rank": 66,
@@ -3034,7 +3619,16 @@ export const cities=[
    "2025": 275000,
    "2026": 269804
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 180343,
+  "unemployed": 10507,
+  "unemployment": 5.826120226457362,
+  "longTerm": 1.0962038056749044,
+  "underemployment": 2.3967901533033116,
+  "durationShare": 0.18815331010452963,
+  "partTimeShare": 0.025450689289501584,
+  "laborScore": 51.304347826086946
  },
  {
   "rank": 67,
@@ -3080,7 +3674,16 @@ export const cities=[
    "2025": 277500,
    "2026": 275800
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 162460,
+  "unemployed": 8085,
+  "unemployment": 4.976609626985104,
+  "longTerm": 1.1912097511400515,
+  "underemployment": 1.9879370370923621,
+  "durationShare": 0.2393617021276596,
+  "partTimeShare": 0.020920502092050212,
+  "laborScore": 69.56521739130434
  },
  {
   "rank": 68,
@@ -3126,7 +3729,16 @@ export const cities=[
    "2025": 245000,
    "2026": 246821
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 183824,
+  "unemployed": 7721,
+  "unemployment": 4.200213247454086,
+  "longTerm": 0.898993010858594,
+  "underemployment": 2.124388090605559,
+  "durationShare": 0.21403508771929824,
+  "partTimeShare": 0.0221752903907075,
+  "laborScore": 84.34782608695653
  },
  {
   "rank": 69,
@@ -3172,7 +3784,16 @@ export const cities=[
    "2025": 300000,
    "2026": 298783
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 173851,
+  "unemployed": 8331,
+  "unemployment": 4.792034558328684,
+  "longTerm": 0.7399465126831056,
+  "underemployment": 2.7116192689083607,
+  "durationShare": 0.15441176470588236,
+  "partTimeShare": 0.02848101265822785,
+  "laborScore": 66.95652173913044
  },
  {
   "rank": 70,
@@ -3218,7 +3839,16 @@ export const cities=[
    "2025": 417500,
    "2026": 419696
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 180266,
+  "unemployed": 7950,
+  "unemployment": 4.4101494458189565,
+  "longTerm": 1.05562087798858,
+  "underemployment": 1.9997876684975116,
+  "durationShare": 0.2393617021276596,
+  "partTimeShare": 0.020920502092050212,
+  "laborScore": 81.73913043478261
  },
  {
   "rank": 71,
@@ -3264,7 +3894,16 @@ export const cities=[
    "2025": 745000,
    "2026": 749456
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 179826,
+  "unemployed": 9574,
+  "unemployment": 5.324035456496836,
+  "longTerm": 1.2029201449825488,
+  "underemployment": 2.817138158573951,
+  "durationShare": 0.22594142259414227,
+  "partTimeShare": 0.02975557917109457,
+  "laborScore": 50.43478260869565
  },
  {
   "rank": 72,
@@ -3310,7 +3949,16 @@ export const cities=[
    "2025": 304741,
    "2026": 314772
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 168243,
+  "unemployed": 5546,
+  "unemployment": 3.2964224365946873,
+  "longTerm": 0.6409710293378559,
+  "underemployment": 2.3168565457899186,
+  "durationShare": 0.19444444444444445,
+  "partTimeShare": 0.02395833333333333,
+  "laborScore": 94.78260869565217
  },
  {
   "rank": 73,
@@ -3356,7 +4004,16 @@ export const cities=[
    "2025": 410000,
    "2026": 414699
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 150609,
+  "unemployed": 11248,
+  "unemployment": 7.468345185214695,
+  "longTerm": 1.7518340557911012,
+  "underemployment": 4.11687447269172,
+  "durationShare": 0.2345679012345679,
+  "partTimeShare": 0.04449152542372882,
+  "laborScore": 4.347826086956519
  },
  {
   "rank": 74,
@@ -3402,7 +4059,16 @@ export const cities=[
    "2025": 510000,
    "2026": 499638
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 163192,
+  "unemployed": 9289,
+  "unemployment": 5.692068238639149,
+  "longTerm": 1.2581553271382266,
+  "underemployment": 3.07418074090661,
+  "durationShare": 0.22103658536585366,
+  "partTimeShare": 0.03259726603575184,
+  "laborScore": 33.913043478260875
  },
  {
   "rank": 75,
@@ -3448,7 +4114,16 @@ export const cities=[
    "2025": 570000,
    "2026": 579580
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 157196,
+  "unemployed": 6676,
+  "unemployment": 4.246927402732894,
+  "longTerm": 0.6949517568108371,
+  "underemployment": 3.137785677077463,
+  "durationShare": 0.16363636363636364,
+  "partTimeShare": 0.032769556025369975,
+  "laborScore": 70.43478260869564
  },
  {
   "rank": 76,
@@ -3494,7 +4169,16 @@ export const cities=[
    "2025": 425000,
    "2026": 437682
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 145493,
+  "unemployed": 5756,
+  "unemployment": 3.956204078546734,
+  "longTerm": 0.8328850691677334,
+  "underemployment": 2.6678832200403684,
+  "durationShare": 0.21052631578947367,
+  "partTimeShare": 0.027777777777777776,
+  "laborScore": 82.6086956521739
  },
  {
   "rank": 77,
@@ -3540,7 +4224,16 @@ export const cities=[
    "2025": 425419,
    "2026": 449674
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 174972,
+  "unemployed": 4557,
+  "unemployment": 2.6044167066730677,
+  "longTerm": 0.41768947182492594,
+  "underemployment": 2.4374285704273686,
+  "durationShare": 0.16037735849056603,
+  "partTimeShare": 0.02502606882168926,
+  "laborScore": 98.26086956521739
  },
  {
   "rank": 78,
@@ -3586,7 +4279,16 @@ export const cities=[
    "2025": 535000,
    "2026": 584576
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 161468,
+  "unemployed": 9871,
+  "unemployment": 6.113285604577997,
+  "longTerm": 1.4339805739133573,
+  "underemployment": 4.177163140474285,
+  "durationShare": 0.2345679012345679,
+  "partTimeShare": 0.04449152542372882,
+  "laborScore": 19.999999999999996
  },
  {
   "rank": 79,
@@ -3632,7 +4334,16 @@ export const cities=[
    "2025": 528000,
    "2026": 509630
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 157877,
+  "unemployed": 6825,
+  "unemployment": 4.322985615384128,
+  "longTerm": 0.7073976461537663,
+  "underemployment": 3.135293283216799,
+  "durationShare": 0.16363636363636364,
+  "partTimeShare": 0.032769556025369975,
+  "laborScore": 68.69565217391305
  },
  {
   "rank": 80,
@@ -3678,7 +4389,16 @@ export const cities=[
    "2025": 245000,
    "2026": 249819
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 154544,
+  "unemployed": 6501,
+  "unemployment": 4.2065690030023815,
+  "longTerm": 0.5861612545167252,
+  "underemployment": 1.9058378941811047,
+  "durationShare": 0.13934426229508196,
+  "partTimeShare": 0.019895287958115185,
+  "laborScore": 91.30434782608697
  },
  {
   "rank": 81,
@@ -3724,7 +4444,16 @@ export const cities=[
    "2025": 800000,
    "2026": 836893
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 138441,
+  "unemployed": 9042,
+  "unemployment": 6.531302143151234,
+  "longTerm": 1.93820130393133,
+  "underemployment": 3.8903726962829253,
+  "durationShare": 0.2967557251908397,
+  "partTimeShare": 0.04162219850586979,
+  "laborScore": 12.173913043478258
  },
  {
   "rank": 82,
@@ -3770,7 +4499,16 @@ export const cities=[
    "2025": 215000,
    "2026": 235829
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 142695,
+  "unemployed": 8162,
+  "unemployment": 5.719892077507971,
+  "longTerm": 0.9845715871120279,
+  "underemployment": 2.566788278518107,
+  "durationShare": 0.1721311475409836,
+  "partTimeShare": 0.02722513089005235,
+  "laborScore": 52.17391304347826
  },
  {
   "rank": 83,
@@ -3816,7 +4554,16 @@ export const cities=[
    "2025": 217750,
    "2026": 224837
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 137156,
+  "unemployed": 10377,
+  "unemployment": 7.565837440578611,
+  "longTerm": 2.420350839995527,
+  "underemployment": 2.540473812415387,
+  "durationShare": 0.31990521327014215,
+  "partTimeShare": 0.02748414376321353,
+  "laborScore": 9.565217391304348
  },
  {
   "rank": 84,
@@ -3862,7 +4609,16 @@ export const cities=[
    "2025": 235255,
    "2026": 239826
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 144583,
+  "unemployed": 5437,
+  "unemployment": 3.760469764771792,
+  "longTerm": 0.8312013961766919,
+  "underemployment": 3.1371455702335167,
+  "durationShare": 0.22103658536585366,
+  "partTimeShare": 0.03259726603575184,
+  "laborScore": 75.65217391304347
  },
  {
   "rank": 85,
@@ -3908,7 +4664,16 @@ export const cities=[
    "2025": 250650,
    "2026": 234830
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 127413,
+  "unemployed": 6089,
+  "unemployment": 4.778947203189627,
+  "longTerm": 1.0563221714367317,
+  "underemployment": 3.1039459902219995,
+  "durationShare": 0.22103658536585366,
+  "partTimeShare": 0.03259726603575184,
+  "laborScore": 56.52173913043479
  },
  {
   "rank": 86,
@@ -3954,7 +4719,16 @@ export const cities=[
    "2025": 409000,
    "2026": 404706
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 137657,
+  "unemployed": 5480,
+  "unemployment": 3.980909071097002,
+  "longTerm": 0.9602661225362792,
+  "underemployment": 2.9311090915138815,
+  "durationShare": 0.24121779859484777,
+  "partTimeShare": 0.03052631578947369,
+  "laborScore": 73.04347826086956
  },
  {
   "rank": 87,
@@ -4000,7 +4774,16 @@ export const cities=[
    "2025": 405000,
    "2026": 411701
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 150196,
+  "unemployed": 5922,
+  "unemployment": 3.9428480119310767,
+  "longTerm": 0.9510851176320864,
+  "underemployment": 2.9322709554252624,
+  "durationShare": 0.24121779859484777,
+  "partTimeShare": 0.03052631578947369,
+  "laborScore": 73.91304347826086
  },
  {
   "rank": 88,
@@ -4046,7 +4829,16 @@ export const cities=[
    "2025": 138000,
    "2026": 139899
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 131187,
+  "unemployed": 8973,
+  "unemployment": 6.839854558759633,
+  "longTerm": 1.2869412758641818,
+  "underemployment": 2.370989915789786,
+  "durationShare": 0.18815331010452963,
+  "partTimeShare": 0.025450689289501584,
+  "laborScore": 28.695652173913043
  },
  {
   "rank": 89,
@@ -4092,7 +4884,16 @@ export const cities=[
    "2025": 429995,
    "2026": 419696
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 143074,
+  "unemployed": 7395,
+  "unemployment": 5.168653983253422,
+  "longTerm": 0.8457797427141963,
+  "underemployment": 3.107581106257023,
+  "durationShare": 0.16363636363636364,
+  "partTimeShare": 0.032769556025369975,
+  "laborScore": 53.04347826086957
  },
  {
   "rank": 90,
@@ -4138,7 +4939,16 @@ export const cities=[
    "2025": 272250,
    "2026": 284793
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 130858,
+  "unemployed": 5980,
+  "unemployment": 4.569839062189549,
+  "longTerm": 1.093844456375158,
+  "underemployment": 1.996446881544152,
+  "durationShare": 0.2393617021276596,
+  "partTimeShare": 0.020920502092050212,
+  "laborScore": 78.26086956521739
  },
  {
   "rank": 91,
@@ -4184,7 +4994,16 @@ export const cities=[
    "2025": 385000,
    "2026": 379725
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 146502,
+  "unemployed": 6502,
+  "unemployment": 4.43816466669397,
+  "longTerm": 0.9809967632174171,
+  "underemployment": 3.115054569224487,
+  "durationShare": 0.22103658536585366,
+  "partTimeShare": 0.03259726603575184,
+  "laborScore": 61.73913043478261
  },
  {
   "rank": 92,
@@ -4230,7 +5049,16 @@ export const cities=[
    "2025": 400000,
    "2026": 414699
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 128057,
+  "unemployed": 4602,
+  "unemployment": 3.5937121750470493,
+  "longTerm": 0.8090556205603304,
+  "underemployment": 2.952251686297397,
+  "durationShare": 0.225130890052356,
+  "partTimeShare": 0.030623020063357966,
+  "laborScore": 83.47826086956522
  },
  {
   "rank": 93,
@@ -4276,7 +5104,16 @@ export const cities=[
    "2025": 295000,
    "2026": 298783
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 128061,
+  "unemployed": 4783,
+  "unemployment": 3.7349388182194425,
+  "longTerm": 0.8255581229296024,
+  "underemployment": 3.137977809290428,
+  "durationShare": 0.22103658536585366,
+  "partTimeShare": 0.03259726603575184,
+  "laborScore": 76.52173913043478
  },
  {
   "rank": 94,
@@ -4322,7 +5159,16 @@ export const cities=[
    "2025": 870000,
    "2026": 923930
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 126217,
+  "unemployed": 4830,
+  "unemployment": 3.8267428317896957,
+  "longTerm": 0.6261942815655865,
+  "underemployment": 3.151554938915982,
+  "durationShare": 0.16363636363636364,
+  "partTimeShare": 0.032769556025369975,
+  "laborScore": 80
  },
  {
   "rank": 95,
@@ -4368,7 +5214,16 @@ export const cities=[
    "2025": 524990,
    "2026": 529616
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 137725,
+  "unemployed": 3822,
+  "unemployment": 2.775095298602287,
+  "longTerm": 0.3964421855146124,
+  "underemployment": 2.334209611828964,
+  "durationShare": 0.14285714285714285,
+  "partTimeShare": 0.024008350730688934,
+  "laborScore": 97.3913043478261
  },
  {
   "rank": 96,
@@ -4414,7 +5269,16 @@ export const cities=[
    "2025": 395000,
    "2026": 404706
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 148827,
+  "unemployed": 8568,
+  "unemployment": 5.757019895583463,
+  "longTerm": 1.2960830131418266,
+  "underemployment": 2.886004670568193,
+  "durationShare": 0.225130890052356,
+  "partTimeShare": 0.030623020063357966,
+  "laborScore": 36.52173913043478
  },
  {
   "rank": 97,
@@ -4460,7 +5324,16 @@ export const cities=[
    "2025": 675000,
    "2026": 624547
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 137118,
+  "unemployed": 7633,
+  "unemployment": 5.566738137954171,
+  "longTerm": 1.2304527896392603,
+  "underemployment": 3.078266159540926,
+  "durationShare": 0.22103658536585366,
+  "partTimeShare": 0.03259726603575184,
+  "laborScore": 37.39130434782608
  },
  {
   "rank": 98,
@@ -4506,7 +5379,16 @@ export const cities=[
    "2025": 365000,
    "2026": 364735
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 124778,
+  "unemployed": 7647,
+  "unemployment": 6.128484187917742,
+  "longTerm": 1.478299464532851,
+  "underemployment": 2.8655515353161958,
+  "durationShare": 0.24121779859484777,
+  "partTimeShare": 0.03052631578947369,
+  "laborScore": 30.434782608695656
  },
  {
   "rank": 99,
@@ -4552,7 +5434,16 @@ export const cities=[
    "2025": 499990,
    "2026": 499638
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 134329,
+  "unemployed": 8570,
+  "unemployment": 6.379858407343165,
+  "longTerm": 1.4101821174767666,
+  "underemployment": 3.051760661800591,
+  "durationShare": 0.22103658536585366,
+  "partTimeShare": 0.03259726603575184,
+  "laborScore": 22.608695652173914
  },
  {
   "rank": 100,
@@ -4598,7 +5489,16 @@ export const cities=[
    "2025": 325000,
    "2026": 324764
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 119822,
+  "unemployed": 7637,
+  "unemployment": 6.373620870958589,
+  "longTerm": 1.274724174191718,
+  "underemployment": 1.7463987816816013,
+  "durationShare": 0.2,
+  "partTimeShare": 0.01865284974093264,
+  "laborScore": 47.82608695652174
  },
  {
   "rank": 101,
@@ -4644,7 +5544,16 @@ export const cities=[
    "2025": 575000,
    "2026": 644532
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 135733,
+  "unemployed": 4970,
+  "unemployment": 3.6616003477415218,
+  "longTerm": 0.6461647672485039,
+  "underemployment": 2.7180112754555683,
+  "durationShare": 0.17647058823529413,
+  "partTimeShare": 0.02821316614420063,
+  "laborScore": 87.82608695652175
  },
  {
   "rank": 102,
@@ -4690,7 +5599,16 @@ export const cities=[
    "2025": 330000,
    "2026": 332009
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 124891,
+  "unemployed": 3799,
+  "unemployment": 3.041852495375968,
+  "longTerm": 0.5069754158959946,
+  "underemployment": 1.999137061951011,
+  "durationShare": 0.16666666666666666,
+  "partTimeShare": 0.020618556701030927,
+  "laborScore": 96.52173913043478
  },
  {
   "rank": 103,
@@ -4736,7 +5654,16 @@ export const cities=[
    "2025": 220000,
    "2026": 219786
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 124406,
+  "unemployed": 7218,
+  "unemployment": 5.801970966030577,
+  "longTerm": 1.0238772292995137,
+  "underemployment": 2.564553670034769,
+  "durationShare": 0.17647058823529413,
+  "partTimeShare": 0.02722513089005235,
+  "laborScore": 48.69565217391304
  },
  {
   "rank": 104,
@@ -4782,7 +5709,16 @@ export const cities=[
    "2025": 275000,
    "2026": 269804
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 111750,
+  "unemployed": 4789,
+  "unemployment": 4.2854586129753915,
+  "longTerm": 0.9230218551023921,
+  "underemployment": 2.4308454955434824,
+  "durationShare": 0.2153846153846154,
+  "partTimeShare": 0.0253968253968254,
+  "laborScore": 79.13043478260869
  },
  {
   "rank": 105,
@@ -4828,7 +5764,16 @@ export const cities=[
    "2025": 540000,
    "2026": 547053
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 104714,
+  "unemployed": 5767,
+  "unemployment": 5.507382011956376,
+  "longTerm": 1.5735377177018217,
+  "underemployment": 2.9059235648496973,
+  "durationShare": 0.2857142857142857,
+  "partTimeShare": 0.03075291622481442,
+  "laborScore": 34.78260869565217
  },
  {
   "rank": 106,
@@ -4874,7 +5819,16 @@ export const cities=[
    "2025": 625000,
    "2026": 684194
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 92848,
+  "unemployed": 2406,
+  "unemployment": 2.5913320696191624,
+  "longTerm": 0.4164640826173654,
+  "underemployment": 2.363290466665358,
+  "durationShare": 0.16071428571428573,
+  "partTimeShare": 0.024261603375527425,
+  "laborScore": 99.1304347826087
  },
  {
   "rank": 107,
@@ -4920,7 +5874,16 @@ export const cities=[
    "2025": 398500,
    "2026": 424692
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 79158,
+  "unemployed": 7907,
+  "unemployment": 9.988882993506657,
+  "longTerm": 2.724240816410906,
+  "underemployment": 2.6641768247165043,
+  "durationShare": 0.2727272727272727,
+  "partTimeShare": 0.0295983086680761,
+  "laborScore": 2.608695652173909
  },
  {
   "rank": 108,
@@ -4966,7 +5929,16 @@ export const cities=[
    "2025": 140000,
    "2026": 129906
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 71994,
+  "unemployed": 5689,
+  "unemployment": 7.902047392838292,
+  "longTerm": 1.8593052689031275,
+  "underemployment": 2.130552005633604,
+  "durationShare": 0.23529411764705882,
+  "partTimeShare": 0.023133543638275494,
+  "laborScore": 16.52173913043479
  },
  {
   "rank": 109,
@@ -5012,7 +5984,16 @@ export const cities=[
    "2025": 306000,
    "2026": 340153
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 81615,
+  "unemployed": 3112,
+  "unemployment": 3.813024566562519,
+  "longTerm": 0.6355040944270864,
+  "underemployment": 2.1883282932116077,
+  "durationShare": 0.16666666666666666,
+  "partTimeShare": 0.022750775594622547,
+  "laborScore": 92.17391304347827
  },
  {
   "rank": 110,
@@ -5058,7 +6039,16 @@ export const cities=[
    "2025": 369500,
    "2026": 394714
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 67485,
+  "unemployed": 1773,
+  "unemployment": 2.6272505001111357,
+  "longTerm": 0.2765526842222248,
+  "underemployment": 2.7414642716339928,
+  "durationShare": 0.10526315789473684,
+  "partTimeShare": 0.028154327424400417,
+  "laborScore": 95.65217391304348
  },
  {
   "rank": 111,
@@ -5104,7 +6094,16 @@ export const cities=[
    "2025": 460000,
    "2026": 459667
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 66159,
+  "unemployed": 3314,
+  "unemployment": 5.0091446364062335,
+  "longTerm": 0.8014631418249973,
+  "underemployment": 1.8800273457377936,
+  "durationShare": 0.16,
+  "partTimeShare": 0.01979166666666667,
+  "laborScore": 77.39130434782608
  },
  {
   "rank": 112,
@@ -5150,7 +6149,16 @@ export const cities=[
    "2025": 235000,
    "2026": 229833
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 39044,
+  "unemployed": 1886,
+  "unemployment": 4.830447700030734,
+  "longTerm": 0.9994029724201519,
+  "underemployment": 2.643598674999146,
+  "durationShare": 0.20689655172413793,
+  "partTimeShare": 0.027777777777777776,
+  "laborScore": 63.47826086956522
  },
  {
   "rank": 113,
@@ -5196,7 +6204,16 @@ export const cities=[
    "2025": 650000,
    "2026": 599565
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 43020,
+  "unemployed": 2153,
+  "unemployment": 5.0046490004649,
+  "longTerm": 0.8703737392112869,
+  "underemployment": 3.0803931809472678,
+  "durationShare": 0.17391304347826086,
+  "partTimeShare": 0.032426778242677826,
+  "laborScore": 55.65217391304348
  },
  {
   "rank": 114,
@@ -5243,7 +6260,16 @@ export const cities=[
    "2025": 380000,
    "2026": 384721
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2025",
+  "laborForce": 33915,
+  "unemployed": 2943,
+  "unemployment": 8.677576293675365,
+  "longTerm": 0.8677576293675365,
+  "underemployment": 2.3757134158773323,
+  "durationShare": 0.1,
+  "partTimeShare": 0.02601456815816858,
+  "laborScore": 15.652173913043477
  },
  {
   "rank": 115,
@@ -5290,7 +6316,16 @@ export const cities=[
    "2025": 180000,
    "2026": 193610
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2020–2024",
+  "laborForce": 22833,
+  "unemployed": 1487,
+  "unemployment": 6.512503832172732,
+  "longTerm": 1.7366676885793952,
+  "underemployment": 2.3543545729568245,
+  "durationShare": 0.26666666666666666,
+  "partTimeShare": 0.02518363064008394,
+  "laborScore": 26.956521739130434
  },
  {
   "rank": 116,
@@ -5337,6 +6372,15 @@ export const cities=[
    "2025": 505000,
    "2026": 492143
   },
-  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+  "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "laborPeriod": "2020–2024",
+  "laborForce": 26390,
+  "unemployed": 1135,
+  "unemployment": 4.300871542250853,
+  "longTerm": 0.4300871542250853,
+  "underemployment": 2.280911869977441,
+  "durationShare": 0.1,
+  "partTimeShare": 0.02383419689119171,
+  "laborScore": 88.69565217391305
  }
 ];

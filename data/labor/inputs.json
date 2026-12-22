@@ -1,0 +1,1008 @@
+{
+  "cities": {
+    "1077580": {
+      "period": "2025",
+      "laborForce": 39044,
+      "employed": 37158,
+      "unemployed": 1886
+    },
+    "1150000": {
+      "period": "2025",
+      "laborForce": 406918,
+      "employed": 377470,
+      "unemployed": 29448
+    },
+    "1210275": {
+      "period": "2025",
+      "laborForce": 124778,
+      "employed": 117131,
+      "unemployed": 7647
+    },
+    "1235000": {
+      "period": "2025",
+      "laborForce": 525077,
+      "employed": 499121,
+      "unemployed": 25956
+    },
+    "1245000": {
+      "period": "2025",
+      "laborForce": 285964,
+      "employed": 274871,
+      "unemployed": 11093
+    },
+    "1253000": {
+      "period": "2025",
+      "laborForce": 195342,
+      "employed": 189781,
+      "unemployed": 5561
+    },
+    "1258715": {
+      "period": "2025",
+      "laborForce": 137657,
+      "employed": 132177,
+      "unemployed": 5480
+    },
+    "1263000": {
+      "period": "2025",
+      "laborForce": 150196,
+      "employed": 144274,
+      "unemployed": 5922
+    },
+    "1271000": {
+      "period": "2025",
+      "laborForce": 245924,
+      "employed": 232859,
+      "unemployed": 13065
+    },
+    "1304000": {
+      "period": "2025",
+      "laborForce": 327523,
+      "employed": 312350,
+      "unemployed": 15173
+    },
+    "1571550": {
+      "period": "2025",
+      "laborForce": 181295,
+      "employed": 176498,
+      "unemployed": 4797
+    },
+    "1608830": {
+      "period": "2025",
+      "laborForce": 137725,
+      "employed": 133903,
+      "unemployed": 3822
+    },
+    "1714000": {
+      "period": "2025",
+      "laborForce": 1577086,
+      "employed": 1460699,
+      "unemployed": 116387
+    },
+    "1825000": {
+      "period": "2025",
+      "laborForce": 142695,
+      "employed": 134533,
+      "unemployed": 8162
+    },
+    "1836003": {
+      "period": "2025",
+      "laborForce": 496882,
+      "employed": 469537,
+      "unemployed": 27345
+    },
+    "1921000": {
+      "period": "2025",
+      "laborForce": 124406,
+      "employed": 117188,
+      "unemployed": 7218
+    },
+    "2079000": {
+      "period": "2025",
+      "laborForce": 212493,
+      "employed": 204292,
+      "unemployed": 8201
+    },
+    "2146027": {
+      "period": "2025",
+      "laborForce": 185650,
+      "employed": 176708,
+      "unemployed": 8942
+    },
+    "2148006": {
+      "period": "2025",
+      "laborForce": 339636,
+      "employed": 318449,
+      "unemployed": 21187
+    },
+    "2255000": {
+      "period": "2025",
+      "laborForce": 193758,
+      "employed": 183065,
+      "unemployed": 10693
+    },
+    "2360545": {
+      "period": "2025",
+      "laborForce": 43020,
+      "employed": 40867,
+      "unemployed": 2153
+    },
+    "2404000": {
+      "period": "2025",
+      "laborForce": 305852,
+      "employed": 283785,
+      "unemployed": 22067
+    },
+    "2507000": {
+      "period": "2025",
+      "laborForce": 409134,
+      "employed": 388987,
+      "unemployed": 20147
+    },
+    "2622000": {
+      "period": "2025",
+      "laborForce": 288590,
+      "employed": 254220,
+      "unemployed": 34370
+    },
+    "2743000": {
+      "period": "2025",
+      "laborForce": 270638,
+      "employed": 251904,
+      "unemployed": 18734
+    },
+    "2758000": {
+      "period": "2025",
+      "laborForce": 173851,
+      "employed": 165520,
+      "unemployed": 8331
+    },
+    "2836000": {
+      "period": "2025",
+      "laborForce": 71994,
+      "employed": 66305,
+      "unemployed": 5689
+    },
+    "2938000": {
+      "period": "2025",
+      "laborForce": 293361,
+      "employed": 280309,
+      "unemployed": 13052
+    },
+    "2965000": {
+      "period": "2025",
+      "laborForce": 154544,
+      "employed": 148043,
+      "unemployed": 6501
+    },
+    "3006550": {
+      "period": "2025",
+      "laborForce": 67485,
+      "employed": 65712,
+      "unemployed": 1773
+    },
+    "3128000": {
+      "period": "2025",
+      "laborForce": 168243,
+      "employed": 162697,
+      "unemployed": 5546
+    },
+    "3137000": {
+      "period": "2025",
+      "laborForce": 274063,
+      "employed": 262817,
+      "unemployed": 11246
+    },
+    "3231900": {
+      "period": "2025",
+      "laborForce": 187945,
+      "employed": 178154,
+      "unemployed": 9791
+    },
+    "3240000": {
+      "period": "2025",
+      "laborForce": 357175,
+      "employed": 335312,
+      "unemployed": 21863
+    },
+    "3251800": {
+      "period": "2025",
+      "laborForce": 150609,
+      "employed": 139361,
+      "unemployed": 11248
+    },
+    "3260600": {
+      "period": "2025",
+      "laborForce": 161468,
+      "employed": 151597,
+      "unemployed": 9871
+    },
+    "3345140": {
+      "period": "2025",
+      "laborForce": 66159,
+      "employed": 62845,
+      "unemployed": 3314
+    },
+    "3436000": {
+      "period": "2025",
+      "laborForce": 179826,
+      "employed": 170252,
+      "unemployed": 9574
+    },
+    "3451000": {
+      "period": "2025",
+      "laborForce": 166612,
+      "employed": 148386,
+      "unemployed": 18226
+    },
+    "3502000": {
+      "period": "2025",
+      "laborForce": 297959,
+      "employed": 284360,
+      "unemployed": 13599
+    },
+    "3611000": {
+      "period": "2025",
+      "laborForce": 137156,
+      "employed": 126779,
+      "unemployed": 10377
+    },
+    "3651000": {
+      "period": "2025",
+      "laborForce": 4563744,
+      "employed": 4246241,
+      "unemployed": 317503
+    },
+    "3712000": {
+      "period": "2025",
+      "laborForce": 568349,
+      "employed": 544572,
+      "unemployed": 23777
+    },
+    "3719000": {
+      "period": "2025",
+      "laborForce": 180266,
+      "employed": 172316,
+      "unemployed": 7950
+    },
+    "3728000": {
+      "period": "2025",
+      "laborForce": 162460,
+      "employed": 154375,
+      "unemployed": 8085
+    },
+    "3755000": {
+      "period": "2025",
+      "laborForce": 307812,
+      "employed": 293013,
+      "unemployed": 14799
+    },
+    "3775000": {
+      "period": "2025",
+      "laborForce": 130858,
+      "employed": 124878,
+      "unemployed": 5980
+    },
+    "3825700": {
+      "period": "2025",
+      "laborForce": 81615,
+      "employed": 78503,
+      "unemployed": 3112
+    },
+    "3915000": {
+      "period": "2025",
+      "laborForce": 180343,
+      "employed": 169836,
+      "unemployed": 10507
+    },
+    "3916000": {
+      "period": "2025",
+      "laborForce": 191116,
+      "employed": 174382,
+      "unemployed": 16734
+    },
+    "3918000": {
+      "period": "2025",
+      "laborForce": 545976,
+      "employed": 518672,
+      "unemployed": 27304
+    },
+    "3977000": {
+      "period": "2025",
+      "laborForce": 131187,
+      "employed": 122214,
+      "unemployed": 8973
+    },
+    "4055000": {
+      "period": "2025",
+      "laborForce": 382980,
+      "employed": 367302,
+      "unemployed": 15678
+    },
+    "4075000": {
+      "period": "2025",
+      "laborForce": 213258,
+      "employed": 202923,
+      "unemployed": 10335
+    },
+    "4159000": {
+      "period": "2025",
+      "laborForce": 378495,
+      "employed": 357994,
+      "unemployed": 20501
+    },
+    "4260000": {
+      "period": "2025",
+      "laborForce": 835220,
+      "employed": 778732,
+      "unemployed": 56488
+    },
+    "4261000": {
+      "period": "2025",
+      "laborForce": 183824,
+      "employed": 176103,
+      "unemployed": 7721
+    },
+    "4459000": {
+      "period": "2025",
+      "laborForce": 104714,
+      "employed": 98947,
+      "unemployed": 5767
+    },
+    "4513330": {
+      "period": "2025",
+      "laborForce": 92848,
+      "employed": 90442,
+      "unemployed": 2406
+    },
+    "4659020": {
+      "period": "2025",
+      "laborForce": 124891,
+      "employed": 121092,
+      "unemployed": 3799
+    },
+    "4748000": {
+      "period": "2025",
+      "laborForce": 305889,
+      "employed": 288340,
+      "unemployed": 17549
+    },
+    "4752006": {
+      "period": "2025",
+      "laborForce": 443326,
+      "employed": 427132,
+      "unemployed": 16194
+    },
+    "4804000": {
+      "period": "2025",
+      "laborForce": 225845,
+      "employed": 213548,
+      "unemployed": 12297
+    },
+    "4805000": {
+      "period": "2025",
+      "laborForce": 633672,
+      "employed": 604875,
+      "unemployed": 28797
+    },
+    "4817000": {
+      "period": "2025",
+      "laborForce": 160139,
+      "employed": 152906,
+      "unemployed": 7233
+    },
+    "4819000": {
+      "period": "2025",
+      "laborForce": 731580,
+      "employed": 691640,
+      "unemployed": 39940
+    },
+    "4824000": {
+      "period": "2025",
+      "laborForce": 325259,
+      "employed": 307232,
+      "unemployed": 18027
+    },
+    "4827000": {
+      "period": "2025",
+      "laborForce": 558429,
+      "employed": 529830,
+      "unemployed": 28599
+    },
+    "4827684": {
+      "period": "2025",
+      "laborForce": 137118,
+      "employed": 129485,
+      "unemployed": 7633
+    },
+    "4829000": {
+      "period": "2025",
+      "laborForce": 128061,
+      "employed": 123278,
+      "unemployed": 4783
+    },
+    "4835000": {
+      "period": "2025",
+      "laborForce": 1294830,
+      "employed": 1214952,
+      "unemployed": 79878
+    },
+    "4837000": {
+      "period": "2025",
+      "laborForce": 146502,
+      "employed": 140000,
+      "unemployed": 6502
+    },
+    "4841464": {
+      "period": "2025",
+      "laborForce": 127413,
+      "employed": 121324,
+      "unemployed": 6089
+    },
+    "4845000": {
+      "period": "2025",
+      "laborForce": 144583,
+      "employed": 139146,
+      "unemployed": 5437
+    },
+    "4845744": {
+      "period": "2025",
+      "laborForce": 134329,
+      "employed": 125759,
+      "unemployed": 8570
+    },
+    "4858016": {
+      "period": "2025",
+      "laborForce": 163192,
+      "employed": 153903,
+      "unemployed": 9289
+    },
+    "4865000": {
+      "period": "2025",
+      "laborForce": 800701,
+      "employed": 751970,
+      "unemployed": 48731
+    },
+    "4967000": {
+      "period": "2025",
+      "laborForce": 135733,
+      "employed": 130763,
+      "unemployed": 4970
+    },
+    "5010675": {
+      "period": "2020–2024",
+      "laborForce": 26390,
+      "employed": 25255,
+      "unemployed": 1135
+    },
+    "5116000": {
+      "period": "2025",
+      "laborForce": 128057,
+      "employed": 123455,
+      "unemployed": 4602
+    },
+    "5167000": {
+      "period": "2025",
+      "laborForce": 148827,
+      "employed": 140259,
+      "unemployed": 8568
+    },
+    "5182000": {
+      "period": "2025",
+      "laborForce": 236368,
+      "employed": 228860,
+      "unemployed": 7508
+    },
+    "5363000": {
+      "period": "2025",
+      "laborForce": 508075,
+      "employed": 481679,
+      "unemployed": 26396
+    },
+    "5414600": {
+      "period": "2020–2024",
+      "laborForce": 22833,
+      "employed": 21346,
+      "unemployed": 1487
+    },
+    "5548000": {
+      "period": "2025",
+      "laborForce": 174972,
+      "employed": 170415,
+      "unemployed": 4557
+    },
+    "5553000": {
+      "period": "2025",
+      "laborForce": 287144,
+      "employed": 269372,
+      "unemployed": 17772
+    },
+    "5613900": {
+      "period": "2025",
+      "laborForce": 33915,
+      "employed": 30972,
+      "unemployed": 2943
+    },
+    "0644000": {
+      "period": "2025",
+      "laborForce": 2186491,
+      "employed": 2042098,
+      "unemployed": 144393
+    },
+    "0455000": {
+      "period": "2025",
+      "laborForce": 933466,
+      "employed": 881388,
+      "unemployed": 52078
+    },
+    "0666000": {
+      "period": "2025",
+      "laborForce": 759052,
+      "employed": 711404,
+      "unemployed": 47648
+    },
+    "0668000": {
+      "period": "2025",
+      "laborForce": 559085,
+      "employed": 525588,
+      "unemployed": 33497
+    },
+    "0667000": {
+      "period": "2025",
+      "laborForce": 497675,
+      "employed": 468257,
+      "unemployed": 29418
+    },
+    "0820000": {
+      "period": "2025",
+      "laborForce": 450699,
+      "employed": 432634,
+      "unemployed": 18065
+    },
+    "0627000": {
+      "period": "2025",
+      "laborForce": 264430,
+      "employed": 244639,
+      "unemployed": 19791
+    },
+    "0477000": {
+      "period": "2025",
+      "laborForce": 275244,
+      "employed": 259912,
+      "unemployed": 15332
+    },
+    "0664000": {
+      "period": "2025",
+      "laborForce": 287158,
+      "employed": 266780,
+      "unemployed": 20378
+    },
+    "0446000": {
+      "period": "2025",
+      "laborForce": 268969,
+      "employed": 255547,
+      "unemployed": 13422
+    },
+    "0816000": {
+      "period": "2025",
+      "laborForce": 268840,
+      "employed": 253981,
+      "unemployed": 14859
+    },
+    "0643000": {
+      "period": "2025",
+      "laborForce": 256688,
+      "employed": 240813,
+      "unemployed": 15875
+    },
+    "0653000": {
+      "period": "2025",
+      "laborForce": 247634,
+      "employed": 232599,
+      "unemployed": 15035
+    },
+    "0603526": {
+      "period": "2025",
+      "laborForce": 198097,
+      "employed": 184365,
+      "unemployed": 13732
+    },
+    "0804000": {
+      "period": "2025",
+      "laborForce": 244331,
+      "employed": 231285,
+      "unemployed": 13046
+    },
+    "0602000": {
+      "period": "2025",
+      "laborForce": 194980,
+      "employed": 184933,
+      "unemployed": 10047
+    },
+    "0675000": {
+      "period": "2025",
+      "laborForce": 160554,
+      "employed": 143604,
+      "unemployed": 16950
+    },
+    "0662000": {
+      "period": "2025",
+      "laborForce": 163423,
+      "employed": 152191,
+      "unemployed": 11232
+    },
+    "0636770": {
+      "period": "2025",
+      "laborForce": 172421,
+      "employed": 159891,
+      "unemployed": 12530
+    },
+    "0669000": {
+      "period": "2025",
+      "laborForce": 167417,
+      "employed": 159358,
+      "unemployed": 8059
+    },
+    "0427400": {
+      "period": "2025",
+      "laborForce": 157196,
+      "employed": 150520,
+      "unemployed": 6676
+    },
+    "0203000": {
+      "period": "2025",
+      "laborForce": 145493,
+      "employed": 139737,
+      "unemployed": 5756
+    },
+    "0412000": {
+      "period": "2025",
+      "laborForce": 157877,
+      "employed": 151052,
+      "unemployed": 6825
+    },
+    "0613392": {
+      "period": "2025",
+      "laborForce": 138441,
+      "employed": 129399,
+      "unemployed": 9042
+    },
+    "0427820": {
+      "period": "2025",
+      "laborForce": 143074,
+      "employed": 135679,
+      "unemployed": 7395
+    },
+    "0465000": {
+      "period": "2025",
+      "laborForce": 126217,
+      "employed": 121387,
+      "unemployed": 4830
+    },
+    "0137000": {
+      "period": "2025",
+      "laborForce": 119822,
+      "employed": 112185,
+      "unemployed": 7637
+    },
+    "0541000": {
+      "period": "2025",
+      "laborForce": 111750,
+      "employed": 106961,
+      "unemployed": 4789
+    },
+    "0908000": {
+      "period": "2025",
+      "laborForce": 79158,
+      "employed": 71251,
+      "unemployed": 7907
+    }
+  },
+  "states": {
+    "NY": {
+      "unemployedThousands": 422,
+      "longTermThousands": 135,
+      "u5": 5.4,
+      "u6": 8
+    },
+    "CA": {
+      "unemployedThousands": 1048,
+      "longTermThousands": 311,
+      "u5": 6.3,
+      "u6": 10.2
+    },
+    "IL": {
+      "unemployedThousands": 301,
+      "longTermThousands": 89,
+      "u5": 5.7,
+      "u6": 8.6
+    },
+    "TX": {
+      "unemployedThousands": 656,
+      "longTermThousands": 145,
+      "u5": 4.9,
+      "u6": 8
+    },
+    "AZ": {
+      "unemployedThousands": 165,
+      "longTermThousands": 27,
+      "u5": 5.4,
+      "u6": 8.5
+    },
+    "PA": {
+      "unemployedThousands": 285,
+      "longTermThousands": 61,
+      "u5": 5.3,
+      "u6": 7.4
+    },
+    "FL": {
+      "unemployedThousands": 427,
+      "longTermThousands": 103,
+      "u5": 5,
+      "u6": 7.9
+    },
+    "NC": {
+      "unemployedThousands": 188,
+      "longTermThousands": 45,
+      "u5": 4.4,
+      "u6": 6.4
+    },
+    "OH": {
+      "unemployedThousands": 287,
+      "longTermThousands": 54,
+      "u5": 5.7,
+      "u6": 8.1
+    },
+    "IN": {
+      "unemployedThousands": 122,
+      "longTermThousands": 21,
+      "u5": 4.5,
+      "u6": 7.1
+    },
+    "WA": {
+      "unemployedThousands": 200,
+      "longTermThousands": 44,
+      "u5": 5.8,
+      "u6": 9.2
+    },
+    "CO": {
+      "unemployedThousands": 131,
+      "longTermThousands": 30,
+      "u5": 4.8,
+      "u6": 8.1
+    },
+    "TN": {
+      "unemployedThousands": 125,
+      "longTermThousands": 22,
+      "u5": 4.6,
+      "u6": 6.8
+    },
+    "OK": {
+      "unemployedThousands": 77,
+      "longTermThousands": 17,
+      "u5": 4.7,
+      "u6": 7.2
+    },
+    "DC": {
+      "unemployedThousands": 25,
+      "longTermThousands": 7,
+      "u5": 7,
+      "u6": 10
+    },
+    "NV": {
+      "unemployedThousands": 81,
+      "longTermThousands": 19,
+      "u5": 5.6,
+      "u6": 9.8
+    },
+    "MA": {
+      "unemployedThousands": 179,
+      "longTermThousands": 47,
+      "u5": 5.3,
+      "u6": 7.6
+    },
+    "MI": {
+      "unemployedThousands": 259,
+      "longTermThousands": 48,
+      "u5": 6.3,
+      "u6": 9.2
+    },
+    "KY": {
+      "unemployedThousands": 97,
+      "longTermThousands": 15,
+      "u5": 5.7,
+      "u6": 8.3
+    },
+    "OR": {
+      "unemployedThousands": 119,
+      "longTermThousands": 31,
+      "u5": 6.5,
+      "u6": 9.6
+    },
+    "MD": {
+      "unemployedThousands": 142,
+      "longTermThousands": 23,
+      "u5": 5.6,
+      "u6": 8
+    },
+    "WI": {
+      "unemployedThousands": 106,
+      "longTermThousands": 17,
+      "u5": 4.1,
+      "u6": 6.5
+    },
+    "NM": {
+      "unemployedThousands": 41,
+      "longTermThousands": 8,
+      "u5": 5.3,
+      "u6": 8.4
+    },
+    "GA": {
+      "unemployedThousands": 179,
+      "longTermThousands": 45,
+      "u5": 4.3,
+      "u6": 6.5
+    },
+    "MO": {
+      "unemployedThousands": 122,
+      "longTermThousands": 17,
+      "u5": 4.5,
+      "u6": 6.4
+    },
+    "NE": {
+      "unemployedThousands": 36,
+      "longTermThousands": 7,
+      "u5": 4,
+      "u6": 6.3
+    },
+    "VA": {
+      "unemployedThousands": 191,
+      "longTermThousands": 43,
+      "u5": 5.3,
+      "u6": 8.2
+    },
+    "MN": {
+      "unemployedThousands": 136,
+      "longTermThousands": 21,
+      "u5": 5.2,
+      "u6": 7.9
+    },
+    "KS": {
+      "unemployedThousands": 56,
+      "longTermThousands": 10,
+      "u5": 4.2,
+      "u6": 6.7
+    },
+    "LA": {
+      "unemployedThousands": 90,
+      "longTermThousands": 23,
+      "u5": 5.1,
+      "u6": 7.6
+    },
+    "HI": {
+      "unemployedThousands": 17,
+      "longTermThousands": 3,
+      "u5": 3.7,
+      "u6": 5.7
+    },
+    "NJ": {
+      "unemployedThousands": 239,
+      "longTermThousands": 54,
+      "u5": 5.9,
+      "u6": 8.7
+    },
+    "AK": {
+      "unemployedThousands": 19,
+      "longTermThousands": 4,
+      "u5": 6.4,
+      "u6": 9
+    },
+    "ID": {
+      "unemployedThousands": 35,
+      "longTermThousands": 5,
+      "u5": 4.2,
+      "u6": 6.5
+    },
+    "AL": {
+      "unemployedThousands": 65,
+      "longTermThousands": 13,
+      "u5": 3.5,
+      "u6": 5.3
+    },
+    "UT": {
+      "unemployedThousands": 68,
+      "longTermThousands": 12,
+      "u5": 4.3,
+      "u6": 7
+    },
+    "SD": {
+      "unemployedThousands": 12,
+      "longTermThousands": 2,
+      "u5": 3,
+      "u6": 5
+    },
+    "IA": {
+      "unemployedThousands": 68,
+      "longTermThousands": 12,
+      "u5": 4.5,
+      "u6": 7.1
+    },
+    "AR": {
+      "unemployedThousands": 65,
+      "longTermThousands": 14,
+      "u5": 5.5,
+      "u6": 7.9
+    },
+    "RI": {
+      "unemployedThousands": 28,
+      "longTermThousands": 8,
+      "u5": 5.7,
+      "u6": 8.6
+    },
+    "SC": {
+      "unemployedThousands": 112,
+      "longTermThousands": 18,
+      "u5": 5.2,
+      "u6": 7.5
+    },
+    "CT": {
+      "unemployedThousands": 88,
+      "longTermThousands": 24,
+      "u5": 5.4,
+      "u6": 8.2
+    },
+    "MS": {
+      "unemployedThousands": 51,
+      "longTermThousands": 12,
+      "u5": 4.9,
+      "u6": 7.1
+    },
+    "ND": {
+      "unemployedThousands": 12,
+      "longTermThousands": 2,
+      "u5": 3.3,
+      "u6": 5.5
+    },
+    "MT": {
+      "unemployedThousands": 19,
+      "longTermThousands": 2,
+      "u5": 4.1,
+      "u6": 6.8
+    },
+    "NH": {
+      "unemployedThousands": 25,
+      "longTermThousands": 4,
+      "u5": 4,
+      "u6": 5.9
+    },
+    "DE": {
+      "unemployedThousands": 29,
+      "longTermThousands": 6,
+      "u5": 6.4,
+      "u6": 9
+    },
+    "ME": {
+      "unemployedThousands": 23,
+      "longTermThousands": 4,
+      "u5": 4.4,
+      "u6": 7.5
+    },
+    "WY": {
+      "unemployedThousands": 10,
+      "longTermThousands": 1,
+      "u5": 3.9,
+      "u6": 6.4
+    },
+    "WV": {
+      "unemployedThousands": 30,
+      "longTermThousands": 8,
+      "u5": 4.7,
+      "u6": 7.1
+    },
+    "VT": {
+      "unemployedThousands": 10,
+      "longTermThousands": 1,
+      "u5": 3.5,
+      "u6": 5.8
+    }
+  }
+}

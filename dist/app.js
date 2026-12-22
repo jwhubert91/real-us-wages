@@ -11,7 +11,11 @@ const int=n=>Math.round(n).toLocaleString('en-US'),cash=n=>'$'+int(n)
 const sign=n=>n>0?'+':n<0?'−':''
 const percent=n=>n==null?'—':sign(+n.toFixed(1))+Math.abs(n).toFixed(1)+'%'
 const amount=(v,k)=>v==null?'—':k==='ratio'?v.toFixed(1)+'×':k==='share'?v.toFixed(1)+'%':cash(v)
+const laborLabel=d=>['Weak','Below average','Typical','Above average','Strong'][Math.min(4,Math.floor(Math.round(d.laborScore)/20))]
+const laborRate=v=>v.toFixed(1)+'%'
 const info={
+ laborScore:{label:'Labor health',short:'Labor health',breaks:[20,40,60,80]},
+ unemployment:{short:'Unemployment'},longTerm:{short:'Long-term · estimated'},underemployment:{short:'Underemployment · estimated'},
  share:{label:'Income / price',short:'Income / price'},
  ratio:{label:'Price-to-income ratio',short:'Price-to-income',breaks:[7,9,11,15],growth:[0,10,20,35],icon:'ratio',ends:['Lower ratio','Higher ratio']},
  income:{label:'Median individual income',short:'Median income',breaks:[36000,41000,46000,55000],growth:[40,50,60,70],icon:'wallet',ends:['Higher income','Lower income']},
@@ -24,20 +28,25 @@ const places=cities.map(d=>({
  tax:estimateTaxes(d),pre:measures(d,false),post:measures(d,true)
 }))
 const ui={city:places.find(d=>d.city==='Seattle'),info,metric:'ratio',post:$('#tax-mode [aria-pressed=true]').dataset.tax==='post',time:'latest',rankChart:false,format,color,
- get change(){return this.time==='change'},
- get projected(){return this.time==='projection'},
+ get labor(){return this.metric==='laborScore'},
+ get change(){return !this.labor&& this.time==='change'},
+ get projected(){return !this.labor&&this.time==='projection'},
  get periodLabel(){return this.projected?'10-year projection':this.change?'10-year change':''}
 }
-const stats={}
+const stats={laborScore:distribution(places,'laborScore')}
 function breaks(k){
  if(ui.change)return info[k].growth
  if(ui.projected&&k==='price')return [450000,650000,850000,1200000]
  if(ui.projected&&k==='income')return ui.post?[52000,57000,65000,75000]:[60000,70000,80000,90000]
  return info[k].breaks
 }
-function format(v,k=ui.metric){return ui.change?percent(v):amount(v,k)}
+function format(v,k=ui.metric){
+ if(k==='laborScore')return Math.round(v)+'/100'
+ if(['unemployment','longTerm','underemployment'].includes(k))return laborRate(v)
+ return ui.change?percent(v):amount(v,k)}
 function color(d,k=ui.metric){
  if(d[k]==null)return '#91a6bf'
+ if(k==='laborScore')return palette[4-info[k].breaks.filter(x=>Math.round(d[k])>=x).length]
  const idx=breaks(k).filter(x=>+d[k].toFixed(1)>=x).length
  return palette[k==='income'?4-idx:idx]
 }
@@ -71,7 +80,10 @@ function choose(d,find=false){
 function refresh(){
  updateMeasures()
  all('[data-tax]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.tax==='post')===ui.post))
- all('[data-time]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.time===ui.time))
+ all('[data-time]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.time===(ui.labor?'labor':ui.time)))
+ all('[data-metric]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.metric===ui.metric))
+ all('[data-tax]').forEach(b=>b.disabled=ui.labor)
+ $('#legend .time-mode').hidden=ui.labor
  legend();details();map.layout()
  renderRows()
  if(!list.hidden)suggest()
@@ -79,12 +91,25 @@ function refresh(){
 for(const btn of all('[data-tax]'))btn.onclick=()=>{ui.post=btn.dataset.tax==='post';refresh()}
 for(const el of all('.time-mode')){
  el.innerHTML='<button data-time="latest" aria-pressed="true">Latest</button><button data-time="change" aria-pressed="false">10-year change</button><button data-time="projection" aria-pressed="false">10-year projection</button>'
+ if(el.closest('#ranking'))el.insertAdjacentHTML('beforeend','<button data-time="labor" aria-pressed="false">Labor health</button>')
  el.onclick=e=>{
   const btn=e.target.closest('button')
-  if(btn){ui.time=btn.dataset.time;ui.rankChart=false;refresh()}
+  if(!btn)return
+  if(btn.dataset.time==='labor')return setMetric('laborScore')
+  ui.time=btn.dataset.time
+  ui.rankChart=false
+  setMetric(ui.labor?previousMetric:ui.metric)
  }
 }
 function legend(){
+ if(ui.labor){
+  $('#legend-name').textContent='Labor health · Higher is better'
+  $('#scale').className='bins'
+  $('#scale').innerHTML=['0–19','20–39','40–59','60–79','80–100'].map((r,i)=>`<div><span class="dot" style="--color:${palette[4-i]}"></span>${r}</div>`).join('')
+  $('#ratio-guide').hidden=false
+  $('#ratio-guide').textContent='Relative scores based on city data and statewide estimates'
+  return
+ }
  const k=ui.metric,desc=info[k],colors=k==='income'?[...palette].reverse():palette
  const v=breaks(k).map(x=>ui.change||k==='ratio'?x:cash(x))
  const suf=ui.change?'%':k==='ratio'?'×':''
@@ -178,6 +203,29 @@ function panel(){
  $('.chart').onpointerleave=()=>bubble.hidden=true
  $('.chart').onclick=e=>{if(e.target.closest('button'))choose(chart[+e.target.closest('button').dataset.i],true)}
 }
+function laborReadout(d){
+ const line=(key,title,note)=>`<div class="other"><div>${title}<small>${note}</small></div>
+  <div class="numbers"><b>${laborRate(d[key])}</b><small>≈ ${int(Math.round(d[key]*d.laborForce/10000)*100)} people</small></div></div>`
+ return `<div class="lead">
+   <div class="metric-name">Labor health · ${rank(d,'laborScore')} of ${places.length}</div>
+   <div class="big money" style="--color:${color(d)}"><strong>${format(d.laborScore)}</strong></div>
+   <div class="labor-label" style="color:${color(d)}">${laborLabel(d)} · Higher is better</div>
+   <div class="basis">Share of the civilian labor force · ${d.laborPeriod}</div>
+  </div>
+  <div class="other-values">
+   ${line('unemployment','Unemployment','City survey')}
+   ${line('longTerm','Long-term unemployment','Estimated · 27 weeks or more')}
+   ${line('underemployment','Underemployment','Estimated · Involuntary part-time work')}
+  </div>
+  <div class="labor-note">Estimates use 2025 statewide shares. Long-term unemployment is included in total unemployment and gets extra weight in the score.</div>
+  <button class="assumptions labor-help">How we rate ${d.city} ${icon('right')}</button>`
+}
+function laborDialog(){
+ const d=ui.city
+ showDialog('Labor health · '+d.full,`<div class="prose"><p>${d.full} scores <b>${format(d.laborScore,'laborScore')}</b> (${laborLabel(d)}). The ${link('https://data.census.gov/table/ACSDT'+(d.laborPeriod==='2025'?'1Y2025':'5Y2024')+'.B23025?g=160XX00US'+d.geoid,'city survey')} for ${d.laborPeriod} estimates ${int(d.unemployed)} unemployed people in a civilian labor force of ${int(d.laborForce)}.</p>
+ <p>In ${d.stateName}, about ${laborRate(d.durationShare*100)} of unemployed people were out of work for 27 weeks or more and ${laborRate(d.partTimeShare*100)} of employed people worked part time involuntarily. We use those shares to estimate both city figures.</p>
+ ${$('#about').content.querySelector('.labor-method').innerHTML}</div>`)
+}
 function details(){
  const d=ui.city,k=ui.metric,meta=info[k],{current}=d.values
  const median=stats[k].median
@@ -192,7 +240,7 @@ function details(){
   </div>
  </div>
  <div class="readout">
-  <div class="lead">
+  ${ui.labor?laborReadout(d):`<div class="lead">
    <div class="metric-name">${meta.label}${ui.projected?' · Projected':ui.change?' · 10-year change':''}</div>
    <div class="big ${k!=='ratio'&&!ui.change?'money':''}" style="--color:${color(d)}"><strong>${format(d[k])}</strong>
    ${ui.change?'<span class="latest-value">Latest '+amount(current[k],k)+'</span>':''}</div>
@@ -208,16 +256,19 @@ function details(){
     <div class="numbers"><b>${format(d[key],key)}</b><small title="${ui.change?'Latest':'10-year change'}">${smallValue(key)}</small></div></div>`).join('')}
    ${ui.projected?`<button class="assumptions">How this projection works ${icon('right')}</button>`:ui.post?`<button class="taxes"><span>Estimated income taxes</span><b>−${cash(d.tax.total)}</b>${icon('right')}</button>`:''}
   </div>
-  <div class="distribution"></div>
+   <button class="labor-link">Labor health <b style="color:${color(d,'laborScore')}">${laborLabel(d)} · ${format(d.laborScore,'laborScore')}</b>${icon('right')}</button>
+  <div class="distribution"></div>`}
   <button class="compare">${icon('compare')}Compare cities</button>
  </div>`
  $('#prev').onclick=()=>step(-1)
  $('#next').onclick=()=>step(1)
+ $('.compare').onclick=compare
+ if(ui.labor){$('.labor-help').onclick=laborDialog;return}
+ $('.labor-link').onclick=()=>setMetric('laborScore')
  $('.change-link').onclick=historyDialog
  if($('.approx'))$('.approx').onclick=historyDialog
  if(ui.projected)$('.assumptions').onclick=historyDialog
  else if(ui.post)$('.taxes').onclick=taxDialog
- $('.compare').onclick=compare
  panel()
 }
 function step(n){
@@ -225,11 +276,20 @@ function step(n){
  choose(chart[(idx+n+chart.length)%chart.length],true)
  $(n>0?'#next':'#prev').focus({preventScroll:true})
 }
-for(const btn of all('#metrics button'))btn.onclick=()=>{
- ui.metric=btn.dataset.metric
- all('#metrics button').forEach(el=>el.setAttribute('aria-pressed',el===btn))
- legend();details();map.layout()
+let previousMetric='ratio',previousSort
+function setMetric(metric){
+ if(!ui.labor&&metric==='laborScore'){
+  previousMetric=ui.metric
+  previousSort=[by,dir]
+  by='laborScore';dir=-1
+ }else if(ui.labor&&metric!=='laborScore'){
+  [by,dir]=previousSort
+ }
+ ui.metric=metric
+ $('#detail').scrollTop=0
+ refresh()
 }
+for(const btn of all('#metrics button'))btn.onclick=()=>setMetric(btn.dataset.metric)
 $('.rankings-link span').textContent='View all '+places.length+' city rankings'
 const atRankings=()=>$('#ranking').getBoundingClientRect().top<window.innerHeight/2
 
@@ -283,11 +343,14 @@ document.addEventListener('keydown',e=>{
 })
 let by='ratio',dir=1
 function renderRows(){
- const short={city:'City',population:'Population',income:ui.post?'Net':'Income',price:'Price',ratio:'Ratio',share:'Share'}
- const columns=[['city','City'],['population','Population'],['income',info.income.short],['price','Home price'],['ratio',info.ratio.short],['share',info.share.short]]
+ const short={laborScore:'Score',unemployment:'Jobless',longTerm:'Long-term',underemployment:'Underemployed',city:'City',population:'Population',income:ui.post?'Net':'Income',price:'Price',ratio:'Ratio',share:'Share'}
+ const columns=ui.labor?[['city','City'],['laborScore','Labor health'],['unemployment','Unemployment'],['longTerm','Long-term unemployment'],['underemployment','Underemployment']]:[['city','City'],['population','Population'],['income',info.income.short],['price','Home price'],['ratio',info.ratio.short],['share',info.share.short]]
  const basis=ui.post?'estimated post-tax':'pre-tax'
- $('#rankings-title').textContent=ui.projected?'Projected city rankings':'City rankings'
- $('#table-summary').textContent=ui.projected?
+ $('.footnote span').hidden=ui.labor
+ $('#ranking').classList.toggle('labor',ui.labor)
+ $('#rankings-title').textContent=ui.labor?'Labor health rankings':ui.projected?'Projected city rankings':'City rankings'
+ $('#table-summary').textContent=ui.labor?
+  'Higher scores are better. Rates are shares of the civilian labor force. Long-term unemployment (27+ weeks) and underemployment (involuntary part-time work) are modeled using 2025 statewide shares.':ui.projected?
   `Projected home prices in 2036 and ${basis} income in 2035 (2034 for three cities) if past growth continues. Population stays at its current value.`:ui.change?
   `Ten-year changes in ${basis} income, home price and the price-to-income ratio. Population is current. A falling ratio indicates improved affordability.`:
   `${places.length} cities across 50 states and DC. Each multiple compares a home price with one person’s ${basis} annual income.`
@@ -297,16 +360,18 @@ function renderRows(){
  const cell=(d,k)=>ui.change?delta(d,k):format(d[k],k)
  $('#rows').innerHTML=sorted.map((d,i)=>subset.has(d)?`
  <tr data-num="${d.rank}">
-  <td>${d[by]==null?'—':i+1}</td><td><button class="row-city">${d.city}<span>, ${d.state}</span></button></td><td class="col-population">${int(d.population)}</td>
+  <td>${d[by]==null?'—':i+1}</td><td><button class="row-city">${d.city}<span>, ${d.state}</span></button></td>
+  ${ui.labor?`<td><b style="color:${color(d)}">${format(d.laborScore)}</b><small class="ratio-note">${laborLabel(d)}</small></td>
+  <td>${laborRate(d.unemployment)}<small class="ratio-note">${d.laborPeriod}</small></td><td>${laborRate(d.longTerm)}</td><td>${laborRate(d.underemployment)}</td>`:`<td class="col-population">${int(d.population)}</td>
   <td>${cell(d,'income')}</td><td>${cell(d,'price')}${ui.time!=='latest'&&d.historyNote?'<sup title="Approximate historical price">*</sup>':''}</td>
   <td>${ui.change?delta(d,'ratio'):`<span class="table-ratio" style="--color:${color(d,'ratio')};--len:${Math.min(100,d.ratio/25*100).toFixed(2)}%">${format(d.ratio,'ratio')}</span>`}${ui.time!=='latest'?`<small class="ratio-note ${outlookStyle(d)}">${affordability(d)}</small>`:''}</td>
-  <td class="col-share">${cell(d,'share')}</td>
+  <td class="col-share">${cell(d,'share')}</td>`}
  </tr>`:'').join('')||'<tr><td colspan="7" class="no-results">No matching cities.</td></tr>'
 }
 $('#columns').onclick=e=>{
  const btn=e.target.closest('button');if(!btn)return
  const col=btn.dataset.sort
- dir=by===col?-dir:['income','population','share'].includes(col)?-1:1;by=col;renderRows()
+ dir=by===col?-dir:['income','population','share','laborScore'].includes(col)?-1:1;by=col;renderRows()
  $('[data-sort="'+col+'"]').focus({preventScroll:true})
 }
 $('#filter').oninput=renderRows
@@ -323,7 +388,7 @@ function showDialog(title,html){
  $('#modal-title').textContent=title;content.innerHTML=html
  dialog.showModal();dialog.scrollTop=0
 }
-function method(){showDialog('Methodology',$('#about').innerHTML)}
+function method(){if(ui.labor)return laborDialog();showDialog('Methodology',$('#about').innerHTML)}
 for(const button of all('#sources,.method'))button.onclick=method
 $('#sources').ariaLabel='Methodology'
 $('#dismiss').onclick=()=>dialog.close()
@@ -388,7 +453,12 @@ function compare(){
   $('#comparison').innerHTML=['ratio','income','price'].map(k=>row(info[k].label+(ui.projected?' · Next 10 years':' · Last 10 years'),d=>`${amount(d.values.current[k],k)} <small>${delta(d,k)}</small>`)).join('')+
    row((ui.post?'Post-tax income':'Income')+' as a share of price',d=>amount(d.values.current.share,'share'))+
    (ui.post&&!ui.projected?row('Estimated income taxes',d=>cash(d.tax.total)):'')+
-   row(ui.change?'10-year ratio change rank':'Affordability rank',d=>rank(d))+row('Population',d=>int(d.population))+`
+   row(ui.change?'10-year ratio change rank':'Affordability rank',d=>rank(d))+row('Population',d=>int(d.population))+
+   row('Labor health · Latest',d=>format(d.laborScore,'laborScore'))+
+   row('Unemployment',d=>laborRate(d.unemployment)+' <small>'+d.laborPeriod+'</small>')+
+   row('Estimated long-term unemployment',d=>laborRate(d.longTerm))+
+   row('Estimated underemployment',d=>laborRate(d.underemployment))+
+   '<p class="credit">Labor rates use the civilian labor force. Estimates use 2025 statewide shares for unemployment of 27 weeks or longer and involuntary part-time work.</p>'+`
    <p class="takeaway">The price-to-income ratio is ${gap} lower in ${low.full} than in ${high.full}.</p>
    <p class="credit">${dates}${ui.projected?'<br>Assumes each city’s historical growth continues.':ui.post?'<br>2025 income tax rules applied to all years.':''}</p><div class="jump">${pair.map(d=>`<button aria-label="View ${d.full} on map" class="outline" data-jump="${d.rank}">${icon('pin')}View on map</button>`).join('')}</div>`
   all('[data-jump]').forEach(el=>el.onclick=()=>{dialog.close();choose(places[+el.dataset.jump-1],true)})
