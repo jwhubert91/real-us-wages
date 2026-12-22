@@ -1032,6 +1032,13 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
 @media(max-width:820px){
  #legend .bins.ranks{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:4px}
 }
+/* Narrow screens: the legend sits under the map instead of on it, so a taller
+   legend lengthens the page rather than shrinking the map. */
+@media(max-width:820px){
+ #map-root{--band:clamp(352px,calc(57vw + 64px),557px);height:auto;padding:var(--band) 0 8px}
+ #legend{position:relative;bottom:auto}
+ .map-controls{bottom:auto;top:calc(var(--band) - 8px);transform:translateY(-100%)}
+}
 </style>
 
 </head>
@@ -1135,7 +1142,7 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
     <div id="benchmark" aria-live="polite" aria-atomic="true"></div>
    </aside>
   </div>
-  <p class="outlook-note">The latest surveys describe residents, including people outside the labor force. They can’t predict your chances of finding or keeping a job. Individual income includes part-time workers. The price-to-income ratio doesn’t measure mortgage eligibility.</p>
+  <p class="outlook-note">These figures describe each city’s residents as a whole, including people who aren’t looking for work. They can’t predict your own chances of finding or keeping a job. Income figures include part-time workers. The price-to-income ratio doesn’t tell you whether you would qualify for a mortgage.</p>
   <h3 id="all-findings"></h3>
   <div id="findings" aria-live="polite" aria-atomic="true"></div>
   <div class="findings-footer">
@@ -1153,7 +1160,7 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
   <div class="scroll"><table aria-labelledby="rankings-title">
    <thead><tr id="columns"></tr></thead><tbody id="rows"></tbody>
   </table></div>
-  <p class="footnote"><span>Select a city to see its history on the map. Income comes from the American Community Survey and sale prices from Redfin. * New Orleans uses approximate historical prices.</span> <button class="method">See dates and methodology</button></p>
+  <p class="footnote"><span>Select a city to open it on the map. Income comes from the Census Bureau’s American Community Survey and sale prices from Redfin. * New Orleans uses approximate historical prices.</span> <button class="method">See dates and methodology</button></p>
  </section>
 </main>
 <dialog id="modal" aria-labelledby="modal-title">
@@ -1167,41 +1174,41 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
    <h3>Overall rank · Work and homeownership</h3>
    <p>Rank #1 is best. We order cities by their unrounded scores, so cities with the same displayed score may have different ranks. Exact ties share a rank. Map colors in Overall and Labor health show rank ranges from green for the highest-ranked cities to red for the lowest.</p>
    <p>Housing affordability and labor health each carry 50% of the weight. We multiply the two scores and take the square root. This geometric mean rewards cities that do well on both measures. For example, two scores of 60 give 60 overall, while 90 and 30 give about 52.</p>
-   <p>For affordability, we divide median home sale price by estimated median annual post-tax individual income. Lower ratios earn higher scores. Labor health combines the four city employment measures in the Labor health view. Each component scores 0 to 100 based on the share of other cities it beats, with ties counting half.</p>
-   <p>A score of zero on either component gives an overall score of zero. This means the city ranked last on one measure. It says nothing about your personal odds of finding a job or buying a home. We use the latest data, regardless of other views. Small differences can reflect survey uncertainty.</p>
+   <p>For affordability, we divide median home sale price by estimated median annual post-tax individual income. Lower ratios earn higher scores. Labor health combines four measures of each city’s residents: full-time work all year, any work in the past year, employment at survey time and the unemployment rate. Each component scores 0 to 100 based on the share of other cities it beats, with ties counting half.</p>
+   <p>A score of zero on either component gives an overall score of zero. This means the city ranked last on one measure. It says nothing about your personal odds of finding a job or buying a home. Overall ranks always use the latest figures and post-tax income, whichever period or income basis you have selected. Small differences can reflect survey uncertainty.</p>
   </section>
   <h3>What the ratio means</h3>
-  <p>We divide the median home sale price by one person’s annual median income. At 8×, the home costs eight years of income, so one year of income covers 12.5% of the price. A rising multiple means homes have become more expensive relative to income. In the rankings, the income / price column shows the share of the home price covered by a year’s income.</p>
+  <p>We divide the median home sale price by one person’s annual median income. At 8×, the home costs eight years of income, so one year of income covers 12.5% of the price. A rising multiple means homes have become more expensive relative to income. In the rankings table, the “income / price” column shows the same comparison the other way round: the share of the home price that one year of income covers.</p>
   <p>The ratio ignores other earners, living expenses, down payments, financing and property taxes. It can’t tell you how long it would take to save for a home.</p>
   <h3>Post-tax income</h3>
-  <p>We treat the median as wages for one adult living and working in the city all year, filing single with no dependents and taking the standard deduction. We subtract estimated federal, state (or DC) and applicable local income and occupational taxes. Select the tax amount in a city’s post-tax view to see the breakdown.</p>
-  <p>These estimates omit Social Security, Medicare, other payroll contributions and most special credits. A person’s actual tax depends on their address, deductions and sources of income. The result estimates income at the median, which can differ from the median across tax returns.</p>
-  <p>For historical comparisons we apply <a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener">2025 tax rules</a> to each observed year. Earlier post-tax values show what those wages would leave under the same rules. Historical tax laws and brackets differed.</p>
+  <p>We treat the median as wages for one adult living and working in the city all year, filing single with no dependents and taking the standard deduction. We subtract estimated federal, state (or DC) and applicable local income and occupational taxes. To see the breakdown for a city, select “Estimated income taxes” in its panel. It appears in the Price-to-income, Income and Home price views when Post-tax is on.</p>
+  <p>These estimates omit Social Security, Medicare, other payroll contributions and most special credits. A person’s actual tax depends on their address, deductions and sources of income. The result is the median income after tax, which is not necessarily the median of everyone’s after-tax income.</p>
+  <p>For historical comparisons we apply <a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener">2025 tax rules</a> to each observed year. Earlier post-tax values show what those wages would leave under 2025 rules, not under the tax rules of the time.</p>
   <h3>Income from the American Community Survey</h3>
   <p>The <a target="_blank" rel="noopener" href="https://data.census.gov/table/ACSDT1Y2025.B06011">Census Bureau’s B06011 table</a> covers people age 15 and older with income in the prior 12 months. It includes part-time workers and money income from sources beyond wages. The CSV includes the latest gross income’s 90% margin of error.</p>
-  <p>Most cities use one-year estimates from 2015 to 2025. We leave a gap in 2020 because the Census Bureau <a href="https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html" target="_blank" rel="noopener">didn’t publish standard estimates</a> that year. Burlington, Vermont, Charleston, West Virginia, and Cheyenne, Wyoming use five-year estimates ending in 2014 through 2024 for full coverage. Adjacent five-year periods overlap. Compare the endpoints for a change over independent periods.</p>
+  <p>Most cities use one-year estimates from 2015 to 2025. We leave a gap in 2020 because the Census Bureau <a href="https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html" target="_blank" rel="noopener">didn’t publish standard estimates</a> that year. Burlington, Vermont, Charleston, West Virginia, and Cheyenne, Wyoming use five-year estimates ending in 2014 through 2024 for full coverage. Adjacent five-year periods overlap, so only periods at least five years apart give a clean before-and-after comparison.</p>
   <h3>Home sale prices</h3>
   <p><a target="_blank" rel="noopener" href="https://www.redfin.com/news/data-center/">Redfin</a> reports the median sale price of all home types, including condos. Current prices cover September–November 2026 except for New Orleans, which uses July–September 2026. For 115 cities we use the same three-month window every year from 2016 to 2026. The mix of homes sold can affect the median.</p>
   <p>Redfin’s bulk price series is missing for New Orleans. Its 2016–2025 values come from <a target="_blank" rel="noopener" href="https://townratings.com/la/new-orleans/housing">TownRatings</a>, which weights Redfin’s monthly median sale prices by sales volume and rounds them to thousands of dollars. The 2026 median comes from the city’s Redfin page. Its ten-year price and ratio changes are approximate.</p>
   <h3>Ten-year changes</h3>
-  <p>Green indicates a change that helps buyers, such as rising income or a falling price-to-income ratio. Gray means no visible change. Yellow, orange, red and crimson signal worsening conditions. The deeper colors start at 10%, 20% and 35% for income losses, declining income share and rising ratios. For home price increases they start at 50%, 75% and 100%. Each chart segment compares consecutive years. The headline compares the full decade.</p>
-  <p>We compare the latest figure with its value ten years earlier. Each ratio pairs a home price with the income release one year earlier, or two years earlier for cities using five-year estimates. Dollar changes include inflation. The map and rankings show percentage changes relative to the starting value. Home prices and price-to-income ratios use the sale year on the chart. Select View annual figures to see the exact pairings.</p>
+  <p>Green indicates a change that helps buyers, such as rising income or a falling price-to-income ratio. Gray means no visible change. Yellow, orange, red and crimson signal worsening conditions. The deeper colors start at 10%, 20% and 35% for income losses, declining income share and rising ratios. For home price increases they start at 50%, 75% and 100%. In a city’s trend chart, each segment is colored by the change from the previous year. The headline figure compares the full decade.</p>
+  <p>We compare the latest figure with its value ten years earlier. Each ratio pairs a home price with the income release one year earlier, or two years earlier for cities using five-year estimates. Dollar changes are not adjusted for inflation. The map and rankings show percentage changes relative to the starting value. Home prices and price-to-income ratios use the sale year on the chart. Select “View annual figures” in a city’s panel to see the exact pairings.</p>
   <section class="labor-method">
    <h3>Labor health</h3>
-   <p>We use four city survey measures. For residents aged 25–54, we give 45% weight to the share who usually worked at least 35 hours per week for 50 to 52 weeks, 25% to the share who worked at any point in the past 12 months and 20% to the share of civilians employed at survey time. The remaining 10% rewards lower unemployment in the civilian labor force aged 16 and over.</p>
+   <p>We combine four measures from Census surveys of each city’s residents. For residents aged 25–54, we give 45% weight to the share who usually worked at least 35 hours per week for 50 to 52 weeks, 25% to the share who worked at any point in the past 12 months and 20% to the share of civilians employed at survey time. The remaining 10% rewards lower unemployment in the civilian labor force aged 16 and over.</p>
    <p>The first two measures overlap by design. Both come from Census table B23027 and include all residents in the age group. Unemployment comes from table B23025. Both tables use 2025 data except for Burlington, Vermont and Charleston, West Virginia, which use 2020–2024 estimates.</p>
    <p>We subtract the unemployment rate from 100% before weighting. The highest weighted total ranks #1. Labor health scores run from 100 for the highest total to 0 for the lowest, spacing scores evenly and averaging ties. A score of 80 places a city ahead of roughly 80% of this sample. Small differences can reflect sampling error.</p>
-   <p>Prime-age employment divides employed civilians aged 25–54 by all civilians that age, including those who stopped looking. Other reasons for being out of work include caregiving, study and disability. We use Census tables B23001 or C23001 from 2025, with 2020–2024 estimates for Burlington, Charleston (West Virginia), Portland (Maine) and Wilmington (Delaware).</p>
+   <p>The third measure, employment at survey time, divides employed civilians aged 25–54 by all civilians that age, including those who have stopped looking for work. Other reasons for not working include caregiving, study and disability. We use Census tables B23001 or C23001 from 2025, with 2020–2024 estimates for Burlington, Charleston (West Virginia), Portland (Maine) and Wilmington (Delaware).</p>
    <h3>Supplementary estimates from state data</h3>
-   <p>These estimates have no effect on the score. We apply the same statewide shares to cities in each state. Local conditions can differ.</p>
+   <p>These estimates have no effect on the score. We apply the same statewide shares to every city in a state, so local conditions can differ. U-3, U-4, U-5 and U-6 below are the Bureau of Labor Statistics’ names for four unemployment rates, each broader than the last. U-3 is the standard unemployment rate.</p>
    <p>Discouraged workers want a job, are available and looked within the past year, but stopped searching in the last four weeks because they saw poor prospects. They are outside the labor force. We estimate their number per 100 labor force participants using state rates, 100 × (U-4 − U-3) / (100 − U-4). Small differences between rounded state rates make these counts approximate.</p>
    <p>Broad unemployment (U-6) includes the unemployed, involuntary part-time workers and everyone marginally attached, including discouraged workers. The denominator is the labor force plus marginally attached workers. We estimate this latter group using U-5 in place of U-4 in the formula above. These city estimates are modeled, and people who last searched more than a year ago fall outside both groups.</p>
    <p>Unemployment, long-term unemployment and underemployment use the civilian labor force as their denominator. For long-term unemployment, we apply the share unemployed for at least 27 weeks among all unemployed people in the state to the city’s unemployed population. See the <a href="https://www.bls.gov/opub/geographic-profile/2025/home.htm#table26" target="_blank" rel="noopener">Bureau of Labor Statistics duration table</a>.</p>
    <p>Underemployment covers people working part time for economic reasons who want full-time work. It excludes skill mismatch. We multiply city employment by the statewide share working part time involuntarily, calculated as (U-6 − U-5) / (100 − U-5) from <a href="https://www.bls.gov/lau/stalt25q4.htm" target="_blank" rel="noopener">state labor underutilization rates</a>. Both state sources average 2025 excluding October. Published figures are rounded.</p>
   </section>
   <h3>Geography and rankings</h3>
-  <p>We use <a target="_blank" rel="noopener" href="https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-cities-and-towns.html">Census city population estimates</a> for July 1, 2025, including Washington, DC and Urban Honolulu. City and consolidated city balances are used instead of metropolitan areas. Redfin’s boundaries can differ slightly.</p>
-  <p>Larger dots represent bigger populations. Each city has equal weight in the sample median. Ranks use unrounded figures. Color bands use the displayed values and include their lower bound. Income and income growth rank from highest to lowest. Prices, ratios and their changes rank from lowest to highest. Close rankings can fall within survey uncertainty.</p>
+  <p>We use <a target="_blank" rel="noopener" href="https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-cities-and-towns.html">Census city population estimates</a> for July 1, 2025, including Washington, DC and Urban Honolulu. Figures cover each city itself, not its metropolitan area. Where a city and county share one government, we use the Census Bureau’s “balance” area for the city. Redfin’s boundaries can differ slightly.</p>
+  <p>Larger dots represent bigger populations. Each city counts equally in every median, whatever its population. Ranks use unrounded figures. Color bands use the rounded values shown, and each band includes its lower limit. Income and income growth rank from highest to lowest. Prices, ratios and their changes rank from lowest to highest. Close rankings can fall within survey uncertainty.</p>
   <p>Nearby dots spread apart for visibility. Zoom in to see them closer to their city centers. Alaska and Hawaii appear as insets.</p>
   <p class="credit">Geography from <a target="_blank" rel="noopener" href="https://github.com/PublicaMundi/MappingAPI/blob/master/data/geojson/us-states.json">PublicaMundi</a>, <a target="_blank" rel="noopener" href="https://www.naturalearthdata.com/">Natural Earth</a> and the <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population">US cities population table</a>. Cityscapes are illustrations.</p>
  </div>
@@ -10114,6 +10121,9 @@ const city=(d,label=d.full)=>`<a href="#explore" class="finding-city" data-num="
 const list=rows=>new Intl.ListFormat('en-US').format(rows.map(d=>city(d,rows.length>3?d.city:d.full)))
 const count=n=>n+(n===1?' city':' cities')
 const finding=(title,body)=>({title,body})
+// Every card and paragraph must make sense on its own, so the Census
+// full-time, year-round measure is spelled out wherever it appears.
+const steadyWork='worked full time all year (at least 35 hours a week for 50 or more weeks)'
 const change=(key,n,signed=true)=>{
  const value=+n.toFixed(1)
  const label=(!signed||value===0?'':value<0?'−':'+')+rate(Math.abs(value))
@@ -10127,14 +10137,15 @@ function overallFindings(rows){
  const weak=affordable.filter(d=>d.laborScore<25)
  const cheapest=distribution(rows,'ratio').ranked[0]
  const laborRank=rows.filter(d=>d.laborScore>cheapest.laborScore).length+1
- const trend=improving.length===1
-  ?` Only ${city(improving[0])} became more affordable over the past decade. Its price-to-income ratio fell by ${change('ratio',improving[0].post.change.ratio,false)}.`
-  :` In this group, ${count(improving.length)} became more affordable over the past decade.`
+ const trend=!improving.length?' None of them became more affordable over the past decade.'
+  :improving.length===1
+  ?` Of these, only ${city(improving[0])} became more affordable over the past decade. Its price-to-income ratio fell by ${change('ratio',improving[0].post.change.ratio,false)}.`
+  :` Of these, ${count(improving.length)} became more affordable over the past decade.`
  return [
-  finding(`${count(both.length)} rank in the top quarter for both labor health and affordability`,
-   both.length?'The group includes '+list(both.slice(0,6))+'.'+trend:'No city scores at least 75 on both measures.'),
+  finding(`${count(both.length)} rank${both.length===1?'s':''} in the top quarter for both labor health and affordability`,
+   both.length?(both.length>6?'The highest-ranked are ':both.length===1?'It is ':'They are ')+list(both.slice(0,6))+'.'+trend:'No city ranks in the top quarter on both measures.'),
   finding('Low prices can come with a weaker job market',
-   `Of the ${affordable.length} most affordable cities, ${weak.length} rank in the bottom quarter for labor health. ${city(cheapest)} has the lowest price-to-income ratio (${ratio(cheapest.ratio)}), yet ranks ${laborRank===rows.length?'last':laborRank+' of '+rows.length} for labor health.`)
+   `Of the ${affordable.length} cities in the top quarter for housing affordability, ${weak.length} rank in the bottom quarter for labor health. ${city(cheapest)} has the lowest price-to-income ratio of any city (${ratio(cheapest.ratio)}), yet ranks ${laborRank===rows.length?'last':laborRank+' of '+rows.length} for labor health.`)
  ]
 }
 
@@ -10144,11 +10155,12 @@ function laborFindings(rows){
  const gap=low.filter(d=>d.fullTime<2/3)
  const example=distribution(gap,'fullTime').ranked[0]
  return [
-  finding(`${leader.city} leads on labor health`,
-   `In ${city(leader)}, ${rate(leader.fullTime*100)} of residents aged 25–54 usually worked at least 35 hours a week for 50 or more weeks. The median across cities was ${rate(distribution(rows,'fullTime').median*100)}.`),
+  finding(`${leader.city} ranks first for labor health`,
+   `In ${city(leader)}, ${rate(leader.fullTime*100)} of residents aged 25–54 ${steadyWork}. The median across all ${rows.length} cities was ${rate(distribution(rows,'fullTime').median*100)}.`),
   finding('Low unemployment can hide gaps in steady work',
-   `${gap.length} of the ${low.length} cities with unemployment below 5% had fewer than two in three residents aged 25–54 working that schedule.`+
-   (example?` In ${city(example)}, the share was ${rate(example.fullTime*100)}.`:''))
+   `In ${gap.length} of the ${low.length} cities with unemployment below 5%, fewer than two in three residents aged 25–54 ${steadyWork}.`+
+   (example?` In ${city(example)}, only ${rate(example.fullTime*100)} did.`:'')+
+   ' The unemployment rate counts only people looking for work, so it misses part-time and part-year workers and people who aren’t looking.')
  ]
 }
 
@@ -10160,9 +10172,9 @@ function latestFindings(rows,k,basis,stats){
   const best=strong[0]
   return [
    finding(`A home costs at least 10 years of income in ${count(expensive.length)}`,
-    `Across all cities, the median is ${ratio(stats.ratio.median)} one person’s annual ${basis} income. The range runs from ${ratio(lead.ratio)} in ${city(lead)} to ${ratio(rows.at(-1).ratio)} in ${city(rows.at(-1))}.`),
+    `The median across all ${rows.length} cities is ${stats.ratio.median.toFixed(1)} years of one person’s ${basis} income, shown as ${ratio(stats.ratio.median)}. The range runs from ${ratio(lead.ratio)} in ${city(lead)} to ${ratio(rows.at(-1).ratio)} in ${city(rows.at(-1))}.`),
    finding('Where a strong job market meets lower prices',
-    `Among the ${strong.length} cities in the top quarter for labor health, ${city(best)} has the lowest ratio. A median home costs ${dollars(best.price)}, or ${ratio(best.ratio)} the local ${basis} income.`)
+    `Among the ${strong.length} cities in the top quarter for labor health, ${city(best)} has the lowest price-to-income ratio. Its median home costs ${dollars(best.price)}, or ${ratio(best.ratio)} one person’s annual ${basis} income there.`)
   ]
  }
  if(k==='income'){
@@ -10172,9 +10184,9 @@ function latestFindings(rows,k,basis,stats){
   const best=distribution(balanced,'ratio').ranked[0]
   return [
    finding('High incomes can still leave homes out of reach',
-    `In ${high.length} of the 10 cities with the highest ${basis} incomes, a median home costs at least ten times that income. ${city(lead)} has the highest median income at ${dollars(lead.income)} and a ratio of ${ratio(lead.ratio)}.`),
-   finding(`${count(balanced.length)} pair higher incomes with lower prices`,
-    `They have incomes above ${dollars(stats.income.median)} and home prices below ${dollars(stats.price.median)}, the two sample medians. ${city(best)} has the lowest ratio in that group at ${ratio(best.ratio)}.`)
+    `In ${high.length} of the 10 cities with the highest ${basis} incomes, a median home costs at least 10 times that income. ${city(lead)} has the highest median income at ${dollars(lead.income)}, and a median home there costs ${ratio(lead.ratio)} that amount.`),
+   finding(`${count(balanced.length)} pair${balanced.length===1?'s':''} higher incomes with lower prices`,
+    `Their median ${basis} income is above ${dollars(stats.income.median)} and their median home price is below ${dollars(stats.price.median)}, the midpoints for all ${rows.length} cities. Among them, ${city(best)} has the lowest price-to-income ratio at ${ratio(best.ratio)}.`)
   ]
  }
  const budget=rows.filter(d=>d.price<250000)
@@ -10183,9 +10195,9 @@ function latestFindings(rows,k,basis,stats){
  const example=high.at(-1)
  return [
   finding(`${count(budget.length)} have median home prices under $250,000`,
-   strong.length?`Of those, ${list(strong)} also rank in the top quarter for labor health. Their median home prices start at ${dollars(strong[0].price)}.`:'None of these cities rank in the top quarter for labor health.'),
+   strong.length?`Of those, ${list(strong)} also rank${strong.length===1?'s':''} in the top quarter for labor health. `+(strong.length===1?`Its median home price is ${dollars(strong[0].price)}.`:`Their median home prices start at ${dollars(strong[0].price)}.`):'None of them ranks in the top quarter for labor health.'),
   finding('Higher prices can be offset by higher pay',
-   `In ${count(high.length)}, homes cost more than the ${dollars(stats.price.median)} median but are more affordable relative to local income. In ${city(example)}, a ${dollars(example.price)} home costs ${ratio(example.ratio)} annual ${basis} income, below the ${ratio(stats.ratio.median)} median.`)
+   `In ${count(high.length)}, the median home price is above the ${dollars(stats.price.median)} midpoint for all cities, yet a home costs fewer years of local income than the ${ratio(stats.ratio.median)} median. In ${city(example)}, a ${dollars(example.price)} home costs ${ratio(example.ratio)} one person’s annual ${basis} income.`)
  ]
 }
 
@@ -10197,11 +10209,12 @@ function changeFindings(rows,k,basis){
   const worse=rows.filter(d=>+d.ratio.toFixed(1)>0).length
   const better=rows.filter(d=>+d.ratio.toFixed(1)<0).length
   const flat=rows.length-worse-better
+  const medianNow=distribution(rows.map(current),'ratio').median
   return [
    finding(`Homes became less affordable in ${count(worse)}`,
-    `The price-to-income ratio fell in ${count(better)}${flat?' and barely changed in '+(flat===1?'one other city':count(flat)):''}. ${city(lead)} improved most (${change('ratio',lead.ratio)}) because ${basis} income (${change('income',lead.income)}) outpaced home prices (${change('price',lead.price)}).`),
+    `In those cities, home prices rose faster than ${basis} income over the past 10 years. The price-to-income ratio fell in ${count(better)}${flat?' and barely changed in '+(flat===1?'one other city':count(flat)):''}. ${city(lead)} improved most (${change('ratio',lead.ratio)}) because ${basis} income (${change('income',lead.income)}) grew faster than home prices (${change('price',lead.price)}).`),
    finding('The biggest setback started from a low base',
-    `${city(last)} had the largest ratio increase (${change('ratio',last.ratio)}), from ${ratio(last.values.past.ratio)} to ${ratio(current(last).ratio)}. The latest ratio is still below the ${ratio(distribution(rows.map(current),'ratio').median)} median.`)
+    `${city(last)} had the largest 10-year rise in its price-to-income ratio (${change('ratio',last.ratio)}), from ${ratio(last.values.past.ratio)} to ${ratio(current(last).ratio)}. ${current(last).ratio<medianNow?'That is still below':'That is now above'} the latest ${ratio(medianNow)} median for all cities.`)
   ]
  }
  if(k==='income'){
@@ -10210,18 +10223,18 @@ function changeFindings(rows,k,basis){
   const winner=rows.find(d=>+d.ratio.toFixed(1)<0)
   return [
    finding('Even a 50% income gain often fell short',
-    `Of ${count(gains.length)} where ${basis} income grew at least 50%, ${lost.length} became less affordable. ${city(lead)} led income growth (${change('income',lead.income)}), but home prices rose faster (${change('price',lead.price)}).`),
+    `Of the ${count(gains.length)} where ${basis} income grew at least 50% over 10 years, homes still became less affordable in ${lost.length}. ${city(lead)} had the fastest income growth (${change('income',lead.income)}), but home prices there rose faster (${change('price',lead.price)}).`),
    finding('Where income gains stretched further',
-    `${city(winner)} had the fastest income growth among cities that became more affordable. Income grew by ${change('income',winner.income,false)} and the price-to-income ratio fell from ${ratio(winner.values.past.ratio)} to ${ratio(current(winner).ratio)}.`)
+    `${city(winner)} had the fastest income growth among cities where homes became more affordable. Its ${basis} income grew by ${change('income',winner.income,false)} and its price-to-income ratio fell from ${ratio(winner.values.past.ratio)} to ${ratio(current(winner).ratio)}.`)
   ]
  }
  const doubled=rows.filter(d=>d.price>=100)
  const behind=doubled.filter(d=>+d.ratio.toFixed(1)>0)
  return [
   finding(`Home prices at least doubled in ${count(doubled.length)}`,
-   `${basis==='post-tax'?'Post-tax':'Pre-tax'} income growth lagged in ${behind.length===doubled.length?'all of them':behind.length+' of them'}. ${city(last)} saw the largest price increase (${change('price',last.price)}), from ${dollars(last.values.past.price)} to ${dollars(current(last).price)}.`),
+   `Over the past 10 years, ${basis} income grew more slowly than prices in ${behind.length===doubled.length?'all of them':behind.length+' of them'}. ${city(last)} saw the largest price increase (${change('price',last.price)}), from ${dollars(last.values.past.price)} to ${dollars(current(last).price)}.`),
   finding('Slow price growth can help buyers catch up',
-   `${city(lead)} saw the smallest price increase (${change('price',lead.price)}). With ${basis} income up ${change('income',lead.income,false)}, its price-to-income ratio fell by ${change('ratio',lead.ratio,false)}.`)
+   `${city(lead)} saw the smallest 10-year price increase (${change('price',lead.price)}). With ${basis} income up ${change('income',lead.income,false)}, its price-to-income ratio fell by ${change('ratio',lead.ratio,false)}.`)
  ]
 }
 
@@ -10240,19 +10253,19 @@ function conclusions(ui,stats){
 // the two bands at either end grouped together.
 const outlooks=[
  [
-  ['Check both costs and pay','Steady employment and home prices both pose challenges here. Seek a full-time offer and check what it would buy before committing to a move.'],
-  ['Line up a job first','The local job market is the bigger concern. Housing costs are closer to the middle of the group, so a reliable full-time offer would make the move easier to assess.'],
-  ['Line up a job first','Try to secure a full-time offer before moving. The local labor market is relatively weak, but once you have steady pay, housing costs less relative to income than in most cities compared.']
+  ['Check both costs and pay','Steady work is harder to find here than in most cities we rank, and homes are expensive relative to local pay. Get a full-time offer first, then check what that salary would buy before you commit to a move.'],
+  ['Line up a job first','The job market is the bigger concern here. Home prices relative to pay are about average for the cities we rank, so a firm full-time offer is the thing to secure before you move.'],
+  ['Line up a job first','Try to secure a full-time offer before moving. The job market is weaker than in most cities we rank, but with steady pay a home costs less relative to income than in most of them.']
  ],
  [
-  ['Check housing costs first','The job market is near the middle of the group. Home prices are high relative to local pay, so compare any offer with the cost of homes you would actually consider.'],
-  ['Compare offers and home prices','Both measures are near the middle of the group. The hours and pay a local employer can offer you may matter more than small differences in city ranks.'],
-  ['Housing is the draw','Local pay goes further toward a home than in most of the cities compared. Employment conditions are more typical, so check whether openings in your field offer steady hours.']
+  ['Check housing costs first','The job market is about average for the cities we rank. Homes are expensive relative to local pay, so compare any job offer with the price of homes you would actually consider.'],
+  ['Compare offers and home prices','The job market and home prices relative to pay are both about average for the cities we rank. The hours and pay of a specific job offer will matter more than small differences in rank.'],
+  ['Housing is the draw','Local pay goes further toward a home here than in most cities we rank. The job market is about average, so check whether openings in your field offer steady, full-time hours.']
  ],
  [
-  ['Housing is the harder part','The job market compares favorably, but homes are expensive relative to local pay. Compare the salary on a full-time offer with home prices in the neighborhoods you’re considering.'],
-  ['Work is the stronger draw','Employment conditions compare favorably. Housing is closer to the middle of the group, so check how far the pay from a full-time offer would go in your chosen neighborhood.'],
-  ['Jobs and housing look favorable','This city is worth a closer look if you want steady work and a home. It has a stronger labor market and lower home prices relative to income than most of the cities compared.']
+  ['Housing is the harder part','The job market is stronger than in most cities we rank, but homes are expensive relative to local pay. Compare the salary on a full-time offer with home prices in the neighborhoods you’re considering.'],
+  ['Work is the stronger draw','The job market is stronger than in most cities we rank. Home prices relative to pay are about average, so check how far a full-time salary would go in the neighborhoods you’re considering.'],
+  ['Jobs and housing look favorable','This city is worth a closer look if you want steady work and a home of your own. Its job market is stronger, and its homes cost less relative to income, than in most cities we rank.']
  ]
 ]
 const band=score=>Math.round(score)<40?0:Math.round(score)<60?1:2
@@ -10272,8 +10285,8 @@ function cityOutlook(ui,stats){
  const [headline,advice]=outlooks[band(d.laborScore)][band(housingScore)]
  const workMedian=distribution(rows,'fullTime').median
  const basis=post?'estimated median post-tax':'median pre-tax'
- const work=`In the ${d.laborPeriod} survey, <b>${rate(100*d.fullTime)}</b> of residents aged 25–54 usually worked at least 35 hours a week for 50 or more weeks. The median across cities was ${rate(100*workMedian)}.`
- const housing=`The latest median home price is <b>${dollars(home.price)}</b>. That’s <b>${ratio(home.ratio)}</b> the ${basis} income of ${dollars(home.income)} per person per year, compared with ${ratio(homes.median)} across cities.`
+ const work=`In the ${d.laborPeriod} Census survey, <b>${rate(100*d.fullTime)}</b> of residents aged 25–54 ${steadyWork}. The median across all ${rows.length} cities was ${rate(100*workMedian)}.`
+ const housing=`The median home sells for <b>${dollars(home.price)}</b>. That’s <b>${ratio(home.ratio)}</b> the ${basis} income of ${dollars(home.income)} a year for one person. The median across all ${rows.length} cities is ${ratio(homes.median)}.`
  return {headline,advice,work,housing,laborRank,housingRank,housingScore,total:rows.length}
 }
 
@@ -10299,14 +10312,14 @@ function benchmark(ui,stats){
   note=`Over the past decade, home prices ${movement('price')} and post-tax income ${movement('income')}. The price-to-income ratio ${trend}.`+
    (d.historyNote?' Historical prices are approximate.':'')
  }else if(k==='laborScore'){
-  note=`Unemployment was ${rate(d.unemployment)} among people aged 16 and older in the labor force, compared with a median of ${rate(distribution(stats[k].ranked,'unemployment').median)} across cities.`
+  note=`Unemployment was ${rate(d.unemployment)} among people aged 16 and older who were working or looking for work. The median across all ${stats[k].ranked.length} cities was ${rate(distribution(stats[k].ranked,'unemployment').median)}.`
  }else{
   const {past,current,change:diff}=d.values
   if(ui.change){
    const direction=Math.abs(diff.ratio)<.05?'about as affordable':diff.ratio<0?'more affordable':'less affordable'
    note=`The price-to-income ratio went from ${ratio(past.ratio)} to ${ratio(current.ratio)} (${change('ratio',diff.ratio)}). Homes ended the decade ${direction} relative to income.`
   }else{
-   note=`One year of median ${ui.post?'post-tax':'pre-tax'} income covers ${rate(current.share)} of a median home’s price here, compared with ${rate(stats.share.median)} across cities.`
+   note=`One year of median ${ui.post?'post-tax':'pre-tax'} income covers ${rate(current.share)} of the median home price here. The median across all ${stats[k].ranked.length} cities is ${rate(stats.share.median)}.`
   }
  }
  const label=ui.info[k].short+(ui.periodLabel?' · '+ui.periodLabel:'')
@@ -10376,7 +10389,9 @@ function createMap(cities,ui,select){
   w=root.clientWidth;h=root.clientHeight
   const mob=mobile(),ms=mob?Math.min(w/430,1):Math.min(w/925,1.12)
   const top=mob?105:Math.max(68,$('#toolbar').offsetHeight+12)+parseFloat(getComputedStyle($('#toolbar')).top)
-  const bot=$('#legend').offsetHeight+(mob?12:30)
+  // The space kept for the legend must not depend on the current view, or the map
+  // would rescale on every switch. Narrow screens place the legend under the map.
+  const bot=mob?h-$('#legend').offsetTop+4:ui.legendRoom()+30
   const H=h-top-bot
   centerX=w/2+(mob?0:7);centerY=top+H/2
   scale=Math.min(w/(mob?1015:1080),H/592)*zoom
@@ -10700,7 +10715,7 @@ function legend(){
   const up=k==='income',bad=up?'↓':'↑'
   colors=[changeScale.better,changeScale.neutral,...changeScale.worse]
   ranges=[up?'Income up':k==='price'?'Price down':'Ratio down','0%',bad+'&lt;'+a+'%',bad+a+'–'+b+'%',bad+b+'–'+c+'%',bad+c+'%+']
-  $('#ratio-guide').textContent=up?'Income gains help buyers. Larger losses appear in deeper reds.':k==='ratio'?'Falling ratio = more affordable · Rising ratio = less affordable':'Lower home prices help buyers. Larger increases appear in deeper reds.'
+  $('#ratio-guide').textContent=up?'Rising income helps buyers · Deeper red = bigger drop':k==='ratio'?'Falling ratio = more affordable · Rising ratio = less affordable':'Falling prices help buyers · Deeper red = bigger rise'
  }else{
   colors=k==='income'?[...palette].reverse():palette
   const v=desc.breaks.map(x=>k==='ratio'?x:cash(x))
@@ -10711,11 +10726,29 @@ function legend(){
  $('#scale').className='bins '+k+(ui.change?' growth':'')
  $('#scale').innerHTML=ranges.map((r,i)=>`<div><span class="dot" style="--color:${colors[i]}"></span>${r}</div>`).join('')
 }
+// The legend's height differs by view. On wide screens the map is fitted above
+// the tallest legend any view can show, so switching views never rescales it.
+const legendRoom={key:'',height:0}
+ui.legendRoom=()=>{
+ const key=[$('#map-root').clientWidth,innerHeight,document.fonts.status].join()
+ if(legendRoom.key!==key){
+  const {metric,time}=ui,toggle=$('#legend .time-mode')
+  let height=0
+  for(const m of ['overall','laborScore','ratio','income','price'])for(const t of ['latest','change']){
+   ui.metric=m;ui.time=t;toggle.hidden=ui.snapshot;legend()
+   height=Math.max(height,$('#legend').offsetHeight)
+  }
+  ui.metric=metric;ui.time=time;toggle.hidden=ui.snapshot;legend()
+  legendRoom.key=key;legendRoom.height=height
+ }
+ return legendRoom.height
+}
 const incomePeriod=(d,y=d.incomeYear)=>d.incomePeriod===5?(y-4)+'–'+y:String(y)
 const link=(href,text)=>`<a target="_blank" rel="noopener" href="${href}">${text}</a>`
-function secondary(d,k){
+function secondary(d,k,full){
  const c=d.values.current
- if(k==='ratio')return (ui.post?'Post-tax income':'Income')+' covers '+amount(c.share,'share')+' of price'
+ if(k==='ratio')return full?'A year of '+(ui.post?'post-tax ':'')+'income covers '+amount(c.share,'share')+' of price':
+  (ui.post?'Post-tax income':'Income')+' covers '+amount(c.share,'share')+' of price'
  if(k==='price')return link(d.link,d.period)
  return link(censusURL(d),'Census · '+incomePeriod(d))
 }
@@ -10734,7 +10767,7 @@ function affordability(d){
 function ratioTrend(d){
  const n=d.values.change.ratio
  if(Math.abs(n)<.05)return 'About as affordable as 10 years ago'
- return (n<0?'More':'Less')+' affordable than 10 years ago · Ratio '+(n<0?'down ':'up ')+Math.abs(n).toFixed(1)+'%'
+ return (n<0?'More':'Less')+' affordable than 10 years ago · Ratio '+percent(n)
 }
 function movement(d,k){
  const n=d.values.change[k]
@@ -10822,10 +10855,10 @@ function laborReadout(d){
    <summary>Estimates using state data</summary>
    <p class="labor-note">These estimates do not affect the labor health rank. They apply 2025 statewide shares to city counts. Actual local figures can differ.</p>
    <div class="other-values">
-    ${estimate('broad','Broad unemployment','Estimated · U-6',d.laborForce*(1+d.marginalPer100/100))}
+    ${estimate('broad','Broad unemployment','Estimated · The BLS “U-6” rate',d.laborForce*(1+d.marginalPer100/100))}
     ${estimate('discouragedPer100','Discouraged workers','Estimated per 100 in the labor force')}
-    ${estimate('longTerm','Long-term unemployment','Estimated · 27+ weeks unemployed')}
-    ${estimate('underemployment','Underemployment','Estimated · Involuntary part-time work')}
+    ${estimate('longTerm','Long-term unemployment','Estimated · Out of work 27+ weeks')}
+    ${estimate('underemployment','Underemployment','Estimated · Part time, wants full time')}
    </div>
   </details>
   <button class="assumptions labor-help">How we rate ${d.city} ${icon('right')}</button>`
@@ -10838,7 +10871,7 @@ function laborDialog(){
  <p>Of ${int(d.primePopulation)} civilians aged 25–54, ${int(d.primeEmployed)} were employed (${link('https://data.census.gov/table/ACSDT'+(d.primePeriod==='2025'?'1Y2025':'5Y2024')+'.'+d.primeTable+'?g=160XX00US'+d.geoid,'Census '+d.primePeriod)}).</p>
  ${$('#about').content.querySelector('.labor-method').innerHTML}
  <h3>How statewide shares apply to ${d.city}</h3>
- <p>We estimate about ${int(Math.round(d.discouragedPer100*d.laborForce/10000)*100)} discouraged workers among ${int(Math.round(d.marginalPer100*d.laborForce/10000)*100)} marginally attached residents across all working ages.</p>
+ <p>We estimate that about ${int(Math.round(d.marginalPer100*d.laborForce/10000)*100)} residents of working age want a job and looked for one in the past year, but not in the last four weeks. About ${int(Math.round(d.discouragedPer100*d.laborForce/10000)*100)} of them are discouraged workers, who stopped looking because they saw poor prospects.</p>
  <p>In ${d.stateName}, about ${laborRate(d.durationShare*100)} of unemployed people were out of work for 27 weeks or more and ${laborRate(d.partTimeShare*100)} of employed people worked part time involuntarily. We use those shares to estimate both city figures.</p>
  </div>`)
 }
@@ -10898,7 +10931,7 @@ function details(){
    <div class="big ${k!=='ratio'&&!ui.change?'money':''}" style="--color:${color(d)}"><strong>${format(d[k])}</strong>
    ${ui.change?'<span class="latest-value">Latest '+amount(current[k],k)+'</span>':''}</div>
    <div class="comparison">${compareText}</div>
-   <div class="basis">${secondary(d,k)}</div>
+   <div class="basis">${secondary(d,k,true)}</div>
    <div class="trend">${trend}</div>
    ${d.historyNote&&k!=='income'?'<button class="approx">Approximate price history · Why?</button>':''}
   </div>
@@ -10981,13 +11014,13 @@ function renderCityConclusions(outlook){
 function renderConclusions(){
  $('#finding-metric').value=ui.metric
  const basis=ui.post?'Estimated post-tax income':'Pre-tax income'
- const time=ui.change?'The chart shows change over the past 10 years':'Latest figures'
- $('#finding-scope').textContent=ui.labor?'City employment surveys':basis+' · '+time
+ const time=ui.change?'Change over the past 10 years':'Latest figures'
+ $('#finding-scope').textContent=ui.labor?'Census surveys of city residents · Latest figures':basis+' · '+time
  $('#all-findings').textContent='Across all '+places.length+' cities'
  $('#findings').innerHTML=conclusions(ui,stats).map(f=>`<article><h4>${f.title}</h4><p>${f.body}</p></article>`).join('')
- $('#finding-note').textContent=ui.labor?'Employment data cover 2025 or 2020–2024. Labor scores compare cities and exclude state-based estimates.':
-  ui.change?'Dollar changes include inflation. Changes under 0.05% count as nearly unchanged. New Orleans uses approximate price history.':
-  'Each city counts equally. Income is for individuals. Thresholds use unrounded values.'
+ $('#finding-note').textContent=ui.labor?`Employment figures are from ${usualPeriod} surveys, or 2020–2024 for a few smaller cities. Labor health ranks compare cities with each other and leave out the estimates based on state data.`:
+  ui.change?'Dollar changes are not adjusted for inflation. Changes under 0.05% count as nearly unchanged. New Orleans uses approximate price history.':
+  'Each city counts equally, whatever its size. Income is for one person, not a household. Counts use unrounded figures.'
 }
 $('.rankings-link .city-count').textContent=places.length+' '
 const sectionLinks=all('#mast nav a').map(link=>({link,section:$(link.hash)}))
@@ -11078,9 +11111,9 @@ function renderRows(){
  $('#rankings-title').textContent=ui.overall?'Where to work and buy a home':ui.labor?'Labor health rankings':'City rankings'
  $('#table-summary').textContent=ui.overall?
   `Rank #1 is best among ${places.length} cities. Housing affordability and labor health count equally. Ranks use unrounded scores.`:ui.labor?
-  `Rank #1 is best among ${places.length} cities. The first three measures cover ages 25–54. Unemployment covers the civilian labor force aged 16 and older. Figures are from ${usualPeriod} unless a cell shows another period.${showEstimates?' State estimates do not affect ranks.':''}`:ui.change?
-  `Ten-year changes in ${basis} income, home price and the price-to-income ratio. Population is current. A falling ratio indicates improved affordability.`:
-  `${places.length} cities across 50 states and DC. Each multiple compares a home price with one person’s ${basis} annual income.`
+  `Rank #1 is best among ${places.length} cities. The three work measures cover residents aged 25–54. Unemployment covers people aged 16 and older who are working or looking for work. Figures are from ${usualPeriod} unless a cell shows another period.${showEstimates?' The estimates from state data do not affect ranks.':''}`:ui.change?
+  `Ten-year changes in ${basis} income, home price and the price-to-income ratio. Population is current. A falling ratio means homes became more affordable.`:
+  `${places.length} cities across 50 states and DC. The price-to-income ratio divides the median home price by one person’s ${basis} annual income.`
  const indexColumn=ui.snapshot?'':'<th scope="col">'+(by==='city'?'Row':'Rank')+'</th>'
  $('#columns').innerHTML=indexColumn+columns.map(([k,title])=>{
   // Higher scores sort first when the displayed ranks go from 1 upwards.
@@ -11180,10 +11213,10 @@ function historyDialog(){
   <table aria-label="Changes over ten years"><thead><tr><th>Change</th><th>${ui.post?'Post-tax':'Income'}</th><th>Home price</th><th>Ratio</th></tr></thead>
   <tbody><tr><td>Total</td>${cols.map(k=>`<td>${diff(k)}</td>`).join('')}</tr>
   <tr><td>Percent</td>${cols.map(k=>`<td>${delta(d,k)}</td>`).join('')}</tr></tbody></table>
-  <p class="credit">Years show sale year / income year. Figures include inflation. ${d.historyNote||''}${ui.post?' We use 2025 tax rules throughout.':''}</p>
+  <p class="credit">Years show sale year / income year. Figures are not adjusted for inflation. ${d.historyNote||''}${ui.post?' We use 2025 tax rules throughout.':''}</p>
   <table aria-label="Annual history"><thead><tr><th>Years</th><th>${ui.post?'Post-tax':'Income'}</th><th>Home price</th><th>Ratio</th></tr></thead>
   <tbody>${series.map(p=>`<tr><td>${years(p)}</td>${cols.map(k=>`<td>${amount(p[k],k)}</td>`).join('')}</tr>`).join('')}</tbody></table>
-  <p class="credit">${note} Dashes indicate unavailable observations.</p>
+  <p class="credit">${note} A dash means no data for that year.</p>
   <p class="credit">${link(censusURL(d),'Census income')} · ${link(d.link,'Redfin prices')} · ${link(d.historySource,'Price history')}</p></div>`)
 }
 let secondCity=places[0]
@@ -11208,24 +11241,24 @@ function compare(){
    'The price-to-income ratio is '+gap+' lower in '+low.full+' than in '+high.full+'.'
   const row=(label,render)=>`<div class="compare-row"><span>${label}</span><div>${pair.map(d=>`<strong>${render(d)}</strong>`).join('')}</div></div>`
   const dates=pair.map(d=>d.full+' · Income '+incomePeriod(d)+' · Sales '+d.period).join('<br>')
-  const rankRow=k=>row(info[k].short+(k==='laborScore'?' · Latest':' · Latest post-tax'),d=>
+  const rankRow=k=>row(info[k].short+(k==='laborScore'?' · Latest surveys':' · Latest post-tax income'),d=>
    `<b class="compare-rank" style="color:${color(d,k)}">${rank(d,k)}</b>`)
   const comparisonKeys=ui.labor?['laborScore','overall','affordabilityScore']:['overall','affordabilityScore','laborScore']
   $('#comparison').innerHTML=comparisonKeys.map(rankRow).join('')+
    row('Share of '+workDefinition,d=>format(d.fullTime,'fullTime')+' <small>'+d.laborPeriod+'</small>')+
-   ['ratio','income','price'].map(k=>row(info[k].label+' · Last 10 years',d=>`${amount(d.values.current[k],k)} <small>${delta(d,k)}</small>`)).join('')+
+   ['ratio','income','price'].map(k=>row(info[k].label+' · Latest and 10-year change',d=>`${amount(d.values.current[k],k)} <small>${delta(d,k)}</small>`)).join('')+
    row((ui.post?'Post-tax income':'Income')+' as a share of price',d=>amount(d.values.current.share,'share'))+
    (ui.post?row('Estimated income taxes',d=>cash(d.tax.total)):'')+
-   (ui.change||!ui.post?row((ui.post?'Post-tax':'Pre-tax')+(ui.change?' 10-year ratio change':' affordability'),d=>rank(d)):'')+row('Population',d=>int(d.population))+
+   (ui.change||!ui.post?row((ui.change?'Rank for 10-year ratio change':'Affordability rank')+' · '+(ui.post?'Post-tax':'Pre-tax')+' income',d=>rank(d)):'')+row('Population',d=>int(d.population))+
    row('Worked in the past 12 months · Ages 25–54',d=>format(d.anyWork,'anyWork')+' <small>'+d.laborPeriod+'</small>')+
    row('Employed at survey · Ages 25–54',d=>laborRate(d.prime)+' <small>'+d.primePeriod+'</small>')+
    row('Unemployment',d=>laborRate(d.unemployment)+' <small>'+d.laborPeriod+'</small>')+
-   '<h3 class="credit">State-based estimates · Excluded from labor rankings</h3>'+
+   '<h3 class="credit">Estimates from state data · Not counted in labor health ranks</h3>'+
    row('Estimated broad unemployment (U-6)',d=>laborRate(d.broad))+
    row('Estimated discouraged workers',d=>'≈ '+int(Math.round(d.discouragedPer100*d.laborForce/10000)*100))+
    row('Estimated long-term unemployment',d=>laborRate(d.longTerm))+
    row('Estimated underemployment',d=>laborRate(d.underemployment))+
-   '<p class="credit">Broad unemployment includes discouraged workers. Modeled estimates use 2025 statewide shares. Prime-age employment covers all civilians aged 25–54.</p>'+`
+   '<p class="credit">Broad unemployment includes discouraged workers. These estimates apply 2025 statewide shares to each city. “Employed at survey” is a share of all civilians aged 25–54, including those not looking for work.</p>'+`
    <p class="takeaway">${takeaway}</p>
    <p class="credit">${dates}${ui.post?'<br>2025 income tax rules applied to all years.':''}</p><div class="jump">${pair.map(d=>`<button aria-label="View ${d.full} on map" class="outline" data-jump="${d.rank}">${icon('pin')}View on map</button>`).join('')}</div>`
   all('[data-jump]').forEach(el=>el.onclick=()=>{dialog.close();choose(places[+el.dataset.jump-1],true)})

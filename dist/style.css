@@ -834,3 +834,10 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
 @media(max-width:820px){
  #legend .bins.ranks{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:4px}
 }
+/* Narrow screens: the legend sits under the map instead of on it, so a taller
+   legend lengthens the page rather than shrinking the map. */
+@media(max-width:820px){
+ #map-root{--band:clamp(352px,calc(57vw + 64px),557px);height:auto;padding:var(--band) 0 8px}
+ #legend{position:relative;bottom:auto}
+ .map-controls{bottom:auto;top:calc(var(--band) - 8px);transform:translateY(-100%)}
+}

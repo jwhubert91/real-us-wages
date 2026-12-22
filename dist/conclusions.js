@@ -9,6 +9,9 @@ const city=(d,label=d.full)=>`<a href="#explore" class="finding-city" data-num="
 const list=rows=>new Intl.ListFormat('en-US').format(rows.map(d=>city(d,rows.length>3?d.city:d.full)))
 const count=n=>n+(n===1?' city':' cities')
 const finding=(title,body)=>({title,body})
+// Every card and paragraph must make sense on its own, so the Census
+// full-time, year-round measure is spelled out wherever it appears.
+const steadyWork='worked full time all year (at least 35 hours a week for 50 or more weeks)'
 const change=(key,n,signed=true)=>{
  const value=+n.toFixed(1)
  const label=(!signed||value===0?'':value<0?'−':'+')+rate(Math.abs(value))
@@ -22,14 +25,15 @@ function overallFindings(rows){
  const weak=affordable.filter(d=>d.laborScore<25)
  const cheapest=distribution(rows,'ratio').ranked[0]
  const laborRank=rows.filter(d=>d.laborScore>cheapest.laborScore).length+1
- const trend=improving.length===1
-  ?` Only ${city(improving[0])} became more affordable over the past decade. Its price-to-income ratio fell by ${change('ratio',improving[0].post.change.ratio,false)}.`
-  :` In this group, ${count(improving.length)} became more affordable over the past decade.`
+ const trend=!improving.length?' None of them became more affordable over the past decade.'
+  :improving.length===1
+  ?` Of these, only ${city(improving[0])} became more affordable over the past decade. Its price-to-income ratio fell by ${change('ratio',improving[0].post.change.ratio,false)}.`
+  :` Of these, ${count(improving.length)} became more affordable over the past decade.`
  return [
-  finding(`${count(both.length)} rank in the top quarter for both labor health and affordability`,
-   both.length?'The group includes '+list(both.slice(0,6))+'.'+trend:'No city scores at least 75 on both measures.'),
+  finding(`${count(both.length)} rank${both.length===1?'s':''} in the top quarter for both labor health and affordability`,
+   both.length?(both.length>6?'The highest-ranked are ':both.length===1?'It is ':'They are ')+list(both.slice(0,6))+'.'+trend:'No city ranks in the top quarter on both measures.'),
   finding('Low prices can come with a weaker job market',
-   `Of the ${affordable.length} most affordable cities, ${weak.length} rank in the bottom quarter for labor health. ${city(cheapest)} has the lowest price-to-income ratio (${ratio(cheapest.ratio)}), yet ranks ${laborRank===rows.length?'last':laborRank+' of '+rows.length} for labor health.`)
+   `Of the ${affordable.length} cities in the top quarter for housing affordability, ${weak.length} rank in the bottom quarter for labor health. ${city(cheapest)} has the lowest price-to-income ratio of any city (${ratio(cheapest.ratio)}), yet ranks ${laborRank===rows.length?'last':laborRank+' of '+rows.length} for labor health.`)
  ]
 }
 
@@ -39,11 +43,12 @@ function laborFindings(rows){
  const gap=low.filter(d=>d.fullTime<2/3)
  const example=distribution(gap,'fullTime').ranked[0]
  return [
-  finding(`${leader.city} leads on labor health`,
-   `In ${city(leader)}, ${rate(leader.fullTime*100)} of residents aged 25–54 usually worked at least 35 hours a week for 50 or more weeks. The median across cities was ${rate(distribution(rows,'fullTime').median*100)}.`),
+  finding(`${leader.city} ranks first for labor health`,
+   `In ${city(leader)}, ${rate(leader.fullTime*100)} of residents aged 25–54 ${steadyWork}. The median across all ${rows.length} cities was ${rate(distribution(rows,'fullTime').median*100)}.`),
   finding('Low unemployment can hide gaps in steady work',
-   `${gap.length} of the ${low.length} cities with unemployment below 5% had fewer than two in three residents aged 25–54 working that schedule.`+
-   (example?` In ${city(example)}, the share was ${rate(example.fullTime*100)}.`:''))
+   `In ${gap.length} of the ${low.length} cities with unemployment below 5%, fewer than two in three residents aged 25–54 ${steadyWork}.`+
+   (example?` In ${city(example)}, only ${rate(example.fullTime*100)} did.`:'')+
+   ' The unemployment rate counts only people looking for work, so it misses part-time and part-year workers and people who aren’t looking.')
  ]
 }
 
@@ -55,9 +60,9 @@ function latestFindings(rows,k,basis,stats){
   const best=strong[0]
   return [
    finding(`A home costs at least 10 years of income in ${count(expensive.length)}`,
-    `Across all cities, the median is ${ratio(stats.ratio.median)} one person’s annual ${basis} income. The range runs from ${ratio(lead.ratio)} in ${city(lead)} to ${ratio(rows.at(-1).ratio)} in ${city(rows.at(-1))}.`),
+    `The median across all ${rows.length} cities is ${stats.ratio.median.toFixed(1)} years of one person’s ${basis} income, shown as ${ratio(stats.ratio.median)}. The range runs from ${ratio(lead.ratio)} in ${city(lead)} to ${ratio(rows.at(-1).ratio)} in ${city(rows.at(-1))}.`),
    finding('Where a strong job market meets lower prices',
-    `Among the ${strong.length} cities in the top quarter for labor health, ${city(best)} has the lowest ratio. A median home costs ${dollars(best.price)}, or ${ratio(best.ratio)} the local ${basis} income.`)
+    `Among the ${strong.length} cities in the top quarter for labor health, ${city(best)} has the lowest price-to-income ratio. Its median home costs ${dollars(best.price)}, or ${ratio(best.ratio)} one person’s annual ${basis} income there.`)
   ]
  }
  if(k==='income'){
@@ -67,9 +72,9 @@ function latestFindings(rows,k,basis,stats){
   const best=distribution(balanced,'ratio').ranked[0]
   return [
    finding('High incomes can still leave homes out of reach',
-    `In ${high.length} of the 10 cities with the highest ${basis} incomes, a median home costs at least ten times that income. ${city(lead)} has the highest median income at ${dollars(lead.income)} and a ratio of ${ratio(lead.ratio)}.`),
-   finding(`${count(balanced.length)} pair higher incomes with lower prices`,
-    `They have incomes above ${dollars(stats.income.median)} and home prices below ${dollars(stats.price.median)}, the two sample medians. ${city(best)} has the lowest ratio in that group at ${ratio(best.ratio)}.`)
+    `In ${high.length} of the 10 cities with the highest ${basis} incomes, a median home costs at least 10 times that income. ${city(lead)} has the highest median income at ${dollars(lead.income)}, and a median home there costs ${ratio(lead.ratio)} that amount.`),
+   finding(`${count(balanced.length)} pair${balanced.length===1?'s':''} higher incomes with lower prices`,
+    `Their median ${basis} income is above ${dollars(stats.income.median)} and their median home price is below ${dollars(stats.price.median)}, the midpoints for all ${rows.length} cities. Among them, ${city(best)} has the lowest price-to-income ratio at ${ratio(best.ratio)}.`)
   ]
  }
  const budget=rows.filter(d=>d.price<250000)
@@ -78,9 +83,9 @@ function latestFindings(rows,k,basis,stats){
  const example=high.at(-1)
  return [
   finding(`${count(budget.length)} have median home prices under $250,000`,
-   strong.length?`Of those, ${list(strong)} also rank in the top quarter for labor health. Their median home prices start at ${dollars(strong[0].price)}.`:'None of these cities rank in the top quarter for labor health.'),
+   strong.length?`Of those, ${list(strong)} also rank${strong.length===1?'s':''} in the top quarter for labor health. `+(strong.length===1?`Its median home price is ${dollars(strong[0].price)}.`:`Their median home prices start at ${dollars(strong[0].price)}.`):'None of them ranks in the top quarter for labor health.'),
   finding('Higher prices can be offset by higher pay',
-   `In ${count(high.length)}, homes cost more than the ${dollars(stats.price.median)} median but are more affordable relative to local income. In ${city(example)}, a ${dollars(example.price)} home costs ${ratio(example.ratio)} annual ${basis} income, below the ${ratio(stats.ratio.median)} median.`)
+   `In ${count(high.length)}, the median home price is above the ${dollars(stats.price.median)} midpoint for all cities, yet a home costs fewer years of local income than the ${ratio(stats.ratio.median)} median. In ${city(example)}, a ${dollars(example.price)} home costs ${ratio(example.ratio)} one person’s annual ${basis} income.`)
  ]
 }
 
@@ -92,11 +97,12 @@ function changeFindings(rows,k,basis){
   const worse=rows.filter(d=>+d.ratio.toFixed(1)>0).length
   const better=rows.filter(d=>+d.ratio.toFixed(1)<0).length
   const flat=rows.length-worse-better
+  const medianNow=distribution(rows.map(current),'ratio').median
   return [
    finding(`Homes became less affordable in ${count(worse)}`,
-    `The price-to-income ratio fell in ${count(better)}${flat?' and barely changed in '+(flat===1?'one other city':count(flat)):''}. ${city(lead)} improved most (${change('ratio',lead.ratio)}) because ${basis} income (${change('income',lead.income)}) outpaced home prices (${change('price',lead.price)}).`),
+    `In those cities, home prices rose faster than ${basis} income over the past 10 years. The price-to-income ratio fell in ${count(better)}${flat?' and barely changed in '+(flat===1?'one other city':count(flat)):''}. ${city(lead)} improved most (${change('ratio',lead.ratio)}) because ${basis} income (${change('income',lead.income)}) grew faster than home prices (${change('price',lead.price)}).`),
    finding('The biggest setback started from a low base',
-    `${city(last)} had the largest ratio increase (${change('ratio',last.ratio)}), from ${ratio(last.values.past.ratio)} to ${ratio(current(last).ratio)}. The latest ratio is still below the ${ratio(distribution(rows.map(current),'ratio').median)} median.`)
+    `${city(last)} had the largest 10-year rise in its price-to-income ratio (${change('ratio',last.ratio)}), from ${ratio(last.values.past.ratio)} to ${ratio(current(last).ratio)}. ${current(last).ratio<medianNow?'That is still below':'That is now above'} the latest ${ratio(medianNow)} median for all cities.`)
   ]
  }
  if(k==='income'){
@@ -105,18 +111,18 @@ function changeFindings(rows,k,basis){
   const winner=rows.find(d=>+d.ratio.toFixed(1)<0)
   return [
    finding('Even a 50% income gain often fell short',
-    `Of ${count(gains.length)} where ${basis} income grew at least 50%, ${lost.length} became less affordable. ${city(lead)} led income growth (${change('income',lead.income)}), but home prices rose faster (${change('price',lead.price)}).`),
+    `Of the ${count(gains.length)} where ${basis} income grew at least 50% over 10 years, homes still became less affordable in ${lost.length}. ${city(lead)} had the fastest income growth (${change('income',lead.income)}), but home prices there rose faster (${change('price',lead.price)}).`),
    finding('Where income gains stretched further',
-    `${city(winner)} had the fastest income growth among cities that became more affordable. Income grew by ${change('income',winner.income,false)} and the price-to-income ratio fell from ${ratio(winner.values.past.ratio)} to ${ratio(current(winner).ratio)}.`)
+    `${city(winner)} had the fastest income growth among cities where homes became more affordable. Its ${basis} income grew by ${change('income',winner.income,false)} and its price-to-income ratio fell from ${ratio(winner.values.past.ratio)} to ${ratio(current(winner).ratio)}.`)
   ]
  }
  const doubled=rows.filter(d=>d.price>=100)
  const behind=doubled.filter(d=>+d.ratio.toFixed(1)>0)
  return [
   finding(`Home prices at least doubled in ${count(doubled.length)}`,
-   `${basis==='post-tax'?'Post-tax':'Pre-tax'} income growth lagged in ${behind.length===doubled.length?'all of them':behind.length+' of them'}. ${city(last)} saw the largest price increase (${change('price',last.price)}), from ${dollars(last.values.past.price)} to ${dollars(current(last).price)}.`),
+   `Over the past 10 years, ${basis} income grew more slowly than prices in ${behind.length===doubled.length?'all of them':behind.length+' of them'}. ${city(last)} saw the largest price increase (${change('price',last.price)}), from ${dollars(last.values.past.price)} to ${dollars(current(last).price)}.`),
   finding('Slow price growth can help buyers catch up',
-   `${city(lead)} saw the smallest price increase (${change('price',lead.price)}). With ${basis} income up ${change('income',lead.income,false)}, its price-to-income ratio fell by ${change('ratio',lead.ratio,false)}.`)
+   `${city(lead)} saw the smallest 10-year price increase (${change('price',lead.price)}). With ${basis} income up ${change('income',lead.income,false)}, its price-to-income ratio fell by ${change('ratio',lead.ratio,false)}.`)
  ]
 }
 
@@ -135,19 +141,19 @@ export function conclusions(ui,stats){
 // the two bands at either end grouped together.
 const outlooks=[
  [
-  ['Check both costs and pay','Steady employment and home prices both pose challenges here. Seek a full-time offer and check what it would buy before committing to a move.'],
-  ['Line up a job first','The local job market is the bigger concern. Housing costs are closer to the middle of the group, so a reliable full-time offer would make the move easier to assess.'],
-  ['Line up a job first','Try to secure a full-time offer before moving. The local labor market is relatively weak, but once you have steady pay, housing costs less relative to income than in most cities compared.']
+  ['Check both costs and pay','Steady work is harder to find here than in most cities we rank, and homes are expensive relative to local pay. Get a full-time offer first, then check what that salary would buy before you commit to a move.'],
+  ['Line up a job first','The job market is the bigger concern here. Home prices relative to pay are about average for the cities we rank, so a firm full-time offer is the thing to secure before you move.'],
+  ['Line up a job first','Try to secure a full-time offer before moving. The job market is weaker than in most cities we rank, but with steady pay a home costs less relative to income than in most of them.']
  ],
  [
-  ['Check housing costs first','The job market is near the middle of the group. Home prices are high relative to local pay, so compare any offer with the cost of homes you would actually consider.'],
-  ['Compare offers and home prices','Both measures are near the middle of the group. The hours and pay a local employer can offer you may matter more than small differences in city ranks.'],
-  ['Housing is the draw','Local pay goes further toward a home than in most of the cities compared. Employment conditions are more typical, so check whether openings in your field offer steady hours.']
+  ['Check housing costs first','The job market is about average for the cities we rank. Homes are expensive relative to local pay, so compare any job offer with the price of homes you would actually consider.'],
+  ['Compare offers and home prices','The job market and home prices relative to pay are both about average for the cities we rank. The hours and pay of a specific job offer will matter more than small differences in rank.'],
+  ['Housing is the draw','Local pay goes further toward a home here than in most cities we rank. The job market is about average, so check whether openings in your field offer steady, full-time hours.']
  ],
  [
-  ['Housing is the harder part','The job market compares favorably, but homes are expensive relative to local pay. Compare the salary on a full-time offer with home prices in the neighborhoods you’re considering.'],
-  ['Work is the stronger draw','Employment conditions compare favorably. Housing is closer to the middle of the group, so check how far the pay from a full-time offer would go in your chosen neighborhood.'],
-  ['Jobs and housing look favorable','This city is worth a closer look if you want steady work and a home. It has a stronger labor market and lower home prices relative to income than most of the cities compared.']
+  ['Housing is the harder part','The job market is stronger than in most cities we rank, but homes are expensive relative to local pay. Compare the salary on a full-time offer with home prices in the neighborhoods you’re considering.'],
+  ['Work is the stronger draw','The job market is stronger than in most cities we rank. Home prices relative to pay are about average, so check how far a full-time salary would go in the neighborhoods you’re considering.'],
+  ['Jobs and housing look favorable','This city is worth a closer look if you want steady work and a home of your own. Its job market is stronger, and its homes cost less relative to income, than in most cities we rank.']
  ]
 ]
 const band=score=>Math.round(score)<40?0:Math.round(score)<60?1:2
@@ -167,8 +173,8 @@ export function cityOutlook(ui,stats){
  const [headline,advice]=outlooks[band(d.laborScore)][band(housingScore)]
  const workMedian=distribution(rows,'fullTime').median
  const basis=post?'estimated median post-tax':'median pre-tax'
- const work=`In the ${d.laborPeriod} survey, <b>${rate(100*d.fullTime)}</b> of residents aged 25–54 usually worked at least 35 hours a week for 50 or more weeks. The median across cities was ${rate(100*workMedian)}.`
- const housing=`The latest median home price is <b>${dollars(home.price)}</b>. That’s <b>${ratio(home.ratio)}</b> the ${basis} income of ${dollars(home.income)} per person per year, compared with ${ratio(homes.median)} across cities.`
+ const work=`In the ${d.laborPeriod} Census survey, <b>${rate(100*d.fullTime)}</b> of residents aged 25–54 ${steadyWork}. The median across all ${rows.length} cities was ${rate(100*workMedian)}.`
+ const housing=`The median home sells for <b>${dollars(home.price)}</b>. That’s <b>${ratio(home.ratio)}</b> the ${basis} income of ${dollars(home.income)} a year for one person. The median across all ${rows.length} cities is ${ratio(homes.median)}.`
  return {headline,advice,work,housing,laborRank,housingRank,housingScore,total:rows.length}
 }
 
@@ -194,14 +200,14 @@ export function benchmark(ui,stats){
   note=`Over the past decade, home prices ${movement('price')} and post-tax income ${movement('income')}. The price-to-income ratio ${trend}.`+
    (d.historyNote?' Historical prices are approximate.':'')
  }else if(k==='laborScore'){
-  note=`Unemployment was ${rate(d.unemployment)} among people aged 16 and older in the labor force, compared with a median of ${rate(distribution(stats[k].ranked,'unemployment').median)} across cities.`
+  note=`Unemployment was ${rate(d.unemployment)} among people aged 16 and older who were working or looking for work. The median across all ${stats[k].ranked.length} cities was ${rate(distribution(stats[k].ranked,'unemployment').median)}.`
  }else{
   const {past,current,change:diff}=d.values
   if(ui.change){
    const direction=Math.abs(diff.ratio)<.05?'about as affordable':diff.ratio<0?'more affordable':'less affordable'
    note=`The price-to-income ratio went from ${ratio(past.ratio)} to ${ratio(current.ratio)} (${change('ratio',diff.ratio)}). Homes ended the decade ${direction} relative to income.`
   }else{
-   note=`One year of median ${ui.post?'post-tax':'pre-tax'} income covers ${rate(current.share)} of a median home’s price here, compared with ${rate(stats.share.median)} across cities.`
+   note=`One year of median ${ui.post?'post-tax':'pre-tax'} income covers ${rate(current.share)} of the median home price here. The median across all ${stats[k].ranked.length} cities is ${rate(stats.share.median)}.`
   }
  }
  const label=ui.info[k].short+(ui.periodLabel?' · '+ui.periodLabel:'')

@@ -55,7 +55,9 @@ export function createMap(cities,ui,select){
   w=root.clientWidth;h=root.clientHeight
   const mob=mobile(),ms=mob?Math.min(w/430,1):Math.min(w/925,1.12)
   const top=mob?105:Math.max(68,$('#toolbar').offsetHeight+12)+parseFloat(getComputedStyle($('#toolbar')).top)
-  const bot=$('#legend').offsetHeight+(mob?12:30)
+  // The space kept for the legend must not depend on the current view, or the map
+  // would rescale on every switch. Narrow screens place the legend under the map.
+  const bot=mob?h-$('#legend').offsetTop+4:ui.legendRoom()+30
   const H=h-top-bot
   centerX=w/2+(mob?0:7);centerY=top+H/2
   scale=Math.min(w/(mob?1015:1080),H/592)*zoom

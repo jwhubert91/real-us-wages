@@ -156,7 +156,7 @@ function legend(){
   const up=k==='income',bad=up?'↓':'↑'
   colors=[changeScale.better,changeScale.neutral,...changeScale.worse]
   ranges=[up?'Income up':k==='price'?'Price down':'Ratio down','0%',bad+'&lt;'+a+'%',bad+a+'–'+b+'%',bad+b+'–'+c+'%',bad+c+'%+']
-  $('#ratio-guide').textContent=up?'Income gains help buyers. Larger losses appear in deeper reds.':k==='ratio'?'Falling ratio = more affordable · Rising ratio = less affordable':'Lower home prices help buyers. Larger increases appear in deeper reds.'
+  $('#ratio-guide').textContent=up?'Rising income helps buyers · Deeper red = bigger drop':k==='ratio'?'Falling ratio = more affordable · Rising ratio = less affordable':'Falling prices help buyers · Deeper red = bigger rise'
  }else{
   colors=k==='income'?[...palette].reverse():palette
   const v=desc.breaks.map(x=>k==='ratio'?x:cash(x))
@@ -167,11 +167,29 @@ function legend(){
  $('#scale').className='bins '+k+(ui.change?' growth':'')
  $('#scale').innerHTML=ranges.map((r,i)=>`<div><span class="dot" style="--color:${colors[i]}"></span>${r}</div>`).join('')
 }
+// The legend's height differs by view. On wide screens the map is fitted above
+// the tallest legend any view can show, so switching views never rescales it.
+const legendRoom={key:'',height:0}
+ui.legendRoom=()=>{
+ const key=[$('#map-root').clientWidth,innerHeight,document.fonts.status].join()
+ if(legendRoom.key!==key){
+  const {metric,time}=ui,toggle=$('#legend .time-mode')
+  let height=0
+  for(const m of ['overall','laborScore','ratio','income','price'])for(const t of ['latest','change']){
+   ui.metric=m;ui.time=t;toggle.hidden=ui.snapshot;legend()
+   height=Math.max(height,$('#legend').offsetHeight)
+  }
+  ui.metric=metric;ui.time=time;toggle.hidden=ui.snapshot;legend()
+  legendRoom.key=key;legendRoom.height=height
+ }
+ return legendRoom.height
+}
 const incomePeriod=(d,y=d.incomeYear)=>d.incomePeriod===5?(y-4)+'–'+y:String(y)
 const link=(href,text)=>`<a target="_blank" rel="noopener" href="${href}">${text}</a>`
-function secondary(d,k){
+function secondary(d,k,full){
  const c=d.values.current
- if(k==='ratio')return (ui.post?'Post-tax income':'Income')+' covers '+amount(c.share,'share')+' of price'
+ if(k==='ratio')return full?'A year of '+(ui.post?'post-tax ':'')+'income covers '+amount(c.share,'share')+' of price':
+  (ui.post?'Post-tax income':'Income')+' covers '+amount(c.share,'share')+' of price'
  if(k==='price')return link(d.link,d.period)
  return link(censusURL(d),'Census · '+incomePeriod(d))
 }
@@ -190,7 +208,7 @@ function affordability(d){
 function ratioTrend(d){
  const n=d.values.change.ratio
  if(Math.abs(n)<.05)return 'About as affordable as 10 years ago'
- return (n<0?'More':'Less')+' affordable than 10 years ago · Ratio '+(n<0?'down ':'up ')+Math.abs(n).toFixed(1)+'%'
+ return (n<0?'More':'Less')+' affordable than 10 years ago · Ratio '+percent(n)
 }
 function movement(d,k){
  const n=d.values.change[k]
@@ -278,10 +296,10 @@ function laborReadout(d){
    <summary>Estimates using state data</summary>
    <p class="labor-note">These estimates do not affect the labor health rank. They apply 2025 statewide shares to city counts. Actual local figures can differ.</p>
    <div class="other-values">
-    ${estimate('broad','Broad unemployment','Estimated · U-6',d.laborForce*(1+d.marginalPer100/100))}
+    ${estimate('broad','Broad unemployment','Estimated · The BLS “U-6” rate',d.laborForce*(1+d.marginalPer100/100))}
     ${estimate('discouragedPer100','Discouraged workers','Estimated per 100 in the labor force')}
-    ${estimate('longTerm','Long-term unemployment','Estimated · 27+ weeks unemployed')}
-    ${estimate('underemployment','Underemployment','Estimated · Involuntary part-time work')}
+    ${estimate('longTerm','Long-term unemployment','Estimated · Out of work 27+ weeks')}
+    ${estimate('underemployment','Underemployment','Estimated · Part time, wants full time')}
    </div>
   </details>
   <button class="assumptions labor-help">How we rate ${d.city} ${icon('right')}</button>`
@@ -294,7 +312,7 @@ function laborDialog(){
  <p>Of ${int(d.primePopulation)} civilians aged 25–54, ${int(d.primeEmployed)} were employed (${link('https://data.census.gov/table/ACSDT'+(d.primePeriod==='2025'?'1Y2025':'5Y2024')+'.'+d.primeTable+'?g=160XX00US'+d.geoid,'Census '+d.primePeriod)}).</p>
  ${$('#about').content.querySelector('.labor-method').innerHTML}
  <h3>How statewide shares apply to ${d.city}</h3>
- <p>We estimate about ${int(Math.round(d.discouragedPer100*d.laborForce/10000)*100)} discouraged workers among ${int(Math.round(d.marginalPer100*d.laborForce/10000)*100)} marginally attached residents across all working ages.</p>
+ <p>We estimate that about ${int(Math.round(d.marginalPer100*d.laborForce/10000)*100)} residents of working age want a job and looked for one in the past year, but not in the last four weeks. About ${int(Math.round(d.discouragedPer100*d.laborForce/10000)*100)} of them are discouraged workers, who stopped looking because they saw poor prospects.</p>
  <p>In ${d.stateName}, about ${laborRate(d.durationShare*100)} of unemployed people were out of work for 27 weeks or more and ${laborRate(d.partTimeShare*100)} of employed people worked part time involuntarily. We use those shares to estimate both city figures.</p>
  </div>`)
 }
@@ -354,7 +372,7 @@ function details(){
    <div class="big ${k!=='ratio'&&!ui.change?'money':''}" style="--color:${color(d)}"><strong>${format(d[k])}</strong>
    ${ui.change?'<span class="latest-value">Latest '+amount(current[k],k)+'</span>':''}</div>
    <div class="comparison">${compareText}</div>
-   <div class="basis">${secondary(d,k)}</div>
+   <div class="basis">${secondary(d,k,true)}</div>
    <div class="trend">${trend}</div>
    ${d.historyNote&&k!=='income'?'<button class="approx">Approximate price history · Why?</button>':''}
   </div>
@@ -437,13 +455,13 @@ function renderCityConclusions(outlook){
 function renderConclusions(){
  $('#finding-metric').value=ui.metric
  const basis=ui.post?'Estimated post-tax income':'Pre-tax income'
- const time=ui.change?'The chart shows change over the past 10 years':'Latest figures'
- $('#finding-scope').textContent=ui.labor?'City employment surveys':basis+' · '+time
+ const time=ui.change?'Change over the past 10 years':'Latest figures'
+ $('#finding-scope').textContent=ui.labor?'Census surveys of city residents · Latest figures':basis+' · '+time
  $('#all-findings').textContent='Across all '+places.length+' cities'
  $('#findings').innerHTML=conclusions(ui,stats).map(f=>`<article><h4>${f.title}</h4><p>${f.body}</p></article>`).join('')
- $('#finding-note').textContent=ui.labor?'Employment data cover 2025 or 2020–2024. Labor scores compare cities and exclude state-based estimates.':
-  ui.change?'Dollar changes include inflation. Changes under 0.05% count as nearly unchanged. New Orleans uses approximate price history.':
-  'Each city counts equally. Income is for individuals. Thresholds use unrounded values.'
+ $('#finding-note').textContent=ui.labor?`Employment figures are from ${usualPeriod} surveys, or 2020–2024 for a few smaller cities. Labor health ranks compare cities with each other and leave out the estimates based on state data.`:
+  ui.change?'Dollar changes are not adjusted for inflation. Changes under 0.05% count as nearly unchanged. New Orleans uses approximate price history.':
+  'Each city counts equally, whatever its size. Income is for one person, not a household. Counts use unrounded figures.'
 }
 $('.rankings-link .city-count').textContent=places.length+' '
 const sectionLinks=all('#mast nav a').map(link=>({link,section:$(link.hash)}))
@@ -534,9 +552,9 @@ function renderRows(){
  $('#rankings-title').textContent=ui.overall?'Where to work and buy a home':ui.labor?'Labor health rankings':'City rankings'
  $('#table-summary').textContent=ui.overall?
   `Rank #1 is best among ${places.length} cities. Housing affordability and labor health count equally. Ranks use unrounded scores.`:ui.labor?
-  `Rank #1 is best among ${places.length} cities. The first three measures cover ages 25–54. Unemployment covers the civilian labor force aged 16 and older. Figures are from ${usualPeriod} unless a cell shows another period.${showEstimates?' State estimates do not affect ranks.':''}`:ui.change?
-  `Ten-year changes in ${basis} income, home price and the price-to-income ratio. Population is current. A falling ratio indicates improved affordability.`:
-  `${places.length} cities across 50 states and DC. Each multiple compares a home price with one person’s ${basis} annual income.`
+  `Rank #1 is best among ${places.length} cities. The three work measures cover residents aged 25–54. Unemployment covers people aged 16 and older who are working or looking for work. Figures are from ${usualPeriod} unless a cell shows another period.${showEstimates?' The estimates from state data do not affect ranks.':''}`:ui.change?
+  `Ten-year changes in ${basis} income, home price and the price-to-income ratio. Population is current. A falling ratio means homes became more affordable.`:
+  `${places.length} cities across 50 states and DC. The price-to-income ratio divides the median home price by one person’s ${basis} annual income.`
  const indexColumn=ui.snapshot?'':'<th scope="col">'+(by==='city'?'Row':'Rank')+'</th>'
  $('#columns').innerHTML=indexColumn+columns.map(([k,title])=>{
   // Higher scores sort first when the displayed ranks go from 1 upwards.
@@ -636,10 +654,10 @@ function historyDialog(){
   <table aria-label="Changes over ten years"><thead><tr><th>Change</th><th>${ui.post?'Post-tax':'Income'}</th><th>Home price</th><th>Ratio</th></tr></thead>
   <tbody><tr><td>Total</td>${cols.map(k=>`<td>${diff(k)}</td>`).join('')}</tr>
   <tr><td>Percent</td>${cols.map(k=>`<td>${delta(d,k)}</td>`).join('')}</tr></tbody></table>
-  <p class="credit">Years show sale year / income year. Figures include inflation. ${d.historyNote||''}${ui.post?' We use 2025 tax rules throughout.':''}</p>
+  <p class="credit">Years show sale year / income year. Figures are not adjusted for inflation. ${d.historyNote||''}${ui.post?' We use 2025 tax rules throughout.':''}</p>
   <table aria-label="Annual history"><thead><tr><th>Years</th><th>${ui.post?'Post-tax':'Income'}</th><th>Home price</th><th>Ratio</th></tr></thead>
   <tbody>${series.map(p=>`<tr><td>${years(p)}</td>${cols.map(k=>`<td>${amount(p[k],k)}</td>`).join('')}</tr>`).join('')}</tbody></table>
-  <p class="credit">${note} Dashes indicate unavailable observations.</p>
+  <p class="credit">${note} A dash means no data for that year.</p>
   <p class="credit">${link(censusURL(d),'Census income')} · ${link(d.link,'Redfin prices')} · ${link(d.historySource,'Price history')}</p></div>`)
 }
 let secondCity=places[0]
@@ -664,24 +682,24 @@ function compare(){
    'The price-to-income ratio is '+gap+' lower in '+low.full+' than in '+high.full+'.'
   const row=(label,render)=>`<div class="compare-row"><span>${label}</span><div>${pair.map(d=>`<strong>${render(d)}</strong>`).join('')}</div></div>`
   const dates=pair.map(d=>d.full+' · Income '+incomePeriod(d)+' · Sales '+d.period).join('<br>')
-  const rankRow=k=>row(info[k].short+(k==='laborScore'?' · Latest':' · Latest post-tax'),d=>
+  const rankRow=k=>row(info[k].short+(k==='laborScore'?' · Latest surveys':' · Latest post-tax income'),d=>
    `<b class="compare-rank" style="color:${color(d,k)}">${rank(d,k)}</b>`)
   const comparisonKeys=ui.labor?['laborScore','overall','affordabilityScore']:['overall','affordabilityScore','laborScore']
   $('#comparison').innerHTML=comparisonKeys.map(rankRow).join('')+
    row('Share of '+workDefinition,d=>format(d.fullTime,'fullTime')+' <small>'+d.laborPeriod+'</small>')+
-   ['ratio','income','price'].map(k=>row(info[k].label+' · Last 10 years',d=>`${amount(d.values.current[k],k)} <small>${delta(d,k)}</small>`)).join('')+
+   ['ratio','income','price'].map(k=>row(info[k].label+' · Latest and 10-year change',d=>`${amount(d.values.current[k],k)} <small>${delta(d,k)}</small>`)).join('')+
    row((ui.post?'Post-tax income':'Income')+' as a share of price',d=>amount(d.values.current.share,'share'))+
    (ui.post?row('Estimated income taxes',d=>cash(d.tax.total)):'')+
-   (ui.change||!ui.post?row((ui.post?'Post-tax':'Pre-tax')+(ui.change?' 10-year ratio change':' affordability'),d=>rank(d)):'')+row('Population',d=>int(d.population))+
+   (ui.change||!ui.post?row((ui.change?'Rank for 10-year ratio change':'Affordability rank')+' · '+(ui.post?'Post-tax':'Pre-tax')+' income',d=>rank(d)):'')+row('Population',d=>int(d.population))+
    row('Worked in the past 12 months · Ages 25–54',d=>format(d.anyWork,'anyWork')+' <small>'+d.laborPeriod+'</small>')+
    row('Employed at survey · Ages 25–54',d=>laborRate(d.prime)+' <small>'+d.primePeriod+'</small>')+
    row('Unemployment',d=>laborRate(d.unemployment)+' <small>'+d.laborPeriod+'</small>')+
-   '<h3 class="credit">State-based estimates · Excluded from labor rankings</h3>'+
+   '<h3 class="credit">Estimates from state data · Not counted in labor health ranks</h3>'+
    row('Estimated broad unemployment (U-6)',d=>laborRate(d.broad))+
    row('Estimated discouraged workers',d=>'≈ '+int(Math.round(d.discouragedPer100*d.laborForce/10000)*100))+
    row('Estimated long-term unemployment',d=>laborRate(d.longTerm))+
    row('Estimated underemployment',d=>laborRate(d.underemployment))+
-   '<p class="credit">Broad unemployment includes discouraged workers. Modeled estimates use 2025 statewide shares. Prime-age employment covers all civilians aged 25–54.</p>'+`
+   '<p class="credit">Broad unemployment includes discouraged workers. These estimates apply 2025 statewide shares to each city. “Employed at survey” is a share of all civilians aged 25–54, including those not looking for work.</p>'+`
    <p class="takeaway">${takeaway}</p>
    <p class="credit">${dates}${ui.post?'<br>2025 income tax rules applied to all years.':''}</p><div class="jump">${pair.map(d=>`<button aria-label="View ${d.full} on map" class="outline" data-jump="${d.rank}">${icon('pin')}View on map</button>`).join('')}</div>`
   all('[data-jump]').forEach(el=>el.onclick=()=>{dialog.close();choose(places[+el.dataset.jump-1],true)})
