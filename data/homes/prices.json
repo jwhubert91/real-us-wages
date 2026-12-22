@@ -1,0 +1,1002 @@
+[
+  {
+    "rank": 1,
+    "city": "New York",
+    "state": "NY",
+    "medianSalePrice": 874366,
+    "sales": 7929,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/30749/NY/New-York/housing-market"
+  },
+  {
+    "rank": 2,
+    "city": "Los Angeles",
+    "state": "CA",
+    "medianSalePrice": 999275,
+    "sales": 4111,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/11203/CA/Los-Angeles/housing-market"
+  },
+  {
+    "rank": 3,
+    "city": "Chicago",
+    "state": "IL",
+    "medianSalePrice": 399710,
+    "sales": 5580,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/29470/IL/Chicago/housing-market"
+  },
+  {
+    "rank": 4,
+    "city": "Houston",
+    "state": "TX",
+    "medianSalePrice": 327762,
+    "sales": 4107,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/8903/TX/Houston/housing-market"
+  },
+  {
+    "rank": 5,
+    "city": "Phoenix",
+    "state": "AZ",
+    "medianSalePrice": 451173,
+    "sales": 3358,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/14240/AZ/Phoenix/housing-market"
+  },
+  {
+    "rank": 6,
+    "city": "Philadelphia",
+    "state": "PA",
+    "medianSalePrice": 273302,
+    "sales": 3129,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/15502/PA/Philadelphia/housing-market"
+  },
+  {
+    "rank": 7,
+    "city": "San Antonio",
+    "state": "TX",
+    "medianSalePrice": 252467,
+    "sales": 2395,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/16657/TX/San-Antonio/housing-market"
+  },
+  {
+    "rank": 8,
+    "city": "San Diego",
+    "state": "CA",
+    "medianSalePrice": 949311,
+    "sales": 2148,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/16904/CA/San-Diego/housing-market"
+  },
+  {
+    "rank": 9,
+    "city": "Dallas",
+    "state": "TX",
+    "medianSalePrice": 469659,
+    "sales": 2014,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/30794/TX/Dallas/housing-market"
+  },
+  {
+    "rank": 10,
+    "city": "Fort Worth",
+    "state": "TX",
+    "medianSalePrice": 324764,
+    "sales": 2224,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/30827/TX/Fort-Worth/housing-market"
+  },
+  {
+    "rank": 11,
+    "city": "Jacksonville",
+    "state": "FL",
+    "medianSalePrice": 301631,
+    "sales": 2880,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/8907/FL/Jacksonville/housing-market"
+  },
+  {
+    "rank": 12,
+    "city": "Austin",
+    "state": "TX",
+    "medianSalePrice": 520229,
+    "sales": 1938,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/30818/TX/Austin/housing-market"
+  },
+  {
+    "rank": 13,
+    "city": "San Jose",
+    "state": "CA",
+    "medianSalePrice": 1339029,
+    "sales": 1281,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/17420/CA/San-Jose/housing-market"
+  },
+  {
+    "rank": 14,
+    "city": "Charlotte",
+    "state": "NC",
+    "medianSalePrice": 409703,
+    "sales": 2298,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/3105/NC/Charlotte/housing-market"
+  },
+  {
+    "rank": 15,
+    "city": "Columbus",
+    "state": "OH",
+    "medianSalePrice": 284738,
+    "sales": 2238,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/4664/OH/Columbus/housing-market"
+  },
+  {
+    "rank": 16,
+    "city": "Indianapolis",
+    "state": "IN",
+    "medianSalePrice": 244822,
+    "sales": 2572,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/9170/IN/Indianapolis/housing-market"
+  },
+  {
+    "rank": 17,
+    "city": "San Francisco",
+    "state": "CA",
+    "medianSalePrice": 1698768,
+    "sales": 1436,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/17151/CA/San-Francisco/housing-market"
+  },
+  {
+    "rank": 18,
+    "city": "Seattle",
+    "state": "WA",
+    "medianSalePrice": 849384,
+    "sales": 1732,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/16163/WA/Seattle/housing-market"
+  },
+  {
+    "rank": 19,
+    "city": "Denver",
+    "state": "CO",
+    "medianSalePrice": 588573,
+    "sales": 1732,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/5155/CO/Denver/housing-market"
+  },
+  {
+    "rank": 20,
+    "city": "Nashville",
+    "state": "TN",
+    "medianSalePrice": 450571,
+    "sales": 2267,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/13415/TN/Nashville/housing-market"
+  },
+  {
+    "rank": 21,
+    "city": "Oklahoma City",
+    "state": "OK",
+    "medianSalePrice": 264808,
+    "sales": 2175,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/14237/OK/Oklahoma-City/housing-market"
+  },
+  {
+    "rank": 22,
+    "city": "Washington",
+    "state": "DC",
+    "medianSalePrice": 700742,
+    "sales": 1304,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/12839/DC/Washington-DC/housing-market"
+  },
+  {
+    "rank": 23,
+    "city": "El Paso",
+    "state": "TX",
+    "medianSalePrice": 258787,
+    "sales": 1288,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/6171/TX/El-Paso/housing-market"
+  },
+  {
+    "rank": 24,
+    "city": "Las Vegas",
+    "state": "NV",
+    "medianSalePrice": 449674,
+    "sales": 1789,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/10201/NV/Las-Vegas/housing-market"
+  },
+  {
+    "rank": 25,
+    "city": "Boston",
+    "state": "MA",
+    "medianSalePrice": 869369,
+    "sales": 968,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/1826/MA/Boston/housing-market"
+  },
+  {
+    "rank": 26,
+    "city": "Detroit",
+    "state": "MI",
+    "medianSalePrice": 97429,
+    "sales": 1274,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/5665/MI/Detroit/housing-market"
+  },
+  {
+    "rank": 27,
+    "city": "Louisville",
+    "state": "KY",
+    "medianSalePrice": 279797,
+    "sales": 2051,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/12262/KY/Louisville/housing-market"
+  },
+  {
+    "rank": 28,
+    "city": "Portland",
+    "state": "OR",
+    "medianSalePrice": 509630,
+    "sales": 1578,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/30772/OR/Portland/housing-market"
+  },
+  {
+    "rank": 29,
+    "city": "Memphis",
+    "state": "TN",
+    "medianSalePrice": 178870,
+    "sales": 1296,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/12260/TN/Memphis/housing-market"
+  },
+  {
+    "rank": 30,
+    "city": "Baltimore",
+    "state": "MD",
+    "medianSalePrice": 224837,
+    "sales": 1533,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/1073/MD/Baltimore/housing-market"
+  },
+  {
+    "rank": 31,
+    "city": "Milwaukee",
+    "state": "WI",
+    "medianSalePrice": 229833,
+    "sales": 1315,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/35759/WI/Milwaukee/housing-market"
+  },
+  {
+    "rank": 32,
+    "city": "Albuquerque",
+    "state": "NM",
+    "medianSalePrice": 359439,
+    "sales": 1255,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/513/NM/Albuquerque/housing-market"
+  },
+  {
+    "rank": 33,
+    "city": "Fresno",
+    "state": "CA",
+    "medianSalePrice": 397212,
+    "sales": 813,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/6904/CA/Fresno/housing-market"
+  },
+  {
+    "rank": 34,
+    "city": "Tucson",
+    "state": "AZ",
+    "medianSalePrice": 304779,
+    "sales": 935,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/19459/AZ/Tucson/housing-market"
+  },
+  {
+    "rank": 35,
+    "city": "Sacramento",
+    "state": "CA",
+    "medianSalePrice": 503884,
+    "sales": 855,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/16409/CA/Sacramento/housing-market"
+  },
+  {
+    "rank": 36,
+    "city": "Atlanta",
+    "state": "GA",
+    "medianSalePrice": 413700,
+    "sales": 1294,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/30756/GA/Atlanta/housing-market"
+  },
+  {
+    "rank": 37,
+    "city": "Kansas City",
+    "state": "MO",
+    "medianSalePrice": 304779,
+    "sales": 1627,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/35751/MO/Kansas-City/housing-market"
+  },
+  {
+    "rank": 38,
+    "city": "Mesa",
+    "state": "AZ",
+    "medianSalePrice": 464663,
+    "sales": 1097,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/11736/AZ/Mesa/housing-market"
+  },
+  {
+    "rank": 39,
+    "city": "Raleigh",
+    "state": "NC",
+    "medianSalePrice": 424692,
+    "sales": 1128,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/35711/NC/Raleigh/housing-market"
+  },
+  {
+    "rank": 40,
+    "city": "Colorado Springs",
+    "state": "CO",
+    "medianSalePrice": 444677,
+    "sales": 1414,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/4147/CO/Colorado-Springs/housing-market"
+  },
+  {
+    "rank": 41,
+    "city": "Miami",
+    "state": "FL",
+    "medianSalePrice": 679507,
+    "sales": 926,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/11458/FL/Miami/housing-market"
+  },
+  {
+    "rank": 42,
+    "city": "Omaha",
+    "state": "NE",
+    "medianSalePrice": 279297,
+    "sales": 1116,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/9417/NE/Omaha/housing-market"
+  },
+  {
+    "rank": 43,
+    "city": "Virginia Beach",
+    "state": "VA",
+    "medianSalePrice": 414699,
+    "sales": 1296,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/20418/VA/Virginia-Beach/housing-market"
+  },
+  {
+    "rank": 44,
+    "city": "Long Beach",
+    "state": "CA",
+    "medianSalePrice": 889355,
+    "sales": 568,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/10940/CA/Long-Beach/housing-market"
+  },
+  {
+    "rank": 45,
+    "city": "Oakland",
+    "state": "CA",
+    "medianSalePrice": 838392,
+    "sales": 749,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/13654/CA/Oakland/housing-market"
+  },
+  {
+    "rank": 46,
+    "city": "Minneapolis",
+    "state": "MN",
+    "medianSalePrice": 356242,
+    "sales": 1036,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/10943/MN/Minneapolis/housing-market"
+  },
+  {
+    "rank": 47,
+    "city": "Bakersfield",
+    "state": "CA",
+    "medianSalePrice": 417697,
+    "sales": 738,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/953/CA/Bakersfield/housing-market"
+  },
+  {
+    "rank": 48,
+    "city": "Tulsa",
+    "state": "OK",
+    "medianSalePrice": 247321,
+    "sales": 976,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/35765/OK/Tulsa/housing-market"
+  },
+  {
+    "rank": 49,
+    "city": "Tampa",
+    "state": "FL",
+    "medianSalePrice": 459667,
+    "sales": 1114,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/18142/FL/Tampa/housing-market"
+  },
+  {
+    "rank": 50,
+    "city": "Aurora",
+    "state": "CO",
+    "medianSalePrice": 448675,
+    "sales": 1033,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/30839/CO/Aurora/housing-market"
+  },
+  {
+    "rank": 51,
+    "city": "Arlington",
+    "state": "TX",
+    "medianSalePrice": 324764,
+    "sales": 650,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/1067/TX/Arlington/housing-market"
+  },
+  {
+    "rank": 52,
+    "city": "Wichita",
+    "state": "KS",
+    "medianSalePrice": 240825,
+    "sales": 1224,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/19878/KS/Wichita/housing-market"
+  },
+  {
+    "rank": 53,
+    "city": "Cleveland",
+    "state": "OH",
+    "medianSalePrice": 144895,
+    "sales": 975,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/4145/OH/Cleveland/housing-market"
+  },
+  {
+    "rank": 54,
+    "city": "New Orleans",
+    "state": "LA",
+    "medianSalePrice": 326844,
+    "sales": 908,
+    "periodEnd": "2026-09-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/14233/LA/New-Orleans/housing-market"
+  },
+  {
+    "rank": 55,
+    "city": "Henderson",
+    "state": "NV",
+    "medianSalePrice": 498638,
+    "sales": 1265,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/8147/NV/Henderson/housing-market"
+  },
+  {
+    "rank": 56,
+    "city": "Honolulu",
+    "state": "HI",
+    "medianSalePrice": 588573,
+    "sales": 745,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/34945/HI/Honolulu/housing-market"
+  },
+  {
+    "rank": 57,
+    "city": "Anaheim",
+    "state": "CA",
+    "medianSalePrice": 928327,
+    "sales": 288,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/517/CA/Anaheim/housing-market"
+  },
+  {
+    "rank": 58,
+    "city": "Orlando",
+    "state": "FL",
+    "medianSalePrice": 399710,
+    "sales": 825,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/13655/FL/Orlando/housing-market"
+  },
+  {
+    "rank": 59,
+    "city": "Lexington",
+    "state": "KY",
+    "medianSalePrice": 365381,
+    "sales": 832,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/11746/KY/Lexington/housing-market"
+  },
+  {
+    "rank": 60,
+    "city": "Stockton",
+    "state": "CA",
+    "medianSalePrice": 429688,
+    "sales": 407,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/19009/CA/Stockton/housing-market"
+  },
+  {
+    "rank": 61,
+    "city": "Newark",
+    "state": "NJ",
+    "medianSalePrice": 589572,
+    "sales": 266,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/13136/NJ/Newark/housing-market"
+  },
+  {
+    "rank": 62,
+    "city": "Riverside",
+    "state": "CA",
+    "medianSalePrice": 629543,
+    "sales": 404,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/15935/CA/Riverside/housing-market"
+  },
+  {
+    "rank": 63,
+    "city": "Irvine",
+    "state": "CA",
+    "medianSalePrice": 1448949,
+    "sales": 495,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/9361/CA/Irvine/housing-market"
+  },
+  {
+    "rank": 64,
+    "city": "Corpus Christi",
+    "state": "TX",
+    "medianSalePrice": 266254,
+    "sales": 694,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/35781/TX/Corpus-Christi/housing-market"
+  },
+  {
+    "rank": 65,
+    "city": "Santa Ana",
+    "state": "CA",
+    "medianSalePrice": 856379,
+    "sales": 180,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/17650/CA/Santa-Ana/housing-market"
+  },
+  {
+    "rank": 66,
+    "city": "Cincinnati",
+    "state": "OH",
+    "medianSalePrice": 269804,
+    "sales": 696,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/3879/OH/Cincinnati/housing-market"
+  },
+  {
+    "rank": 67,
+    "city": "Greensboro",
+    "state": "NC",
+    "medianSalePrice": 275800,
+    "sales": 684,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/7161/NC/Greensboro/housing-market"
+  },
+  {
+    "rank": 68,
+    "city": "Pittsburgh",
+    "state": "PA",
+    "medianSalePrice": 246821,
+    "sales": 626,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/15702/PA/Pittsburgh/housing-market"
+  },
+  {
+    "rank": 69,
+    "city": "St. Paul",
+    "state": "MN",
+    "medianSalePrice": 298783,
+    "sales": 651,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/15027/MN/St-Paul/housing-market"
+  },
+  {
+    "rank": 70,
+    "city": "Durham",
+    "state": "NC",
+    "medianSalePrice": 419696,
+    "sales": 674,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/4909/NC/Durham/housing-market"
+  },
+  {
+    "rank": 71,
+    "city": "Jersey City",
+    "state": "NJ",
+    "medianSalePrice": 749456,
+    "sales": 363,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/9168/NJ/Jersey-City/housing-market"
+  },
+  {
+    "rank": 72,
+    "city": "Lincoln",
+    "state": "NE",
+    "medianSalePrice": 314772,
+    "sales": 888,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/7163/NE/Lincoln/housing-market"
+  },
+  {
+    "rank": 73,
+    "city": "North Las Vegas",
+    "state": "NV",
+    "medianSalePrice": 414699,
+    "sales": 695,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/13363/NV/North-Las-Vegas/housing-market"
+  },
+  {
+    "rank": 74,
+    "city": "Plano",
+    "state": "TX",
+    "medianSalePrice": 499638,
+    "sales": 532,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/30868/TX/Plano/housing-market"
+  },
+  {
+    "rank": 75,
+    "city": "Gilbert",
+    "state": "AZ",
+    "medianSalePrice": 579580,
+    "sales": 669,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/6998/AZ/Gilbert/housing-market"
+  },
+  {
+    "rank": 76,
+    "city": "Anchorage",
+    "state": "AK",
+    "medianSalePrice": 437682,
+    "sales": 874,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/781/AK/Anchorage/housing-market"
+  },
+  {
+    "rank": 77,
+    "city": "Madison",
+    "state": "WI",
+    "medianSalePrice": 449674,
+    "sales": 605,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/12257/WI/Madison/housing-market"
+  },
+  {
+    "rank": 78,
+    "city": "Reno",
+    "state": "NV",
+    "medianSalePrice": 584576,
+    "sales": 745,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/15627/NV/Reno/housing-market"
+  },
+  {
+    "rank": 79,
+    "city": "Chandler",
+    "state": "AZ",
+    "medianSalePrice": 509630,
+    "sales": 563,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/3104/AZ/Chandler/housing-market"
+  },
+  {
+    "rank": 80,
+    "city": "St. Louis",
+    "state": "MO",
+    "medianSalePrice": 249819,
+    "sales": 1056,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/16661/MO/St-Louis/housing-market"
+  },
+  {
+    "rank": 81,
+    "city": "Chula Vista",
+    "state": "CA",
+    "medianSalePrice": 836893,
+    "sales": 328,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/3494/CA/Chula-Vista/housing-market"
+  },
+  {
+    "rank": 82,
+    "city": "Fort Wayne",
+    "state": "IN",
+    "medianSalePrice": 235829,
+    "sales": 806,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/6438/IN/Fort-Wayne/housing-market"
+  },
+  {
+    "rank": 83,
+    "city": "Buffalo",
+    "state": "NY",
+    "medianSalePrice": 224837,
+    "sales": 491,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/2832/NY/Buffalo/housing-market"
+  },
+  {
+    "rank": 84,
+    "city": "Lubbock",
+    "state": "TX",
+    "medianSalePrice": 239826,
+    "sales": 878,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/11455/TX/Lubbock/housing-market"
+  },
+  {
+    "rank": 85,
+    "city": "Laredo",
+    "state": "TX",
+    "medianSalePrice": 234830,
+    "sales": 233,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/10568/TX/Laredo/housing-market"
+  },
+  {
+    "rank": 86,
+    "city": "Port St. Lucie",
+    "state": "FL",
+    "medianSalePrice": 404706,
+    "sales": 1026,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/15203/FL/Port-St-Lucie/housing-market"
+  },
+  {
+    "rank": 87,
+    "city": "St. Petersburg",
+    "state": "FL",
+    "medianSalePrice": 411701,
+    "sales": 963,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/16164/FL/St-Petersburg/housing-market"
+  },
+  {
+    "rank": 88,
+    "city": "Toledo",
+    "state": "OH",
+    "medianSalePrice": 139899,
+    "sales": 771,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/19458/OH/Toledo/housing-market"
+  },
+  {
+    "rank": 89,
+    "city": "Glendale",
+    "state": "AZ",
+    "medianSalePrice": 419696,
+    "sales": 439,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/7102/AZ/Glendale/housing-market"
+  },
+  {
+    "rank": 90,
+    "city": "Winston-Salem",
+    "state": "NC",
+    "medianSalePrice": 284793,
+    "sales": 648,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/19017/NC/Winston-Salem/housing-market"
+  },
+  {
+    "rank": 91,
+    "city": "Irving",
+    "state": "TX",
+    "medianSalePrice": 379725,
+    "sales": 241,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/9410/TX/Irving/housing-market"
+  },
+  {
+    "rank": 92,
+    "city": "Chesapeake",
+    "state": "VA",
+    "medianSalePrice": 414699,
+    "sales": 758,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/4144/VA/Chesapeake/housing-market"
+  },
+  {
+    "rank": 93,
+    "city": "Garland",
+    "state": "TX",
+    "medianSalePrice": 298783,
+    "sales": 350,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/30821/TX/Garland/housing-market"
+  },
+  {
+    "rank": 94,
+    "city": "Scottsdale",
+    "state": "AZ",
+    "medianSalePrice": 923930,
+    "sales": 1141,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/16660/AZ/Scottsdale/housing-market"
+  },
+  {
+    "rank": 95,
+    "city": "Boise",
+    "state": "ID",
+    "medianSalePrice": 529616,
+    "sales": 750,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/2287/ID/Boise/housing-market"
+  },
+  {
+    "rank": 96,
+    "city": "Richmond",
+    "state": "VA",
+    "medianSalePrice": 404706,
+    "sales": 593,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/17149/VA/Richmond/housing-market"
+  },
+  {
+    "rank": 97,
+    "city": "Frisco",
+    "state": "TX",
+    "medianSalePrice": 624547,
+    "sales": 470,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/30844/TX/Frisco/housing-market"
+  },
+  {
+    "rank": 98,
+    "city": "Cape Coral",
+    "state": "FL",
+    "medianSalePrice": 364735,
+    "sales": 1323,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/2654/FL/Cape-Coral/housing-market"
+  },
+  {
+    "rank": 99,
+    "city": "McKinney",
+    "state": "TX",
+    "medianSalePrice": 499638,
+    "sales": 511,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/11666/TX/McKinney/housing-market"
+  },
+  {
+    "rank": 100,
+    "city": "Huntsville",
+    "state": "AL",
+    "medianSalePrice": 324764,
+    "sales": 800,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/9408/AL/Huntsville/housing-market"
+  }
+]

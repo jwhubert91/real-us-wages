@@ -1,0 +1,802 @@
+[
+  {
+    "rank": 1,
+    "city": "New York",
+    "state": "NY",
+    "population": 8584629,
+    "lat": 40.66,
+    "lon": -73.94
+  },
+  {
+    "rank": 2,
+    "city": "Los Angeles",
+    "state": "CA",
+    "population": 3869089,
+    "lat": 34.02,
+    "lon": -118.41
+  },
+  {
+    "rank": 3,
+    "city": "Chicago",
+    "state": "IL",
+    "population": 2731585,
+    "lat": 41.84,
+    "lon": -87.68
+  },
+  {
+    "rank": 4,
+    "city": "Houston",
+    "state": "TX",
+    "population": 2397315,
+    "lat": 29.79,
+    "lon": -95.39
+  },
+  {
+    "rank": 5,
+    "city": "Phoenix",
+    "state": "AZ",
+    "population": 1665481,
+    "lat": 33.57,
+    "lon": -112.09
+  },
+  {
+    "rank": 6,
+    "city": "Philadelphia",
+    "state": "PA",
+    "population": 1574281,
+    "lat": 40.01,
+    "lon": -75.13
+  },
+  {
+    "rank": 7,
+    "city": "San Antonio",
+    "state": "TX",
+    "population": 1548422,
+    "lat": 29.46,
+    "lon": -98.52
+  },
+  {
+    "rank": 8,
+    "city": "San Diego",
+    "state": "CA",
+    "population": 1406106,
+    "lat": 32.81,
+    "lon": -117.14
+  },
+  {
+    "rank": 9,
+    "city": "Dallas",
+    "state": "TX",
+    "population": 1329491,
+    "lat": 32.79,
+    "lon": -96.77
+  },
+  {
+    "rank": 10,
+    "city": "Fort Worth",
+    "state": "TX",
+    "population": 1028117,
+    "lat": 32.78,
+    "lon": -97.35
+  },
+  {
+    "rank": 11,
+    "city": "Jacksonville",
+    "state": "FL",
+    "population": 1017689,
+    "lat": 30.34,
+    "lon": -81.66
+  },
+  {
+    "rank": 12,
+    "city": "Austin",
+    "state": "TX",
+    "population": 1002632,
+    "lat": 30.3,
+    "lon": -97.75
+  },
+  {
+    "rank": 13,
+    "city": "San Jose",
+    "state": "CA",
+    "population": 989814,
+    "lat": 37.3,
+    "lon": -121.81
+  },
+  {
+    "rank": 14,
+    "city": "Charlotte",
+    "state": "NC",
+    "population": 964784,
+    "lat": 35.21,
+    "lon": -80.83
+  },
+  {
+    "rank": 15,
+    "city": "Columbus",
+    "state": "OH",
+    "population": 938396,
+    "lat": 39.99,
+    "lon": -82.99
+  },
+  {
+    "rank": 16,
+    "city": "Indianapolis",
+    "state": "IN",
+    "population": 901116,
+    "lat": 39.78,
+    "lon": -86.15
+  },
+  {
+    "rank": 17,
+    "city": "San Francisco",
+    "state": "CA",
+    "population": 826079,
+    "lat": 37.73,
+    "lon": -123.03
+  },
+  {
+    "rank": 18,
+    "city": "Seattle",
+    "state": "WA",
+    "population": 784777,
+    "lat": 47.62,
+    "lon": -122.35
+  },
+  {
+    "rank": 19,
+    "city": "Denver",
+    "state": "CO",
+    "population": 740613,
+    "lat": 39.76,
+    "lon": -104.88
+  },
+  {
+    "rank": 20,
+    "city": "Nashville",
+    "state": "TN",
+    "population": 721074,
+    "lat": 36.17,
+    "lon": -86.79
+  },
+  {
+    "rank": 21,
+    "city": "Oklahoma City",
+    "state": "OK",
+    "population": 719849,
+    "lat": 35.47,
+    "lon": -97.51
+  },
+  {
+    "rank": 22,
+    "city": "Washington",
+    "state": "DC",
+    "population": 693645,
+    "lat": 38.9,
+    "lon": -77.02
+  },
+  {
+    "rank": 23,
+    "city": "El Paso",
+    "state": "TX",
+    "population": 683012,
+    "lat": 31.85,
+    "lon": -106.43
+  },
+  {
+    "rank": 24,
+    "city": "Las Vegas",
+    "state": "NV",
+    "population": 679817,
+    "lat": 36.23,
+    "lon": -115.26
+  },
+  {
+    "rank": 25,
+    "city": "Boston",
+    "state": "MA",
+    "population": 672973,
+    "lat": 42.34,
+    "lon": -71.02
+  },
+  {
+    "rank": 26,
+    "city": "Detroit",
+    "state": "MI",
+    "population": 649095,
+    "lat": 42.38,
+    "lon": -83.1
+  },
+  {
+    "rank": 27,
+    "city": "Louisville",
+    "state": "KY",
+    "population": 641962,
+    "lat": 38.17,
+    "lon": -85.65
+  },
+  {
+    "rank": 28,
+    "city": "Portland",
+    "state": "OR",
+    "population": 635109,
+    "lat": 45.54,
+    "lon": -122.65
+  },
+  {
+    "rank": 29,
+    "city": "Memphis",
+    "state": "TN",
+    "population": 609647,
+    "lat": 35.11,
+    "lon": -89.97
+  },
+  {
+    "rank": 30,
+    "city": "Baltimore",
+    "state": "MD",
+    "population": 569997,
+    "lat": 39.3,
+    "lon": -76.61
+  },
+  {
+    "rank": 31,
+    "city": "Milwaukee",
+    "state": "WI",
+    "population": 562407,
+    "lat": 43.06,
+    "lon": -87.97
+  },
+  {
+    "rank": 32,
+    "city": "Albuquerque",
+    "state": "NM",
+    "population": 556588,
+    "lat": 35.1,
+    "lon": -106.65
+  },
+  {
+    "rank": 33,
+    "city": "Fresno",
+    "state": "CA",
+    "population": 555549,
+    "lat": 36.78,
+    "lon": -119.79
+  },
+  {
+    "rank": 34,
+    "city": "Tucson",
+    "state": "AZ",
+    "population": 548371,
+    "lat": 32.15,
+    "lon": -110.87
+  },
+  {
+    "rank": 35,
+    "city": "Sacramento",
+    "state": "CA",
+    "population": 536449,
+    "lat": 38.57,
+    "lon": -121.47
+  },
+  {
+    "rank": 36,
+    "city": "Atlanta",
+    "state": "GA",
+    "population": 529110,
+    "lat": 33.76,
+    "lon": -84.42
+  },
+  {
+    "rank": 37,
+    "city": "Kansas City",
+    "state": "MO",
+    "population": 521220,
+    "lat": 39.12,
+    "lon": -94.56
+  },
+  {
+    "rank": 38,
+    "city": "Mesa",
+    "state": "AZ",
+    "population": 513656,
+    "lat": 33.4,
+    "lon": -111.72
+  },
+  {
+    "rank": 39,
+    "city": "Raleigh",
+    "state": "NC",
+    "population": 506306,
+    "lat": 35.83,
+    "lon": -78.64
+  },
+  {
+    "rank": 40,
+    "city": "Colorado Springs",
+    "state": "CO",
+    "population": 494743,
+    "lat": 38.87,
+    "lon": -104.76
+  },
+  {
+    "rank": 41,
+    "city": "Miami",
+    "state": "FL",
+    "population": 489812,
+    "lat": 25.78,
+    "lon": -80.21
+  },
+  {
+    "rank": 42,
+    "city": "Omaha",
+    "state": "NE",
+    "population": 488797,
+    "lat": 41.26,
+    "lon": -96.05
+  },
+  {
+    "rank": 43,
+    "city": "Virginia Beach",
+    "state": "VA",
+    "population": 453737,
+    "lat": 36.78,
+    "lon": -76.03
+  },
+  {
+    "rank": 44,
+    "city": "Long Beach",
+    "state": "CA",
+    "population": 450469,
+    "lat": 33.78,
+    "lon": -118.17
+  },
+  {
+    "rank": 45,
+    "city": "Oakland",
+    "state": "CA",
+    "population": 440838,
+    "lat": 37.77,
+    "lon": -122.23
+  },
+  {
+    "rank": 46,
+    "city": "Minneapolis",
+    "state": "MN",
+    "population": 430324,
+    "lat": 44.96,
+    "lon": -93.27
+  },
+  {
+    "rank": 47,
+    "city": "Bakersfield",
+    "state": "CA",
+    "population": 422165,
+    "lat": 35.35,
+    "lon": -119.04
+  },
+  {
+    "rank": 48,
+    "city": "Tulsa",
+    "state": "OK",
+    "population": 416209,
+    "lat": 36.13,
+    "lon": -95.9
+  },
+  {
+    "rank": 49,
+    "city": "Tampa",
+    "state": "FL",
+    "population": 413554,
+    "lat": 27.97,
+    "lon": -82.47
+  },
+  {
+    "rank": 50,
+    "city": "Aurora",
+    "state": "CO",
+    "population": 410053,
+    "lat": 39.7,
+    "lon": -104.72
+  },
+  {
+    "rank": 51,
+    "city": "Arlington",
+    "state": "TX",
+    "population": 402134,
+    "lat": 32.7,
+    "lon": -97.12
+  },
+  {
+    "rank": 52,
+    "city": "Wichita",
+    "state": "KS",
+    "population": 400987,
+    "lat": 37.69,
+    "lon": -97.35
+  },
+  {
+    "rank": 53,
+    "city": "Cleveland",
+    "state": "OH",
+    "population": 363608,
+    "lat": 41.48,
+    "lon": -81.68
+  },
+  {
+    "rank": 54,
+    "city": "New Orleans",
+    "state": "LA",
+    "population": 362154,
+    "lat": 30.05,
+    "lon": -89.93
+  },
+  {
+    "rank": 55,
+    "city": "Henderson",
+    "state": "NV",
+    "population": 353289,
+    "lat": 36.01,
+    "lon": -115.04
+  },
+  {
+    "rank": 56,
+    "city": "Honolulu",
+    "state": "HI",
+    "population": 341868,
+    "lat": 21.32,
+    "lon": -157.85
+  },
+  {
+    "rank": 57,
+    "city": "Anaheim",
+    "state": "CA",
+    "population": 341008,
+    "lat": 33.86,
+    "lon": -117.76
+  },
+  {
+    "rank": 58,
+    "city": "Orlando",
+    "state": "FL",
+    "population": 333888,
+    "lat": 28.41,
+    "lon": -81.25
+  },
+  {
+    "rank": 59,
+    "city": "Lexington",
+    "state": "KY",
+    "population": 329751,
+    "lat": 38.04,
+    "lon": -84.46
+  },
+  {
+    "rank": 60,
+    "city": "Stockton",
+    "state": "CA",
+    "population": 324597,
+    "lat": 37.98,
+    "lon": -121.31
+  },
+  {
+    "rank": 61,
+    "city": "Newark",
+    "state": "NJ",
+    "population": 323808,
+    "lat": 40.72,
+    "lon": -74.17
+  },
+  {
+    "rank": 62,
+    "city": "Riverside",
+    "state": "CA",
+    "population": 323057,
+    "lat": 33.94,
+    "lon": -117.39
+  },
+  {
+    "rank": 63,
+    "city": "Irvine",
+    "state": "CA",
+    "population": 318764,
+    "lat": 33.68,
+    "lon": -117.77
+  },
+  {
+    "rank": 64,
+    "city": "Corpus Christi",
+    "state": "TX",
+    "population": 317247,
+    "lat": 27.75,
+    "lon": -97.17
+  },
+  {
+    "rank": 65,
+    "city": "Santa Ana",
+    "state": "CA",
+    "population": 315586,
+    "lat": 33.74,
+    "lon": -117.88
+  },
+  {
+    "rank": 66,
+    "city": "Cincinnati",
+    "state": "OH",
+    "population": 314367,
+    "lat": 39.14,
+    "lon": -84.51
+  },
+  {
+    "rank": 67,
+    "city": "Greensboro",
+    "state": "NC",
+    "population": 308667,
+    "lat": 36.1,
+    "lon": -79.83
+  },
+  {
+    "rank": 68,
+    "city": "Pittsburgh",
+    "state": "PA",
+    "population": 307632,
+    "lat": 40.44,
+    "lon": -79.98
+  },
+  {
+    "rank": 69,
+    "city": "St. Paul",
+    "state": "MN",
+    "population": 306684,
+    "lat": 44.95,
+    "lon": -93.1
+  },
+  {
+    "rank": 70,
+    "city": "Durham",
+    "state": "NC",
+    "population": 305561,
+    "lat": 35.98,
+    "lon": -78.9
+  },
+  {
+    "rank": 71,
+    "city": "Jersey City",
+    "state": "NJ",
+    "population": 302013,
+    "lat": 40.71,
+    "lon": -74.06
+  },
+  {
+    "rank": 72,
+    "city": "Lincoln",
+    "state": "NE",
+    "population": 301522,
+    "lat": 40.81,
+    "lon": -96.68
+  },
+  {
+    "rank": 73,
+    "city": "North Las Vegas",
+    "state": "NV",
+    "population": 296653,
+    "lat": 36.28,
+    "lon": -115.09
+  },
+  {
+    "rank": 74,
+    "city": "Plano",
+    "state": "TX",
+    "population": 293028,
+    "lat": 33.05,
+    "lon": -96.75
+  },
+  {
+    "rank": 75,
+    "city": "Gilbert",
+    "state": "AZ",
+    "population": 287285,
+    "lat": 33.31,
+    "lon": -111.74
+  },
+  {
+    "rank": 76,
+    "city": "Anchorage",
+    "state": "AK",
+    "population": 287155,
+    "lat": 61.17,
+    "lon": -149.28
+  },
+  {
+    "rank": 77,
+    "city": "Madison",
+    "state": "WI",
+    "population": 286233,
+    "lat": 43.09,
+    "lon": -89.43
+  },
+  {
+    "rank": 78,
+    "city": "Reno",
+    "state": "NV",
+    "population": 283621,
+    "lat": 39.55,
+    "lon": -119.85
+  },
+  {
+    "rank": 79,
+    "city": "Chandler",
+    "state": "AZ",
+    "population": 278748,
+    "lat": 33.28,
+    "lon": -111.85
+  },
+  {
+    "rank": 80,
+    "city": "St. Louis",
+    "state": "MO",
+    "population": 278144,
+    "lat": 38.64,
+    "lon": -90.24
+  },
+  {
+    "rank": 81,
+    "city": "Chula Vista",
+    "state": "CA",
+    "population": 275533,
+    "lat": 32.63,
+    "lon": -117.02
+  },
+  {
+    "rank": 82,
+    "city": "Fort Wayne",
+    "state": "IN",
+    "population": 275203,
+    "lat": 41.09,
+    "lon": -85.14
+  },
+  {
+    "rank": 83,
+    "city": "Buffalo",
+    "state": "NY",
+    "population": 274613,
+    "lat": 42.89,
+    "lon": -78.86
+  },
+  {
+    "rank": 84,
+    "city": "Lubbock",
+    "state": "TX",
+    "population": 273071,
+    "lat": 33.57,
+    "lon": -101.89
+  },
+  {
+    "rank": 85,
+    "city": "Laredo",
+    "state": "TX",
+    "population": 269515,
+    "lat": 27.56,
+    "lon": -99.49
+  },
+  {
+    "rank": 86,
+    "city": "Port St. Lucie",
+    "state": "FL",
+    "population": 268062,
+    "lat": 27.28,
+    "lon": -80.39
+  },
+  {
+    "rank": 87,
+    "city": "St. Petersburg",
+    "state": "FL",
+    "population": 264033,
+    "lat": 27.77,
+    "lon": -82.64
+  },
+  {
+    "rank": 88,
+    "city": "Toledo",
+    "state": "OH",
+    "population": 263423,
+    "lat": 41.66,
+    "lon": -83.58
+  },
+  {
+    "rank": 89,
+    "city": "Glendale",
+    "state": "AZ",
+    "population": 260572,
+    "lat": 33.53,
+    "lon": -112.19
+  },
+  {
+    "rank": 90,
+    "city": "Winston-Salem",
+    "state": "NC",
+    "population": 257271,
+    "lat": 36.1,
+    "lon": -80.26
+  },
+  {
+    "rank": 91,
+    "city": "Irving",
+    "state": "TX",
+    "population": 257076,
+    "lat": 32.86,
+    "lon": -96.97
+  },
+  {
+    "rank": 92,
+    "city": "Chesapeake",
+    "state": "VA",
+    "population": 255332,
+    "lat": 36.68,
+    "lon": -76.3
+  },
+  {
+    "rank": 93,
+    "city": "Garland",
+    "state": "TX",
+    "population": 249625,
+    "lat": 32.91,
+    "lon": -96.63
+  },
+  {
+    "rank": 94,
+    "city": "Scottsdale",
+    "state": "AZ",
+    "population": 243006,
+    "lat": 33.68,
+    "lon": -111.86
+  },
+  {
+    "rank": 95,
+    "city": "Boise",
+    "state": "ID",
+    "population": 238429,
+    "lat": 43.6,
+    "lon": -116.23
+  },
+  {
+    "rank": 96,
+    "city": "Richmond",
+    "state": "VA",
+    "population": 237257,
+    "lat": 37.53,
+    "lon": -77.48
+  },
+  {
+    "rank": 97,
+    "city": "Frisco",
+    "state": "TX",
+    "population": 236955,
+    "lat": 33.16,
+    "lon": -96.82
+  },
+  {
+    "rank": 98,
+    "city": "Cape Coral",
+    "state": "FL",
+    "population": 236264,
+    "lat": 26.65,
+    "lon": -81.99
+  },
+  {
+    "rank": 99,
+    "city": "McKinney",
+    "state": "TX",
+    "population": 236001,
+    "lat": 33.2,
+    "lon": -96.66
+  },
+  {
+    "rank": 100,
+    "city": "Huntsville",
+    "state": "AL",
+    "population": 233627,
+    "lat": 34.78,
+    "lon": -86.53
+  }
+]

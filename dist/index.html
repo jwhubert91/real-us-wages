@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1523">
+<title>Real US Wages — Income and home prices in 100 cities</title>
+<meta name="description" content="Compare median individual income, home sale prices and price-to-income ratios in America's 100 largest cities.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header id="mast">
+ <a href="./" class="brand" aria-label="Real US Wages home"><img width="35" height="35" src="mark.svg" alt="">Real US Wages</a>
+ <nav aria-label="Views">
+  <button id="show-map" aria-current="page"><i data-icon="map"></i>Map</button>
+  <button id="show-table"><i data-icon="list"></i>Rankings</button>
+ </nav>
+ <div class="utilities"><button id="sources"><i data-icon="info"></i><span>Methodology</span></button><button id="download" class="outline"><i data-icon="download"></i><span>Download CSV</span></button></div>
+</header>
+<main>
+ <section id="explore" aria-label="Map of the 100 largest US cities">
+  <div id="map-root">
+   <div id="surface" tabindex="0" role="group" aria-label="Interactive map. Drag to move, or use arrow keys. Use plus and minus to zoom.">
+    <svg id="base" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+     <defs>
+      <linearGradient id="land" x1="0" x2=".28" y1="0" y2="1"><stop stop-color="#213953"/><stop offset="1" stop-color="#192e46"/></linearGradient>
+      <pattern id="grit" width="3.5" height="3.5" patternUnits="userSpaceOnUse"><circle r=".64" cx="1.75" cy="1.75" fill="#99bde1" fill-opacity=".09"/></pattern>
+     </defs>
+     <g id="geo"></g>
+    </svg>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="markers"></div>
+    <div id="tooltip" aria-hidden="true" hidden></div>
+   </div>
+   <div id="toolbar">
+    <div class="searchbox">
+     <i data-icon="search"></i>
+     <input type="text" placeholder="Search cities" id="search" role="combobox" aria-label="Search cities" aria-controls="suggestions" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+     <kbd>/</kbd><button class="erase" aria-label="Clear search" hidden><i data-icon="x"></i></button>
+     <div id="suggestions" role="listbox" aria-label="Matching cities" hidden></div>
+    </div>
+    <div id="metrics" role="group" aria-label="Map metric">
+     <button data-metric="ratio" aria-pressed="true"><i data-icon="ratio"></i><span>Price-to-income</span></button>
+     <button data-metric="income" aria-pressed="false"><i data-icon="wallet"></i>Income</button>
+     <button data-metric="price" aria-pressed="false"><i data-icon="house"></i>Home price</button>
+    </div>
+   </div>
+   <div class="map-controls">
+    <div class="zoom">
+     <button title="Zoom in" aria-label="Zoom in" id="z-in"><i data-icon="plus"></i></button>
+     <button title="Zoom out" aria-label="Zoom out" id="z-out"><i data-icon="minus"></i></button>
+    </div>
+    <button title="Reset map" aria-label="Reset map" id="z-reset"><i data-icon="focus"></i></button>
+   </div>
+   <div id="legend"></div>
+  </div>
+  <aside id="detail" aria-label="Selected city"></aside>
+ </section>
+ <section id="ranking" hidden>
+  <div class="table-head">
+   <div><h1>City rankings</h1><p>Median annual income per person and median sale price for all home types, including condos.</p></div>
+   <div class="searchbox"><i data-icon="search"></i><input id="filter" type="search" placeholder="Filter by city or state" aria-label="Filter by city or state"></div>
+  </div>
+  <div class="scroll"><table>
+   <thead><tr id="columns"></tr></thead><tbody id="rows"></tbody>
+  </table></div>
+  <p class="footnote">Income from the 2025 American Community Survey. Sale prices from Redfin, Sep–Nov 2026, except New Orleans (Jul–Sep 2026). Select a city to view it on the map.</p>
+ </section>
+</main>
+<dialog id="modal" aria-labelledby="modal-title">
+ <div class="dialog-head"><h2 id="modal-title"></h2><button class="icon-only" id="dismiss" aria-label="Close"><i data-icon="x"></i></button></div>
+ <div id="dialog-content"></div>
+</dialog>
+<template id="about">
+ <div class="prose">
+  <p>Real US Wages compares the price of a home with one person’s annual income in the 100 largest US cities.</p>
+  <h3>Price-to-income ratio</h3>
+  <p>We divide each city’s median home sale price by its median annual individual income. A ratio of 8× means a typical home costs eight times a typical person’s annual income. Lower ratios indicate lower prices relative to income.</p>
+  <p>This comparison ignores taxes, living expenses, borrowing costs, down payments and additional earners. It doesn’t predict how long it would take to save for a home.</p>
+  <h3>Individual income · 2025</h3>
+  <p>The <a target="_blank" rel="noopener" href="https://data.census.gov/table/ACSDT1Y2025.B06011">US Census Bureau’s American Community Survey</a> reports the median income of people age 15 and older who received income in the previous 12 months. We use the total in table B06011, 1-year estimates in 2025 dollars. It includes wages and other money income before taxes. Each person is counted separately, including those who work part time. The CSV includes 90% margins of error.</p>
+  <h3>Home sale prices · 2026</h3>
+  <p><a target="_blank" rel="noopener" href="https://www.redfin.com/news/data-center/methodology/">Redfin’s city reports</a> give the median price of homes sold over three months. All home types are included, covering single-family houses, condos, co-ops, townhouses and two- to four-unit properties.</p>
+  <p>We use September–November 2026 except for New Orleans, where the available figures cover July–September 2026. We compare these sales with the prior year’s income without adjusting for inflation. The mix of homes sold can affect the median.</p>
+  <h3>Geography and rankings</h3>
+  <p>We use <a target="_blank" rel="noopener" href="https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-cities-and-towns.html">Census city population estimates</a> for July 1, 2025, including Washington, DC and Urban Honolulu. City and consolidated city balances are used instead of metropolitan areas. Redfin’s boundaries can differ slightly.</p>
+  <p>Larger dots represent bigger populations. Each city has equal weight in the 100-city median. Ranks use unrounded figures. Color bands use the displayed values and include their lower bound. Income ranks run from highest to lowest. Sale price and ratio ranks run from lowest to highest. Close rankings can fall within survey uncertainty.</p>
+  <p>Nearby dots spread apart for visibility. Zoom in to see them closer to their city centers. Alaska and Hawaii appear as insets.</p>
+  <p class="credit">Geography from <a target="_blank" rel="noopener" href="https://github.com/PublicaMundi/MappingAPI/blob/master/data/geojson/us-states.json">PublicaMundi</a>, <a target="_blank" rel="noopener" href="https://www.naturalearthdata.com/">Natural Earth</a> and the <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population">US cities population table</a>. Cityscapes are illustrations.</p>
+ </div>
+</template>
+</body>
+</html>

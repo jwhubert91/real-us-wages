@@ -1,0 +1,17 @@
+{
+  "name": "real-us-wages",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/bundle.cjs",
+    "data": "python3 data/income/build_income.py && node scripts/build.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "devDependencies": {
+    "d3-geo": "3.1.0"
+  },
+  "engines": { "node": ">=18" }
+}
