@@ -798,5 +798,133 @@
     "population": 233627,
     "lat": 34.78,
     "lon": -86.53
+  },
+  {
+    "rank": 101,
+    "city": "Salt Lake City",
+    "state": "UT",
+    "population": 218428,
+    "lat": 40.78,
+    "lon": -111.93
+  },
+  {
+    "rank": 102,
+    "city": "Sioux Falls",
+    "state": "SD",
+    "population": 213748,
+    "lat": 43.54,
+    "lon": -96.73
+  },
+  {
+    "rank": 103,
+    "city": "Des Moines",
+    "state": "IA",
+    "population": 212086,
+    "lat": 41.57,
+    "lon": -93.61
+  },
+  {
+    "rank": 104,
+    "city": "Little Rock",
+    "state": "AR",
+    "population": 206427,
+    "lat": 34.72,
+    "lon": -92.36
+  },
+  {
+    "rank": 105,
+    "city": "Providence",
+    "state": "RI",
+    "population": 195310,
+    "lat": 41.82,
+    "lon": -71.42
+  },
+  {
+    "rank": 106,
+    "city": "Charleston",
+    "state": "SC",
+    "population": 159423,
+    "lat": 32.83,
+    "lon": -79.97
+  },
+  {
+    "rank": 107,
+    "city": "Bridgeport",
+    "state": "CT",
+    "population": 152273,
+    "lat": 41.19,
+    "lon": -73.2
+  },
+  {
+    "rank": 108,
+    "city": "Jackson",
+    "state": "MS",
+    "population": 141196,
+    "lat": 32.32,
+    "lon": -90.21
+  },
+  {
+    "rank": 109,
+    "city": "Fargo",
+    "state": "ND",
+    "population": 136275,
+    "lat": 46.86,
+    "lon": -96.83
+  },
+  {
+    "rank": 110,
+    "city": "Billings",
+    "state": "MT",
+    "population": 121239,
+    "lat": 45.79,
+    "lon": -108.55
+  },
+  {
+    "rank": 111,
+    "city": "Manchester",
+    "state": "NH",
+    "population": 116818,
+    "lat": 42.98,
+    "lon": -71.44
+  },
+  {
+    "rank": 112,
+    "city": "Wilmington",
+    "state": "DE",
+    "population": 73512,
+    "lat": 39.75,
+    "lon": -75.55
+  },
+  {
+    "rank": 113,
+    "city": "Portland",
+    "state": "ME",
+    "population": 69911,
+    "lat": 43.65,
+    "lon": -70.17
+  },
+  {
+    "rank": 114,
+    "city": "Cheyenne",
+    "state": "WY",
+    "population": 66507,
+    "lat": 41.12,
+    "lon": -104.79
+  },
+  {
+    "rank": 115,
+    "city": "Charleston",
+    "state": "WV",
+    "population": 46117,
+    "lat": 38.35,
+    "lon": -81.63
+  },
+  {
+    "rank": 116,
+    "city": "Burlington",
+    "state": "VT",
+    "population": 44019,
+    "lat": 44.48,
+    "lon": -73.21
   }
 ]

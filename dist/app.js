@@ -2,56 +2,161 @@ import {cities} from './cities.js'
 import {icon} from './icons.js'
 import {skyline} from './skyline.js'
 import {createMap} from './map.js'
+import {estimateTaxes,taxSources} from './taxes.js'
+import {metrics,measures,distribution,ordered,censusURL,exportCSV} from './metrics.js'
+
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 all('i[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon))
-const cash=n=>'$'+n.toLocaleString('en-US'), int=n=>n.toLocaleString('en-US')
+const int=n=>Math.round(n).toLocaleString('en-US'),cash=n=>'$'+int(n)
+const sign=n=>n>0?'+':n<0?'−':''
+const percent=n=>n==null?'—':sign(+n.toFixed(1))+Math.abs(n).toFixed(1)+'%'
+const amount=(v,k)=>v==null?'—':k==='ratio'?v.toFixed(1)+'×':k==='share'?v.toFixed(1)+'%':cash(v)
 const info={
- ratio:{label:'Price-to-income ratio',short:'Price-to-income',breaks:[7,9,11,15],icon:'ratio',rank:'Affordability rank',ends:['Lower ratio','Higher ratio']},
- income:{label:'Median individual income',short:'Median income',breaks:[36000,41000,46000,55000],icon:'wallet',rank:'Income rank',ends:['Higher income','Lower income']},
- price:{label:'Median home price',short:'Median home price',breaks:[250000,350000,500000,750000],icon:'house',rank:'Home price rank',ends:['Lower price','Higher price']}
+ share:{label:'Income / price',short:'Income / price'},
+ ratio:{label:'Price-to-income ratio',short:'Price-to-income',breaks:[7,9,11,15],growth:[0,10,20,35],icon:'ratio',ends:['Lower ratio','Higher ratio']},
+ income:{label:'Median individual income',short:'Median income',breaks:[36000,41000,46000,55000],growth:[40,50,60,70],icon:'wallet',ends:['Higher income','Lower income']},
+ price:{label:'Median home price',short:'Median home price',breaks:[250000,350000,500000,750000],growth:[50,75,100,125],icon:'house',ends:['Lower price','Higher price']}
 }
 const palette=['#37d59c','#4bcedb','#ffd16a','#ff985a','#ff667b']
-const keys=Object.keys(info)
-for(let d of cities){
- d.ratio=d.price/d.income
- d.stateName=d.censusName.split(', ').pop()
- d.period=d.end==='2026-09-30'?'Jul–Sep 2026':'Sep–Nov 2026'
- d.full=d.city+', '+d.state
+const places=cities.map(d=>({
+ ...d,full:d.city+', '+d.state,stateName:d.censusName.split(', ').pop(),
+ period:d.end==='2026-09-30'?'July–September 2026':'September–November 2026',
+ tax:estimateTaxes(d),pre:measures(d,false),post:measures(d,true)
+}))
+const ui={city:places.find(d=>d.city==='Seattle'),info,metric:'ratio',post:false,change:false,rankChart:false,format,color}
+const stats={}
+const breaks=k=>ui.change?info[k].growth:info[k].breaks
+function format(v,k=ui.metric){return ui.change?percent(v):amount(v,k)}
+function color(d,k=ui.metric){
+ if(d[k]==null)return '#91a6bf'
+ const idx=breaks(k).filter(x=>+d[k].toFixed(1)>=x).length
+ return palette[k==='income'?4-idx:idx]
 }
-const ranked={},midpoint={}
-for(let k of keys){
- ranked[k]=[...cities].sort((a,b)=>(a[k]-b[k])*(k==='income'?-1:1))
- midpoint[k]=(ranked[k][49][k]+ranked[k][50][k])/2
+function updateMeasures(){
+ info.ratio.label=ui.post?'Price / post-tax income':'Price-to-income ratio'
+ info.ratio.short=ui.post?'Price / net income':'Price-to-income'
+ info.income.label=ui.post?'Estimated post-tax income':'Median individual income'
+ info.income.short=ui.post?'Post-tax income':'Median income'
+ info.share.short=ui.post?'Net income / price':'Income / price'
+ info.income.breaks=ui.post?[31000,36000,41000,48000]:[36000,41000,46000,55000]
+ for(const d of places){
+  d.values=ui.post?d.post:d.pre
+  const values=ui.change?d.values.change:d.values.current
+  for(const k of [...metrics,'share'])d[k]=values[k]
+ }
+ for(const k of metrics)stats[k]=distribution(places,k)
 }
-const rank=(d,k='ratio')=>ranked[k].indexOf(d)+1
-let city=cities.find(d=>d.city==='Seattle')
-const ui={city,info,metric:'ratio',format:(v,k=ui.metric)=>k==='ratio'?v.toFixed(1)+'×':cash(v),
- color:(d,k=ui.metric)=>{const i=info[k].breaks.filter(x=>(k==='ratio'?+d.ratio.toFixed(1):d[k])>=x).length;return palette[k==='income'?4-i:i]}}
-const {format,color}=ui
-const censusURL=d=>'https://data.census.gov/table/ACSDT1Y2025.B06011?g=160XX00US'+d.geoid
-const map=createMap(cities,ui,choose)
+function rank(d,k='ratio'){
+ const i=stats[k].ranked.indexOf(d)
+ return i===-1?'—':'#'+(i+1)
+}
+updateMeasures()
+const map=createMap(places,ui,choose)
 function choose(d,find=false){
  ui.city=d
  if(find)map.find(d)
  else map.layout()
  details()
 }
+function refresh(){
+ updateMeasures()
+ all('[data-tax]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.tax==='post')===ui.post))
+ all('[data-time]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.time==='change')===ui.change))
+ legend();details();map.layout()
+ if(!$('#ranking').hidden)renderRows()
+ if(!list.hidden)suggest()
+}
+for(const btn of all('[data-tax]'))btn.onclick=()=>{ui.post=btn.dataset.tax==='post';refresh()}
+for(const el of all('.time-mode')){
+ el.innerHTML='<button data-time="latest" aria-pressed="true">Latest</button><button data-time="change" aria-pressed="false">10-year change</button>'
+ el.onclick=e=>{
+  const btn=e.target.closest('button')
+  if(btn){ui.change=btn.dataset.time==='change';refresh()}
+ }
+}
 function legend(){
- const k=ui.metric,desc=info[k],v=desc.breaks.map(x=>k==='ratio'?x:'$'+x/1000+'k'),colors=k==='income'?[...palette].reverse():palette
- const suf=k==='ratio'?'×':''
+ const k=ui.metric,desc=info[k],colors=k==='income'?[...palette].reverse():palette
+ const v=breaks(k).map(x=>ui.change||k==='ratio'?x:cash(x))
+ const suf=ui.change?'%':k==='ratio'?'×':''
  const ranges=['&lt;'+v[0]+suf,...v.slice(1).map((x,i)=>v[i]+'–'+String(x).replace('$','')+suf),v[3]+suf+'+']
- $('#legend').innerHTML=`<div class="legend-title">${desc.label}<button aria-label="About these values" class="method">${icon('info')}</button><span>100 largest US cities</span></div>
- <div class="bins ${k}">${ranges.map((r,i)=>`<div><span class="dot" style="--color:${colors[i]}"></span>${r}</div>`).join('')}</div>`
- $('#legend .method').onclick=method
+ $('#legend-name').textContent=desc.label
+ $('#scale').className='bins '+k+(ui.change?' growth':'')
+ $('#scale').innerHTML=ranges.map((r,i)=>`<div><span class="dot" style="--color:${colors[i]}"></span>${r}</div>`).join('')
+}
+const incomePeriod=(d,y=d.incomeYear)=>d.incomePeriod===5?(y-4)+'–'+y:String(y)
+const link=(href,text)=>`<a target="_blank" rel="noopener" href="${href}">${text}</a>`
+function secondary(d,k){
+ const c=d.values.current
+ if(k==='ratio')return (ui.post?'Net income':'Income')+' covers '+amount(c.share,'share')+' of price'
+ if(k==='price')return link(d.link,d.period)
+ return link(censusURL(d),'Census · '+incomePeriod(d))
+}
+function delta(d,k){
+ const value=d.values.change[k]
+ const good=(k==='income'||k==='share')?value>0:value<0
+ const style=value==null||Math.abs(value)<.05?'neutral':good?'better':'worse'
+ return `<span class="delta ${style}">${percent(value)}</span>`
+}
+function trendChart(d,k){
+ const {series,past,current}=d.values
+ const values=series.map(p=>p[k]).filter(v=>v!=null)
+ const min=Math.min(...values),max=Math.max(...values)
+ const x=i=>6+i*28.8,y=v=>65-58*(v-min)/(max-min||1)
+ let lines='',points=''
+ series.forEach((p,i)=>{
+  if(p[k]==null)return
+  const previous=series[i-1]?.[k]
+  if(previous!=null)lines+=`<path d="M${x(i-1)} ${y(previous)}L${x(i)} ${y(p[k])}"/>`
+  const year=k==='ratio'?p.priceYear+' price / '+p.incomeYear+' income':k==='income'?p.incomeYear:p.priceYear
+  points+=`<circle cx="${x(i)}" cy="${y(p[k])}" r="${i===0||i===10?4.2:2.8}"><title>${year} · ${amount(p[k],k)}</title></circle>`
+ })
+ const label=p=>k==='income'?p.incomeYear:p.priceYear
+ return `<button id="history" aria-label="View annual data for ${d.full}"><svg viewBox="0 0 300 72" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M5 8H295M5 36H295M5 64H295" stroke="#30435a" stroke-dasharray="3 4"/>
+  <g stroke="currentColor" stroke-width="2.3" stroke-linecap="round">${lines}</g><g fill="currentColor">${points}</g>
+ </svg><span class="ends"><span>${label(past)} · ${amount(past[k],k)}</span><span>${label(current)} · ${amount(current[k],k)}</span></span></button>`
+}
+function rankChart(d,k){
+ const chart=stats[k].ranked
+ const low=Math.min(0,...chart.map(d=>d[k])),high=Math.max(...chart.map(d=>d[k]))
+ const graph=chart.map((x,i)=>`<button class="${x===d?'active':''}" data-i="${i}" tabindex="-1" aria-label="${x.full}, ${format(x[k])}" style="--h:${3+92*(x[k]-low)/(high-low||1)}%;--color:${color(x)}">${x===d?'<i></i>':''}</button>`).join('')
+ const ends=ui.change?(k==='income'?['More growth','Less growth']:['Lower change','Higher change']):info[k].ends
+ return `<div class="chart" role="group" aria-label="Cities ordered by ${info[k].label.toLowerCase()}">${graph}<div class="bubble" hidden></div></div>
+ <div class="ends"><span>${ends[0]}</span><span>${ends[1]}</span></div>`
+}
+function panel(){
+ const d=ui.city,k=ui.metric,chart=stats[k].ranked
+ $('.distribution').innerHTML=`
+  <div class="flex">
+   <button id="trend-tab" aria-pressed="${!ui.rankChart}">10-year trend</button>
+   <button id="rank-tab" aria-pressed="${ui.rankChart}">Rank ${rank(d,k)} of ${chart.length}</button>
+  </div>
+  ${ui.rankChart?rankChart(d,k):trendChart(d,k)}
+  <button class="annual-link">View annual figures ${icon('right')}</button>`
+ for(const b of all('.distribution .flex button'))b.onclick=()=>{
+  ui.rankChart=b.id==='rank-tab';panel();$('#'+b.id).focus({preventScroll:true})
+ }
+ $('.annual-link').onclick=historyDialog
+ if(!ui.rankChart){$('#history').onclick=historyDialog;return}
+ const bubble=$('.bubble')
+ $('.chart').onpointermove=e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  const i=+b.dataset.i,c=chart[i]
+  bubble.textContent=(i+1)+'. '+c.full+' · '+format(c[k]);bubble.hidden=false
+  const half=bubble.offsetWidth/2,w=$('.chart').clientWidth
+  bubble.style.left=Math.min(w-half,Math.max(half,b.offsetLeft))+'px'
+ }
+ $('.chart').onpointerleave=()=>bubble.hidden=true
+ $('.chart').onclick=e=>{if(e.target.closest('button'))choose(chart[+e.target.closest('button').dataset.i],true)}
 }
 function details(){
- const d=ui.city,k=ui.metric,meta=info[k],value=d[k]
- const diff=(value/midpoint[k]-1)*100,change=Math.round(Math.abs(diff))
- const date=key=>key==='income'?'Individual · 2025':key==='price'?d.period:'Home price ÷ income'
- const sourceLine=key=>key==='ratio'?date(key):`<a target="_blank" rel="noopener" title="Open ${key==='price'?'Redfin':'Census'} data for ${d.city}" href="${key==='price'?d.link:censusURL(d)}">${date(key)}</a>`
- const compareText=(change===0?'About equal to':`<b>${change}% ${diff>0?'above':'below'}</b>`)+' the 100-city median of <b>'+format(midpoint[k])+'</b>'
- const chart=ranked[k],hi=Math.max(...chart.map(d=>d[k]))
- const graph=chart.map((x,i)=>`<button class="${x===d?'active':''}" data-i="${i}" tabindex="-1" aria-label="${x.full}, ${format(x[k])}" style="--h:${(x[k]/hi)*95}%;--color:${color(x)}">${x===d?'<i></i>':''}</button>`).join('')
+ const d=ui.city,k=ui.metric,meta=info[k],{current}=d.values
+ const median=stats[k].median
+ const diff=ui.change||d[k]==null||!median?null:Math.round((d[k]/median-1)*100)
+ const compareText=!diff?`${stats[k].ranked.length}-city median <b>${format(median)}</b>`:
+  `<b>${Math.abs(diff)}% ${diff>0?'above':'below'}</b> the ${stats[k].ranked.length}-city median of <b>${format(median)}</b>`
+ const smallValue=key=>ui.change?amount(current[key],key):delta(d,key)
  $('#detail').innerHTML=`
  <div class="scenery">${skyline(d)}
   <div class="place"><h1 aria-live="polite">${d.city}<span>, ${d.state}</span></h1>
@@ -60,39 +165,33 @@ function details(){
  </div>
  <div class="readout">
   <div class="lead">
-   <div class="metric-name">${meta.label}${k==='ratio'?'':' · '+(k==='price'?d.period:'2025')}</div>
-   <div class="big ${k==='ratio'?'':'money'}" style="--color:${color(d)}"><strong>${format(value)}</strong></div>
+   <div class="metric-name">${meta.label}${ui.change?' · 10-year change':''}</div>
+   <div class="big ${k!=='ratio'&&!ui.change?'money':''}" style="--color:${color(d)}"><strong>${format(d[k])}</strong>
+   <button class="change-link" aria-label="View ten-year history">${smallValue(k)} <small>${ui.change?'latest':'over 10 years'}</small></button></div>
+   <div class="basis">${secondary(d,k)}</div>
    <div class="comparison">${compareText}</div>
+   ${d.historyNote&&k!=='income'?'<button class="approx">Approximate price history · Why?</button>':''}
   </div>
   <div class="other-values">
-   ${['income','price','ratio'].filter(key=>key!==k).map(key=>`
-    <div class="other"><span class="tile">${icon(info[key].icon)}</span><div>${info[key].short}<small>${sourceLine(key)}</small></div><b>${format(d[key],key)}</b></div>`).join('')}
+   ${metrics.filter(key=>key!==k).map(key=>`
+    <div class="other"><span class="tile">${icon(info[key].icon)}</span><div>${info[key].short}<small>${secondary(d,key)}</small></div>
+    <div class="numbers"><b>${format(d[key],key)}</b><small title="${ui.change?'Latest':'10-year change'}">${smallValue(key)}</small></div></div>`).join('')}
+   ${ui.post?`<button class="taxes"><span>Estimated income taxes</span><b>−${cash(d.tax.total)}</b>${icon('right')}</button>`:''}
   </div>
-  <div class="distribution">
-   <div class="flex">${meta.rank} <span><b>#${rank(d,k)}</b> of 100</span></div>
-   <div class="chart" role="group" aria-label="Cities ordered by ${meta.label.toLowerCase()}">${graph}<div class="bubble" hidden></div></div>
-   <div class="ends"><span>${meta.ends[0]}</span><span>${meta.ends[1]}</span></div>
-  </div>
+  <div class="distribution"></div>
   <button class="compare">${icon('compare')}Compare cities</button>
  </div>`
  $('#prev').onclick=()=>step(-1)
  $('#next').onclick=()=>step(1)
- const bubble=$('.bubble')
- $('.chart').onpointermove=e=>{
-  const b=e.target.closest('button')
-  if(!b)return
-  const i=+b.dataset.i,c=chart[i]
-  bubble.textContent=(i+1)+'. '+c.city+' · '+format(c[k]);bubble.hidden=false
-  const half=bubble.offsetWidth/2,w=$('.chart').clientWidth
-  bubble.style.left=Math.min(w-half,Math.max(half,b.offsetLeft))+'px'
- }
- $('.chart').onpointerleave=()=>bubble.hidden=true
- $('.chart').onclick=e=>{if(e.target.closest('button'))choose(chart[+e.target.closest('button').dataset.i],true)}
+ $('.change-link').onclick=historyDialog
+ if($('.approx'))$('.approx').onclick=historyDialog
+ if(ui.post)$('.taxes').onclick=taxDialog
  $('.compare').onclick=compare
+ panel()
 }
 function step(n){
- const k=ui.metric,idx=ranked[k].indexOf(ui.city)
- choose(ranked[k][(idx+n+100)%100],true)
+ const chart=stats[ui.metric].ranked,idx=chart.indexOf(ui.city)
+ choose(chart[(idx+n+chart.length)%chart.length],true)
  $(n>0?'#next':'#prev').focus({preventScroll:true})
 }
 for(const btn of all('#metrics button'))btn.onclick=()=>{
@@ -115,7 +214,7 @@ let active=-1,matches=[]
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'')
 function filtered(str){
  const term=clean(str)
- return cities.filter(d=>[d.full,d.city+' '+d.stateName,d.state,d.stateName].some(text=>clean(text).includes(term)))
+ return places.filter(d=>[d.full,d.city+' '+d.stateName,d.state,d.stateName].some(text=>clean(text).includes(term)))
 }
 function closeSearch(){
  list.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant')
@@ -126,7 +225,7 @@ function suggest(){
  input.setAttribute('aria-expanded','true')
  list.hidden=false;active=0
  $('.erase').hidden=!input.value;$('kbd').hidden=!!input.value
- list.innerHTML=matches.length?matches.map((d,i)=>`<div class="result" role="option" id="option-${i}" data-i="${i}" aria-selected="${i===0}"><span class="dot" style="--color:${color(d)}"></span><div>${d.city}<span>, ${d.state}</span></div><b>${format(d[ui.metric])}</b></div>`).join(''):'<p>No match in the 100 largest US cities.</p>'
+ list.innerHTML=matches.length?matches.map((d,i)=>`<div class="result" role="option" id="option-${i}" data-i="${i}" aria-selected="${i===0}"><span class="dot" style="--color:${color(d)}"></span><div>${d.city}<span>, ${d.state}</span></div><b>${format(d[ui.metric])}</b></div>`).join(''):'<p>No matching cities.</p>'
  list.scrollTop=0
  if(matches.length)input.setAttribute('aria-activedescendant','option-0')
  else input.removeAttribute('aria-activedescendant')
@@ -160,28 +259,34 @@ document.addEventListener('keydown',e=>{
 })
 let by='ratio',dir=1
 function renderRows(){
- const short={city:'City',population:'Pop.',income:'Income',price:'Price',ratio:'Ratio'}
- const columns=[['city','City'],['population','Population'],['income','Median income'],['price','Median home price'],['ratio','Price-to-income']]
+ const short={city:'City',population:'Population',income:ui.post?'Net':'Income',price:'Price',ratio:'Ratio',share:'Share'}
+ const columns=[['city','City'],['population','Population'],['income',info.income.short],['price','Home price'],['ratio',info.ratio.short],['share',info.share.short]]
+ const basis=ui.post?'estimated post-tax':'pre-tax'
+ $('#table-summary').textContent=ui.change?
+  `Ten-year changes in ${basis} income, home price and the price-to-income ratio. Population is current. A falling ratio indicates improved affordability.`:
+  `${places.length} cities across 50 states and DC. Each multiple compares a home price with one person’s ${basis} annual income.`
  $('#columns').innerHTML='<th scope="col">'+(by==='city'?'#':'Rank')+'</th>'+columns.map(([k,title])=>`<th class="col-${k}" scope="col" aria-sort="${by===k?(dir>0?'ascending':'descending'):'none'}"><button data-sort="${k}" aria-label="Sort by ${title}"><span class="action-long">${title}</span><span class="action-short">${short[k]}</span>${icon(by===k?(dir===1?'up':'down'):'sort')}</button></th>`).join('')
- const filteredCities=filtered($('#filter').value)
- const sorted=[...cities].sort((a,b)=>dir*(by==='city'?a.city.localeCompare(b.city):a[by]-b[by]))
- $('#rows').innerHTML=sorted.map((d,i)=>filteredCities.includes(d)?`
+ const subset=new Set(filtered($('#filter').value))
+ const sorted=ordered(places,by,dir)
+ const cell=(d,k)=>ui.change?delta(d,k):format(d[k],k)
+ $('#rows').innerHTML=sorted.map((d,i)=>subset.has(d)?`
  <tr data-num="${d.rank}">
-  <td>${i+1}</td><td><button class="row-city">${d.city}<span>, ${d.state}</span></button></td><td class="col-population">${int(d.population)}</td>
-  <td>${cash(d.income)}</td><td>${cash(d.price)}${d.city==='New Orleans'?'*':''}</td>
-  <td><span class="table-ratio" style="--color:${color(d,'ratio')};--len:${(d.ratio/25*100).toFixed(2)}%">${format(d.ratio,'ratio')}</span></td>
- </tr>`:'').join('')||'<tr><td colspan="6" class="no-results">No matching cities.</td></tr>'
+  <td>${d[by]==null?'—':i+1}</td><td><button class="row-city">${d.city}<span>, ${d.state}</span></button></td><td class="col-population">${int(d.population)}</td>
+  <td>${cell(d,'income')}</td><td>${cell(d,'price')}${ui.change&&d.historyNote?'<sup title="Approximate historical price">*</sup>':''}</td>
+  <td>${ui.change?delta(d,'ratio'):`<span class="table-ratio" style="--color:${color(d,'ratio')};--len:${Math.min(100,d.ratio/25*100).toFixed(2)}%">${format(d.ratio,'ratio')}</span>`}</td>
+  <td class="col-share">${cell(d,'share')}</td>
+ </tr>`:'').join('')||'<tr><td colspan="7" class="no-results">No matching cities.</td></tr>'
 }
 $('#columns').onclick=e=>{
  const btn=e.target.closest('button');if(!btn)return
- let col=btn.dataset.sort
- dir=by===col?-dir:['income','population'].includes(col)?-1:1;by=col;renderRows()
+ const col=btn.dataset.sort
+ dir=by===col?-dir:['income','population','share'].includes(col)?-1:1;by=col;renderRows()
  $('[data-sort="'+col+'"]').focus({preventScroll:true})
 }
 $('#filter').oninput=renderRows
 $('#rows').onclick=e=>{
  const tr=e.target.closest('tr');if(!tr?.dataset.num)return
- view(false);map.reset();choose(cities[tr.dataset.num-1],true)
+ view(false);map.reset();choose(places[tr.dataset.num-1],true)
 }
 const dialog=$('#modal'),content=$('#dialog-content')
 function showDialog(title,html){
@@ -189,46 +294,81 @@ function showDialog(title,html){
  dialog.showModal();dialog.scrollTop=0
 }
 function method(){showDialog('Methodology',$('#about').innerHTML)}
-$('#sources').onclick=method;$('#sources').ariaLabel='Methodology'
+for(const button of all('#sources,.method'))button.onclick=method
+$('#sources').ariaLabel='Methodology'
 $('#dismiss').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog){
  const r=dialog.getBoundingClientRect()
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
 }}
-let secondCity=cities[0]
+function taxDialog(){
+ const d=ui.city,t=d.tax,c=d.post.current,refs=taxSources(d)
+ const sources=[link(censusURL(d),'Census income'),link('https://www.irs.gov/filing/federal-income-tax-rates-and-brackets','Federal brackets')]
+ if(refs.state)sources.push(link(refs.state,d.state+' taxes'))
+ if(refs.local)sources.push(link(refs.local,'Local taxes'))
+ const rows=[['Median income before tax',d.pre.current.income],['Federal income tax',-t.federal],[d.state==='DC'?'DC income tax':'State income tax',-t.state],['Local taxes and fees',-t.local],['Estimated post-tax income',t.net]]
+ showDialog('Estimated income taxes',`<div class="prose"><h2>${d.full}</h2>
+  <p>Single filer · No dependents · 2025 tax rules</p>
+  <dl class="deductions">${rows.map(([name,v])=>`<div><dt>${name}</dt><dd>${v<0?'−':''}${cash(Math.abs(v))}</dd></div>`).join('')}</dl>
+  <p>Estimated taxes total <b>${cash(t.total)}</b>, or ${(t.total/d.pre.current.income*100).toFixed(1)}% of gross income. That leaves <b>${cash(t.net)}</b>, enough to cover <b>${amount(c.share,'share')}</b> of the median home price.</p>
+  <p class="credit">We treat the ${incomePeriod(d)} median as wages earned evenly throughout the year by a resident working in the city and taking the standard deduction. Social Security, Medicare, other payroll contributions and most special credits are excluded.</p>
+  <p class="credit">${sources.join(' · ')}</p></div>`)
+}
+function historyDialog(){
+ const d=ui.city,{series,past,current,change}=d.values
+ const cols=['income','price','ratio']
+ const diff=k=>{
+  if(past[k]==null)return '—'
+  const v=current[k]-past[k]
+  return sign(v)+amount(Math.abs(v),k)
+ }
+ const years=p=>p.priceYear+' / '+p.incomeYear
+ const note=d.incomePeriod===1?'The Census Bureau did not publish a standard one-year income estimate for 2020.':'Income uses overlapping five-year estimates. Compare periods at least five years apart.'
+ const direction=change.ratio==null?'':Math.abs(change.ratio)<.05?'The price-to-income ratio was nearly unchanged.':`Homes became <b>${change.ratio>0?'less':'more'} affordable</b> relative to ${ui.post?'post-tax':'pre-tax'} income. The ratio ${change.ratio>0?'rose':'fell'} ${Math.abs(change.ratio).toFixed(1)}%.`
+ showDialog('10-year trend',`<div class="history">
+  <h2>${d.full}</h2><p class="takeaway">${direction}</p>
+  <table aria-label="Changes over ten years"><thead><tr><th>Change</th><th>${ui.post?'Post-tax':'Income'}</th><th>Home price</th><th>Ratio</th></tr></thead>
+  <tbody><tr><td>Total</td>${cols.map(k=>`<td>${diff(k)}</td>`).join('')}</tr>
+  <tr><td>Percent</td>${cols.map(k=>`<td>${delta(d,k)}</td>`).join('')}</tr></tbody></table>
+  <p class="credit">Years show sale year / income year. Figures include inflation. ${d.historyNote||''}${ui.post?' We use 2025 tax rules throughout.':''}</p>
+  <table aria-label="Annual history"><thead><tr><th>Years</th><th>${ui.post?'Post-tax':'Income'}</th><th>Home price</th><th>Ratio</th></tr></thead>
+  <tbody>${series.map(p=>`<tr><td>${years(p)}</td>${cols.map(k=>`<td>${amount(p[k],k)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  <p class="credit">${note} Dashes indicate unavailable observations.</p>
+  <p class="credit">${link(censusURL(d),'Census income')} · ${link(d.link,'Redfin prices')} · ${link(d.historySource,'Price history')}</p></div>`)
+}
+let secondCity=places[0]
 function compare(){
- let first=ui.city,second=secondCity===first?cities.find(d=>d!==first):secondCity
- const options=d=>[...cities].sort((a,b)=>a.city.localeCompare(b.city)).map(c=>`<option value="${c.rank}" ${c===d?'selected':''}>${c.full}</option>`).join('')
+ let first=ui.city,second=secondCity===first?places.find(d=>d!==first):secondCity
+ const options=d=>ordered(places,'city',1).map(c=>`<option value="${c.rank}" ${c===d?'selected':''}>${c.full}</option>`).join('')
  showDialog('Compare cities',`<div class="pickers">${[first,second].map((d,i)=>`<div><select aria-label="City ${i+1}">${options(d)}</select>${icon('down')}</div>`).join('')}</div><div id="comparison"></div>`)
  function update(){
   const pickers=all('.pickers select')
-  first=cities[pickers[0].value-1]
-  second=cities[pickers[1].value-1]
+  first=places[pickers[0].value-1];second=places[pickers[1].value-1]
   pickers.forEach((el,i)=>{for(let o of el.options)o.disabled=+o.value===(i?first:second).rank})
   secondCity=second
-  const dates=first.period===second.period?first.period:first.full+' · '+first.period+' / '+second.full+' · '+second.period
-  const low=first.ratio<=second.ratio?first:second,high=first===low?second:first
-  const pct=(1-low.ratio/high.ratio)*100
+  const pair=[first,second]
+  const [low,high]=[...pair].sort((a,b)=>a.values.current.ratio-b.values.current.ratio)
+  const pct=(1-low.values.current.ratio/high.values.current.ratio)*100
   const gap=pct<.5?'less than 1%':Math.round(pct)+'%'
-  $('#comparison').innerHTML=[...keys,'rank','population'].map(k=>`<div class="compare-row"><span>${info[k]?.label||(k==='rank'?'Affordability rank':'Population')}</span>
-   <div>${[first,second].map(d=>`<strong style="color:${k==='ratio'?color(d,'ratio'):'inherit'}">${k==='rank'?'#'+rank(d):k==='population'?int(d.population):format(d[k],k)}</strong>`).join('')}</div></div>`).join('')+`
-   <p class="takeaway">The price-to-income ratio in ${low.city} is ${gap} lower than in ${high.city}.</p>
-   <p class="credit">Individual income · 2025 ACS<br>Sale prices · ${dates}</p><div class="jump">${[first,second].map(d=>`<button aria-label="View ${d.city} on map" class="outline" data-jump="${d.rank}">${icon('pin')}View on map</button>`).join('')}</div>`
-  all('[data-jump]').forEach(el=>el.onclick=()=>{dialog.close();choose(cities[+el.dataset.jump-1],true)})
+  const row=(label,render)=>`<div class="compare-row"><span>${label}</span><div>${pair.map(d=>`<strong>${render(d)}</strong>`).join('')}</div></div>`
+  const dates=pair.map(d=>d.full+' · Income '+incomePeriod(d)+' · Sales '+d.period).join('<br>')
+  $('#comparison').innerHTML=['ratio','income','price'].map(k=>row(info[k].label+' · 10-year change',d=>`${amount(d.values.current[k],k)} <small>${delta(d,k)}</small>`)).join('')+
+   row((ui.post?'Post-tax income':'Income')+' as a share of price',d=>amount(d.values.current.share,'share'))+
+   (ui.post?row('Estimated income taxes',d=>cash(d.tax.total)):'')+
+   row(ui.change?'10-year ratio change rank':'Affordability rank',d=>rank(d))+row('Population',d=>int(d.population))+`
+   <p class="takeaway">The price-to-income ratio is ${gap} lower in ${low.full} than in ${high.full}.</p>
+   <p class="credit">${dates}${ui.post?'<br>2025 income tax rules applied to all years.':''}</p><div class="jump">${pair.map(d=>`<button aria-label="View ${d.full} on map" class="outline" data-jump="${d.rank}">${icon('pin')}View on map</button>`).join('')}</div>`
+  all('[data-jump]').forEach(el=>el.onclick=()=>{dialog.close();choose(places[+el.dataset.jump-1],true)})
  }
  all('.pickers select').forEach((el,i)=>{
-  el.value=String((i?second:first).rank)
-  el.onchange=update
+  el.value=String((i?second:first).rank);el.onchange=update
  })
  update()
 }
 $('#download').ariaLabel='Download data as CSV'
 $('#download').onclick=()=>{
- const head=['City','State','Population rank','Population July 2025','Median individual income USD ACS 2025','90% income margin of error USD','Median home sale price USD including condos','Three months ending','Home price / individual income','Ratio rank (lowest first)','Census place','ACS source','Redfin source']
- const data=cities.map(d=>[d.city,d.state,d.rank,d.population,d.income,d.moe,d.price,d.end,d.ratio.toFixed(6),rank(d),d.censusName,censusURL(d),d.link])
- const csv=[head,...data].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8;'}));a.download='real-us-wages.csv'
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([exportCSV(cities)],{type:'text/csv;charset=utf-8;'}));a.download='real-us-wages.csv'
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 legend();details();map.layout()
-

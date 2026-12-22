@@ -5,7 +5,7 @@ const locationStyle=(x,y)=>'left:'+x.toFixed(2)+'px;top:'+y.toFixed(2)+'px;'
 const visible={
  'Seattle':'l','Portland':'l','San Francisco':'l','Los Angeles':'l','New York':'r','Boston':'r','Philadelphia':'r',
  'Chicago':'r','Denver':'l','Dallas':'l','Houston':'r','Phoenix':'r','Miami':'r','Atlanta':'b','Minneapolis':'t','Detroit':'t','Washington':'r',
- 'Las Vegas':'r','San Diego':'l','San Antonio':'l','Kansas City':'r','Charlotte':'b','Nashville':'t','Anchorage':'b','Honolulu':'b','Oklahoma City':'l','New Orleans':'b','Memphis':'l','Boise':'r','St. Louis':'b','El Paso':'b','Columbus':'t','Jacksonville':'r'
+ 'Las Vegas':'r','San Diego':'l','San Antonio':'l','Kansas City':'r','Charlotte':'b','Nashville':'t','Anchorage':'b','Honolulu':'b','Oklahoma City':'l','New Orleans':'b','Memphis':'l','Boise':'r','Salt Lake City':'r','Des Moines':'b','Sioux Falls':'l','Fargo':'r','Billings':'r','Little Rock':'r','Jackson':'b','Charleston':'r','St. Louis':'b','El Paso':'b','Columbus':'t','Jacksonville':'r'
 }
 const mapText=[['Canada',650,50],['Mexico',390,557],['Pacific Ocean',56,168,true],['Atlantic Ocean',990,400,true],['Gulf of Mexico',721,561,true]]
 const shifts={OR:[12,0],AZ:[0,-23],CA:[6,14],NV:[-7,-5],TX:[-26,-8],FL:[26,37],HI:[0,5],IL:[-3,5],NY:[0,-5],WA:[10,9],MI:[16,10],ID:[8,7],AK:[-11,-12],AL:[0,2],CO:[-9,-6],KS:[15,0],NE:[-16,0],IN:[-3,13],LA:[-12,6],NC:[0,2]}
@@ -40,7 +40,7 @@ export function createMap(cities,ui,select){
  function showTip(i){
   const d=cities[i],p=positions[i]
   if(!p||d===ui.city)return
-  tip.innerHTML=`<strong>${d.city}, ${d.state}</strong>`+['income','price','ratio'].map(k=>`<div><span>${ui.info[k].short}</span><b style="color:${k===ui.metric?ui.color(d):'white'}">${ui.format(d[k],k)}</b></div>`).join('')
+  tip.innerHTML=`<strong>${d.full}${ui.change?' · 10-year change':''}</strong>`+['income','price','ratio','share'].map(k=>`<div><span>${ui.info[k].short}</span><b style="color:${k===ui.metric?ui.color(d):'white'}">${ui.format(d[k],k)}</b></div>`).join('')
   tip.hidden=false
   const a=tip.offsetWidth/2,b=tip.offsetHeight/2
   tip.style.left=clip(p.x,a+7,w-a-7)+'px'
@@ -53,7 +53,7 @@ export function createMap(cities,ui,select){
   w=root.clientWidth;h=root.clientHeight
   const mob=mobile(),ms=mob?Math.min(w/430,1):Math.min(w/925,1.12)
   const top=mob?105:Math.max(68,$('#toolbar').offsetHeight+12)+parseFloat(getComputedStyle($('#toolbar')).top)
-  const bot=mob?66:100
+  const bot=$('#legend').offsetHeight+(mob?12:30)
   const H=h-top-bot
   centerX=w/2+(mob?0:7);centerY=top+H/2
   scale=Math.min(w/(mob?1015:1080),H/592)*zoom
@@ -97,7 +97,7 @@ export function createMap(cities,ui,select){
    }
    el.style.cssText=locationStyle(p.x,p.y)+'--hit:'+hit+'px;--size:'+p.r*2+'px;--color:'+ui.color(d)+';'
    el.setAttribute('aria-pressed',d===ui.city)
-   el.setAttribute('aria-label',d.city+', '+d.state+', '+ui.info[ui.metric].label+' '+ui.format(d[ui.metric]))
+   el.setAttribute('aria-label',d.city+', '+d.state+', '+ui.info[ui.metric].label+(ui.change?' 10-year change ':' ')+ui.format(d[ui.metric]))
    el.hidden=p.x<0||p.y<0||p.x>w||p.y>h
    if(!el.hidden)occupied.push([p.x-r,p.y-r,p.x+r,p.y+r])
   }
@@ -107,7 +107,7 @@ export function createMap(cities,ui,select){
   if(zoom>1.4)order.push(...cities.map((_,i)=>i))
   for(const i of new Set(order)){
    if(i<0||points[i].hidden)continue
-   const d=cities[i],sel=d===ui.city,pt=positions[i],label=d.city==='Washington'?'Washington, DC':d.city
+   const d=cities[i],sel=d===ui.city,pt=positions[i],label=['Washington','Charleston','Portland'].includes(d.city)?d.full:d.city
    const size=mob?12:13
    const value=sel?ui.format(d[ui.metric]):''
    const bw=sel?(textWidth(label+' '+value,14)+40)/2:(textWidth(label,size)+7)/2

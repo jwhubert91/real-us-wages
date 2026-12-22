@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c1523">
-<title>Real US Wages — Income and home prices in 100 cities</title>
-<meta name="description" content="Compare median individual income, home sale prices and price-to-income ratios in America's 100 largest cities.">
+<title>Real US Wages — Income and home prices across all 50 states</title>
+<meta name="description" content="Compare median income before and after income taxes, home sale prices and ten-year changes across all 50 states and Washington, DC.">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZD0iTTIgMzBWMTlsOC01djE2eiIgZmlsbD0iIzMwYTk5YiIvPjxwYXRoIGQ9Ik0xNCAzMFYxMmw4LTV2MjN6IiBmaWxsPSIjNDhkNWI0Ii8+PHBhdGggZD0iTTI2IDMwVjVsOC01djMweiIgZmlsbD0iIzc1ZjBjOCIvPjwvc3ZnPgo=">
 
 <!-- Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
@@ -502,7 +502,7 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
  .utilities{gap:0}
  .utilities button{width:23px}
  .brand img{display:none}
- .legend-title span{display:none}
+ .legend-title{flex-wrap:wrap}
  #legend .bins{flex-wrap:wrap;justify-content:flex-start;gap:6px 12px}
  #detail{--pad:14px}
  .other{gap:7px}
@@ -540,6 +540,195 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
  #legend .bins:not(.ratio){display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;row-gap:5px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Shared tax and time controls */
+.switch{display:inline-flex;flex-shrink:0;align-items:center;gap:2px;padding:3px;background:#0b1727;border:1px solid #2c4055;border-radius:10px}
+.switch button{color:#a9bbd1;padding:7px 14px;font-size:.875rem;line-height:1.25;border-radius:7px}
+.switch button:hover{color:var(--ink);background:#1b2c43}
+.switch button[aria-pressed=true]{background:#1d3b40;color:#70ebca;box-shadow:inset 0 0 0 1px #2b615c;font-weight:650}
+#tax-mode{margin-left:auto}
+.legend-title #legend-name{margin:0;color:var(--ink);font-size:inherit;font-weight:650}
+.legend-title .time-mode{margin-left:auto;padding:2px;border-radius:8px}
+.legend-title .time-mode button{padding:5px 9px;font-size:.77rem;border-radius:5px}
+#legend{padding:11px 15px 14px}
+.legend-title{gap:7px;margin-bottom:10px}
+#legend .bins{justify-content:space-between}
+#legend .bins.growth{gap:12px}
+#detail{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a526d transparent;max-height:930px}
+.scenery{flex-basis:27%;min-height:115px}
+.readout{gap:clamp(12px,1.8vh,20px);padding-top:5px}
+.other-values{gap:13px}
+.basis{font-size:.865rem;color:#d2dfef;margin:2px 0}
+.basis a{color:inherit;text-decoration:underline dotted #66819d}
+.comparison{font-size:.818rem}
+.change-link{display:flex;flex-direction:column;gap:2px;align-items:flex-end;padding:3px 0 3px 5px;letter-spacing:-.02em;line-height:1.15;font-size:.96rem;font-weight:600}
+.change-link small{color:var(--muted);font-weight:450;font-size:.785rem}
+.delta{font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.better{color:#60dab6}
+.worse{color:#ffab7a}
+.neutral{color:var(--muted)}
+.other .numbers{margin-left:auto;line-height:1.15;text-align:right;color:var(--ink);white-space:nowrap}
+.numbers small{margin-top:4px;font-size:.795rem}
+.taxes{background:#192d42;font-size:.835rem;padding:9px 10px;border-radius:8px;color:#bcd0e5;gap:5px}
+.taxes b{margin-left:auto;font-weight:600;color:white}
+.taxes:hover{background:#203952}
+.taxes .icon,.annual-link .icon{width:15px;height:15px}
+.distribution{padding-top:13px}
+.distribution .flex button{font-size:.9rem;color:var(--muted);font-weight:520}
+.distribution .flex button[aria-pressed=true]{color:var(--ink);font-weight:680}
+.distribution .flex button:hover,.annual-link:hover,.change-link:hover small{color:var(--accent)}
+#history{display:block;width:100%;margin-top:10px;font-weight:450;border-radius:5px}
+#history svg{display:block;width:100%;height:clamp(50px,7.1vh,82px);color:#72dfc2;overflow:visible}
+#history:hover svg{color:#b0ffe9}
+#history .ends{margin-top:6px;font-size:.78rem}
+.annual-link{font-size:.815rem;color:#86d4c7;gap:3px;margin-top:9px}
+.table-head .searchbox{min-width:205px}
+.table-head .time-mode{margin-left:auto}
+.footnote .method{color:var(--accent);font-weight:500}
+.compare-row small{display:block;font-size:.83rem;letter-spacing:0;margin-top:2px}
+.history h2,.prose h2{font-size:1.2rem;margin-bottom:4px}
+.history .takeaway{margin:5px 0 17px;color:#c4d2e3;font-size:.96rem}
+.history table{margin-top:14px;font-size:.9rem;font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}
+.history th,.history td{padding:8px 6px;font-size:.84rem;position:static;color:#d5dfeb;text-align:right;white-space:nowrap;width:25%}
+.history th{background:#1e3147;color:#afc4db;font-size:.805rem}
+.history :is(th,td):first-child{text-align:left}
+.history tbody tr:last-child td{font-weight:600}
+.deductions{margin:18px 0}
+.deductions div{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
+.deductions dt{color:#bfcfe3}
+.deductions dd{margin:0 0 0 10px;font:550 1rem Inter,sans-serif}
+.deductions div:last-child,.deductions div:last-child dt{color:var(--accent);font-weight:650}
+@media(min-width:821px) and (max-height:850px){
+ #detail{--pad:19px}
+ .readout{gap:12px;padding-top:2px;padding-bottom:16px}
+ .place{bottom:8px}
+ .scenery{min-height:102px}
+ .other-values{gap:10px}
+ .distribution{padding-top:11px}
+ .annual-link{margin-top:6px}
+ .big strong{font-size:2.5rem}
+ .big.money strong{font-size:2.12rem}
+ .taxes{padding:7px 9px}
+}
+@media(min-width:821px) and (max-height:760px){
+ .readout{gap:10px;padding-bottom:12px}
+ #history svg{height:40px}
+ .scenery{min-height:88px}
+ .compare{height:38px}
+ .other-values{gap:8px}
+ .distribution{padding-top:9px}
+ .basis,.comparison{font-size:.8rem}
+ .distribution .flex button{font-size:.85rem}
+ .metric-name{font-size:.89rem}
+ .annual-link{margin-top:5px}
+}
+@media(max-width:1090px){
+ .utilities button span{display:none}
+ .utilities button{padding:0;width:38px;height:38px}
+ .utilities{gap:7px}
+ .utilities svg.icon{width:18px}
+ nav{margin-left:4vw}
+ .table-head{gap:12px}
+ .table-head p{font-size:.93rem}
+ .table-head .searchbox{min-width:190px}
+}
+@media(max-width:960px){
+ .legend-title{gap:5px;font-size:.845rem}
+ #legend{padding:9px 10px 11px}
+ .legend-title .time-mode button{padding:5px 6px}
+ #legend .bins.growth{gap:7px;letter-spacing:-.035em}
+}
+@media(max-width:820px){
+ .brand{font-size:1.12rem}
+ nav{margin-left:auto;gap:12px}
+ nav .icon{display:none!important}
+ #tax-mode button{font-size:.805rem;padding:7px 9px}
+ .utilities button{height:30px;width:30px}
+ #detail{overflow:visible}
+ .scenery{border-radius:17px 17px 0 0;flex-basis:auto}
+ .readout{padding-top:10px;gap:19px}
+ .other-values{gap:15px}
+ .table-head{display:grid;grid-template-columns:auto 1fr;align-items:center}
+ .table-head>div:first-child{grid-column:1/-1}
+ .table-head .time-mode{margin:0}
+ .table-head .searchbox{margin:0;width:100%;min-width:0;height:41px}
+ .scroll{max-height:calc(100dvh - 300px)}
+ #legend{padding:7px 10px 9px}
+ .legend-title{margin-bottom:7px}
+ .map-controls{bottom:87px}
+}
+@media(max-width:630px){
+ :root{--head:101px}
+ #mast{display:grid;grid-template-columns:1fr auto;grid-template-rows:48px 52px}
+ .brand{font-size:1.19rem}
+ #mast nav{grid-row:2;grid-column:1;margin:0;gap:22px}
+ #mast nav button{font-size:.91rem}
+ .utilities{grid-row:1;grid-column:2;gap:12px}
+ .utilities button{width:31px;height:31px}
+ .utilities .outline{border:1px solid #33455d}
+ #tax-mode{justify-self:end}
+ #tax-mode button{padding:6px 11px}
+ .table-head{gap:10px}
+ .table-head .time-mode button{font-size:.8rem;padding:7px}
+ .table-head .searchbox{padding:0 7px;gap:6px}
+ .table-head .searchbox input{font-size:.8rem}
+ .table-head .searchbox svg{width:16px}
+ .scroll{max-height:calc(100dvh - 324px)}
+ .history th,.history td{padding:9px 3px;font-size:.78rem}
+ .compare-row{padding:9px 0}
+ #legend .bins.growth{display:flex;flex-wrap:wrap;gap:6px}
+ .legend-title .time-mode button{font-size:.73rem}
+ .legend-title #legend-name{font-size:.8rem}
+}
+@media(max-width:395px){
+ #legend{padding:6px 7px 8px}
+ .legend-title #legend-name{font-size:.755rem}
+ .legend-title .time-mode button{padding:5px;font-size:.69rem}
+ #legend .bins.growth div{font-size:.69rem}
+ .table-head .searchbox svg{display:none}
+ .history th,.history td{font-size:.73rem}
+ .other .tile{width:32px;height:32px}
+ .other>div{font-size:.82rem}
+ .other small{font-size:.735rem}
+ .big.money strong{font-size:1.95rem}
+ .change-link{font-size:.84rem}
+ .deductions{font-size:.88rem}
+}
+@media(max-width:1150px){
+ .table-ratio{grid-template-columns:0 auto}
+ #ranking td,#ranking th{padding-left:9px;padding-right:9px}
+}
+@media(max-width:940px){
+ .col-population{display:none}
+}
+@media(max-width:800px){
+ .col-share{display:none}
+}
+@media(max-width:635px){
+ #ranking td,#ranking th{padding-left:4px;padding-right:4px}
+ #ranking :is(td,th):nth-child(6){padding-right:8px}
+ .history td:first-child{font-size:.72rem}
+}
+.approx{color:#ffc991;align-self:flex-start;font-size:.8rem;margin-top:4px;text-decoration:underline dotted;text-underline-offset:3px}
+
+/* Allow full dates, monetary ranges and period labels to wrap on small screens. */
+.legend-title{flex-wrap:wrap}
+#legend .bins{flex-wrap:wrap;row-gap:6px}
+#legend .bins:is(.income,.price):not(.growth){column-gap:12px}
+.other .tile{flex-shrink:0}
+.other small a{overflow-wrap:anywhere}
+#tooltip strong{white-space:normal}
+#tooltip{max-width:calc(100% - 16px)}
+@media(max-width:1100px){
+ #legend .bins:is(.income,.price):not(.growth){display:grid;grid-template-columns:repeat(3,auto)}
+}
+@media(max-width:440px){
+ .table-head{grid-template-columns:1fr}
+ .table-head .time-mode{justify-self:start}
+ #legend .bins:is(.income,.price):not(.growth){grid-template-columns:repeat(2,auto)}
+ .legend-title .time-mode{margin-left:0}
+ #tooltip div{gap:12px}
+}
 </style>
 
 </head>
@@ -550,10 +739,14 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
   <button id="show-map" aria-current="page"><i data-icon="map"></i>Map</button>
   <button id="show-table"><i data-icon="list"></i>Rankings</button>
  </nav>
+ <div class="switch" id="tax-mode" role="group" aria-label="Income basis">
+  <button data-tax="pre" aria-pressed="true">Pre-tax</button>
+  <button data-tax="post" aria-pressed="false">Post-tax</button>
+ </div>
  <div class="utilities"><button id="sources"><i data-icon="info"></i><span>Methodology</span></button><button id="download" class="outline"><i data-icon="download"></i><span>Download CSV</span></button></div>
 </header>
 <main>
- <section id="explore" aria-label="Map of the 100 largest US cities">
+ <section id="explore" aria-label="City map covering all 50 states and Washington, DC">
   <div id="map-root">
    <div id="surface" tabindex="0" role="group" aria-label="Interactive map. Drag to move, or use arrow keys. Use plus and minus to zoom.">
     <svg id="base" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
@@ -587,19 +780,23 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
     </div>
     <button title="Reset map" aria-label="Reset map" id="z-reset"><i data-icon="focus"></i></button>
    </div>
-   <div id="legend"></div>
+   <div id="legend">
+    <div class="legend-title"><span id="legend-name"></span><button aria-label="About these values" class="method"><i data-icon="info"></i></button><div class="time-mode switch" role="group" aria-label="Map period"></div></div>
+    <div id="scale"></div>
+   </div>
   </div>
   <aside id="detail" aria-label="Selected city"></aside>
  </section>
  <section id="ranking" hidden>
   <div class="table-head">
-   <div><h1>City rankings</h1><p>Median annual income per person and median sale price for all home types, including condos.</p></div>
+   <div><h1>City rankings</h1><p id="table-summary"></p></div>
+   <div class="time-mode switch" role="group" aria-label="Rankings period"></div>
    <div class="searchbox"><i data-icon="search"></i><input id="filter" type="search" placeholder="Filter by city or state" aria-label="Filter by city or state"></div>
   </div>
   <div class="scroll"><table>
    <thead><tr id="columns"></tr></thead><tbody id="rows"></tbody>
   </table></div>
-  <p class="footnote">Income from the 2025 American Community Survey. Sale prices from Redfin, Sep–Nov 2026, except New Orleans (Jul–Sep 2026). Select a city to view it on the map.</p>
+  <p class="footnote">Select a city to see its history on the map. Income comes from the American Community Survey and sale prices from Redfin. * New Orleans uses approximate historical prices. <button class="method">See dates and methodology</button></p>
  </section>
 </main>
 <dialog id="modal" aria-labelledby="modal-title">
@@ -608,18 +805,25 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
 </dialog>
 <template id="about">
  <div class="prose">
-  <p>Real US Wages compares the price of a home with one person’s annual income in the 100 largest US cities.</p>
-  <h3>Price-to-income ratio</h3>
-  <p>We divide each city’s median home sale price by its median annual individual income. A ratio of 8× means a typical home costs eight times a typical person’s annual income. Lower ratios indicate lower prices relative to income.</p>
-  <p>This comparison ignores taxes, living expenses, borrowing costs, down payments and additional earners. It doesn’t predict how long it would take to save for a home.</p>
-  <h3>Individual income · 2025</h3>
-  <p>The <a target="_blank" rel="noopener" href="https://data.census.gov/table/ACSDT1Y2025.B06011">US Census Bureau’s American Community Survey</a> reports the median income of people age 15 and older who received income in the previous 12 months. We use the total in table B06011, 1-year estimates in 2025 dollars. It includes wages and other money income before taxes. Each person is counted separately, including those who work part time. The CSV includes 90% margins of error.</p>
-  <h3>Home sale prices · 2026</h3>
-  <p><a target="_blank" rel="noopener" href="https://www.redfin.com/news/data-center/methodology/">Redfin’s city reports</a> give the median price of homes sold over three months. All home types are included, covering single-family houses, condos, co-ops, townhouses and two- to four-unit properties.</p>
-  <p>We use September–November 2026 except for New Orleans, where the available figures cover July–September 2026. We compare these sales with the prior year’s income without adjusting for inflation. The mix of homes sold can affect the median.</p>
+  <p>Explore the 100 most populous US cities plus the largest city in each of the 16 states that would otherwise be missing. The sample includes Washington, DC.</p>
+  <h3>What the ratio means</h3>
+  <p>We divide the median home sale price by one person’s annual median income. At 8×, the home costs eight years of income, so one year of income covers 12.5% of the price. A rising multiple means homes have become more expensive relative to income. In the rankings, the income / price column shows the share of the home price covered by a year’s income.</p>
+  <p>The ratio ignores other earners, living expenses, down payments, financing and property taxes. It can’t tell you how long it would take to save for a home.</p>
+  <h3>Post-tax income</h3>
+  <p>We treat the median as wages for one adult living and working in the city all year, filing single with no dependents and taking the standard deduction. We subtract estimated federal, state (or DC) and applicable local income and occupational taxes. Select the tax amount in a city’s post-tax view to see the breakdown.</p>
+  <p>These estimates omit Social Security, Medicare, other payroll contributions and most special credits. A person’s actual tax depends on their address, deductions and sources of income. The result estimates income at the median, which can differ from the median across tax returns.</p>
+  <p>For comparability we apply <a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener">2025 tax rules</a> to every year. Earlier post-tax values show what those wages would leave under the same rules. Historical tax laws and brackets differed.</p>
+  <h3>Income from the American Community Survey</h3>
+  <p>The <a target="_blank" rel="noopener" href="https://data.census.gov/table/ACSDT1Y2025.B06011">Census Bureau’s B06011 table</a> covers people age 15 and older with income in the prior 12 months. It includes part-time workers and money income from sources beyond wages. The CSV includes the latest gross income’s 90% margin of error.</p>
+  <p>Most cities use one-year estimates from 2015 to 2025. We leave a gap in 2020 because the Census Bureau <a href="https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html" target="_blank" rel="noopener">didn’t publish standard estimates</a> that year. Burlington, Vermont, Charleston, West Virginia, and Cheyenne, Wyoming use five-year estimates ending in 2014 through 2024 for full coverage. Adjacent five-year periods overlap. Compare the endpoints for a change over independent periods.</p>
+  <h3>Home sale prices</h3>
+  <p><a target="_blank" rel="noopener" href="https://www.redfin.com/news/data-center/">Redfin</a> reports the median sale price of all home types, including condos. Current prices cover September–November 2026 except for New Orleans, which uses July–September 2026. For 115 cities we use the same three-month window every year from 2016 to 2026. The mix of homes sold can affect the median.</p>
+  <p>Redfin’s bulk price series is missing for New Orleans. Its 2016–2025 values come from <a target="_blank" rel="noopener" href="https://townratings.com/la/new-orleans/housing">TownRatings</a>, which weights Redfin’s monthly median sale prices by sales volume and rounds them to thousands of dollars. The 2026 median comes from the city’s Redfin page. Its ten-year price and ratio changes are approximate.</p>
+  <h3>Ten-year changes</h3>
+  <p>We compare the latest figure with its value ten years earlier. Each ratio pairs a home price with the income release one year earlier, or two years earlier for cities using five-year estimates. Dollar changes include inflation. The map and rankings show percentage changes relative to the starting value. Home prices and price-to-income ratios use the sale year on the chart. Select View annual figures to see the exact pairings.</p>
   <h3>Geography and rankings</h3>
   <p>We use <a target="_blank" rel="noopener" href="https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-cities-and-towns.html">Census city population estimates</a> for July 1, 2025, including Washington, DC and Urban Honolulu. City and consolidated city balances are used instead of metropolitan areas. Redfin’s boundaries can differ slightly.</p>
-  <p>Larger dots represent bigger populations. Each city has equal weight in the 100-city median. Ranks use unrounded figures. Color bands use the displayed values and include their lower bound. Income ranks run from highest to lowest. Sale price and ratio ranks run from lowest to highest. Close rankings can fall within survey uncertainty.</p>
+  <p>Larger dots represent bigger populations. Each city has equal weight in the sample median. Ranks use unrounded figures. Color bands use the displayed values and include their lower bound. Income and income growth rank from highest to lowest. Prices, ratios and their changes rank from lowest to highest. Close rankings can fall within survey uncertainty.</p>
   <p>Nearby dots spread apart for visibility. Zoom in to see them closer to their city centers. Alaska and Hawaii appear as insets.</p>
   <p class="credit">Geography from <a target="_blank" rel="noopener" href="https://github.com/PublicaMundi/MappingAPI/blob/master/data/geojson/us-states.json">PublicaMundi</a>, <a target="_blank" rel="noopener" href="https://www.naturalearthdata.com/">Natural Earth</a> and the <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population">US cities population table</a>. Cityscapes are illustrations.</p>
  </div>
@@ -642,13 +846,42 @@ const cities=[
   "lon": -73.94,
   "geoid": "3651000",
   "censusName": "New York city, New York",
+  "incomePeriod": 1,
   "income": 43888,
   "moe": 937,
+  "incomeYear": 2025,
+  "pastIncome": 29795,
+  "incomeHistory": {
+   "2015": 29795,
+   "2016": 30448,
+   "2017": 31135,
+   "2018": 32705,
+   "2019": 35663,
+   "2021": 35296,
+   "2022": 39343,
+   "2023": 41033,
+   "2024": 42015,
+   "2025": 43888
+  },
   "x": 918.84,
   "y": 224.06,
   "price": 874366,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/30749/NY/New-York/housing-market"
+  "link": "https://www.redfin.com/city/30749/NY/New-York/housing-market",
+  "priceHistory": {
+   "2016": 630000,
+   "2017": 687500,
+   "2018": 700000,
+   "2019": 710000,
+   "2020": 710000,
+   "2021": 799000,
+   "2022": 800000,
+   "2023": 789143,
+   "2024": 810000,
+   "2025": 860000,
+   "2026": 874366
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 2,
@@ -659,13 +892,42 @@ const cities=[
   "lon": -118.41,
   "geoid": "0644000",
   "censusName": "Los Angeles city, California",
+  "incomePeriod": 1,
   "income": 41392,
   "moe": 354,
+  "incomeYear": 2025,
+  "pastIncome": 24494,
+  "incomeHistory": {
+   "2015": 24494,
+   "2016": 25314,
+   "2017": 27213,
+   "2018": 28752,
+   "2019": 30804,
+   "2021": 32191,
+   "2022": 36016,
+   "2023": 37373,
+   "2024": 39956,
+   "2025": 41392
+  },
   "x": 161.66,
   "y": 364.88,
   "price": 999275,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/11203/CA/Los-Angeles/housing-market"
+  "link": "https://www.redfin.com/city/11203/CA/Los-Angeles/housing-market",
+  "priceHistory": {
+   "2016": 615000,
+   "2017": 669000,
+   "2018": 700000,
+   "2019": 754253,
+   "2020": 850000,
+   "2021": 925000,
+   "2022": 950000,
+   "2023": 1000000,
+   "2024": 1005000,
+   "2025": 1030000,
+   "2026": 999275
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 3,
@@ -676,13 +938,42 @@ const cities=[
   "lon": -87.68,
   "geoid": "1714000",
   "censusName": "Chicago city, Illinois",
+  "incomePeriod": 1,
   "income": 47083,
   "moe": 1066,
+  "incomeYear": 2025,
+  "pastIncome": 27175,
+  "incomeHistory": {
+   "2015": 27175,
+   "2016": 29983,
+   "2017": 30757,
+   "2018": 31994,
+   "2019": 34489,
+   "2021": 37205,
+   "2022": 40522,
+   "2023": 42432,
+   "2024": 45046,
+   "2025": 47083
+  },
   "x": 694.19,
   "y": 234.05,
   "price": 399710,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/29470/IL/Chicago/housing-market"
+  "link": "https://www.redfin.com/city/29470/IL/Chicago/housing-market",
+  "priceHistory": {
+   "2016": 255000,
+   "2017": 263000,
+   "2018": 270000,
+   "2019": 276000,
+   "2020": 315000,
+   "2021": 329000,
+   "2022": 323000,
+   "2023": 330000,
+   "2024": 359000,
+   "2025": 375000,
+   "2026": 399710
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 4,
@@ -693,13 +984,42 @@ const cities=[
   "lon": -95.39,
   "geoid": "4835000",
   "censusName": "Houston city, Texas",
+  "incomePeriod": 1,
   "income": 39977,
   "moe": 1263,
+  "incomeYear": 2025,
+  "pastIncome": 25974,
+  "incomeHistory": {
+   "2015": 25974,
+   "2016": 26357,
+   "2017": 28556,
+   "2018": 29449,
+   "2019": 30625,
+   "2021": 31068,
+   "2022": 33968,
+   "2023": 36686,
+   "2024": 37032,
+   "2025": 39977
+  },
   "x": 571.66,
   "y": 504.73,
   "price": 327762,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/8903/TX/Houston/housing-market"
+  "link": "https://www.redfin.com/city/8903/TX/Houston/housing-market",
+  "priceHistory": {
+   "2016": 241995,
+   "2017": 247500,
+   "2018": 252000,
+   "2019": 250000,
+   "2020": 283000,
+   "2021": 310000,
+   "2022": 324900,
+   "2023": 329990,
+   "2024": 345000,
+   "2025": 345000,
+   "2026": 327762
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 5,
@@ -710,13 +1030,42 @@ const cities=[
   "lon": -112.09,
   "geoid": "0455000",
   "censusName": "Phoenix city, Arizona",
+  "incomePeriod": 1,
   "income": 44114,
   "moe": 1224,
+  "incomeYear": 2025,
+  "pastIncome": 26722,
+  "incomeHistory": {
+   "2015": 26722,
+   "2016": 27087,
+   "2017": 30409,
+   "2018": 30971,
+   "2019": 31503,
+   "2021": 36050,
+   "2022": 40875,
+   "2023": 41250,
+   "2024": 42862,
+   "2025": 44114
+  },
   "x": 271.07,
   "y": 397.44,
   "price": 451173,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/14240/AZ/Phoenix/housing-market"
+  "link": "https://www.redfin.com/city/14240/AZ/Phoenix/housing-market",
+  "priceHistory": {
+   "2016": 219000,
+   "2017": 235000,
+   "2018": 250000,
+   "2019": 270000,
+   "2020": 320000,
+   "2021": 400000,
+   "2022": 425000,
+   "2023": 440000,
+   "2024": 450000,
+   "2025": 457000,
+   "2026": 451173
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 6,
@@ -727,13 +1076,42 @@ const cities=[
   "lon": -75.13,
   "geoid": "4260000",
   "censusName": "Philadelphia city, Pennsylvania",
+  "incomePeriod": 1,
   "income": 40031,
   "moe": 1459,
+  "incomeYear": 2025,
+  "pastIncome": 23249,
+  "incomeHistory": {
+   "2015": 23249,
+   "2016": 24237,
+   "2017": 25640,
+   "2018": 25904,
+   "2019": 26937,
+   "2021": 31064,
+   "2022": 32440,
+   "2023": 35697,
+   "2024": 36426,
+   "2025": 40031
+  },
   "x": 902.93,
   "y": 242.39,
   "price": 273302,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/15502/PA/Philadelphia/housing-market"
+  "link": "https://www.redfin.com/city/15502/PA/Philadelphia/housing-market",
+  "priceHistory": {
+   "2016": 165000,
+   "2017": 185000,
+   "2018": 196500,
+   "2019": 205000,
+   "2020": 240000,
+   "2021": 260000,
+   "2022": 250000,
+   "2023": 235000,
+   "2024": 257000,
+   "2025": 268000,
+   "2026": 273302
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 7,
@@ -744,13 +1122,42 @@ const cities=[
   "lon": -98.52,
   "geoid": "4865000",
   "censusName": "San Antonio city, Texas",
+  "incomePeriod": 1,
   "income": 35889,
   "moe": 831,
+  "incomeYear": 2025,
+  "pastIncome": 24529,
+  "incomeHistory": {
+   "2015": 24529,
+   "2016": 25101,
+   "2017": 25887,
+   "2018": 25985,
+   "2019": 27359,
+   "2021": 30050,
+   "2022": 31705,
+   "2023": 33254,
+   "2024": 34669,
+   "2025": 35889
+  },
   "x": 512.25,
   "y": 511.34,
   "price": 252467,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/16657/TX/San-Antonio/housing-market"
+  "link": "https://www.redfin.com/city/16657/TX/San-Antonio/housing-market",
+  "priceHistory": {
+   "2016": 172000,
+   "2017": 180675,
+   "2018": 187900,
+   "2019": 196000,
+   "2020": 220000,
+   "2021": 256525,
+   "2022": 274855,
+   "2023": 262000,
+   "2024": 257000,
+   "2025": 259000,
+   "2026": 252467
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 8,
@@ -761,13 +1168,42 @@ const cities=[
   "lon": -117.14,
   "geoid": "0666000",
   "censusName": "San Diego city, California",
+  "incomePeriod": 1,
   "income": 56170,
   "moe": 1967,
+  "incomeYear": 2025,
+  "pastIncome": 31292,
+  "incomeHistory": {
+   "2015": 31292,
+   "2016": 32359,
+   "2017": 35453,
+   "2018": 35979,
+   "2019": 39947,
+   "2021": 42849,
+   "2022": 46904,
+   "2023": 51119,
+   "2024": 51715,
+   "2025": 56170
+  },
   "x": 177.99,
   "y": 395.98,
   "price": 949311,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/16904/CA/San-Diego/housing-market"
+  "link": "https://www.redfin.com/city/16904/CA/San-Diego/housing-market",
+  "priceHistory": {
+   "2016": 530000,
+   "2017": 573000,
+   "2018": 605000,
+   "2019": 625000,
+   "2020": 690000,
+   "2021": 795000,
+   "2022": 840000,
+   "2023": 900000,
+   "2024": 945000,
+   "2025": 925000,
+   "2026": 949311
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 9,
@@ -778,13 +1214,42 @@ const cities=[
   "lon": -96.77,
   "geoid": "4819000",
   "censusName": "Dallas city, Texas",
+  "incomePeriod": 1,
   "income": 42174,
   "moe": 1109,
+  "incomeYear": 2025,
+  "pastIncome": 26582,
+  "incomeHistory": {
+   "2015": 26582,
+   "2016": 27331,
+   "2017": 29349,
+   "2018": 31272,
+   "2019": 31877,
+   "2021": 35440,
+   "2022": 37641,
+   "2023": 40719,
+   "2024": 41919,
+   "2025": 42174
+  },
   "x": 546.08,
   "y": 439.03,
   "price": 469659,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/30794/TX/Dallas/housing-market"
+  "link": "https://www.redfin.com/city/30794/TX/Dallas/housing-market",
+  "priceHistory": {
+   "2016": 288000,
+   "2017": 292000,
+   "2018": 280165,
+   "2019": 300000,
+   "2020": 350000,
+   "2021": 365000,
+   "2022": 400000,
+   "2023": 422500,
+   "2024": 420000,
+   "2025": 440000,
+   "2026": 469659
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 10,
@@ -795,13 +1260,42 @@ const cities=[
   "lon": -97.35,
   "geoid": "4827000",
   "censusName": "Fort Worth city, Texas",
+  "incomePeriod": 1,
   "income": 42356,
   "moe": 1645,
+  "incomeYear": 2025,
+  "pastIncome": 28608,
+  "incomeHistory": {
+   "2015": 28608,
+   "2016": 28315,
+   "2017": 31496,
+   "2018": 30664,
+   "2019": 32058,
+   "2021": 35771,
+   "2022": 38409,
+   "2023": 39602,
+   "2024": 41616,
+   "2025": 42356
+  },
   "x": 535.5,
   "y": 439.13,
   "price": 324764,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/30827/TX/Fort-Worth/housing-market"
+  "link": "https://www.redfin.com/city/30827/TX/Fort-Worth/housing-market",
+  "priceHistory": {
+   "2016": 190000,
+   "2017": 208000,
+   "2018": 221500,
+   "2019": 233990,
+   "2020": 255000,
+   "2021": 311000,
+   "2022": 346000,
+   "2023": 334990,
+   "2024": 338930,
+   "2025": 325000,
+   "2026": 324764
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 11,
@@ -812,13 +1306,42 @@ const cities=[
   "lon": -81.66,
   "geoid": "1235000",
   "censusName": "Jacksonville city, Florida",
+  "incomePeriod": 1,
   "income": 41703,
   "moe": 1011,
+  "incomeYear": 2025,
+  "pastIncome": 26992,
+  "incomeHistory": {
+   "2015": 26992,
+   "2016": 27473,
+   "2017": 28440,
+   "2018": 29263,
+   "2019": 30940,
+   "2021": 33442,
+   "2022": 37312,
+   "2023": 37597,
+   "2024": 40397,
+   "2025": 41703
+  },
   "x": 828.62,
   "y": 472.46,
   "price": 301631,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/8907/FL/Jacksonville/housing-market"
+  "link": "https://www.redfin.com/city/8907/FL/Jacksonville/housing-market",
+  "priceHistory": {
+   "2016": 159900,
+   "2017": 176000,
+   "2018": 186155,
+   "2019": 203000,
+   "2020": 225000,
+   "2021": 271000,
+   "2022": 298000,
+   "2023": 300000,
+   "2024": 305000,
+   "2025": 299900,
+   "2026": 301631
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 12,
@@ -829,13 +1352,42 @@ const cities=[
   "lon": -97.75,
   "geoid": "4805000",
   "censusName": "Austin city, Texas",
+  "incomePeriod": 1,
   "income": 57713,
   "moe": 2273,
+  "incomeYear": 2025,
+  "pastIncome": 33461,
+  "incomeHistory": {
+   "2015": 33461,
+   "2016": 36391,
+   "2017": 37454,
+   "2018": 40543,
+   "2019": 41482,
+   "2021": 48013,
+   "2022": 51687,
+   "2023": 55091,
+   "2024": 56391,
+   "2025": 57713
+  },
   "x": 527.21,
   "y": 493.33,
   "price": 520229,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/30818/TX/Austin/housing-market"
+  "link": "https://www.redfin.com/city/30818/TX/Austin/housing-market",
+  "priceHistory": {
+   "2016": 324987,
+   "2017": 347000,
+   "2018": 355000,
+   "2019": 393500,
+   "2020": 435000,
+   "2021": 550000,
+   "2022": 550000,
+   "2023": 535000,
+   "2024": 546500,
+   "2025": 524990,
+   "2026": 520229
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 13,
@@ -846,13 +1398,42 @@ const cities=[
   "lon": -121.81,
   "geoid": "0668000",
   "censusName": "San Jose city, California",
+  "incomePeriod": 1,
   "income": 57956,
   "moe": 2989,
+  "incomeYear": 2025,
+  "pastIncome": 33909,
+  "incomeHistory": {
+   "2015": 33909,
+   "2016": 36597,
+   "2017": 40008,
+   "2018": 42126,
+   "2019": 44890,
+   "2021": 47943,
+   "2022": 52329,
+   "2023": 52809,
+   "2024": 53523,
+   "2025": 57956
+  },
   "x": 121.96,
   "y": 280.01,
   "price": 1339029,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/17420/CA/San-Jose/housing-market"
+  "link": "https://www.redfin.com/city/17420/CA/San-Jose/housing-market",
+  "priceHistory": {
+   "2016": 780000,
+   "2017": 930000,
+   "2018": 1000000,
+   "2019": 930000,
+   "2020": 1080000,
+   "2021": 1250000,
+   "2022": 1240000,
+   "2023": 1329500,
+   "2024": 1413750,
+   "2025": 1430000,
+   "2026": 1339029
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 14,
@@ -863,13 +1444,42 @@ const cities=[
   "lon": -80.83,
   "geoid": "3712000",
   "censusName": "Charlotte city, North Carolina",
+  "incomePeriod": 1,
   "income": 49911,
   "moe": 1416,
+  "incomeYear": 2025,
+  "pastIncome": 30491,
+  "incomeHistory": {
+   "2015": 30491,
+   "2016": 32070,
+   "2017": 32544,
+   "2018": 32725,
+   "2019": 35935,
+   "2021": 40347,
+   "2022": 43323,
+   "2023": 45056,
+   "2024": 47496,
+   "2025": 49911
+  },
   "x": 827.05,
   "y": 364.55,
   "price": 409703,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/3105/NC/Charlotte/housing-market"
+  "link": "https://www.redfin.com/city/3105/NC/Charlotte/housing-market",
+  "priceHistory": {
+   "2016": 196545,
+   "2017": 217500,
+   "2018": 230000,
+   "2019": 253910,
+   "2020": 290000,
+   "2021": 345500,
+   "2022": 390000,
+   "2023": 401000,
+   "2024": 415000,
+   "2025": 420000,
+   "2026": 409703
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 15,
@@ -880,13 +1490,42 @@ const cities=[
   "lon": -82.99,
   "geoid": "3918000",
   "censusName": "Columbus city, Ohio",
+  "incomePeriod": 1,
   "income": 40981,
   "moe": 845,
+  "incomeYear": 2025,
+  "pastIncome": 26955,
+  "incomeHistory": {
+   "2015": 26955,
+   "2016": 27714,
+   "2017": 28924,
+   "2018": 30435,
+   "2019": 31831,
+   "2021": 34971,
+   "2022": 37098,
+   "2023": 38549,
+   "2024": 40886,
+   "2025": 40981
+  },
   "x": 774.93,
   "y": 265.9,
   "price": 284738,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/4664/OH/Columbus/housing-market"
+  "link": "https://www.redfin.com/city/4664/OH/Columbus/housing-market",
+  "priceHistory": {
+   "2016": 146300,
+   "2017": 156500,
+   "2018": 167900,
+   "2019": 179000,
+   "2020": 205000,
+   "2021": 237000,
+   "2022": 250000,
+   "2023": 275000,
+   "2024": 279000,
+   "2025": 280000,
+   "2026": 284738
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 16,
@@ -897,13 +1536,42 @@ const cities=[
   "lon": -86.15,
   "geoid": "1836003",
   "censusName": "Indianapolis city (balance), Indiana",
+  "incomePeriod": 1,
   "income": 41307,
   "moe": 795,
+  "incomeYear": 2025,
+  "pastIncome": 25462,
+  "incomeHistory": {
+   "2015": 25462,
+   "2016": 26976,
+   "2017": 27915,
+   "2018": 30086,
+   "2019": 30666,
+   "2021": 34033,
+   "2022": 36001,
+   "2023": 37472,
+   "2024": 40272,
+   "2025": 41307
+  },
   "x": 723.45,
   "y": 276.77,
   "price": 244822,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/9170/IN/Indianapolis/housing-market"
+  "link": "https://www.redfin.com/city/9170/IN/Indianapolis/housing-market",
+  "priceHistory": {
+   "2016": 125950,
+   "2017": 135000,
+   "2018": 145000,
+   "2019": 158000,
+   "2020": 179999,
+   "2021": 210000,
+   "2022": 225000,
+   "2023": 229000,
+   "2024": 240000,
+   "2025": 240000,
+   "2026": 244822
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 17,
@@ -914,13 +1582,42 @@ const cities=[
   "lon": -123.03,
   "geoid": "0667000",
   "censusName": "San Francisco city, California",
+  "incomePeriod": 1,
   "income": 70270,
   "moe": 2150,
+  "incomeYear": 2025,
+  "pastIncome": 44157,
+  "incomeHistory": {
+   "2015": 44157,
+   "2016": 48872,
+   "2017": 50398,
+   "2018": 53266,
+   "2019": 58156,
+   "2021": 61534,
+   "2022": 68484,
+   "2023": 67458,
+   "2024": 70538,
+   "2025": 70270
+  },
   "x": 104.46,
   "y": 265.17,
   "price": 1698768,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/17151/CA/San-Francisco/housing-market"
+  "link": "https://www.redfin.com/city/17151/CA/San-Francisco/housing-market",
+  "priceHistory": {
+   "2016": 1200000,
+   "2017": 1325000,
+   "2018": 1375000,
+   "2019": 1417500,
+   "2020": 1405000,
+   "2021": 1500000,
+   "2022": 1383500,
+   "2023": 1360000,
+   "2024": 1420000,
+   "2025": 1425000,
+   "2026": 1698768
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 18,
@@ -931,13 +1628,42 @@ const cities=[
   "lon": -122.35,
   "geoid": "5363000",
   "censusName": "Seattle city, Washington",
+  "incomePeriod": 1,
   "income": 73476,
   "moe": 2298,
+  "incomeYear": 2025,
+  "pastIncome": 41954,
+  "incomeHistory": {
+   "2015": 41954,
+   "2016": 42572,
+   "2017": 48582,
+   "2018": 49337,
+   "2019": 52132,
+   "2021": 62514,
+   "2022": 65909,
+   "2023": 70649,
+   "2024": 72508,
+   "2025": 73476
+  },
   "x": 174.95,
   "y": 59.91,
   "price": 849384,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/16163/WA/Seattle/housing-market"
+  "link": "https://www.redfin.com/city/16163/WA/Seattle/housing-market",
+  "priceHistory": {
+   "2016": 580000,
+   "2017": 680000,
+   "2018": 710000,
+   "2019": 699950,
+   "2020": 755000,
+   "2021": 780000,
+   "2022": 829500,
+   "2023": 819950,
+   "2024": 874950,
+   "2025": 875000,
+   "2026": 849384
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 19,
@@ -948,13 +1674,42 @@ const cities=[
   "lon": -104.88,
   "geoid": "0820000",
   "censusName": "Denver city, Colorado",
+  "incomePeriod": 1,
   "income": 60835,
   "moe": 1124,
+  "incomeYear": 2025,
+  "pastIncome": 34672,
+  "incomeHistory": {
+   "2015": 34672,
+   "2016": 35650,
+   "2017": 38507,
+   "2018": 40627,
+   "2019": 43376,
+   "2021": 48187,
+   "2022": 51972,
+   "2023": 56128,
+   "2024": 60096,
+   "2025": 60835
+  },
   "x": 412.78,
   "y": 278.8,
   "price": 588573,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/5155/CO/Denver/housing-market"
+  "link": "https://www.redfin.com/city/5155/CO/Denver/housing-market",
+  "priceHistory": {
+   "2016": 365000,
+   "2017": 395000,
+   "2018": 429900,
+   "2019": 445000,
+   "2020": 501000,
+   "2021": 547000,
+   "2022": 590000,
+   "2023": 570000,
+   "2024": 580000,
+   "2025": 585000,
+   "2026": 588573
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 20,
@@ -965,13 +1720,42 @@ const cities=[
   "lon": -86.79,
   "geoid": "4752006",
   "censusName": "Nashville-Davidson metropolitan government (balance), Tennessee",
+  "incomePeriod": 1,
   "income": 50143,
   "moe": 1617,
+  "incomeYear": 2025,
+  "pastIncome": 29186,
+  "incomeHistory": {
+   "2015": 29186,
+   "2016": 30467,
+   "2017": 31402,
+   "2018": 32450,
+   "2019": 36092,
+   "2021": 37804,
+   "2022": 41963,
+   "2023": 46211,
+   "2024": 46940,
+   "2025": 50143
+  },
   "x": 720.57,
   "y": 356.98,
   "price": 450571,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/13415/TN/Nashville/housing-market"
+  "link": "https://www.redfin.com/city/13415/TN/Nashville/housing-market",
+  "priceHistory": {
+   "2016": 242000,
+   "2017": 268500,
+   "2018": 278890,
+   "2019": 299900,
+   "2020": 340000,
+   "2021": 390000,
+   "2022": 449790,
+   "2023": 449900,
+   "2024": 460000,
+   "2025": 470000,
+   "2026": 450571
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 21,
@@ -982,13 +1766,42 @@ const cities=[
   "lon": -97.51,
   "geoid": "4055000",
   "censusName": "Oklahoma City city, Oklahoma",
+  "incomePeriod": 1,
   "income": 41424,
   "moe": 898,
+  "incomeYear": 2025,
+  "pastIncome": 27719,
+  "incomeHistory": {
+   "2015": 27719,
+   "2016": 28375,
+   "2017": 29550,
+   "2018": 30106,
+   "2019": 31626,
+   "2021": 33485,
+   "2022": 37047,
+   "2023": 39082,
+   "2024": 41526,
+   "2025": 41424
+  },
   "x": 533.53,
   "y": 379.96,
   "price": 264808,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/14237/OK/Oklahoma-City/housing-market"
+  "link": "https://www.redfin.com/city/14237/OK/Oklahoma-City/housing-market",
+  "priceHistory": {
+   "2016": 165000,
+   "2017": 167750,
+   "2018": 175000,
+   "2019": 185000,
+   "2020": 212700,
+   "2021": 233896,
+   "2022": 255000,
+   "2023": 253000,
+   "2024": 265000,
+   "2025": 270000,
+   "2026": 264808
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 22,
@@ -999,13 +1812,42 @@ const cities=[
   "lon": -77.02,
   "geoid": "1150000",
   "censusName": "Washington city, District of Columbia",
+  "incomePeriod": 1,
   "income": 73291,
   "moe": 2933,
+  "incomeYear": 2025,
+  "pastIncome": 41724,
+  "incomeHistory": {
+   "2015": 41724,
+   "2016": 42082,
+   "2017": 49075,
+   "2018": 50978,
+   "2019": 52758,
+   "2021": 62918,
+   "2022": 66045,
+   "2023": 73403,
+   "2024": 71944,
+   "2025": 73291
+  },
   "x": 877.16,
   "y": 272.86,
   "price": 700742,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/12839/DC/Washington-DC/housing-market"
+  "link": "https://www.redfin.com/city/12839/DC/Washington-DC/housing-market",
+  "priceHistory": {
+   "2016": 539000,
+   "2017": 535000,
+   "2018": 565000,
+   "2019": 589900,
+   "2020": 665000,
+   "2021": 694000,
+   "2022": 635000,
+   "2023": 640000,
+   "2024": 660000,
+   "2025": 685000,
+   "2026": 700742
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 23,
@@ -1016,13 +1858,42 @@ const cities=[
   "lon": -106.43,
   "geoid": "4824000",
   "censusName": "El Paso city, Texas",
+  "incomePeriod": 1,
   "income": 31804,
   "moe": 994,
+  "incomeYear": 2025,
+  "pastIncome": 22232,
+  "incomeHistory": {
+   "2015": 22232,
+   "2016": 21723,
+   "2017": 22552,
+   "2018": 22076,
+   "2019": 23217,
+   "2021": 25797,
+   "2022": 28269,
+   "2023": 30140,
+   "2024": 30974,
+   "2025": 31804
+  },
   "x": 368.1,
   "y": 449.16,
   "price": 258787,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/6171/TX/El-Paso/housing-market"
+  "link": "https://www.redfin.com/city/6171/TX/El-Paso/housing-market",
+  "priceHistory": {
+   "2016": 145000,
+   "2017": 147000,
+   "2018": 152250,
+   "2019": 161000,
+   "2020": 184500,
+   "2021": 200000,
+   "2022": 232000,
+   "2023": 246000,
+   "2024": 252500,
+   "2025": 254975,
+   "2026": 258787
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 24,
@@ -1033,13 +1904,42 @@ const cities=[
   "lon": -115.26,
   "geoid": "3240000",
   "censusName": "Las Vegas city, Nevada",
+  "incomePeriod": 1,
   "income": 41678,
   "moe": 842,
+  "incomeYear": 2025,
+  "pastIncome": 27254,
+  "incomeHistory": {
+   "2015": 27254,
+   "2016": 27176,
+   "2017": 30245,
+   "2018": 30213,
+   "2019": 31457,
+   "2021": 32361,
+   "2022": 35737,
+   "2023": 38447,
+   "2024": 38656,
+   "2025": 41678
+  },
   "x": 226.62,
   "y": 329.54,
   "price": 449674,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/10201/NV/Las-Vegas/housing-market"
+  "link": "https://www.redfin.com/city/10201/NV/Las-Vegas/housing-market",
+  "priceHistory": {
+   "2016": 212000,
+   "2017": 240000,
+   "2018": 275000,
+   "2019": 280000,
+   "2020": 308000,
+   "2021": 375000,
+   "2022": 400000,
+   "2023": 420000,
+   "2024": 450000,
+   "2025": 445000,
+   "2026": 449674
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 25,
@@ -1050,13 +1950,42 @@ const cities=[
   "lon": -71.02,
   "geoid": "2507000",
   "censusName": "Boston city, Massachusetts",
+  "incomePeriod": 1,
   "income": 51202,
   "moe": 1502,
+  "incomeYear": 2025,
+  "pastIncome": 30261,
+  "incomeHistory": {
+   "2015": 30261,
+   "2016": 32158,
+   "2017": 32381,
+   "2018": 35538,
+   "2019": 39438,
+   "2021": 40751,
+   "2022": 46212,
+   "2023": 48787,
+   "2024": 50332,
+   "2025": 51202
+  },
   "x": 955.69,
   "y": 176.65,
   "price": 869369,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/1826/MA/Boston/housing-market"
+  "link": "https://www.redfin.com/city/1826/MA/Boston/housing-market",
+  "priceHistory": {
+   "2016": 576700,
+   "2017": 625000,
+   "2018": 650000,
+   "2019": 675000,
+   "2020": 699000,
+   "2021": 749000,
+   "2022": 756000,
+   "2023": 805000,
+   "2024": 825000,
+   "2025": 834500,
+   "2026": 869369
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 26,
@@ -1067,13 +1996,42 @@ const cities=[
   "lon": -83.1,
   "geoid": "2622000",
   "censusName": "Detroit city, Michigan",
+  "incomePeriod": 1,
   "income": 29151,
   "moe": 2300,
+  "incomeYear": 2025,
+  "pastIncome": 16049,
+  "incomeHistory": {
+   "2015": 16049,
+   "2016": 18139,
+   "2017": 19462,
+   "2018": 20505,
+   "2019": 22379,
+   "2021": 22710,
+   "2022": 23057,
+   "2023": 26180,
+   "2024": 26782,
+   "2025": 29151
+  },
   "x": 766.02,
   "y": 214.07,
   "price": 97429,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/5665/MI/Detroit/housing-market"
+  "link": "https://www.redfin.com/city/5665/MI/Detroit/housing-market",
+  "priceHistory": {
+   "2016": 24000,
+   "2017": 31350,
+   "2018": 40000,
+   "2019": 47501,
+   "2020": 60575,
+   "2021": 80000,
+   "2022": 85000,
+   "2023": 84000,
+   "2024": 92000,
+   "2025": 94500,
+   "2026": 97429
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 27,
@@ -1084,13 +2042,42 @@ const cities=[
   "lon": -85.65,
   "geoid": "2148006",
   "censusName": "Louisville/Jefferson County metro government (balance), Kentucky",
+  "incomePeriod": 1,
   "income": 40032,
   "moe": 1402,
+  "incomeYear": 2025,
+  "pastIncome": 26160,
+  "incomeHistory": {
+   "2015": 26160,
+   "2016": 27808,
+   "2017": 29585,
+   "2018": 28812,
+   "2019": 31220,
+   "2021": 32607,
+   "2022": 36735,
+   "2023": 36489,
+   "2024": 38654,
+   "2025": 40032
+  },
   "x": 735.57,
   "y": 311.15,
   "price": 279797,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/12262/KY/Louisville/housing-market"
+  "link": "https://www.redfin.com/city/12262/KY/Louisville/housing-market",
+  "priceHistory": {
+   "2016": 155500,
+   "2017": 160000,
+   "2018": 169900,
+   "2019": 178000,
+   "2020": 209000,
+   "2021": 223425,
+   "2022": 232000,
+   "2023": 235000,
+   "2024": 258000,
+   "2025": 263500,
+   "2026": 279797
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 28,
@@ -1101,13 +2088,42 @@ const cities=[
   "lon": -122.65,
   "geoid": "4159000",
   "censusName": "Portland city, Oregon",
+  "incomePeriod": 1,
   "income": 50485,
   "moe": 1325,
+  "incomeYear": 2025,
+  "pastIncome": 29429,
+  "incomeHistory": {
+   "2015": 29429,
+   "2016": 32145,
+   "2017": 32495,
+   "2018": 36606,
+   "2019": 40109,
+   "2021": 42262,
+   "2022": 44204,
+   "2023": 48264,
+   "2024": 51040,
+   "2025": 50485
+  },
   "x": 158.16,
   "y": 102.15,
   "price": 509630,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/30772/OR/Portland/housing-market"
+  "link": "https://www.redfin.com/city/30772/OR/Portland/housing-market",
+  "priceHistory": {
+   "2016": 382650,
+   "2017": 405000,
+   "2018": 410500,
+   "2019": 430000,
+   "2020": 478000,
+   "2021": 515000,
+   "2022": 513000,
+   "2023": 500000,
+   "2024": 504500,
+   "2025": 515000,
+   "2026": 509630
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 29,
@@ -1118,13 +2134,42 @@ const cities=[
   "lon": -89.97,
   "geoid": "4748000",
   "censusName": "Memphis city, Tennessee",
+  "incomePeriod": 1,
   "income": 36627,
   "moe": 1188,
+  "incomeYear": 2025,
+  "pastIncome": 21851,
+  "incomeHistory": {
+   "2015": 21851,
+   "2016": 23065,
+   "2017": 23870,
+   "2018": 24252,
+   "2019": 25790,
+   "2021": 28832,
+   "2022": 31560,
+   "2023": 33013,
+   "2024": 34120,
+   "2025": 36627
+  },
   "x": 666.74,
   "y": 384.71,
   "price": 178870,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/12260/TN/Memphis/housing-market"
+  "link": "https://www.redfin.com/city/12260/TN/Memphis/housing-market",
+  "priceHistory": {
+   "2016": 114000,
+   "2017": 118000,
+   "2018": 125000,
+   "2019": 120000,
+   "2020": 160025,
+   "2021": 175500,
+   "2022": 180000,
+   "2023": 166000,
+   "2024": 175000,
+   "2025": 187500,
+   "2026": 178870
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 30,
@@ -1135,13 +2180,42 @@ const cities=[
   "lon": -76.61,
   "geoid": "2404000",
   "censusName": "Baltimore city, Maryland",
+  "incomePeriod": 1,
   "income": 41513,
   "moe": 1246,
+  "incomeYear": 2025,
+  "pastIncome": 26090,
+  "incomeHistory": {
+   "2015": 26090,
+   "2016": 27617,
+   "2017": 28426,
+   "2018": 30406,
+   "2019": 30740,
+   "2021": 33881,
+   "2022": 35712,
+   "2023": 38130,
+   "2024": 40931,
+   "2025": 41513
+  },
   "x": 882.13,
   "y": 262.85,
   "price": 224837,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/1073/MD/Baltimore/housing-market"
+  "link": "https://www.redfin.com/city/1073/MD/Baltimore/housing-market",
+  "priceHistory": {
+   "2016": 125050,
+   "2017": 128950,
+   "2018": 138000,
+   "2019": 150000,
+   "2020": 184200,
+   "2021": 200000,
+   "2022": 205000,
+   "2023": 205000,
+   "2024": 224000,
+   "2025": 230000,
+   "2026": 224837
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 31,
@@ -1152,13 +2226,42 @@ const cities=[
   "lon": -87.97,
   "geoid": "5553000",
   "censusName": "Milwaukee city, Wisconsin",
+  "incomePeriod": 1,
   "income": 36377,
   "moe": 1857,
+  "incomeYear": 2025,
+  "pastIncome": 22465,
+  "incomeHistory": {
+   "2015": 22465,
+   "2016": 22167,
+   "2017": 24598,
+   "2018": 25243,
+   "2019": 26995,
+   "2021": 28678,
+   "2022": 31215,
+   "2023": 33276,
+   "2024": 36704,
+   "2025": 36377
+  },
   "x": 687.27,
   "y": 207.76,
   "price": 229833,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/35759/WI/Milwaukee/housing-market"
+  "link": "https://www.redfin.com/city/35759/WI/Milwaukee/housing-market",
+  "priceHistory": {
+   "2016": 106000,
+   "2017": 115000,
+   "2018": 127500,
+   "2019": 139900,
+   "2020": 165000,
+   "2021": 175000,
+   "2022": 185000,
+   "2023": 196000,
+   "2024": 220000,
+   "2025": 230000,
+   "2026": 229833
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 32,
@@ -1169,13 +2272,42 @@ const cities=[
   "lon": -106.65,
   "geoid": "3502000",
   "censusName": "Albuquerque city, New Mexico",
+  "incomePeriod": 1,
   "income": 41036,
   "moe": 1115,
+  "incomeYear": 2025,
+  "pastIncome": 26392,
+  "incomeHistory": {
+   "2015": 26392,
+   "2016": 27840,
+   "2017": 28514,
+   "2018": 27993,
+   "2019": 30499,
+   "2021": 34647,
+   "2022": 36825,
+   "2023": 37218,
+   "2024": 40490,
+   "2025": 41036
+  },
   "x": 372.04,
   "y": 377.77,
   "price": 359439,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/513/NM/Albuquerque/housing-market"
+  "link": "https://www.redfin.com/city/513/NM/Albuquerque/housing-market",
+  "priceHistory": {
+   "2016": 188000,
+   "2017": 190000,
+   "2018": 193000,
+   "2019": 212968,
+   "2020": 243000,
+   "2021": 278000,
+   "2022": 310000,
+   "2023": 330000,
+   "2024": 345000,
+   "2025": 355000,
+   "2026": 359439
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 33,
@@ -1186,13 +2318,42 @@ const cities=[
   "lon": -119.79,
   "geoid": "0627000",
   "censusName": "Fresno city, California",
+  "incomePeriod": 1,
   "income": 35534,
   "moe": 1205,
+  "incomeYear": 2025,
+  "pastIncome": 20656,
+  "incomeHistory": {
+   "2015": 20656,
+   "2016": 21883,
+   "2017": 22370,
+   "2018": 24186,
+   "2019": 26242,
+   "2021": 30411,
+   "2022": 32021,
+   "2023": 33228,
+   "2024": 35216,
+   "2025": 35534
+  },
   "x": 152.66,
   "y": 300.07,
   "price": 397212,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/6904/CA/Fresno/housing-market"
+  "link": "https://www.redfin.com/city/6904/CA/Fresno/housing-market",
+  "priceHistory": {
+   "2016": 215000,
+   "2017": 240000,
+   "2018": 250000,
+   "2019": 270000,
+   "2020": 306000,
+   "2021": 350000,
+   "2022": 375000,
+   "2023": 375000,
+   "2024": 395000,
+   "2025": 393000,
+   "2026": 397212
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 34,
@@ -1203,13 +2364,42 @@ const cities=[
   "lon": -110.87,
   "geoid": "0477000",
   "censusName": "Tucson city, Arizona",
+  "incomePeriod": 1,
   "income": 34724,
   "moe": 1442,
+  "incomeYear": 2025,
+  "pastIncome": 20862,
+  "incomeHistory": {
+   "2015": 20862,
+   "2016": 21411,
+   "2017": 23512,
+   "2018": 24564,
+   "2019": 25341,
+   "2021": 28291,
+   "2022": 31048,
+   "2023": 31807,
+   "2024": 34482,
+   "2025": 34724
+  },
   "x": 287.95,
   "y": 431.8,
   "price": 304779,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/19459/AZ/Tucson/housing-market"
+  "link": "https://www.redfin.com/city/19459/AZ/Tucson/housing-market",
+  "priceHistory": {
+   "2016": 155000,
+   "2017": 170000,
+   "2018": 179500,
+   "2019": 197500,
+   "2020": 230000,
+   "2021": 275000,
+   "2022": 300000,
+   "2023": 315000,
+   "2024": 325000,
+   "2025": 320000,
+   "2026": 304779
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 35,
@@ -1220,13 +2410,42 @@ const cities=[
   "lon": -121.47,
   "geoid": "0664000",
   "censusName": "Sacramento city, California",
+  "incomePeriod": 1,
   "income": 45987,
   "moe": 1622,
+  "incomeYear": 2025,
+  "pastIncome": 26339,
+  "incomeHistory": {
+   "2015": 26339,
+   "2016": 30031,
+   "2017": 31097,
+   "2018": 32037,
+   "2019": 33942,
+   "2021": 36323,
+   "2022": 40579,
+   "2023": 43698,
+   "2024": 47085,
+   "2025": 45987
+  },
   "x": 135,
   "y": 254.59,
   "price": 503884,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/16409/CA/Sacramento/housing-market"
+  "link": "https://www.redfin.com/city/16409/CA/Sacramento/housing-market",
+  "priceHistory": {
+   "2016": 295000,
+   "2017": 315000,
+   "2018": 336500,
+   "2019": 359500,
+   "2020": 415000,
+   "2021": 475000,
+   "2022": 475000,
+   "2023": 500000,
+   "2024": 505000,
+   "2025": 491426,
+   "2026": 503884
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 36,
@@ -1237,13 +2456,42 @@ const cities=[
   "lon": -84.42,
   "geoid": "1304000",
   "censusName": "Atlanta city, Georgia",
+  "incomePeriod": 1,
   "income": 56744,
   "moe": 3058,
+  "incomeYear": 2025,
+  "pastIncome": 30403,
+  "incomeHistory": {
+   "2015": 30403,
+   "2016": 30971,
+   "2017": 31873,
+   "2018": 36832,
+   "2019": 40494,
+   "2021": 42378,
+   "2022": 49177,
+   "2023": 47661,
+   "2024": 51965,
+   "2025": 56744
+  },
   "x": 768.12,
   "y": 405.1,
   "price": 413700,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/30756/GA/Atlanta/housing-market"
+  "link": "https://www.redfin.com/city/30756/GA/Atlanta/housing-market",
+  "priceHistory": {
+   "2016": 242000,
+   "2017": 253500,
+   "2018": 280000,
+   "2019": 300000,
+   "2020": 340000,
+   "2021": 370000,
+   "2022": 400000,
+   "2023": 406000,
+   "2024": 407000,
+   "2025": 405000,
+   "2026": 413700
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 37,
@@ -1254,13 +2502,42 @@ const cities=[
   "lon": -94.56,
   "geoid": "2938000",
   "censusName": "Kansas City city, Missouri",
+  "incomePeriod": 1,
   "income": 46047,
   "moe": 1236,
+  "incomeYear": 2025,
+  "pastIncome": 28838,
+  "incomeHistory": {
+   "2015": 28838,
+   "2016": 29421,
+   "2017": 30908,
+   "2018": 31766,
+   "2019": 32233,
+   "2021": 35837,
+   "2022": 38881,
+   "2023": 41715,
+   "2024": 42023,
+   "2025": 46047
+  },
   "x": 584.26,
   "y": 299.6,
   "price": 304779,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/35751/MO/Kansas-City/housing-market"
+  "link": "https://www.redfin.com/city/35751/MO/Kansas-City/housing-market",
+  "priceHistory": {
+   "2016": 159900,
+   "2017": 177000,
+   "2018": 182250,
+   "2019": 184400,
+   "2020": 224250,
+   "2021": 238000,
+   "2022": 256000,
+   "2023": 260000,
+   "2024": 275000,
+   "2025": 290000,
+   "2026": 304779
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 38,
@@ -1271,13 +2548,42 @@ const cities=[
   "lon": -111.72,
   "geoid": "0446000",
   "censusName": "Mesa city, Arizona",
+  "incomePeriod": 1,
   "income": 44986,
   "moe": 2212,
+  "incomeYear": 2025,
+  "pastIncome": 26985,
+  "incomeHistory": {
+   "2015": 26985,
+   "2016": 26813,
+   "2017": 29072,
+   "2018": 30413,
+   "2019": 33404,
+   "2021": 35978,
+   "2022": 40238,
+   "2023": 42383,
+   "2024": 45669,
+   "2025": 44986
+  },
   "x": 277.04,
   "y": 402.23,
   "price": 464663,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/11736/AZ/Mesa/housing-market"
+  "link": "https://www.redfin.com/city/11736/AZ/Mesa/housing-market",
+  "priceHistory": {
+   "2016": 225000,
+   "2017": 235000,
+   "2018": 255000,
+   "2019": 287500,
+   "2020": 333000,
+   "2021": 415000,
+   "2022": 446500,
+   "2023": 460000,
+   "2024": 465000,
+   "2025": 467460,
+   "2026": 464663
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 39,
@@ -1288,13 +2594,42 @@ const cities=[
   "lon": -78.64,
   "geoid": "3755000",
   "censusName": "Raleigh city, North Carolina",
+  "incomePeriod": 1,
   "income": 49395,
   "moe": 2252,
+  "incomeYear": 2025,
+  "pastIncome": 31020,
+  "incomeHistory": {
+   "2015": 31020,
+   "2016": 34498,
+   "2017": 35673,
+   "2018": 35771,
+   "2019": 36910,
+   "2021": 40839,
+   "2022": 43397,
+   "2023": 47312,
+   "2024": 49471,
+   "2025": 49395
+  },
   "x": 862.7,
   "y": 344.54,
   "price": 424692,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/35711/NC/Raleigh/housing-market"
+  "link": "https://www.redfin.com/city/35711/NC/Raleigh/housing-market",
+  "priceHistory": {
+   "2016": 215000,
+   "2017": 235000,
+   "2018": 260000,
+   "2019": 264000,
+   "2020": 300000,
+   "2021": 360000,
+   "2022": 394000,
+   "2023": 404000,
+   "2024": 433790,
+   "2025": 437500,
+   "2026": 424692
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 40,
@@ -1305,13 +2640,42 @@ const cities=[
   "lon": -104.76,
   "geoid": "0816000",
   "censusName": "Colorado Springs city, Colorado",
+  "incomePeriod": 1,
   "income": 50480,
   "moe": 1136,
+  "incomeYear": 2025,
+  "pastIncome": 29316,
+  "incomeHistory": {
+   "2015": 29316,
+   "2016": 31229,
+   "2017": 30674,
+   "2018": 32053,
+   "2019": 34171,
+   "2021": 38876,
+   "2022": 41818,
+   "2023": 45228,
+   "2024": 47089,
+   "2025": 50480
+  },
   "x": 412.96,
   "y": 298.5,
   "price": 444677,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/4147/CO/Colorado-Springs/housing-market"
+  "link": "https://www.redfin.com/city/4147/CO/Colorado-Springs/housing-market",
+  "priceHistory": {
+   "2016": 260750,
+   "2017": 269900,
+   "2018": 290000,
+   "2019": 311750,
+   "2020": 366717,
+   "2021": 425000,
+   "2022": 436250,
+   "2023": 450000,
+   "2024": 449900,
+   "2025": 450000,
+   "2026": 444677
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 41,
@@ -1322,13 +2686,42 @@ const cities=[
   "lon": -80.21,
   "geoid": "1245000",
   "censusName": "Miami city, Florida",
+  "incomePeriod": 1,
   "income": 40028,
   "moe": 1989,
+  "incomeYear": 2025,
+  "pastIncome": 17836,
+  "incomeHistory": {
+   "2015": 17836,
+   "2016": 19823,
+   "2017": 21707,
+   "2018": 22453,
+   "2019": 23154,
+   "2021": 26455,
+   "2022": 32356,
+   "2023": 35990,
+   "2024": 36094,
+   "2025": 40028
+  },
   "x": 871.92,
   "y": 565.92,
   "price": 679507,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/11458/FL/Miami/housing-market"
+  "link": "https://www.redfin.com/city/11458/FL/Miami/housing-market",
+  "priceHistory": {
+   "2016": 295000,
+   "2017": 309000,
+   "2018": 330000,
+   "2019": 340000,
+   "2020": 374000,
+   "2021": 450000,
+   "2022": 570000,
+   "2023": 610000,
+   "2024": 645000,
+   "2025": 620000,
+   "2026": 679507
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 42,
@@ -1339,13 +2732,42 @@ const cities=[
   "lon": -96.05,
   "geoid": "3137000",
   "censusName": "Omaha city, Nebraska",
+  "incomePeriod": 1,
   "income": 42503,
   "moe": 1798,
+  "incomeYear": 2025,
+  "pastIncome": 29396,
+  "incomeHistory": {
+   "2015": 29396,
+   "2016": 30460,
+   "2017": 31559,
+   "2018": 31772,
+   "2019": 34876,
+   "2021": 36062,
+   "2022": 38282,
+   "2023": 41676,
+   "2024": 40703,
+   "2025": 42503
+  },
   "x": 559.3,
   "y": 252.67,
   "price": 279297,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/9417/NE/Omaha/housing-market"
+  "link": "https://www.redfin.com/city/9417/NE/Omaha/housing-market",
+  "priceHistory": {
+   "2016": 150000,
+   "2017": 158000,
+   "2018": 171000,
+   "2019": 180000,
+   "2020": 203000,
+   "2021": 216000,
+   "2022": 245000,
+   "2023": 256000,
+   "2024": 270000,
+   "2025": 280000,
+   "2026": 279297
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 43,
@@ -1356,13 +2778,42 @@ const cities=[
   "lon": -76.03,
   "geoid": "5182000",
   "censusName": "Virginia Beach city, Virginia",
+  "incomePeriod": 1,
   "income": 52782,
   "moe": 2349,
+  "incomeYear": 2025,
+  "pastIncome": 32458,
+  "incomeHistory": {
+   "2015": 32458,
+   "2016": 34938,
+   "2017": 35795,
+   "2018": 38147,
+   "2019": 38477,
+   "2021": 41299,
+   "2022": 44230,
+   "2023": 46741,
+   "2024": 50091,
+   "2025": 52782
+  },
   "x": 903.2,
   "y": 315.15,
   "price": 414699,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/20418/VA/Virginia-Beach/housing-market"
+  "link": "https://www.redfin.com/city/20418/VA/Virginia-Beach/housing-market",
+  "priceHistory": {
+   "2016": 250000,
+   "2017": 250000,
+   "2018": 262500,
+   "2019": 269900,
+   "2020": 300000,
+   "2021": 315000,
+   "2022": 330000,
+   "2023": 360000,
+   "2024": 385000,
+   "2025": 403750,
+   "2026": 414699
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 44,
@@ -1373,13 +2824,42 @@ const cities=[
   "lon": -118.17,
   "geoid": "0643000",
   "censusName": "Long Beach city, California",
+  "incomePeriod": 1,
   "income": 44713,
   "moe": 2589,
+  "incomeYear": 2025,
+  "pastIncome": 27226,
+  "incomeHistory": {
+   "2015": 27226,
+   "2016": 27973,
+   "2017": 30762,
+   "2018": 31070,
+   "2019": 31728,
+   "2021": 35554,
+   "2022": 40623,
+   "2023": 41469,
+   "2024": 45392,
+   "2025": 44713
+  },
   "x": 164.63,
   "y": 371.01,
   "price": 889355,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/10940/CA/Long-Beach/housing-market"
+  "link": "https://www.redfin.com/city/10940/CA/Long-Beach/housing-market",
+  "priceHistory": {
+   "2016": 515000,
+   "2017": 550000,
+   "2018": 599000,
+   "2019": 622500,
+   "2020": 689000,
+   "2021": 770000,
+   "2022": 780000,
+   "2023": 815000,
+   "2024": 820000,
+   "2025": 860000,
+   "2026": 889355
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 45,
@@ -1390,13 +2870,42 @@ const cities=[
   "lon": -122.23,
   "geoid": "0653000",
   "censusName": "Oakland city, California",
+  "incomePeriod": 1,
   "income": 52731,
   "moe": 3690,
+  "incomeYear": 2025,
+  "pastIncome": 28283,
+  "incomeHistory": {
+   "2015": 28283,
+   "2016": 31449,
+   "2017": 34047,
+   "2018": 40977,
+   "2019": 41956,
+   "2021": 43196,
+   "2022": 48721,
+   "2023": 49847,
+   "2024": 52108,
+   "2025": 52731
+  },
   "x": 117.83,
   "y": 268.1,
   "price": 838392,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/13654/CA/Oakland/housing-market"
+  "link": "https://www.redfin.com/city/13654/CA/Oakland/housing-market",
+  "priceHistory": {
+   "2016": 650000,
+   "2017": 675500,
+   "2018": 751000,
+   "2019": 760000,
+   "2020": 860000,
+   "2021": 905000,
+   "2022": 865000,
+   "2023": 865000,
+   "2024": 800000,
+   "2025": 795000,
+   "2026": 838392
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 46,
@@ -1407,13 +2916,42 @@ const cities=[
   "lon": -93.27,
   "geoid": "2743000",
   "censusName": "Minneapolis city, Minnesota",
+  "incomePeriod": 1,
   "income": 49542,
   "moe": 2468,
+  "incomeYear": 2025,
+  "pastIncome": 29537,
+  "incomeHistory": {
+   "2015": 29537,
+   "2016": 29923,
+   "2017": 32221,
+   "2018": 34459,
+   "2019": 36554,
+   "2021": 37565,
+   "2022": 42728,
+   "2023": 47208,
+   "2024": 48345,
+   "2025": 49542
+  },
   "x": 602.2,
   "y": 170.93,
   "price": 356242,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/10943/MN/Minneapolis/housing-market"
+  "link": "https://www.redfin.com/city/10943/MN/Minneapolis/housing-market",
+  "priceHistory": {
+   "2016": 235000,
+   "2017": 242500,
+   "2018": 266000,
+   "2019": 281000,
+   "2020": 310000,
+   "2021": 315000,
+   "2022": 320000,
+   "2023": 320000,
+   "2024": 334118,
+   "2025": 350000,
+   "2026": 356242
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 47,
@@ -1424,13 +2962,42 @@ const cities=[
   "lon": -119.04,
   "geoid": "0603526",
   "censusName": "Bakersfield city, California",
+  "incomePeriod": 1,
   "income": 39553,
   "moe": 1792,
+  "incomeYear": 2025,
+  "pastIncome": 26797,
+  "incomeHistory": {
+   "2015": 26797,
+   "2016": 26148,
+   "2017": 27402,
+   "2018": 28396,
+   "2019": 30471,
+   "2021": 31000,
+   "2022": 32309,
+   "2023": 35680,
+   "2024": 39518,
+   "2025": 39553
+  },
   "x": 157.69,
   "y": 333.8,
   "price": 417697,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/953/CA/Bakersfield/housing-market"
+  "link": "https://www.redfin.com/city/953/CA/Bakersfield/housing-market",
+  "priceHistory": {
+   "2016": 228000,
+   "2017": 240000,
+   "2018": 250000,
+   "2019": 265825,
+   "2020": 291990,
+   "2021": 347000,
+   "2022": 379000,
+   "2023": 395000,
+   "2024": 413560,
+   "2025": 411000,
+   "2026": 417697
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 48,
@@ -1441,13 +3008,42 @@ const cities=[
   "lon": -95.9,
   "geoid": "4075000",
   "censusName": "Tulsa city, Oklahoma",
+  "incomePeriod": 1,
   "income": 37368,
   "moe": 1169,
+  "incomeYear": 2025,
+  "pastIncome": 25910,
+  "incomeHistory": {
+   "2015": 25910,
+   "2016": 26112,
+   "2017": 25812,
+   "2018": 27437,
+   "2019": 29429,
+   "2021": 31136,
+   "2022": 32671,
+   "2023": 35077,
+   "2024": 36412,
+   "2025": 37368
+  },
   "x": 561.86,
   "y": 365.64,
   "price": 247321,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/35765/OK/Tulsa/housing-market"
+  "link": "https://www.redfin.com/city/35765/OK/Tulsa/housing-market",
+  "priceHistory": {
+   "2016": 135000,
+   "2017": 145000,
+   "2018": 150000,
+   "2019": 159000,
+   "2020": 192250,
+   "2021": 199000,
+   "2022": 225000,
+   "2023": 225000,
+   "2024": 230000,
+   "2025": 250000,
+   "2026": 247321
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 49,
@@ -1458,13 +3054,42 @@ const cities=[
   "lon": -82.47,
   "geoid": "1271000",
   "censusName": "Tampa city, Florida",
+  "incomePeriod": 1,
   "income": 45323,
   "moe": 3632,
+  "incomeYear": 2025,
+  "pastIncome": 25110,
+  "incomeHistory": {
+   "2015": 25110,
+   "2016": 26162,
+   "2017": 26632,
+   "2018": 29920,
+   "2019": 31144,
+   "2021": 35508,
+   "2022": 38620,
+   "2023": 40676,
+   "2024": 46480,
+   "2025": 45323
+  },
   "x": 820.89,
   "y": 525.83,
   "price": 459667,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/18142/FL/Tampa/housing-market"
+  "link": "https://www.redfin.com/city/18142/FL/Tampa/housing-market",
+  "priceHistory": {
+   "2016": 207250,
+   "2017": 214450,
+   "2018": 238000,
+   "2019": 250750,
+   "2020": 302750,
+   "2021": 348000,
+   "2022": 420800,
+   "2023": 420000,
+   "2024": 463500,
+   "2025": 420000,
+   "2026": 459667
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 50,
@@ -1475,13 +3100,42 @@ const cities=[
   "lon": -104.72,
   "geoid": "0804000",
   "censusName": "Aurora city, Colorado",
+  "incomePeriod": 1,
   "income": 50230,
   "moe": 2128,
+  "incomeYear": 2025,
+  "pastIncome": 30757,
+  "incomeHistory": {
+   "2015": 30757,
+   "2016": 30805,
+   "2017": 32298,
+   "2018": 32031,
+   "2019": 36710,
+   "2021": 36759,
+   "2022": 40815,
+   "2023": 45015,
+   "2024": 47168,
+   "2025": 50230
+  },
   "x": 415.3,
   "y": 280.36,
   "price": 448675,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/30839/CO/Aurora/housing-market"
+  "link": "https://www.redfin.com/city/30839/CO/Aurora/housing-market",
+  "priceHistory": {
+   "2016": 270000,
+   "2017": 301000,
+   "2018": 326608,
+   "2019": 340000,
+   "2020": 375000,
+   "2021": 435000,
+   "2022": 454995,
+   "2023": 456990,
+   "2024": 475000,
+   "2025": 450000,
+   "2026": 448675
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 51,
@@ -1492,13 +3146,42 @@ const cities=[
   "lon": -97.12,
   "geoid": "4804000",
   "censusName": "Arlington city, Texas",
+  "incomePeriod": 1,
   "income": 40153,
   "moe": 2853,
+  "incomeYear": 2025,
+  "pastIncome": 27271,
+  "incomeHistory": {
+   "2015": 27271,
+   "2016": 29085,
+   "2017": 31269,
+   "2018": 31307,
+   "2019": 31761,
+   "2021": 33772,
+   "2022": 35862,
+   "2023": 37142,
+   "2024": 37310,
+   "2025": 40153
+  },
   "x": 539.68,
   "y": 440.94,
   "price": 324764,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/1067/TX/Arlington/housing-market"
+  "link": "https://www.redfin.com/city/1067/TX/Arlington/housing-market",
+  "priceHistory": {
+   "2016": 175000,
+   "2017": 195000,
+   "2018": 209967,
+   "2019": 232000,
+   "2020": 248000,
+   "2021": 298000,
+   "2022": 328000,
+   "2023": 325000,
+   "2024": 326000,
+   "2025": 329950,
+   "2026": 324764
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 52,
@@ -1509,13 +3192,42 @@ const cities=[
   "lon": -97.35,
   "geoid": "2079000",
   "censusName": "Wichita city, Kansas",
+  "incomePeriod": 1,
   "income": 38153,
   "moe": 1791,
+  "incomeYear": 2025,
+  "pastIncome": 26905,
+  "incomeHistory": {
+   "2015": 26905,
+   "2016": 27617,
+   "2017": 27103,
+   "2018": 27612,
+   "2019": 30563,
+   "2021": 31396,
+   "2022": 34010,
+   "2023": 35587,
+   "2024": 37025,
+   "2025": 38153
+  },
   "x": 537.04,
   "y": 331.12,
   "price": 240825,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/19878/KS/Wichita/housing-market"
+  "link": "https://www.redfin.com/city/19878/KS/Wichita/housing-market",
+  "priceHistory": {
+   "2016": 139900,
+   "2017": 140000,
+   "2018": 151750,
+   "2019": 159900,
+   "2020": 179900,
+   "2021": 194000,
+   "2022": 211050,
+   "2023": 225000,
+   "2024": 231000,
+   "2025": 245000,
+   "2026": 240825
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 53,
@@ -1526,13 +3238,42 @@ const cities=[
   "lon": -81.68,
   "geoid": "3916000",
   "censusName": "Cleveland city, Ohio",
+  "incomePeriod": 1,
   "income": 33823,
   "moe": 2242,
+  "incomeYear": 2025,
+  "pastIncome": 18159,
+  "incomeHistory": {
+   "2015": 18159,
+   "2016": 18386,
+   "2017": 19981,
+   "2018": 20218,
+   "2019": 21186,
+   "2021": 24774,
+   "2022": 25795,
+   "2023": 26246,
+   "2024": 29096,
+   "2025": 33823
+  },
   "x": 791.49,
   "y": 230.37,
   "price": 144895,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/4145/OH/Cleveland/housing-market"
+  "link": "https://www.redfin.com/city/4145/OH/Cleveland/housing-market",
+  "priceHistory": {
+   "2016": 52685,
+   "2017": 68000,
+   "2018": 75000,
+   "2019": 80000,
+   "2020": 105000,
+   "2021": 119000,
+   "2022": 114250,
+   "2023": 108000,
+   "2024": 125000,
+   "2025": 132840,
+   "2026": 144895
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 54,
@@ -1543,13 +3284,43 @@ const cities=[
   "lon": -89.93,
   "geoid": "2255000",
   "censusName": "New Orleans city, Louisiana",
+  "incomePeriod": 1,
   "income": 40101,
   "moe": 1653,
+  "incomeYear": 2025,
+  "pastIncome": 24680,
+  "incomeHistory": {
+   "2015": 24680,
+   "2016": 25202,
+   "2017": 23819,
+   "2018": 24724,
+   "2019": 27263,
+   "2021": 29482,
+   "2022": 31218,
+   "2023": 35311,
+   "2024": 37132,
+   "2025": 40101
+  },
   "x": 674.53,
   "y": 495.44,
   "price": 326844,
   "end": "2026-09-30",
-  "link": "https://www.redfin.com/city/14233/LA/New-Orleans/housing-market"
+  "link": "https://www.redfin.com/city/14233/LA/New-Orleans/housing-market",
+  "priceHistory": {
+   "2016": 247000,
+   "2017": 245000,
+   "2018": 275000,
+   "2019": 281000,
+   "2020": 304000,
+   "2021": 336000,
+   "2022": 348000,
+   "2023": 329000,
+   "2024": 332000,
+   "2025": 325000,
+   "2026": 326844
+  },
+  "historySource": "https://townratings.com/la/new-orleans/housing",
+  "historyNote": "New Orleans uses rounded, sales-weighted monthly medians for 2016–2025 and the Redfin July–September median for 2026. The ten-year change is approximate."
  },
  {
   "rank": 55,
@@ -1560,13 +3331,42 @@ const cities=[
   "lon": -115.04,
   "geoid": "3231900",
   "censusName": "Henderson city, Nevada",
+  "incomePeriod": 1,
   "income": 49975,
   "moe": 2481,
+  "incomeYear": 2025,
+  "pastIncome": 32659,
+  "incomeHistory": {
+   "2015": 32659,
+   "2016": 34287,
+   "2017": 34997,
+   "2018": 36988,
+   "2019": 39588,
+   "2021": 39200,
+   "2022": 42317,
+   "2023": 45835,
+   "2024": 47196,
+   "2025": 49975
+  },
   "x": 229.41,
   "y": 335.05,
   "price": 498638,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/8147/NV/Henderson/housing-market"
+  "link": "https://www.redfin.com/city/8147/NV/Henderson/housing-market",
+  "priceHistory": {
+   "2016": 265000,
+   "2017": 292500,
+   "2018": 325000,
+   "2019": 337000,
+   "2020": 375000,
+   "2021": 450000,
+   "2022": 470000,
+   "2023": 460000,
+   "2024": 486500,
+   "2025": 490000,
+   "2026": 498638
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 56,
@@ -1577,13 +3377,42 @@ const cities=[
   "lon": -157.85,
   "geoid": "1571550",
   "censusName": "Urban Honolulu CDP, Hawaii",
+  "incomePeriod": 1,
   "income": 50000,
   "moe": 1274,
+  "incomeYear": 2025,
+  "pastIncome": 31041,
+  "incomeHistory": {
+   "2015": 31041,
+   "2016": 32247,
+   "2017": 35393,
+   "2018": 35003,
+   "2019": 36632,
+   "2021": 37806,
+   "2022": 42062,
+   "2023": 43434,
+   "2024": 44821,
+   "2025": 50000
+  },
   "x": 247.78,
   "y": 526.97,
   "price": 588573,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/34945/HI/Honolulu/housing-market"
+  "link": "https://www.redfin.com/city/34945/HI/Honolulu/housing-market",
+  "priceHistory": {
+   "2016": 532000,
+   "2017": 575000,
+   "2018": 495000,
+   "2019": 535000,
+   "2020": 525000,
+   "2021": 536950,
+   "2022": 565000,
+   "2023": 599750,
+   "2024": 584500,
+   "2025": 710000,
+   "2026": 588573
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 57,
@@ -1594,13 +3423,42 @@ const cities=[
   "lon": -117.76,
   "geoid": "0602000",
   "censusName": "Anaheim city, California",
+  "incomePeriod": 1,
   "income": 42631,
   "moe": 3084,
+  "incomeYear": 2025,
+  "pastIncome": 25652,
+  "incomeHistory": {
+   "2015": 25652,
+   "2016": 25798,
+   "2017": 27111,
+   "2018": 31610,
+   "2019": 31526,
+   "2021": 33987,
+   "2022": 35515,
+   "2023": 36397,
+   "2024": 41543,
+   "2025": 42631
+  },
   "x": 172.21,
   "y": 370.99,
   "price": 928327,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/517/CA/Anaheim/housing-market"
+  "link": "https://www.redfin.com/city/517/CA/Anaheim/housing-market",
+  "priceHistory": {
+   "2016": 528500,
+   "2017": 573500,
+   "2018": 585000,
+   "2019": 610000,
+   "2020": 662000,
+   "2021": 785000,
+   "2022": 799000,
+   "2023": 856759,
+   "2024": 910000,
+   "2025": 932500,
+   "2026": 928327
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 58,
@@ -1611,13 +3469,42 @@ const cities=[
   "lon": -81.25,
   "geoid": "1253000",
   "censusName": "Orlando city, Florida",
+  "incomePeriod": 1,
   "income": 43284,
   "moe": 3069,
+  "incomeYear": 2025,
+  "pastIncome": 25606,
+  "incomeHistory": {
+   "2015": 25606,
+   "2016": 26732,
+   "2017": 25318,
+   "2018": 27120,
+   "2019": 31258,
+   "2021": 32819,
+   "2022": 36767,
+   "2023": 39302,
+   "2024": 42347,
+   "2025": 43284
+  },
   "x": 842.74,
   "y": 512.87,
   "price": 399710,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/13655/FL/Orlando/housing-market"
+  "link": "https://www.redfin.com/city/13655/FL/Orlando/housing-market",
+  "priceHistory": {
+   "2016": 182000,
+   "2017": 196000,
+   "2018": 218000,
+   "2019": 250000,
+   "2020": 282000,
+   "2021": 302700,
+   "2022": 350000,
+   "2023": 360000,
+   "2024": 394400,
+   "2025": 420000,
+   "2026": 399710
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 59,
@@ -1628,13 +3515,42 @@ const cities=[
   "lon": -84.46,
   "geoid": "2146027",
   "censusName": "Lexington-Fayette urban county, Kentucky",
+  "incomePeriod": 1,
   "income": 42256,
   "moe": 1459,
+  "incomeYear": 2025,
+  "pastIncome": 26567,
+  "incomeHistory": {
+   "2015": 26567,
+   "2016": 28065,
+   "2017": 28104,
+   "2018": 30526,
+   "2019": 31405,
+   "2021": 33907,
+   "2022": 36440,
+   "2023": 38335,
+   "2024": 41245,
+   "2025": 42256
+  },
   "x": 755.99,
   "y": 311.67,
   "price": 365381,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/11746/KY/Lexington/housing-market"
+  "link": "https://www.redfin.com/city/11746/KY/Lexington/housing-market",
+  "priceHistory": {
+   "2016": 178000,
+   "2017": 180000,
+   "2018": 196000,
+   "2019": 211550,
+   "2020": 236000,
+   "2021": 260000,
+   "2022": 294000,
+   "2023": 325000,
+   "2024": 330000,
+   "2025": 342500,
+   "2026": 365381
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 60,
@@ -1645,13 +3561,42 @@ const cities=[
   "lon": -121.31,
   "geoid": "0675000",
   "censusName": "Stockton city, California",
+  "incomePeriod": 1,
   "income": 36257,
   "moe": 1372,
+  "incomeYear": 2025,
+  "pastIncome": 21787,
+  "incomeHistory": {
+   "2015": 21787,
+   "2016": 24478,
+   "2017": 24482,
+   "2018": 25414,
+   "2019": 27932,
+   "2021": 30278,
+   "2022": 35434,
+   "2023": 34800,
+   "2024": 36619,
+   "2025": 36257
+  },
   "x": 134.19,
   "y": 267.84,
   "price": 429688,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/19009/CA/Stockton/housing-market"
+  "link": "https://www.redfin.com/city/19009/CA/Stockton/housing-market",
+  "priceHistory": {
+   "2016": 248900,
+   "2017": 279000,
+   "2018": 299500,
+   "2019": 325000,
+   "2020": 360000,
+   "2021": 425000,
+   "2022": 424000,
+   "2023": 443500,
+   "2024": 450000,
+   "2025": 430000,
+   "2026": 429688
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 61,
@@ -1662,13 +3607,42 @@ const cities=[
   "lon": -74.17,
   "geoid": "3451000",
   "censusName": "Newark city, New Jersey",
+  "incomePeriod": 1,
   "income": 32488,
   "moe": 2138,
+  "incomeYear": 2025,
+  "pastIncome": 18855,
+  "incomeHistory": {
+   "2015": 18855,
+   "2016": 20677,
+   "2017": 22024,
+   "2018": 23915,
+   "2019": 22654,
+   "2021": 26803,
+   "2022": 29578,
+   "2023": 33919,
+   "2024": 34557,
+   "2025": 32488
+  },
   "x": 914.86,
   "y": 223.63,
   "price": 589572,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/13136/NJ/Newark/housing-market"
+  "link": "https://www.redfin.com/city/13136/NJ/Newark/housing-market",
+  "priceHistory": {
+   "2016": 175000,
+   "2017": 180000,
+   "2018": 238000,
+   "2019": 265000,
+   "2020": 320000,
+   "2021": 400000,
+   "2022": 437000,
+   "2023": 487000,
+   "2024": 530000,
+   "2025": 572500,
+   "2026": 589572
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 62,
@@ -1679,13 +3653,42 @@ const cities=[
   "lon": -117.39,
   "geoid": "0662000",
   "censusName": "Riverside city, California",
+  "incomePeriod": 1,
   "income": 38644,
   "moe": 2365,
+  "incomeYear": 2025,
+  "pastIncome": 25074,
+  "incomeHistory": {
+   "2015": 25074,
+   "2016": 26175,
+   "2017": 24748,
+   "2018": 26602,
+   "2019": 29778,
+   "2021": 31731,
+   "2022": 36294,
+   "2023": 37238,
+   "2024": 40224,
+   "2025": 38644
+  },
   "x": 179.09,
   "y": 370.77,
   "price": 629543,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/15935/CA/Riverside/housing-market"
+  "link": "https://www.redfin.com/city/15935/CA/Riverside/housing-market",
+  "priceHistory": {
+   "2016": 345000,
+   "2017": 369250,
+   "2018": 398750,
+   "2019": 415000,
+   "2020": 458000,
+   "2021": 550000,
+   "2022": 575000,
+   "2023": 619000,
+   "2024": 635000,
+   "2025": 640000,
+   "2026": 629543
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 63,
@@ -1696,13 +3699,42 @@ const cities=[
   "lon": -117.77,
   "geoid": "0636770",
   "censusName": "Irvine city, California",
+  "incomePeriod": 1,
   "income": 70291,
   "moe": 5324,
+  "incomeYear": 2025,
+  "pastIncome": 48827,
+  "incomeHistory": {
+   "2015": 48827,
+   "2016": 46955,
+   "2017": 51504,
+   "2018": 46157,
+   "2019": 55484,
+   "2021": 54951,
+   "2022": 60566,
+   "2023": 63269,
+   "2024": 67751,
+   "2025": 70291
+  },
   "x": 171.14,
   "y": 374.8,
   "price": 1448949,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/9361/CA/Irvine/housing-market"
+  "link": "https://www.redfin.com/city/9361/CA/Irvine/housing-market",
+  "priceHistory": {
+   "2016": 739000,
+   "2017": 795000,
+   "2018": 860000,
+   "2019": 861500,
+   "2020": 865000,
+   "2021": 1110000,
+   "2022": 1255000,
+   "2023": 1428000,
+   "2024": 1610000,
+   "2025": 1522500,
+   "2026": 1448949
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 64,
@@ -1713,13 +3745,42 @@ const cities=[
   "lon": -97.17,
   "geoid": "4817000",
   "censusName": "Corpus Christi city, Texas",
+  "incomePeriod": 1,
   "income": 36181,
   "moe": 1230,
+  "incomeYear": 2025,
+  "pastIncome": 24548,
+  "incomeHistory": {
+   "2015": 24548,
+   "2016": 26948,
+   "2017": 26994,
+   "2018": 28557,
+   "2019": 27882,
+   "2021": 30452,
+   "2022": 32440,
+   "2023": 32140,
+   "2024": 35629,
+   "2025": 36181
+  },
   "x": 537.43,
   "y": 549.06,
   "price": 266254,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/35781/TX/Corpus-Christi/housing-market"
+  "link": "https://www.redfin.com/city/35781/TX/Corpus-Christi/housing-market",
+  "priceHistory": {
+   "2016": 186900,
+   "2017": 184150,
+   "2018": 188000,
+   "2019": 193950,
+   "2020": 222000,
+   "2021": 242250,
+   "2022": 265000,
+   "2023": 265000,
+   "2024": 271193,
+   "2025": 270000,
+   "2026": 266254
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 65,
@@ -1730,13 +3791,42 @@ const cities=[
   "lon": -117.88,
   "geoid": "0669000",
   "censusName": "Santa Ana city, California",
+  "incomePeriod": 1,
   "income": 36565,
   "moe": 1616,
+  "incomeYear": 2025,
+  "pastIncome": 21085,
+  "incomeHistory": {
+   "2015": 21085,
+   "2016": 22027,
+   "2017": 24499,
+   "2018": 25437,
+   "2019": 26272,
+   "2021": 30855,
+   "2022": 32053,
+   "2023": 33183,
+   "2024": 35401,
+   "2025": 36565
+  },
   "x": 169.51,
   "y": 373.07,
   "price": 856379,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/17650/CA/Santa-Ana/housing-market"
+  "link": "https://www.redfin.com/city/17650/CA/Santa-Ana/housing-market",
+  "priceHistory": {
+   "2016": 450000,
+   "2017": 475000,
+   "2018": 530000,
+   "2019": 550000,
+   "2020": 570000,
+   "2021": 674000,
+   "2022": 685000,
+   "2023": 750000,
+   "2024": 809750,
+   "2025": 810000,
+   "2026": 856379
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 66,
@@ -1747,13 +3837,42 @@ const cities=[
   "lon": -84.51,
   "geoid": "3915000",
   "censusName": "Cincinnati city, Ohio",
+  "incomePeriod": 1,
   "income": 37114,
   "moe": 2802,
+  "incomeYear": 2025,
+  "pastIncome": 22354,
+  "incomeHistory": {
+   "2015": 22354,
+   "2016": 24254,
+   "2017": 25326,
+   "2018": 26874,
+   "2019": 29282,
+   "2021": 28396,
+   "2022": 31735,
+   "2023": 36623,
+   "2024": 37975,
+   "2025": 37114
+  },
   "x": 752.22,
   "y": 287.71,
   "price": 269804,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/3879/OH/Cincinnati/housing-market"
+  "link": "https://www.redfin.com/city/3879/OH/Cincinnati/housing-market",
+  "priceHistory": {
+   "2016": 136280,
+   "2017": 143000,
+   "2018": 145650,
+   "2019": 149900,
+   "2020": 181500,
+   "2021": 215000,
+   "2022": 217280,
+   "2023": 240000,
+   "2024": 251500,
+   "2025": 275000,
+   "2026": 269804
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 67,
@@ -1764,13 +3883,42 @@ const cities=[
   "lon": -79.83,
   "geoid": "3728000",
   "censusName": "Greensboro city, North Carolina",
+  "incomePeriod": 1,
   "income": 40683,
   "moe": 1181,
+  "incomeYear": 2025,
+  "pastIncome": 25297,
+  "incomeHistory": {
+   "2015": 25297,
+   "2016": 25129,
+   "2017": 26656,
+   "2018": 27905,
+   "2019": 27076,
+   "2021": 30227,
+   "2022": 30883,
+   "2023": 35925,
+   "2024": 35659,
+   "2025": 40683
+  },
   "x": 841.16,
   "y": 342.34,
   "price": 275800,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/7161/NC/Greensboro/housing-market"
+  "link": "https://www.redfin.com/city/7161/NC/Greensboro/housing-market",
+  "priceHistory": {
+   "2016": 144500,
+   "2017": 155000,
+   "2018": 165000,
+   "2019": 170000,
+   "2020": 198000,
+   "2021": 225000,
+   "2022": 256000,
+   "2023": 280000,
+   "2024": 285100,
+   "2025": 277500,
+   "2026": 275800
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 68,
@@ -1781,13 +3929,42 @@ const cities=[
   "lon": -79.98,
   "geoid": "4261000",
   "censusName": "Pittsburgh city, Pennsylvania",
+  "incomePeriod": 1,
   "income": 40540,
   "moe": 1517,
+  "incomeYear": 2025,
+  "pastIncome": 23058,
+  "incomeHistory": {
+   "2015": 23058,
+   "2016": 26072,
+   "2017": 26155,
+   "2018": 27358,
+   "2019": 30974,
+   "2021": 31937,
+   "2022": 36020,
+   "2023": 36880,
+   "2024": 38606,
+   "2025": 40540
+  },
   "x": 822.54,
   "y": 248.55,
   "price": 246821,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/15702/PA/Pittsburgh/housing-market"
+  "link": "https://www.redfin.com/city/15702/PA/Pittsburgh/housing-market",
+  "priceHistory": {
+   "2016": 143500,
+   "2017": 153500,
+   "2018": 159000,
+   "2019": 170000,
+   "2020": 201000,
+   "2021": 218000,
+   "2022": 210000,
+   "2023": 215000,
+   "2024": 230000,
+   "2025": 245000,
+   "2026": 246821
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 69,
@@ -1798,13 +3975,42 @@ const cities=[
   "lon": -93.1,
   "geoid": "2758000",
   "censusName": "St. Paul city, Minnesota",
+  "incomePeriod": 1,
   "income": 46859,
   "moe": 1629,
+  "incomeYear": 2025,
+  "pastIncome": 27036,
+  "incomeHistory": {
+   "2015": 27036,
+   "2016": 27717,
+   "2017": 28221,
+   "2018": 31114,
+   "2019": 32390,
+   "2021": 37825,
+   "2022": 38106,
+   "2023": 41296,
+   "2024": 41352,
+   "2025": 46859
+  },
   "x": 604.82,
   "y": 171.07,
   "price": 298783,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/15027/MN/St-Paul/housing-market"
+  "link": "https://www.redfin.com/city/15027/MN/St-Paul/housing-market",
+  "priceHistory": {
+   "2016": 175500,
+   "2017": 195000,
+   "2018": 209305,
+   "2019": 224950,
+   "2020": 245000,
+   "2021": 269900,
+   "2022": 265000,
+   "2023": 281000,
+   "2024": 288099,
+   "2025": 300000,
+   "2026": 298783
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 70,
@@ -1815,13 +4021,42 @@ const cities=[
   "lon": -78.9,
   "geoid": "3719000",
   "censusName": "Durham city, North Carolina",
+  "incomePeriod": 1,
   "income": 50020,
   "moe": 3060,
+  "incomeYear": 2025,
+  "pastIncome": 28555,
+  "incomeHistory": {
+   "2015": 28555,
+   "2016": 31693,
+   "2017": 32357,
+   "2018": 32136,
+   "2019": 36483,
+   "2021": 41212,
+   "2022": 42528,
+   "2023": 47565,
+   "2024": 48837,
+   "2025": 50020
+  },
   "x": 857.63,
   "y": 342.11,
   "price": 419696,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/4909/NC/Durham/housing-market"
+  "link": "https://www.redfin.com/city/4909/NC/Durham/housing-market",
+  "priceHistory": {
+   "2016": 209000,
+   "2017": 231000,
+   "2018": 246990,
+   "2019": 272250,
+   "2020": 292000,
+   "2021": 370000,
+   "2022": 400000,
+   "2023": 420000,
+   "2024": 425000,
+   "2025": 417500,
+   "2026": 419696
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 71,
@@ -1832,13 +4067,42 @@ const cities=[
   "lon": -74.06,
   "geoid": "3436000",
   "censusName": "Jersey City city, New Jersey",
+  "incomePeriod": 1,
   "income": 63621,
   "moe": 6001,
+  "incomeYear": 2025,
+  "pastIncome": 30775,
+  "incomeHistory": {
+   "2015": 30775,
+   "2016": 35708,
+   "2017": 34454,
+   "2018": 39583,
+   "2019": 46142,
+   "2021": 45636,
+   "2022": 54829,
+   "2023": 56273,
+   "2024": 60069,
+   "2025": 63621
+  },
   "x": 916.67,
   "y": 223.44,
   "price": 749456,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/9168/NJ/Jersey-City/housing-market"
+  "link": "https://www.redfin.com/city/9168/NJ/Jersey-City/housing-market",
+  "priceHistory": {
+   "2016": 416060,
+   "2017": 460000,
+   "2018": 499000,
+   "2019": 530000,
+   "2020": 549000,
+   "2021": 599000,
+   "2022": 640000,
+   "2023": 705000,
+   "2024": 715000,
+   "2025": 745000,
+   "2026": 749456
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 72,
@@ -1849,13 +4113,42 @@ const cities=[
   "lon": -96.68,
   "geoid": "3128000",
   "censusName": "Lincoln city, Nebraska",
+  "incomePeriod": 1,
   "income": 42076,
   "moe": 1912,
+  "incomeYear": 2025,
+  "pastIncome": 26714,
+  "incomeHistory": {
+   "2015": 26714,
+   "2016": 28288,
+   "2017": 30580,
+   "2018": 30354,
+   "2019": 31678,
+   "2021": 34088,
+   "2022": 34750,
+   "2023": 37056,
+   "2024": 38678,
+   "2025": 42076
+  },
   "x": 548.98,
   "y": 262.53,
   "price": 314772,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/7163/NE/Lincoln/housing-market"
+  "link": "https://www.redfin.com/city/7163/NE/Lincoln/housing-market",
+  "priceHistory": {
+   "2016": 169000,
+   "2017": 175000,
+   "2018": 187000,
+   "2019": 195000,
+   "2020": 224000,
+   "2021": 249000,
+   "2022": 268889,
+   "2023": 275000,
+   "2024": 290000,
+   "2025": 304741,
+   "2026": 314772
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 73,
@@ -1866,13 +4159,42 @@ const cities=[
   "lon": -115.09,
   "geoid": "3251800",
   "censusName": "North Las Vegas city, Nevada",
+  "incomePeriod": 1,
   "income": 39132,
   "moe": 3007,
+  "incomeYear": 2025,
+  "pastIncome": 25672,
+  "incomeHistory": {
+   "2015": 25672,
+   "2016": 27143,
+   "2017": 28124,
+   "2018": 30817,
+   "2019": 30982,
+   "2021": 30866,
+   "2022": 36731,
+   "2023": 37624,
+   "2024": 37267,
+   "2025": 39132
+  },
   "x": 229.74,
   "y": 329.05,
   "price": 414699,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/13363/NV/North-Las-Vegas/housing-market"
+  "link": "https://www.redfin.com/city/13363/NV/North-Las-Vegas/housing-market",
+  "priceHistory": {
+   "2016": 195545,
+   "2017": 228000,
+   "2018": 260000,
+   "2019": 274000,
+   "2020": 298000,
+   "2021": 375000,
+   "2022": 400000,
+   "2023": 405000,
+   "2024": 414445,
+   "2025": 410000,
+   "2026": 414699
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 74,
@@ -1883,13 +4205,42 @@ const cities=[
   "lon": -96.75,
   "geoid": "4858016",
   "censusName": "Plano city, Texas",
+  "incomePeriod": 1,
   "income": 58240,
   "moe": 4918,
+  "incomeYear": 2025,
+  "pastIncome": 40907,
+  "incomeHistory": {
+   "2015": 40907,
+   "2016": 45753,
+   "2017": 46600,
+   "2018": 42806,
+   "2019": 48349,
+   "2021": 46868,
+   "2022": 52040,
+   "2023": 56437,
+   "2024": 60638,
+   "2025": 58240
+  },
   "x": 546.49,
   "y": 433.33,
   "price": 499638,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/30868/TX/Plano/housing-market"
+  "link": "https://www.redfin.com/city/30868/TX/Plano/housing-market",
+  "priceHistory": {
+   "2016": 300000,
+   "2017": 329250,
+   "2018": 330000,
+   "2019": 335000,
+   "2020": 370000,
+   "2021": 438250,
+   "2022": 485000,
+   "2023": 505000,
+   "2024": 525000,
+   "2025": 510000,
+   "2026": 499638
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 75,
@@ -1900,13 +4251,42 @@ const cities=[
   "lon": -111.74,
   "geoid": "0427400",
   "censusName": "Gilbert town, Arizona",
+  "incomePeriod": 1,
   "income": 60419,
   "moe": 2990,
+  "incomeYear": 2025,
+  "pastIncome": 37498,
+  "incomeHistory": {
+   "2015": 37498,
+   "2016": 40882,
+   "2017": 40769,
+   "2018": 41920,
+   "2019": 44058,
+   "2021": 50928,
+   "2022": 52319,
+   "2023": 56583,
+   "2024": 56610,
+   "2025": 60419
+  },
   "x": 276.36,
   "y": 404.12,
   "price": 579580,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/6998/AZ/Gilbert/housing-market"
+  "link": "https://www.redfin.com/city/6998/AZ/Gilbert/housing-market",
+  "priceHistory": {
+   "2016": 279000,
+   "2017": 305000,
+   "2018": 324250,
+   "2019": 350000,
+   "2020": 401000,
+   "2021": 517000,
+   "2022": 550000,
+   "2023": 569950,
+   "2024": 585000,
+   "2025": 570000,
+   "2026": 579580
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 76,
@@ -1917,13 +4297,42 @@ const cities=[
   "lon": -149.28,
   "geoid": "0203000",
   "censusName": "Anchorage municipality, Alaska",
+  "incomePeriod": 1,
   "income": 46359,
   "moe": 2537,
+  "incomeYear": 2025,
+  "pastIncome": 34739,
+  "incomeHistory": {
+   "2015": 34739,
+   "2016": 37028,
+   "2017": 36321,
+   "2018": 36966,
+   "2019": 38723,
+   "2021": 41855,
+   "2022": 49213,
+   "2023": 47444,
+   "2024": 51404,
+   "2025": 46359
+  },
   "x": 153.32,
   "y": 510.15,
   "price": 437682,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/781/AK/Anchorage/housing-market"
+  "link": "https://www.redfin.com/city/781/AK/Anchorage/housing-market",
+  "priceHistory": {
+   "2016": 310000,
+   "2017": 310000,
+   "2018": 309500,
+   "2019": 305000,
+   "2020": 335000,
+   "2021": 350000,
+   "2022": 366000,
+   "2023": 380000,
+   "2024": 415000,
+   "2025": 425000,
+   "2026": 437682
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 77,
@@ -1934,13 +4343,42 @@ const cities=[
   "lon": -89.43,
   "geoid": "5548000",
   "censusName": "Madison city, Wisconsin",
+  "incomePeriod": 1,
   "income": 46732,
   "moe": 2518,
+  "incomeYear": 2025,
+  "pastIncome": 28551,
+  "incomeHistory": {
+   "2015": 28551,
+   "2016": 30720,
+   "2017": 32257,
+   "2018": 35333,
+   "2019": 35552,
+   "2021": 40529,
+   "2022": 42021,
+   "2023": 42395,
+   "2024": 43765,
+   "2025": 46732
+  },
   "x": 664.14,
   "y": 208.88,
   "price": 449674,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/12257/WI/Madison/housing-market"
+  "link": "https://www.redfin.com/city/12257/WI/Madison/housing-market",
+  "priceHistory": {
+   "2016": 227000,
+   "2017": 250000,
+   "2018": 254750,
+   "2019": 275000,
+   "2020": 296000,
+   "2021": 330000,
+   "2022": 352000,
+   "2023": 385000,
+   "2024": 408500,
+   "2025": 425419,
+   "2026": 449674
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 78,
@@ -1951,13 +4389,42 @@ const cities=[
   "lon": -119.85,
   "geoid": "3260600",
   "censusName": "Reno city, Nevada",
+  "incomePeriod": 1,
   "income": 47097,
   "moe": 2733,
+  "incomeYear": 2025,
+  "pastIncome": 26258,
+  "incomeHistory": {
+   "2015": 26258,
+   "2016": 26979,
+   "2017": 31418,
+   "2018": 32278,
+   "2019": 34833,
+   "2021": 35430,
+   "2022": 38248,
+   "2023": 42165,
+   "2024": 45049,
+   "2025": 47097
+  },
   "x": 166.81,
   "y": 240.7,
   "price": 584576,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/15627/NV/Reno/housing-market"
+  "link": "https://www.redfin.com/city/15627/NV/Reno/housing-market",
+  "priceHistory": {
+   "2016": 289500,
+   "2017": 326500,
+   "2018": 352610,
+   "2019": 370000,
+   "2020": 425000,
+   "2021": 495000,
+   "2022": 510000,
+   "2023": 510000,
+   "2024": 540000,
+   "2025": 535000,
+   "2026": 584576
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 79,
@@ -1968,13 +4435,42 @@ const cities=[
   "lon": -111.85,
   "geoid": "0412000",
   "censusName": "Chandler city, Arizona",
+  "incomePeriod": 1,
   "income": 57264,
   "moe": 3274,
+  "incomeYear": 2025,
+  "pastIncome": 36887,
+  "incomeHistory": {
+   "2015": 36887,
+   "2016": 37794,
+   "2017": 39743,
+   "2018": 39969,
+   "2019": 42896,
+   "2021": 46443,
+   "2022": 49527,
+   "2023": 53728,
+   "2024": 52318,
+   "2025": 57264
+  },
   "x": 274.29,
   "y": 404.44,
   "price": 509630,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/3104/AZ/Chandler/housing-market"
+  "link": "https://www.redfin.com/city/3104/AZ/Chandler/housing-market",
+  "priceHistory": {
+   "2016": 270000,
+   "2017": 299000,
+   "2018": 314000,
+   "2019": 329900,
+   "2020": 380000,
+   "2021": 472500,
+   "2022": 509895,
+   "2023": 520000,
+   "2024": 520000,
+   "2025": 528000,
+   "2026": 509630
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 80,
@@ -1985,13 +4481,42 @@ const cities=[
   "lon": -90.24,
   "geoid": "2965000",
   "censusName": "St. Louis city, Missouri",
+  "incomePeriod": 1,
   "income": 41306,
   "moe": 1099,
+  "incomeYear": 2025,
+  "pastIncome": 25090,
+  "incomeHistory": {
+   "2015": 25090,
+   "2016": 25339,
+   "2017": 26370,
+   "2018": 29755,
+   "2019": 31415,
+   "2021": 32238,
+   "2022": 36148,
+   "2023": 40381,
+   "2024": 39420,
+   "2025": 41306
+  },
   "x": 657.26,
   "y": 307.41,
   "price": 249819,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/16661/MO/St-Louis/housing-market"
+  "link": "https://www.redfin.com/city/16661/MO/St-Louis/housing-market",
+  "priceHistory": {
+   "2016": 145000,
+   "2017": 153000,
+   "2018": 154950,
+   "2019": 161750,
+   "2020": 189000,
+   "2021": 196000,
+   "2022": 200000,
+   "2023": 210000,
+   "2024": 225000,
+   "2025": 245000,
+   "2026": 249819
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 81,
@@ -2002,13 +4527,42 @@ const cities=[
   "lon": -117.02,
   "geoid": "0613392",
   "censusName": "Chula Vista city, California",
+  "incomePeriod": 1,
   "income": 45007,
   "moe": 3179,
+  "incomeYear": 2025,
+  "pastIncome": 28812,
+  "incomeHistory": {
+   "2015": 28812,
+   "2016": 30177,
+   "2017": 32206,
+   "2018": 34559,
+   "2019": 36036,
+   "2021": 35491,
+   "2022": 42644,
+   "2023": 45265,
+   "2024": 46727,
+   "2025": 45007
+  },
   "x": 179.26,
   "y": 400.31,
   "price": 836893,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/3494/CA/Chula-Vista/housing-market"
+  "link": "https://www.redfin.com/city/3494/CA/Chula-Vista/housing-market",
+  "priceHistory": {
+   "2016": 449500,
+   "2017": 500000,
+   "2018": 510000,
+   "2019": 535000,
+   "2020": 590000,
+   "2021": 720000,
+   "2022": 710000,
+   "2023": 765000,
+   "2024": 813750,
+   "2025": 800000,
+   "2026": 836893
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 82,
@@ -2019,13 +4573,42 @@ const cities=[
   "lon": -85.14,
   "geoid": "1825000",
   "censusName": "Fort Wayne city, Indiana",
+  "incomePeriod": 1,
   "income": 37852,
   "moe": 1910,
+  "incomeYear": 2025,
+  "pastIncome": 26651,
+  "incomeHistory": {
+   "2015": 26651,
+   "2016": 26774,
+   "2017": 26306,
+   "2018": 26872,
+   "2019": 29394,
+   "2021": 30774,
+   "2022": 33511,
+   "2023": 35081,
+   "2024": 37216,
+   "2025": 37852
+  },
   "x": 736.84,
   "y": 246.31,
   "price": 235829,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/6438/IN/Fort-Wayne/housing-market"
+  "link": "https://www.redfin.com/city/6438/IN/Fort-Wayne/housing-market",
+  "priceHistory": {
+   "2016": 110000,
+   "2017": 120000,
+   "2018": 126950,
+   "2019": 139804,
+   "2020": 157000,
+   "2021": 170000,
+   "2022": 191250,
+   "2023": 200000,
+   "2024": 220000,
+   "2025": 215000,
+   "2026": 235829
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 83,
@@ -2036,13 +4619,42 @@ const cities=[
   "lon": -78.86,
   "geoid": "3611000",
   "censusName": "Buffalo city, New York",
+  "incomePeriod": 1,
   "income": 34192,
   "moe": 2708,
+  "incomeYear": 2025,
+  "pastIncome": 20708,
+  "incomeHistory": {
+   "2015": 20708,
+   "2016": 21189,
+   "2017": 22081,
+   "2018": 23410,
+   "2019": 25178,
+   "2021": 26404,
+   "2022": 30485,
+   "2023": 30098,
+   "2024": 32250,
+   "2025": 34192
+  },
   "x": 831.04,
   "y": 192.37,
   "price": 224837,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/2832/NY/Buffalo/housing-market"
+  "link": "https://www.redfin.com/city/2832/NY/Buffalo/housing-market",
+  "priceHistory": {
+   "2016": 80000,
+   "2017": 95000,
+   "2018": 105900,
+   "2019": 125000,
+   "2020": 135000,
+   "2021": 167000,
+   "2022": 180000,
+   "2023": 185000,
+   "2024": 192000,
+   "2025": 217750,
+   "2026": 224837
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 84,
@@ -2053,13 +4665,42 @@ const cities=[
   "lon": -101.89,
   "geoid": "4845000",
   "censusName": "Lubbock city, Texas",
+  "incomePeriod": 1,
   "income": 35776,
   "moe": 2413,
+  "incomeYear": 2025,
+  "pastIncome": 21965,
+  "incomeHistory": {
+   "2015": 21965,
+   "2016": 24207,
+   "2017": 23660,
+   "2018": 24330,
+   "2019": 27169,
+   "2021": 28895,
+   "2022": 31528,
+   "2023": 32511,
+   "2024": 35279,
+   "2025": 35776
+  },
   "x": 453.87,
   "y": 418.67,
   "price": 239826,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/11455/TX/Lubbock/housing-market"
+  "link": "https://www.redfin.com/city/11455/TX/Lubbock/housing-market",
+  "priceHistory": {
+   "2016": 154700,
+   "2017": 156000,
+   "2018": 172000,
+   "2019": 174900,
+   "2020": 199000,
+   "2021": 215000,
+   "2022": 242000,
+   "2023": 239900,
+   "2024": 238000,
+   "2025": 235255,
+   "2026": 239826
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 85,
@@ -2070,13 +4711,42 @@ const cities=[
   "lon": -99.49,
   "geoid": "4841464",
   "censusName": "Laredo city, Texas",
+  "incomePeriod": 1,
   "income": 31319,
   "moe": 1798,
+  "incomeYear": 2025,
+  "pastIncome": 19439,
+  "incomeHistory": {
+   "2015": 19439,
+   "2016": 20150,
+   "2017": 21751,
+   "2018": 21621,
+   "2019": 24097,
+   "2021": 25195,
+   "2022": 26687,
+   "2023": 28393,
+   "2024": 32254,
+   "2025": 31319
+  },
   "x": 492.31,
   "y": 552.08,
   "price": 234830,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/10568/TX/Laredo/housing-market"
+  "link": "https://www.redfin.com/city/10568/TX/Laredo/housing-market",
+  "priceHistory": {
+   "2016": 169000,
+   "2017": 169000,
+   "2018": 173000,
+   "2019": 184687,
+   "2020": 194450,
+   "2021": 217000,
+   "2022": 229000,
+   "2023": 230900,
+   "2024": 239250,
+   "2025": 250650,
+   "2026": 234830
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 86,
@@ -2087,13 +4757,42 @@ const cities=[
   "lon": -80.39,
   "geoid": "1258715",
   "censusName": "Port St. Lucie city, Florida",
+  "incomePeriod": 1,
   "income": 42891,
   "moe": 2404,
+  "incomeYear": 2025,
+  "pastIncome": 26404,
+  "incomeHistory": {
+   "2015": 26404,
+   "2016": 23210,
+   "2017": 25172,
+   "2018": 30766,
+   "2019": 31242,
+   "2021": 31384,
+   "2022": 35093,
+   "2023": 36665,
+   "2024": 39693,
+   "2025": 42891
+  },
   "x": 863.09,
   "y": 534.47,
   "price": 404706,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/15203/FL/Port-St-Lucie/housing-market"
+  "link": "https://www.redfin.com/city/15203/FL/Port-St-Lucie/housing-market",
+  "priceHistory": {
+   "2016": 185000,
+   "2017": 211000,
+   "2018": 225465,
+   "2019": 239900,
+   "2020": 258000,
+   "2021": 335000,
+   "2022": 395770,
+   "2023": 400665,
+   "2024": 413000,
+   "2025": 409000,
+   "2026": 404706
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 87,
@@ -2104,13 +4803,42 @@ const cities=[
   "lon": -82.64,
   "geoid": "1263000",
   "censusName": "St. Petersburg city, Florida",
+  "incomePeriod": 1,
   "income": 45692,
   "moe": 2223,
+  "incomeYear": 2025,
+  "pastIncome": 27059,
+  "incomeHistory": {
+   "2015": 27059,
+   "2016": 27956,
+   "2017": 29544,
+   "2018": 31958,
+   "2019": 32475,
+   "2021": 34449,
+   "2022": 40504,
+   "2023": 42685,
+   "2024": 42947,
+   "2025": 45692
+  },
   "x": 818.24,
   "y": 530.59,
   "price": 411701,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/16164/FL/St-Petersburg/housing-market"
+  "link": "https://www.redfin.com/city/16164/FL/St-Petersburg/housing-market",
+  "priceHistory": {
+   "2016": 180000,
+   "2017": 192500,
+   "2018": 227500,
+   "2019": 237000,
+   "2020": 290000,
+   "2021": 331700,
+   "2022": 385000,
+   "2023": 469900,
+   "2024": 439000,
+   "2025": 405000,
+   "2026": 411701
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 88,
@@ -2121,13 +4849,42 @@ const cities=[
   "lon": -83.58,
   "geoid": "3977000",
   "censusName": "Toledo city, Ohio",
+  "incomePeriod": 1,
   "income": 33341,
   "moe": 1630,
+  "incomeYear": 2025,
+  "pastIncome": 21827,
+  "incomeHistory": {
+   "2015": 21827,
+   "2016": 22253,
+   "2017": 22506,
+   "2018": 22099,
+   "2019": 24005,
+   "2021": 27372,
+   "2022": 30425,
+   "2023": 31086,
+   "2024": 32633,
+   "2025": 33341
+  },
   "x": 760.46,
   "y": 230.77,
   "price": 139899,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/19458/OH/Toledo/housing-market"
+  "link": "https://www.redfin.com/city/19458/OH/Toledo/housing-market",
+  "priceHistory": {
+   "2016": 63000,
+   "2017": 67000,
+   "2018": 74200,
+   "2019": 84000,
+   "2020": 100000,
+   "2021": 110000,
+   "2022": 105500,
+   "2023": 118950,
+   "2024": 128000,
+   "2025": 138000,
+   "2026": 139899
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 89,
@@ -2138,13 +4895,42 @@ const cities=[
   "lon": -112.19,
   "geoid": "0427820",
   "censusName": "Glendale city, Arizona",
+  "incomePeriod": 1,
   "income": 41161,
   "moe": 1453,
+  "incomeYear": 2025,
+  "pastIncome": 25821,
+  "incomeHistory": {
+   "2015": 25821,
+   "2016": 26285,
+   "2017": 26293,
+   "2018": 26654,
+   "2019": 29177,
+   "2021": 33012,
+   "2022": 35686,
+   "2023": 37931,
+   "2024": 40245,
+   "2025": 41161
+  },
   "x": 269.14,
   "y": 398,
   "price": 419696,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/7102/AZ/Glendale/housing-market"
+  "link": "https://www.redfin.com/city/7102/AZ/Glendale/housing-market",
+  "priceHistory": {
+   "2016": 207500,
+   "2017": 219500,
+   "2018": 235000,
+   "2019": 264153,
+   "2020": 300000,
+   "2021": 385000,
+   "2022": 403990,
+   "2023": 425000,
+   "2024": 425000,
+   "2025": 429995,
+   "2026": 419696
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 90,
@@ -2155,13 +4941,42 @@ const cities=[
   "lon": -80.26,
   "geoid": "3775000",
   "censusName": "Winston-Salem city, North Carolina",
+  "incomePeriod": 1,
   "income": 38135,
   "moe": 3161,
+  "incomeYear": 2025,
+  "pastIncome": 24268,
+  "incomeHistory": {
+   "2015": 24268,
+   "2016": 24116,
+   "2017": 26347,
+   "2018": 26830,
+   "2019": 26637,
+   "2021": 28637,
+   "2022": 31493,
+   "2023": 34876,
+   "2024": 35720,
+   "2025": 38135
+  },
   "x": 833.76,
   "y": 343.59,
   "price": 284793,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/19017/NC/Winston-Salem/housing-market"
+  "link": "https://www.redfin.com/city/19017/NC/Winston-Salem/housing-market",
+  "priceHistory": {
+   "2016": 139950,
+   "2017": 143000,
+   "2018": 155990,
+   "2019": 165000,
+   "2020": 205000,
+   "2021": 220000,
+   "2022": 256500,
+   "2023": 260000,
+   "2024": 269900,
+   "2025": 272250,
+   "2026": 284793
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 91,
@@ -2172,13 +4987,42 @@ const cities=[
   "lon": -96.97,
   "geoid": "4837000",
   "censusName": "Irving city, Texas",
+  "incomePeriod": 1,
   "income": 46053,
   "moe": 2741,
+  "incomeYear": 2025,
+  "pastIncome": 30276,
+  "incomeHistory": {
+   "2015": 30276,
+   "2016": 30003,
+   "2017": 32997,
+   "2018": 32947,
+   "2019": 32296,
+   "2021": 38934,
+   "2022": 38858,
+   "2023": 46244,
+   "2024": 42479,
+   "2025": 46053
+  },
   "x": 542.45,
   "y": 437.46,
   "price": 379725,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/9410/TX/Irving/housing-market"
+  "link": "https://www.redfin.com/city/9410/TX/Irving/housing-market",
+  "priceHistory": {
+   "2016": 255000,
+   "2017": 252000,
+   "2018": 265125,
+   "2019": 269450,
+   "2020": 302750,
+   "2021": 329000,
+   "2022": 370000,
+   "2023": 381000,
+   "2024": 395000,
+   "2025": 385000,
+   "2026": 379725
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 92,
@@ -2189,13 +5033,42 @@ const cities=[
   "lon": -76.3,
   "geoid": "5116000",
   "censusName": "Chesapeake city, Virginia",
+  "incomePeriod": 1,
   "income": 46290,
   "moe": 2684,
+  "incomeYear": 2025,
+  "pastIncome": 35357,
+  "incomeHistory": {
+   "2015": 35357,
+   "2016": 33766,
+   "2017": 35910,
+   "2018": 37329,
+   "2019": 37035,
+   "2021": 41960,
+   "2022": 44174,
+   "2023": 43838,
+   "2024": 46343,
+   "2025": 46290
+  },
   "x": 899.09,
   "y": 318.28,
   "price": 414699,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/4144/VA/Chesapeake/housing-market"
+  "link": "https://www.redfin.com/city/4144/VA/Chesapeake/housing-market",
+  "priceHistory": {
+   "2016": 265450,
+   "2017": 265000,
+   "2018": 274900,
+   "2019": 281725,
+   "2020": 302000,
+   "2021": 330000,
+   "2022": 358563,
+   "2023": 362000,
+   "2024": 399000,
+   "2025": 400000,
+   "2026": 414699
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 93,
@@ -2206,13 +5079,42 @@ const cities=[
   "lon": -96.63,
   "geoid": "4829000",
   "censusName": "Garland city, Texas",
+  "incomePeriod": 1,
   "income": 37583,
   "moe": 3041,
+  "incomeYear": 2025,
+  "pastIncome": 25506,
+  "incomeHistory": {
+   "2015": 25506,
+   "2016": 26945,
+   "2017": 27456,
+   "2018": 27773,
+   "2019": 30500,
+   "2021": 30456,
+   "2022": 35604,
+   "2023": 35215,
+   "2024": 36890,
+   "2025": 37583
+  },
   "x": 548.65,
   "y": 436.42,
   "price": 298783,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/30821/TX/Garland/housing-market"
+  "link": "https://www.redfin.com/city/30821/TX/Garland/housing-market",
+  "priceHistory": {
+   "2016": 173250,
+   "2017": 194000,
+   "2018": 199950,
+   "2019": 208000,
+   "2020": 232500,
+   "2021": 275000,
+   "2022": 312000,
+   "2023": 313950,
+   "2024": 310000,
+   "2025": 295000,
+   "2026": 298783
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 94,
@@ -2223,13 +5125,42 @@ const cities=[
   "lon": -111.86,
   "geoid": "0465000",
   "censusName": "Scottsdale city, Arizona",
+  "incomePeriod": 1,
   "income": 60916,
   "moe": 2321,
+  "incomeYear": 2025,
+  "pastIncome": 41579,
+  "incomeHistory": {
+   "2015": 41579,
+   "2016": 41777,
+   "2017": 45824,
+   "2018": 47343,
+   "2019": 48075,
+   "2021": 54375,
+   "2022": 55781,
+   "2023": 59057,
+   "2024": 61401,
+   "2025": 60916
+  },
   "x": 275.57,
   "y": 395.75,
   "price": 923930,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/16660/AZ/Scottsdale/housing-market"
+  "link": "https://www.redfin.com/city/16660/AZ/Scottsdale/housing-market",
+  "priceHistory": {
+   "2016": 390000,
+   "2017": 421950,
+   "2018": 455000,
+   "2019": 475000,
+   "2020": 587500,
+   "2021": 690000,
+   "2022": 789500,
+   "2023": 816000,
+   "2024": 875000,
+   "2025": 870000,
+   "2026": 923930
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 95,
@@ -2240,13 +5171,42 @@ const cities=[
   "lon": -116.23,
   "geoid": "1608830",
   "censusName": "Boise City city, Idaho",
+  "incomePeriod": 1,
   "income": 48460,
   "moe": 3338,
+  "incomeYear": 2025,
+  "pastIncome": 28110,
+  "incomeHistory": {
+   "2015": 28110,
+   "2016": 29114,
+   "2017": 29553,
+   "2018": 31558,
+   "2019": 32964,
+   "2021": 37579,
+   "2022": 40110,
+   "2023": 41809,
+   "2024": 42297,
+   "2025": 48460
+  },
   "x": 244.32,
   "y": 167.56,
   "price": 529616,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/2287/ID/Boise/housing-market"
+  "link": "https://www.redfin.com/city/2287/ID/Boise/housing-market",
+  "priceHistory": {
+   "2016": 224500,
+   "2017": 249200,
+   "2018": 290000,
+   "2019": 324900,
+   "2020": 390000,
+   "2021": 485000,
+   "2022": 490618,
+   "2023": 499995,
+   "2024": 507700,
+   "2025": 524990,
+   "2026": 529616
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 96,
@@ -2257,13 +5217,42 @@ const cities=[
   "lon": -77.48,
   "geoid": "5167000",
   "censusName": "Richmond city, Virginia",
+  "incomePeriod": 1,
   "income": 43743,
   "moe": 5150,
+  "incomeYear": 2025,
+  "pastIncome": 23413,
+  "incomeHistory": {
+   "2015": 23413,
+   "2016": 23766,
+   "2017": 24447,
+   "2018": 26829,
+   "2019": 29568,
+   "2021": 32053,
+   "2022": 37395,
+   "2023": 41357,
+   "2024": 40711,
+   "2025": 43743
+  },
   "x": 875.42,
   "y": 303.99,
   "price": 404706,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/17149/VA/Richmond/housing-market"
+  "link": "https://www.redfin.com/city/17149/VA/Richmond/housing-market",
+  "priceHistory": {
+   "2016": 214900,
+   "2017": 220000,
+   "2018": 219000,
+   "2019": 250000,
+   "2020": 306500,
+   "2021": 330000,
+   "2022": 335000,
+   "2023": 361250,
+   "2024": 400000,
+   "2025": 395000,
+   "2026": 404706
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 97,
@@ -2274,13 +5263,42 @@ const cities=[
   "lon": -96.82,
   "geoid": "4827684",
   "censusName": "Frisco city, Texas",
+  "incomePeriod": 1,
   "income": 81461,
   "moe": 5296,
+  "incomeYear": 2025,
+  "pastIncome": 56821,
+  "incomeHistory": {
+   "2015": 56821,
+   "2016": 62956,
+   "2017": 54572,
+   "2018": 61287,
+   "2019": 56265,
+   "2021": 59697,
+   "2022": 66881,
+   "2023": 71277,
+   "2024": 74924,
+   "2025": 81461
+  },
   "x": 545.24,
   "y": 430.9,
   "price": 624547,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/30844/TX/Frisco/housing-market"
+  "link": "https://www.redfin.com/city/30844/TX/Frisco/housing-market",
+  "priceHistory": {
+   "2016": 381000,
+   "2017": 405000,
+   "2018": 416000,
+   "2019": 414900,
+   "2020": 445000,
+   "2021": 574900,
+   "2022": 650000,
+   "2023": 670000,
+   "2024": 685000,
+   "2025": 675000,
+   "2026": 624547
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 98,
@@ -2291,13 +5309,42 @@ const cities=[
   "lon": -81.99,
   "geoid": "1210275",
   "censusName": "Cape Coral city, Florida",
+  "incomePeriod": 1,
   "income": 45191,
   "moe": 3149,
+  "incomeYear": 2025,
+  "pastIncome": 26001,
+  "incomeHistory": {
+   "2015": 26001,
+   "2016": 26609,
+   "2017": 27324,
+   "2018": 30702,
+   "2019": 32387,
+   "2021": 31859,
+   "2022": 36178,
+   "2023": 36722,
+   "2024": 40848,
+   "2025": 45191
+  },
   "x": 834.28,
   "y": 552.82,
   "price": 364735,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/2654/FL/Cape-Coral/housing-market"
+  "link": "https://www.redfin.com/city/2654/FL/Cape-Coral/housing-market",
+  "priceHistory": {
+   "2016": 205000,
+   "2017": 223500,
+   "2018": 228065,
+   "2019": 235750,
+   "2020": 272000,
+   "2021": 356000,
+   "2022": 395000,
+   "2023": 389000,
+   "2024": 385000,
+   "2025": 365000,
+   "2026": 364735
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 99,
@@ -2308,13 +5355,42 @@ const cities=[
   "lon": -96.66,
   "geoid": "4845744",
   "censusName": "McKinney city, Texas",
+  "incomePeriod": 1,
   "income": 61471,
   "moe": 4324,
+  "incomeYear": 2025,
+  "pastIncome": 42379,
+  "incomeHistory": {
+   "2015": 42379,
+   "2016": 41127,
+   "2017": 42383,
+   "2018": 43523,
+   "2019": 44702,
+   "2021": 52638,
+   "2022": 53806,
+   "2023": 52140,
+   "2024": 61747,
+   "2025": 61471
+  },
   "x": 548.15,
   "y": 430.05,
   "price": 499638,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/11666/TX/McKinney/housing-market"
+  "link": "https://www.redfin.com/city/11666/TX/McKinney/housing-market",
+  "priceHistory": {
+   "2016": 293000,
+   "2017": 310000,
+   "2018": 310000,
+   "2019": 318000,
+   "2020": 359000,
+   "2021": 450000,
+   "2022": 505000,
+   "2023": 512300,
+   "2024": 500000,
+   "2025": 499990,
+   "2026": 499638
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  },
  {
   "rank": 100,
@@ -2325,13 +5401,781 @@ const cities=[
   "lon": -86.53,
   "geoid": "0137000",
   "censusName": "Huntsville city, Alabama",
+  "incomePeriod": 1,
   "income": 40905,
   "moe": 2015,
+  "incomeYear": 2025,
+  "pastIncome": 25788,
+  "incomeHistory": {
+   "2015": 25788,
+   "2016": 28420,
+   "2017": 28312,
+   "2018": 29083,
+   "2019": 30128,
+   "2021": 38044,
+   "2022": 38430,
+   "2023": 40637,
+   "2024": 41858,
+   "2025": 40905
+  },
   "x": 728.13,
   "y": 386.98,
   "price": 324764,
   "end": "2026-11-30",
-  "link": "https://www.redfin.com/city/9408/AL/Huntsville/housing-market"
+  "link": "https://www.redfin.com/city/9408/AL/Huntsville/housing-market",
+  "priceHistory": {
+   "2016": 185155,
+   "2017": 197931,
+   "2018": 217900,
+   "2019": 230900,
+   "2020": 259900,
+   "2021": 290000,
+   "2022": 325000,
+   "2023": 330400,
+   "2024": 333000,
+   "2025": 325000,
+   "2026": 324764
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+ },
+ {
+  "rank": 101,
+  "city": "Salt Lake City",
+  "state": "UT",
+  "population": 218428,
+  "lat": 40.78,
+  "lon": -111.93,
+  "geoid": "4967000",
+  "censusName": "Salt Lake City city, Utah",
+  "incomePeriod": 1,
+  "income": 45834,
+  "moe": 2673,
+  "incomeYear": 2025,
+  "pastIncome": 27341,
+  "incomeHistory": {
+   "2015": 27341,
+   "2016": 30080,
+   "2017": 30028,
+   "2018": 33940,
+   "2019": 31690,
+   "2021": 37950,
+   "2022": 39429,
+   "2023": 40515,
+   "2024": 42662,
+   "2025": 45834
+  },
+  "x": 300.4,
+  "y": 241.42,
+  "price": 644532,
+  "end": "2026-11-30",
+  "link": "https://www.redfin.com/city/17150/UT/Salt-Lake-City/housing-market",
+  "priceHistory": {
+   "2016": 285000,
+   "2017": 313750,
+   "2018": 348950,
+   "2019": 369990,
+   "2020": 410000,
+   "2021": 515000,
+   "2022": 557500,
+   "2023": 520000,
+   "2024": 558500,
+   "2025": 575000,
+   "2026": 644532
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+ },
+ {
+  "rank": 102,
+  "city": "Sioux Falls",
+  "state": "SD",
+  "population": 213748,
+  "lat": 43.54,
+  "lon": -96.73,
+  "geoid": "4659020",
+  "censusName": "Sioux Falls city, South Dakota",
+  "incomePeriod": 1,
+  "income": 47373,
+  "moe": 3340,
+  "incomeYear": 2025,
+  "pastIncome": 30253,
+  "incomeHistory": {
+   "2015": 30253,
+   "2016": 32238,
+   "2017": 31930,
+   "2018": 31655,
+   "2019": 36731,
+   "2021": 39882,
+   "2022": 42637,
+   "2023": 44222,
+   "2024": 45280,
+   "2025": 47373
+  },
+  "x": 548.63,
+  "y": 202.57,
+  "price": 332009,
+  "end": "2026-11-30",
+  "link": "https://www.redfin.com/city/15282/SD/Sioux-Falls/housing-market",
+  "priceHistory": {
+   "2016": 185000,
+   "2017": 192415,
+   "2018": 203000,
+   "2019": 223900,
+   "2020": 242000,
+   "2021": 262000,
+   "2022": 294950,
+   "2023": 305000,
+   "2024": 325000,
+   "2025": 330000,
+   "2026": 332009
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+ },
+ {
+  "rank": 103,
+  "city": "Des Moines",
+  "state": "IA",
+  "population": 212086,
+  "lat": 41.57,
+  "lon": -93.61,
+  "geoid": "1921000",
+  "censusName": "Des Moines city, Iowa",
+  "incomePeriod": 1,
+  "income": 40289,
+  "moe": 2251,
+  "incomeYear": 2025,
+  "pastIncome": 26969,
+  "incomeHistory": {
+   "2015": 26969,
+   "2016": 27705,
+   "2017": 28589,
+   "2018": 30710,
+   "2019": 31821,
+   "2021": 35872,
+   "2022": 37307,
+   "2023": 37357,
+   "2024": 39849,
+   "2025": 40289
+  },
+  "x": 598.83,
+  "y": 245.37,
+  "price": 219786,
+  "end": "2026-11-30",
+  "link": "https://www.redfin.com/city/5415/IA/Des-Moines/housing-market",
+  "priceHistory": {
+   "2016": 125000,
+   "2017": 134000,
+   "2018": 142500,
+   "2019": 150000,
+   "2020": 167250,
+   "2021": 182500,
+   "2022": 190750,
+   "2023": 201000,
+   "2024": 205000,
+   "2025": 220000,
+   "2026": 219786
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+ },
+ {
+  "rank": 104,
+  "city": "Little Rock",
+  "state": "AR",
+  "population": 206427,
+  "lat": 34.72,
+  "lon": -92.36,
+  "geoid": "0541000",
+  "censusName": "Little Rock city, Arkansas",
+  "incomePeriod": 1,
+  "income": 40442,
+  "moe": 4685,
+  "incomeYear": 2025,
+  "pastIncome": 26571,
+  "incomeHistory": {
+   "2015": 26571,
+   "2016": 27726,
+   "2017": 32373,
+   "2018": 30565,
+   "2019": 31281,
+   "2021": 34734,
+   "2022": 35989,
+   "2023": 37273,
+   "2024": 41026,
+   "2025": 40442
+  },
+  "x": 624.84,
+  "y": 395.44,
+  "price": 269804,
+  "end": "2026-11-30",
+  "link": "https://www.redfin.com/city/10455/AR/Little-Rock/housing-market",
+  "priceHistory": {
+   "2016": 185000,
+   "2017": 175000,
+   "2018": 174000,
+   "2019": 182250,
+   "2020": 216250,
+   "2021": 215000,
+   "2022": 227000,
+   "2023": 238000,
+   "2024": 245000,
+   "2025": 275000,
+   "2026": 269804
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+ },
+ {
+  "rank": 105,
+  "city": "Providence",
+  "state": "RI",
+  "population": 195310,
+  "lat": 41.82,
+  "lon": -71.42,
+  "geoid": "4459000",
+  "censusName": "Providence city, Rhode Island",
+  "incomePeriod": 1,
+  "income": 36572,
+  "moe": 3373,
+  "incomeYear": 2025,
+  "pastIncome": 19048,
+  "incomeHistory": {
+   "2015": 19048,
+   "2016": 21236,
+   "2017": 21463,
+   "2018": 21346,
+   "2019": 25422,
+   "2021": 28455,
+   "2022": 29777,
+   "2023": 33250,
+   "2024": 32441,
+   "2025": 36572
+  },
+  "x": 952.42,
+  "y": 189.35,
+  "price": 547053,
+  "end": "2026-11-30",
+  "link": "https://www.redfin.com/city/15272/RI/Providence/housing-market",
+  "priceHistory": {
+   "2016": 169250,
+   "2017": 210000,
+   "2018": 231000,
+   "2019": 262500,
+   "2020": 305000,
+   "2021": 346500,
+   "2022": 385000,
+   "2023": 430000,
+   "2024": 510000,
+   "2025": 540000,
+   "2026": 547053
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+ },
+ {
+  "rank": 106,
+  "city": "Charleston",
+  "state": "SC",
+  "population": 159423,
+  "lat": 32.83,
+  "lon": -79.97,
+  "geoid": "4513330",
+  "censusName": "Charleston city, South Carolina",
+  "incomePeriod": 1,
+  "income": 54589,
+  "moe": 4982,
+  "incomeYear": 2025,
+  "pastIncome": 32248,
+  "incomeHistory": {
+   "2015": 32248,
+   "2016": 33605,
+   "2017": 36923,
+   "2018": 39722,
+   "2019": 41750,
+   "2021": 39303,
+   "2022": 46804,
+   "2023": 50897,
+   "2024": 51432,
+   "2025": 54589
+  },
+  "x": 850.82,
+  "y": 413.64,
+  "price": 684194,
+  "end": "2026-11-30",
+  "link": "https://www.redfin.com/city/3478/SC/Charleston/housing-market",
+  "priceHistory": {
+   "2016": 295250,
+   "2017": 309995,
+   "2018": 334448,
+   "2019": 332300,
+   "2020": 365000,
+   "2021": 437500,
+   "2022": 515000,
+   "2023": 575000,
+   "2024": 650000,
+   "2025": 625000,
+   "2026": 684194
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+ },
+ {
+  "rank": 107,
+  "city": "Bridgeport",
+  "state": "CT",
+  "population": 152273,
+  "lat": 41.19,
+  "lon": -73.2,
+  "geoid": "0908000",
+  "censusName": "Bridgeport city, Connecticut",
+  "incomePeriod": 1,
+  "income": 36206,
+  "moe": 3060,
+  "incomeYear": 2025,
+  "pastIncome": 21761,
+  "incomeHistory": {
+   "2015": 21761,
+   "2016": 21965,
+   "2017": 22615,
+   "2018": 24243,
+   "2019": 23235,
+   "2021": 27659,
+   "2022": 27461,
+   "2023": 31611,
+   "2024": 34497,
+   "2025": 36206
+  },
+  "x": 927.87,
+  "y": 209.89,
+  "price": 424692,
+  "end": "2026-11-30",
+  "link": "https://www.redfin.com/city/2070/CT/Bridgeport/housing-market",
+  "priceHistory": {
+   "2016": 124000,
+   "2017": 152500,
+   "2018": 175000,
+   "2019": 191250,
+   "2020": 240000,
+   "2021": 274150,
+   "2022": 300000,
+   "2023": 341000,
+   "2024": 361000,
+   "2025": 398500,
+   "2026": 424692
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+ },
+ {
+  "rank": 108,
+  "city": "Jackson",
+  "state": "MS",
+  "population": 141196,
+  "lat": 32.32,
+  "lon": -90.21,
+  "geoid": "2836000",
+  "censusName": "Jackson city, Mississippi",
+  "incomePeriod": 1,
+  "income": 30115,
+  "moe": 2202,
+  "incomeYear": 2025,
+  "pastIncome": 20237,
+  "incomeHistory": {
+   "2015": 20237,
+   "2016": 22137,
+   "2017": 23058,
+   "2018": 22566,
+   "2019": 22441,
+   "2021": 21428,
+   "2022": 26050,
+   "2023": 26200,
+   "2024": 28015,
+   "2025": 30115
+  },
+  "x": 666.23,
+  "y": 446.17,
+  "price": 129906,
+  "end": "2026-11-30",
+  "link": "https://www.redfin.com/city/9165/MS/Jackson/housing-market",
+  "priceHistory": {
+   "2016": 91250,
+   "2017": 97500,
+   "2018": 105000,
+   "2019": 110625,
+   "2020": 137500,
+   "2021": 150000,
+   "2022": 138200,
+   "2023": 72250,
+   "2024": 102000,
+   "2025": 140000,
+   "2026": 129906
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+ },
+ {
+  "rank": 109,
+  "city": "Fargo",
+  "state": "ND",
+  "population": 136275,
+  "lat": 46.86,
+  "lon": -96.83,
+  "geoid": "3825700",
+  "censusName": "Fargo city, North Dakota",
+  "incomePeriod": 1,
+  "income": 47475,
+  "moe": 2901,
+  "incomeYear": 2025,
+  "pastIncome": 26676,
+  "incomeHistory": {
+   "2015": 26676,
+   "2016": 31030,
+   "2017": 31095,
+   "2018": 32177,
+   "2019": 31875,
+   "2021": 36185,
+   "2022": 36245,
+   "2023": 39220,
+   "2024": 41900,
+   "2025": 47475
+  },
+  "x": 547.68,
+  "y": 130.08,
+  "price": 340153,
+  "end": "2026-11-30",
+  "link": "https://www.redfin.com/city/6610/ND/Fargo/housing-market",
+  "priceHistory": {
+   "2016": 214900,
+   "2017": 214500,
+   "2018": 219500,
+   "2019": 227900,
+   "2020": 237900,
+   "2021": 251750,
+   "2022": 271000,
+   "2023": 275000,
+   "2024": 300900,
+   "2025": 306000,
+   "2026": 340153
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+ },
+ {
+  "rank": 110,
+  "city": "Billings",
+  "state": "MT",
+  "population": 121239,
+  "lat": 45.79,
+  "lon": -108.55,
+  "geoid": "3006550",
+  "censusName": "Billings city, Montana",
+  "incomePeriod": 1,
+  "income": 42396,
+  "moe": 3784,
+  "incomeYear": 2025,
+  "pastIncome": 29179,
+  "incomeHistory": {
+   "2015": 29179,
+   "2016": 30732,
+   "2017": 31232,
+   "2018": 31779,
+   "2019": 31646,
+   "2021": 35346,
+   "2022": 38273,
+   "2023": 40443,
+   "2024": 40894,
+   "2025": 42396
+  },
+  "x": 369.6,
+  "y": 140.83,
+  "price": 394714,
+  "end": "2026-11-30",
+  "link": "https://www.redfin.com/city/1720/MT/Billings/housing-market",
+  "priceHistory": {
+   "2016": 230000,
+   "2017": 229900,
+   "2018": 235000,
+   "2019": 239900,
+   "2020": 269900,
+   "2021": 300000,
+   "2022": 352250,
+   "2023": 359450,
+   "2024": 379900,
+   "2025": 369500,
+   "2026": 394714
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+ },
+ {
+  "rank": 111,
+  "city": "Manchester",
+  "state": "NH",
+  "population": 116818,
+  "lat": 42.98,
+  "lon": -71.44,
+  "geoid": "3345140",
+  "censusName": "Manchester city, New Hampshire",
+  "incomePeriod": 1,
+  "income": 46057,
+  "moe": 4176,
+  "incomeYear": 2025,
+  "pastIncome": 28821,
+  "incomeHistory": {
+   "2015": 28821,
+   "2016": 29962,
+   "2017": 31114,
+   "2018": 31307,
+   "2019": 33475,
+   "2021": 40742,
+   "2022": 41300,
+   "2023": 42339,
+   "2024": 47343,
+   "2025": 46057
+  },
+  "x": 945.6,
+  "y": 164.81,
+  "price": 459667,
+  "end": "2026-11-30",
+  "link": "https://www.redfin.com/city/11504/NH/Manchester/housing-market",
+  "priceHistory": {
+   "2016": 213000,
+   "2017": 214000,
+   "2018": 240000,
+   "2019": 260000,
+   "2020": 295000,
+   "2021": 325000,
+   "2022": 365000,
+   "2023": 415000,
+   "2024": 450000,
+   "2025": 460000,
+   "2026": 459667
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+ },
+ {
+  "rank": 112,
+  "city": "Wilmington",
+  "state": "DE",
+  "population": 73512,
+  "lat": 39.75,
+  "lon": -75.55,
+  "geoid": "1077580",
+  "censusName": "Wilmington city, Delaware",
+  "incomePeriod": 1,
+  "income": 47082,
+  "moe": 5294,
+  "incomeYear": 2025,
+  "pastIncome": 24682,
+  "incomeHistory": {
+   "2015": 24682,
+   "2016": 24452,
+   "2017": 29567,
+   "2018": 30831,
+   "2019": 30392,
+   "2021": 32639,
+   "2022": 36662,
+   "2023": 32605,
+   "2024": 37603,
+   "2025": 47082
+  },
+  "x": 897.36,
+  "y": 249.48,
+  "price": 229833,
+  "end": "2026-11-30",
+  "link": "https://www.redfin.com/city/19583/DE/Wilmington/housing-market",
+  "priceHistory": {
+   "2016": 129900,
+   "2017": 138000,
+   "2018": 132000,
+   "2019": 128500,
+   "2020": 199000,
+   "2021": 175000,
+   "2022": 208500,
+   "2023": 225000,
+   "2024": 245000,
+   "2025": 235000,
+   "2026": 229833
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+ },
+ {
+  "rank": 113,
+  "city": "Portland",
+  "state": "ME",
+  "population": 69911,
+  "lat": 43.65,
+  "lon": -70.17,
+  "geoid": "2360545",
+  "censusName": "Portland city, Maine",
+  "incomePeriod": 1,
+  "income": 55901,
+  "moe": 6118,
+  "incomeYear": 2025,
+  "pastIncome": 30644,
+  "incomeHistory": {
+   "2015": 30644,
+   "2016": 29393,
+   "2017": 31964,
+   "2018": 34248,
+   "2019": 35926,
+   "2021": 44496,
+   "2022": 42144,
+   "2023": 45945,
+   "2024": 50702,
+   "2025": 55901
+  },
+  "x": 961.11,
+  "y": 145.37,
+  "price": 599565,
+  "end": "2026-11-30",
+  "link": "https://www.redfin.com/city/15614/ME/Portland/housing-market",
+  "priceHistory": {
+   "2016": 289500,
+   "2017": 317500,
+   "2018": 330000,
+   "2019": 330000,
+   "2020": 400000,
+   "2021": 486500,
+   "2022": 525000,
+   "2023": 580000,
+   "2024": 610000,
+   "2025": 650000,
+   "2026": 599565
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+ },
+ {
+  "rank": 114,
+  "city": "Cheyenne",
+  "state": "WY",
+  "population": 66507,
+  "lat": 41.12,
+  "lon": -104.79,
+  "geoid": "5613900",
+  "censusName": "Cheyenne city, Wyoming",
+  "incomePeriod": 5,
+  "income": 45800,
+  "moe": 1286,
+  "incomeYear": 2024,
+  "pastIncome": 31384,
+  "incomeHistory": {
+   "2014": 31384,
+   "2015": 32135,
+   "2016": 31821,
+   "2017": 32586,
+   "2018": 33418,
+   "2019": 35481,
+   "2020": 36867,
+   "2021": 38544,
+   "2022": 42019,
+   "2023": 45024,
+   "2024": 45800
+  },
+  "x": 417.03,
+  "y": 249.13,
+  "price": 384721,
+  "end": "2026-11-30",
+  "link": "https://www.redfin.com/city/3616/WY/Cheyenne/housing-market",
+  "priceHistory": {
+   "2016": 219900,
+   "2017": 229000,
+   "2018": 248500,
+   "2019": 260000,
+   "2020": 285000,
+   "2021": 331500,
+   "2022": 339500,
+   "2023": 345000,
+   "2024": 355000,
+   "2025": 380000,
+   "2026": 384721
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+ },
+ {
+  "rank": 115,
+  "city": "Charleston",
+  "state": "WV",
+  "population": 46117,
+  "lat": 38.35,
+  "lon": -81.63,
+  "geoid": "5414600",
+  "censusName": "Charleston city, West Virginia",
+  "incomePeriod": 5,
+  "income": 40247,
+  "moe": 3040,
+  "incomeYear": 2024,
+  "pastIncome": 27035,
+  "incomeHistory": {
+   "2014": 27035,
+   "2015": 27321,
+   "2016": 26184,
+   "2017": 26142,
+   "2018": 25697,
+   "2019": 27358,
+   "2020": 29055,
+   "2021": 31229,
+   "2022": 34044,
+   "2023": 37325,
+   "2024": 40247
+  },
+  "x": 802.67,
+  "y": 298.37,
+  "price": 193610,
+  "end": "2026-11-30",
+  "link": "https://www.redfin.com/city/3787/WV/Charleston/housing-market",
+  "priceHistory": {
+   "2016": 164000,
+   "2017": 184500,
+   "2018": 148600,
+   "2019": 142000,
+   "2020": 160000,
+   "2021": 189450,
+   "2022": 178500,
+   "2023": 200500,
+   "2024": 215000,
+   "2025": 180000,
+   "2026": 193610
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
+ },
+ {
+  "rank": 116,
+  "city": "Burlington",
+  "state": "VT",
+  "population": 44019,
+  "lat": 44.48,
+  "lon": -73.21,
+  "geoid": "5010675",
+  "censusName": "Burlington city, Vermont",
+  "incomePeriod": 5,
+  "income": 29365,
+  "moe": 3933,
+  "incomeYear": 2024,
+  "pastIncome": 18513,
+  "incomeHistory": {
+   "2014": 18513,
+   "2015": 18026,
+   "2016": 17994,
+   "2017": 18626,
+   "2018": 19538,
+   "2019": 20131,
+   "2020": 21186,
+   "2021": 23035,
+   "2022": 26000,
+   "2023": 27606,
+   "2024": 29365
+  },
+  "x": 910.57,
+  "y": 139.81,
+  "price": 492143,
+  "end": "2026-11-30",
+  "link": "https://www.redfin.com/city/2749/VT/Burlington/housing-market",
+  "priceHistory": {
+   "2016": 272000,
+   "2017": 292500,
+   "2018": 353500,
+   "2019": 320000,
+   "2020": 382500,
+   "2021": 450000,
+   "2022": 499500,
+   "2023": 508000,
+   "2024": 512500,
+   "2025": 505000,
+   "2026": 492143
+  },
+  "historySource": "https://www.redfin.com/news/data-center/downloads/"
  }
 ];
 
@@ -2656,6 +6500,302 @@ function skyline(d){
 
 return {skyline}
 })();
+const {estimateTaxes,taxSources}=(()=>{
+// 2025 single resident, wage income only. See data/taxes/README.md for
+// sources, local assumptions and limits. Schedules cover this site's medians.
+const standard = 15750
+const positive = n => Math.max(0, n)
+const dollars = n => Math.round(positive(n) + 1e-9)
+
+// Each pair is [lower bound in dollars, marginal rate in percent].
+function graduated(taxable, brackets) {
+  let tax = 0
+  for (let i = 0; i < brackets.length; i++) {
+    const [start, rate] = brackets[i]
+    if (taxable <= start) break
+    const end = brackets[i + 1]?.[0] ?? Infinity
+    tax += (Math.min(taxable, end) - start) * rate / 100
+  }
+  return tax
+}
+
+const federalRates = [[0,10],[11925,12],[48475,22],[103350,24],[197300,32],[250525,35],[626350,37]]
+const flat = (deduction, percent) => gross => (gross - deduction) * percent / 100
+const schedule = (deduction, brackets, credit = 0) => gross => graduated(gross - deduction, brackets) - credit
+const noWageTax = () => 0
+const indianaBase = gross => gross - 1000
+const marylandBase = gross => gross - 3350 - 3200
+const newYorkBase = gross => gross - 8000
+
+function connecticut(gross) {
+  const exemption = positive(15000 - 1000 * Math.ceil(positive(gross - 30000) / 1000))
+  const tax = graduated(gross - exemption, [[0,2],[10000,4.5],[50000,5.5]])
+  // CT-1040 TCS, Table E. The two plateaus use AGI, not taxable income.
+  const credit = gross <= 25000 ? Math.max(35, 75 - 5 * Math.ceil(positive(gross - 18800) / 500))
+    : gross <= 31300 ? Math.max(15, 35 - 5 * Math.ceil((gross - 25000) / 500))
+    : gross <= 60000 ? Math.max(10, 15 - Math.ceil((gross - 31300) / 500))
+    : positive(10 - Math.ceil((gross - 60000) / 500))
+  return tax * (1 - credit / 100)
+}
+
+function ohio(gross) {
+  const exemption = gross <= 40000 ? 2400 : gross <= 80000 ? 2150 : 1900
+  const taxable = gross - exemption
+  if (taxable <= 26050) return 0
+  return 342 + (taxable - 26050) * .0275 - (taxable < 30000 ? 20 : 0)
+}
+
+function wisconsin(gross) {
+  // Single column of the 2025 standard deduction table, in $500 steps.
+  const deduction = gross < 19500 ? 13560 : positive(13536 - 60 * Math.floor((gross - 19500) / 500))
+  return graduated(gross - deduction - 700, [[0,3.5],[14680,4.4],[50480,5.3]])
+}
+
+const stateRules = {
+  AK: noWageTax,
+  AL: (gross, federal) => {
+    const reduction = Math.min(500, 25 * Math.floor(positive(gross - 25500) / 500))
+    return graduated(gross - federal - 1500 - (3000 - reduction), [[0,2],[500,4],[3000,5]])
+  },
+  AR: schedule(2470, [[5600,2],[11200,3],[16000,3.4],[26400,3.9]], 29),
+  AZ: flat(standard, 2.5),
+  CA: schedule(5706, [[0,1],[11079,2],[26264,4],[41452,6],[57542,8],[72724,9.3]], 153),
+  CO: flat(standard, 4.4),
+  CT: connecticut,
+  DC: schedule(15000, [[0,4],[10000,6],[40000,6.5],[60000,8.5]]),
+  DE: schedule(3250, [[2000,2.2],[5000,3.9],[10000,4.8],[20000,5.2],[25000,5.55],[60000,6.6]], 110),
+  FL: noWageTax,
+  GA: flat(12000, 5.19),
+  HI: schedule(4400 + 1144, [[0,1.4],[9600,3.2],[14400,5.5],[19200,6.4],[24000,6.8],[36000,7.2],[48000,7.6]]),
+  IA: schedule(standard, [[0,3.8]], 40),
+  ID: schedule(standard, [[4812,5.3]], 155),
+  IL: flat(2850, 4.95),
+  IN: gross => indianaBase(gross) * .03,
+  KS: schedule(3605 + 9160, [[0,5.2],[23000,5.58]]),
+  KY: flat(3270, 4),
+  LA: flat(12500, 3),
+  MA: gross => (gross - 4400 - Math.min(2000, gross * .0765)) * .05,
+  MD: gross => graduated(marylandBase(gross), [[0,2],[1000,3],[2000,4],[3000,4.75]]),
+  ME: schedule(15000 + 5150, [[0,5.8],[26800,6.75],[63450,7.15]]),
+  MI: flat(5800, 4.25),
+  MN: schedule(14950, [[0,5.35],[32570,6.8]]),
+  MO: (gross, federal) => {
+    const share = gross <= 25000 ? .35 : gross <= 50000 ? .25 : .15
+    const taxable = gross - standard - Math.min(5000, federal * share)
+    return graduated(taxable, [[1313,2],[2626,2.5],[3939,3],[5252,3.5],[6565,4],[7878,4.5],[9191,4.7]])
+  },
+  MS: schedule(2300 + 6000, [[10000,4.4]]),
+  MT: schedule(standard, [[0,4.7],[21100,5.9]]),
+  NC: flat(12750, 4.25),
+  ND: schedule(standard, [[48475,1.95]]),
+  NE: schedule(8600, [[0,2.46],[4030,3.51],[24120,5.01],[38870,5.2]], 171),
+  NH: noWageTax,
+  NJ: schedule(1000, [[0,1.4],[20000,1.75],[35000,3.5],[40000,5.525],[75000,6.37]]),
+  NM: gross => {
+    const exemption = positive(2500 - .15 * positive(gross - 20000))
+    return graduated(gross - standard - exemption, [[0,1.5],[5500,3.2],[16500,4.3],[33500,4.7],[66500,4.9]])
+  },
+  NV: noWageTax,
+  NY: gross => graduated(newYorkBase(gross), [[0,4],[8500,4.5],[11700,5.25],[13900,5.5],[80650,6]]),
+  OH: ohio,
+  OK: schedule(6350 + 1000, [[0,.25],[1000,.75],[2500,1.75],[3750,2.75],[4900,3.75],[7200,4.75]]),
+  OR: (gross, federal) => graduated(gross - 2835 - Math.min(8500, federal), [[0,4.75],[4400,6.75],[11100,8.75]]) - 256,
+  PA: flat(0, 3.07),
+  RI: schedule(10900 + 5100, [[0,3.75],[79000,4.75]]),
+  SC: schedule(15000, [[3560,3],[17830,6]]),
+  SD: noWageTax,
+  TN: noWageTax,
+  TX: noWageTax,
+  UT: gross => gross * .045 - positive(standard * .06 - positive(gross - 18213) * .013),
+  VA: schedule(8750 + 930, [[0,2],[3000,3],[5000,5],[17000,5.75]]),
+  VT: schedule(7650 + 5300, [[0,3.35],[49400,6.6]]),
+  WA: noWageTax,
+  WI: wisconsin,
+  WV: schedule(2000, [[0,2.22],[10000,2.96],[25000,3.33],[40000,4.44],[60000,4.82]]),
+  WY: noWageTax
+}
+
+// Only levies on residents or workers. Do not apply employer-only taxes.
+const localRules = {
+  'CO Denver': gross => gross >= 500 * 12 ? 5.75 * 12 : 0,
+  'DE Wilmington': flat(0, 1.25),
+  'IN Fort Wayne': gross => indianaBase(gross) * .0159,
+  'IN Indianapolis': gross => indianaBase(gross) * .0202,
+  'KY Lexington': flat(0, 2.25 + .5),
+  'KY Louisville': flat(0, 2.2),
+  'MD Baltimore': gross => marylandBase(gross) * .032,
+  'MI Detroit': flat(600, 2.4),
+  'MO Kansas City': flat(0, 1),
+  'MO St. Louis': flat(0, 1),
+  'NY New York': gross => {
+    const base = newYorkBase(gross)
+    const cityTax = graduated(base, [[0,3.078],[12000,3.762],[25000,3.819],[50000,3.876]])
+    const schoolCredit = 63 + (base <= 12000 ? base * .00171 : 21 + (base - 12000) * .00228)
+    return cityTax - schoolCredit
+  },
+  'OH Cincinnati': flat(0, 1.8),
+  'OH Cleveland': flat(0, 2.5),
+  'OH Columbus': flat(0, 2.5),
+  'OH Toledo': flat(0, 2.5),
+  'OR Portland': gross => gross > 15650 ? 35 : 0,
+  'PA Philadelphia': flat(0, (3.75 + 3.74) / 2),
+  'PA Pittsburgh': gross => gross * .03 + (gross >= 12000 ? 52 : 0),
+  'WV Charleston': gross => gross > 0 ? 3 * 52 : 0
+}
+
+// Pass an earlier gross median for a constant-policy comparison. No changes
+// to the input record, so switching between modes never compounds deductions.
+function estimateTaxes(city, gross = city.income) {
+  const rule = stateRules[city.state]
+  if (!rule) throw new RangeError('No tax rule for ' + city.state)
+  if (!Number.isFinite(gross) || gross < 0) throw new RangeError('Expected an annual income')
+  const federal = dollars(graduated(gross - standard, federalRates))
+  const state = dollars(rule(gross, federal))
+  const local = dollars(localRules[city.state + ' ' + city.city]?.(gross) ?? 0)
+  const total = federal + state + local
+  return { federal, state, local, total, net: gross - total }
+}
+
+// Primary references for the per-city breakdown. Supplementary deductions
+// and school-district sources are documented in data/taxes/README.md.
+const stateSources = {
+  "AL": "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf",
+  "AZ": "https://azdor.gov/forms/individual-income-tax-highlights",
+  "AR": "https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf",
+  "CA": "https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html",
+  "CO": "https://tax.colorado.gov/individual-income-tax-FAQ",
+  "CT": "https://portal.ct.gov/-/media/drs/forms/2025/income/ct-1040-tcs_1225.pdf",
+  "DE": "https://revenue.delaware.gov/software-developer/tax-rate-changes/",
+  "DC": "https://otr.cfo.dc.gov/publication/2025-d-40-booklet",
+  "GA": "https://dor.georgia.gov/document/document/2025-it-511-individual-income-tax-booklet/download",
+  "HI": "https://tax.hawaii.gov/FAQ/",
+  "ID": "https://tax.idaho.gov/taxes/income-tax/individual-income/individual-income-tax-rate-schedule/",
+  "IL": "https://tax.illinois.gov/forms/incometax/currentyear/individual/il-1040-instr/what-is-new.html",
+  "IN": "https://www.in.gov/dor/tax-forms/individual/individual-prior-year/2025-individual-tax-forms",
+  "IA": "https://revenue.iowa.gov/media/4401/download?inline=",
+  "KS": "https://ksrevenue.gov/incomebook25.html",
+  "KY": "https://revenue.ky.gov/Forms/Withholding%20Computer%20Formula.pdf",
+  "LA": "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/income-tax-reform/what-is-the-standard-deduction/",
+  "ME": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/ind_tax_rate_sched_2025.pdf",
+  "MD": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf",
+  "MA": "https://www.mass.gov/doc/2025-form-1-instructions/download",
+  "MI": "https://www.michigan.gov/en/taxes/questions/iit/accordion/filing/what-are-the-current-tax-rate-and-exemption-amounts-1",
+  "MN": "https://www.revenue.state.mn.us/sites/default/files/2025-01/w-4mnp_1.pdf",
+  "MS": "https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80100251%202.pdf",
+  "MO": "https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf",
+  "MT": "https://revenue.mt.gov/taxes/tax-tables-and-deductions/2025",
+  "NE": "https://revenue.nebraska.gov/sites/default/files/doc/research/chronology/4-607table1.pdf",
+  "NJ": "https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf",
+  "NM": "https://law.justia.com/codes/new-mexico/chapter-7/article-2/section-7-2-7/",
+  "NY": "https://www.tax.ny.gov/forms/html-instructions/2025/it/it201i-2025.htm",
+  "NC": "https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules",
+  "ND": "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf",
+  "OH": "https://tax.ohio.gov/individual/file-now/annual-tax-rates",
+  "OK": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/past-year/2025/511-Pkt-2025.pdf",
+  "OR": "https://www.oregon.gov/dor/forms/formspubs/form-or-40-inst_101-040-1_2025.pdf",
+  "PA": "https://www.pa.gov/agencies/revenue/resources/tax-rates",
+  "RI": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-12/Tax%20Preparer%20Seminar%2012102025.pdf",
+  "SC": "https://dor.sc.gov/sites/dor/files/SoftwareDeveloperForms/SCDOR-Software-Developer-Guide.pdf",
+  "UT": "https://files.tax.utah.gov/tax/forms/current/tc-40-fullpacket.pdf",
+  "VT": "https://tax.vermont.gov/sites/tax/files/documents/IN-111-2025.pdf",
+  "VA": "https://www.tax.virginia.gov/news/new-virginia-tax-laws-july-1-2025",
+  "WV": "https://tax.wv.gov/Documents/PIT/2025/it140.TaxRateSchedules.2025.pdf",
+  "WI": "https://www.revenue.wi.gov/TaxForms2025/2025-Form1-Inst.pdf"
+}
+const localSources = {
+  "CO Denver": "https://www.denvergov.org/files/assets/public/v/4/finance/documents/treasury/tax-guides/2026/taxguidetopic61_occupationalprivilegetaxes.pdf",
+  "DE Wilmington": "https://www.wilmingtonde.gov/home/showpublisheddocument/12152/638572532123570000",
+  "IN Fort Wayne": "https://www.in.gov/dor/files/2025-county-tax-rates-and-codes.pdf",
+  "IN Indianapolis": "https://www.in.gov/dor/files/2025-county-tax-rates-and-codes.pdf",
+  "KY Lexington": "https://www.lexingtonky.gov/working/business-licensing-taxes/occupational-license-fee-rates-current-forms",
+  "KY Louisville": "https://louisvilleky.gov/sites/default/files/2024-12/w-1_instructions_2025.pdf",
+  "MD Baltimore": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf",
+  "MI Detroit": "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/City-Withholding/TY2025/5469_ty2025.pdf",
+  "MO Kansas City": "https://www.kcmo.gov/city-hall/departments/finance/earnings-tax",
+  "MO St. Louis": "https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/individual-earnings-tax-info.cfm",
+  "NY New York": "https://www.tax.ny.gov/forms/html-instructions/2025/it/it201i-2025.htm",
+  "OH Cincinnati": "https://www.cincinnati-oh.gov/finance/income-taxes/",
+  "OH Cleveland": "https://www.clevelandohio.gov/sites/clevelandohio/files/finance-docs/documents/2025%20City%20of%20Cleveland%20Mayor%27s%20Estimate_FINAL.pdf",
+  "OH Columbus": "https://municipalities.columbus.gov/TaxMuni.aspx?id=116",
+  "OH Toledo": "https://toledo.oh.gov/pay-taxes/faq",
+  "OR Portland": "https://www.portland.gov/revenue/documents/2025-arts-tax-return-fill-print/download",
+  "PA Philadelphia": "https://www.phila.gov/services/business-self-employment/business-taxes/wage-tax-employers/",
+  "PA Pittsburgh": "https://www.pittsburghpa.gov/City-Government/Finance-Budget/Taxes",
+  "WV Charleston": "https://www.charlestonwv.gov/sites/default/files/documents/2026-03/New%20Business%20Handbook%2012.25.pdf"
+}
+
+function taxSources(city) {
+  return {
+    state: stateSources[city.state],
+    local: localSources[city.state + ' ' + city.city]
+  }
+}
+
+return {estimateTaxes,taxSources}
+})();
+const {metrics,changePct,censusURL,decade,measures,ordered,distribution,exportCSV}=(()=>{
+
+
+const metrics = ['income','price','ratio']
+const changePct = (past,now) => past>0 && now!=null ? (now/past-1)*100 : null
+const censusURL = d => 'https://data.census.gov/table/ACSDT'+d.incomePeriod+'Y'+d.incomeYear+'.B06011?g=160XX00US'+d.geoid
+
+// Match by years before the latest observation in each series. For example,
+// the 2026/2025 snapshot and the 2016/2015 snapshot are ten years apart.
+function decade(d,postTax){
+ const lastPriceYear=Number(d.end.slice(0,4))
+ return Array.from({length:11},(_,i)=>{
+  const incomeYear=d.incomeYear-10+i,priceYear=lastPriceYear-10+i
+  const gross=d.incomeHistory[incomeYear]??null
+  const price=i===10?d.price:(d.priceHistory[priceYear]??null)
+  const income=gross===null?null:postTax?estimateTaxes(d,gross).net:gross
+  const ratio=price && income ? price/income : null
+  return {incomeYear,priceYear,gross,income,price,ratio,share:ratio===null?null:income/price*100}
+ })
+}
+
+function measures(d,postTax){
+ const series=decade(d,postTax),past=series[0],current=series[10]
+ const change=Object.fromEntries([...metrics,'share'].map(k=>[k,changePct(past[k],current[k])]))
+ return {current,past,series,change}
+}
+
+// Keep missing observations at the end of a table for either sort direction.
+function ordered(cities,key,direction){
+ return [...cities].sort((a,b)=>{
+  if(key==='city')return direction*a.full.localeCompare(b.full)
+  if(a[key]==null || b[key]==null)return Number(a[key]==null)-Number(b[key]==null)
+  return direction*(a[key]-b[key])
+ })
+}
+function distribution(cities,key){
+ const ranked=ordered(cities,key,key==='income'?-1:1).filter(d=>d[key]!=null)
+ const m=Math.floor(ranked.length/2)
+ const median=ranked.length?(ranked[m][key]+ranked[Math.floor((ranked.length-1)/2)][key])/2:null
+ return {ranked,median}
+}
+
+function exportCSV(cities){
+ const rows=cities.map(d=>({d,tax:estimateTaxes(d),before:measures(d,false),after:measures(d,true)}))
+ const ranks=which=>new Map([...rows].sort((a,b)=>a[which].current.ratio-b[which].current.ratio).map(({d},i)=>[d.geoid,i+1]))
+ const preRank=ranks('before'),postRank=ranks('after')
+ const decimal=v=>v==null?'':v.toFixed(6)
+ const years=Array.from({length:11},(_,i)=>10-i)
+ const head=['City','State','Population rank in sample','Population July 2025','Census place','Census geographic identifier','American Community Survey end year','American Community Survey duration in years','Median individual income in US dollars','90% gross income margin of error in US dollars',
+  'Estimated federal tax in US dollars 2025','Estimated state tax in US dollars 2025','Estimated local tax in US dollars 2025','Total income tax in US dollars','Estimated post-tax income in US dollars',
+  'Median home sale price in US dollars including condos','Three months ending','Price / gross income','Price / post-tax income','Gross income / price %','Post-tax income / price %','Pre-tax ratio rank','Post-tax ratio rank',
+  'Gross income 10-year change %','Post-tax income 10-year change % (2025 rules)','Home price 10-year change %','Price / gross income 10-year change %','Price / post-tax income 10-year change %',
+  'Gross income / price 10-year change %','Post-tax income / price 10-year change %','American Community Survey source','Redfin source','Historical price source','Coverage notes',
+  ...years.flatMap(n=>['Income year','Gross income in US dollars','Post-tax income in US dollars (2025 rules)','Sale year','Home price in US dollars','Price / gross income','Price / post-tax income'].map(k=>k+' ('+(n===0?'latest':n===1?'1 year earlier':n+' years earlier')+')'))]
+ const data=rows.map(({d,tax,before,after})=>[d.city,d.state,d.rank,d.population,d.censusName,d.geoid,d.incomeYear,d.incomePeriod,d.income,d.moe,
+  tax.federal,tax.state,tax.local,tax.total,tax.net,d.price,d.end,decimal(before.current.ratio),decimal(after.current.ratio),decimal(before.current.share),decimal(after.current.share),preRank.get(d.geoid),postRank.get(d.geoid),
+  ...[before.change.income,after.change.income,before.change.price,before.change.ratio,after.change.ratio,before.change.share,after.change.share].map(decimal),censusURL(d),d.link,d.historySource,d.historyNote,
+  ...before.series.flatMap((p,i)=>[p.incomeYear,p.gross,after.series[i].income,p.priceYear,p.price,decimal(p.ratio),decimal(after.series[i].ratio)])])
+ return '\uFEFF'+[head,...data].map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n')
+}
+
+return {metrics,changePct,censusURL,decade,measures,ordered,distribution,exportCSV}
+})();
 const {createMap}=(()=>{
 
 const $=s=>document.querySelector(s)
@@ -2664,7 +6804,7 @@ const locationStyle=(x,y)=>'left:'+x.toFixed(2)+'px;top:'+y.toFixed(2)+'px;'
 const visible={
  'Seattle':'l','Portland':'l','San Francisco':'l','Los Angeles':'l','New York':'r','Boston':'r','Philadelphia':'r',
  'Chicago':'r','Denver':'l','Dallas':'l','Houston':'r','Phoenix':'r','Miami':'r','Atlanta':'b','Minneapolis':'t','Detroit':'t','Washington':'r',
- 'Las Vegas':'r','San Diego':'l','San Antonio':'l','Kansas City':'r','Charlotte':'b','Nashville':'t','Anchorage':'b','Honolulu':'b','Oklahoma City':'l','New Orleans':'b','Memphis':'l','Boise':'r','St. Louis':'b','El Paso':'b','Columbus':'t','Jacksonville':'r'
+ 'Las Vegas':'r','San Diego':'l','San Antonio':'l','Kansas City':'r','Charlotte':'b','Nashville':'t','Anchorage':'b','Honolulu':'b','Oklahoma City':'l','New Orleans':'b','Memphis':'l','Boise':'r','Salt Lake City':'r','Des Moines':'b','Sioux Falls':'l','Fargo':'r','Billings':'r','Little Rock':'r','Jackson':'b','Charleston':'r','St. Louis':'b','El Paso':'b','Columbus':'t','Jacksonville':'r'
 }
 const mapText=[['Canada',650,50],['Mexico',390,557],['Pacific Ocean',56,168,true],['Atlantic Ocean',990,400,true],['Gulf of Mexico',721,561,true]]
 const shifts={OR:[12,0],AZ:[0,-23],CA:[6,14],NV:[-7,-5],TX:[-26,-8],FL:[26,37],HI:[0,5],IL:[-3,5],NY:[0,-5],WA:[10,9],MI:[16,10],ID:[8,7],AK:[-11,-12],AL:[0,2],CO:[-9,-6],KS:[15,0],NE:[-16,0],IN:[-3,13],LA:[-12,6],NC:[0,2]}
@@ -2699,7 +6839,7 @@ function createMap(cities,ui,select){
  function showTip(i){
   const d=cities[i],p=positions[i]
   if(!p||d===ui.city)return
-  tip.innerHTML=`<strong>${d.city}, ${d.state}</strong>`+['income','price','ratio'].map(k=>`<div><span>${ui.info[k].short}</span><b style="color:${k===ui.metric?ui.color(d):'white'}">${ui.format(d[k],k)}</b></div>`).join('')
+  tip.innerHTML=`<strong>${d.full}${ui.change?' · 10-year change':''}</strong>`+['income','price','ratio','share'].map(k=>`<div><span>${ui.info[k].short}</span><b style="color:${k===ui.metric?ui.color(d):'white'}">${ui.format(d[k],k)}</b></div>`).join('')
   tip.hidden=false
   const a=tip.offsetWidth/2,b=tip.offsetHeight/2
   tip.style.left=clip(p.x,a+7,w-a-7)+'px'
@@ -2712,7 +6852,7 @@ function createMap(cities,ui,select){
   w=root.clientWidth;h=root.clientHeight
   const mob=mobile(),ms=mob?Math.min(w/430,1):Math.min(w/925,1.12)
   const top=mob?105:Math.max(68,$('#toolbar').offsetHeight+12)+parseFloat(getComputedStyle($('#toolbar')).top)
-  const bot=mob?66:100
+  const bot=$('#legend').offsetHeight+(mob?12:30)
   const H=h-top-bot
   centerX=w/2+(mob?0:7);centerY=top+H/2
   scale=Math.min(w/(mob?1015:1080),H/592)*zoom
@@ -2756,7 +6896,7 @@ function createMap(cities,ui,select){
    }
    el.style.cssText=locationStyle(p.x,p.y)+'--hit:'+hit+'px;--size:'+p.r*2+'px;--color:'+ui.color(d)+';'
    el.setAttribute('aria-pressed',d===ui.city)
-   el.setAttribute('aria-label',d.city+', '+d.state+', '+ui.info[ui.metric].label+' '+ui.format(d[ui.metric]))
+   el.setAttribute('aria-label',d.city+', '+d.state+', '+ui.info[ui.metric].label+(ui.change?' 10-year change ':' ')+ui.format(d[ui.metric]))
    el.hidden=p.x<0||p.y<0||p.x>w||p.y>h
    if(!el.hidden)occupied.push([p.x-r,p.y-r,p.x+r,p.y+r])
   }
@@ -2766,7 +6906,7 @@ function createMap(cities,ui,select){
   if(zoom>1.4)order.push(...cities.map((_,i)=>i))
   for(const i of new Set(order)){
    if(i<0||points[i].hidden)continue
-   const d=cities[i],sel=d===ui.city,pt=positions[i],label=d.city==='Washington'?'Washington, DC':d.city
+   const d=cities[i],sel=d===ui.city,pt=positions[i],label=['Washington','Charleston','Portland'].includes(d.city)?d.full:d.city
    const size=mob?12:13
    const value=sel?ui.format(d[ui.metric]):''
    const bw=sel?(textWidth(label+' '+value,14)+40)/2:(textWidth(label,size)+7)/2
@@ -2880,56 +7020,161 @@ return {createMap}
 
 
 
+
+
+
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 all('i[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon))
-const cash=n=>'$'+n.toLocaleString('en-US'), int=n=>n.toLocaleString('en-US')
+const int=n=>Math.round(n).toLocaleString('en-US'),cash=n=>'$'+int(n)
+const sign=n=>n>0?'+':n<0?'−':''
+const percent=n=>n==null?'—':sign(+n.toFixed(1))+Math.abs(n).toFixed(1)+'%'
+const amount=(v,k)=>v==null?'—':k==='ratio'?v.toFixed(1)+'×':k==='share'?v.toFixed(1)+'%':cash(v)
 const info={
- ratio:{label:'Price-to-income ratio',short:'Price-to-income',breaks:[7,9,11,15],icon:'ratio',rank:'Affordability rank',ends:['Lower ratio','Higher ratio']},
- income:{label:'Median individual income',short:'Median income',breaks:[36000,41000,46000,55000],icon:'wallet',rank:'Income rank',ends:['Higher income','Lower income']},
- price:{label:'Median home price',short:'Median home price',breaks:[250000,350000,500000,750000],icon:'house',rank:'Home price rank',ends:['Lower price','Higher price']}
+ share:{label:'Income / price',short:'Income / price'},
+ ratio:{label:'Price-to-income ratio',short:'Price-to-income',breaks:[7,9,11,15],growth:[0,10,20,35],icon:'ratio',ends:['Lower ratio','Higher ratio']},
+ income:{label:'Median individual income',short:'Median income',breaks:[36000,41000,46000,55000],growth:[40,50,60,70],icon:'wallet',ends:['Higher income','Lower income']},
+ price:{label:'Median home price',short:'Median home price',breaks:[250000,350000,500000,750000],growth:[50,75,100,125],icon:'house',ends:['Lower price','Higher price']}
 }
 const palette=['#37d59c','#4bcedb','#ffd16a','#ff985a','#ff667b']
-const keys=Object.keys(info)
-for(let d of cities){
- d.ratio=d.price/d.income
- d.stateName=d.censusName.split(', ').pop()
- d.period=d.end==='2026-09-30'?'Jul–Sep 2026':'Sep–Nov 2026'
- d.full=d.city+', '+d.state
+const places=cities.map(d=>({
+ ...d,full:d.city+', '+d.state,stateName:d.censusName.split(', ').pop(),
+ period:d.end==='2026-09-30'?'July–September 2026':'September–November 2026',
+ tax:estimateTaxes(d),pre:measures(d,false),post:measures(d,true)
+}))
+const ui={city:places.find(d=>d.city==='Seattle'),info,metric:'ratio',post:false,change:false,rankChart:false,format,color}
+const stats={}
+const breaks=k=>ui.change?info[k].growth:info[k].breaks
+function format(v,k=ui.metric){return ui.change?percent(v):amount(v,k)}
+function color(d,k=ui.metric){
+ if(d[k]==null)return '#91a6bf'
+ const idx=breaks(k).filter(x=>+d[k].toFixed(1)>=x).length
+ return palette[k==='income'?4-idx:idx]
 }
-const ranked={},midpoint={}
-for(let k of keys){
- ranked[k]=[...cities].sort((a,b)=>(a[k]-b[k])*(k==='income'?-1:1))
- midpoint[k]=(ranked[k][49][k]+ranked[k][50][k])/2
+function updateMeasures(){
+ info.ratio.label=ui.post?'Price / post-tax income':'Price-to-income ratio'
+ info.ratio.short=ui.post?'Price / net income':'Price-to-income'
+ info.income.label=ui.post?'Estimated post-tax income':'Median individual income'
+ info.income.short=ui.post?'Post-tax income':'Median income'
+ info.share.short=ui.post?'Net income / price':'Income / price'
+ info.income.breaks=ui.post?[31000,36000,41000,48000]:[36000,41000,46000,55000]
+ for(const d of places){
+  d.values=ui.post?d.post:d.pre
+  const values=ui.change?d.values.change:d.values.current
+  for(const k of [...metrics,'share'])d[k]=values[k]
+ }
+ for(const k of metrics)stats[k]=distribution(places,k)
 }
-const rank=(d,k='ratio')=>ranked[k].indexOf(d)+1
-let city=cities.find(d=>d.city==='Seattle')
-const ui={city,info,metric:'ratio',format:(v,k=ui.metric)=>k==='ratio'?v.toFixed(1)+'×':cash(v),
- color:(d,k=ui.metric)=>{const i=info[k].breaks.filter(x=>(k==='ratio'?+d.ratio.toFixed(1):d[k])>=x).length;return palette[k==='income'?4-i:i]}}
-const {format,color}=ui
-const censusURL=d=>'https://data.census.gov/table/ACSDT1Y2025.B06011?g=160XX00US'+d.geoid
-const map=createMap(cities,ui,choose)
+function rank(d,k='ratio'){
+ const i=stats[k].ranked.indexOf(d)
+ return i===-1?'—':'#'+(i+1)
+}
+updateMeasures()
+const map=createMap(places,ui,choose)
 function choose(d,find=false){
  ui.city=d
  if(find)map.find(d)
  else map.layout()
  details()
 }
+function refresh(){
+ updateMeasures()
+ all('[data-tax]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.tax==='post')===ui.post))
+ all('[data-time]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.time==='change')===ui.change))
+ legend();details();map.layout()
+ if(!$('#ranking').hidden)renderRows()
+ if(!list.hidden)suggest()
+}
+for(const btn of all('[data-tax]'))btn.onclick=()=>{ui.post=btn.dataset.tax==='post';refresh()}
+for(const el of all('.time-mode')){
+ el.innerHTML='<button data-time="latest" aria-pressed="true">Latest</button><button data-time="change" aria-pressed="false">10-year change</button>'
+ el.onclick=e=>{
+  const btn=e.target.closest('button')
+  if(btn){ui.change=btn.dataset.time==='change';refresh()}
+ }
+}
 function legend(){
- const k=ui.metric,desc=info[k],v=desc.breaks.map(x=>k==='ratio'?x:'$'+x/1000+'k'),colors=k==='income'?[...palette].reverse():palette
- const suf=k==='ratio'?'×':''
+ const k=ui.metric,desc=info[k],colors=k==='income'?[...palette].reverse():palette
+ const v=breaks(k).map(x=>ui.change||k==='ratio'?x:cash(x))
+ const suf=ui.change?'%':k==='ratio'?'×':''
  const ranges=['&lt;'+v[0]+suf,...v.slice(1).map((x,i)=>v[i]+'–'+String(x).replace('$','')+suf),v[3]+suf+'+']
- $('#legend').innerHTML=`<div class="legend-title">${desc.label}<button aria-label="About these values" class="method">${icon('info')}</button><span>100 largest US cities</span></div>
- <div class="bins ${k}">${ranges.map((r,i)=>`<div><span class="dot" style="--color:${colors[i]}"></span>${r}</div>`).join('')}</div>`
- $('#legend .method').onclick=method
+ $('#legend-name').textContent=desc.label
+ $('#scale').className='bins '+k+(ui.change?' growth':'')
+ $('#scale').innerHTML=ranges.map((r,i)=>`<div><span class="dot" style="--color:${colors[i]}"></span>${r}</div>`).join('')
+}
+const incomePeriod=(d,y=d.incomeYear)=>d.incomePeriod===5?(y-4)+'–'+y:String(y)
+const link=(href,text)=>`<a target="_blank" rel="noopener" href="${href}">${text}</a>`
+function secondary(d,k){
+ const c=d.values.current
+ if(k==='ratio')return (ui.post?'Net income':'Income')+' covers '+amount(c.share,'share')+' of price'
+ if(k==='price')return link(d.link,d.period)
+ return link(censusURL(d),'Census · '+incomePeriod(d))
+}
+function delta(d,k){
+ const value=d.values.change[k]
+ const good=(k==='income'||k==='share')?value>0:value<0
+ const style=value==null||Math.abs(value)<.05?'neutral':good?'better':'worse'
+ return `<span class="delta ${style}">${percent(value)}</span>`
+}
+function trendChart(d,k){
+ const {series,past,current}=d.values
+ const values=series.map(p=>p[k]).filter(v=>v!=null)
+ const min=Math.min(...values),max=Math.max(...values)
+ const x=i=>6+i*28.8,y=v=>65-58*(v-min)/(max-min||1)
+ let lines='',points=''
+ series.forEach((p,i)=>{
+  if(p[k]==null)return
+  const previous=series[i-1]?.[k]
+  if(previous!=null)lines+=`<path d="M${x(i-1)} ${y(previous)}L${x(i)} ${y(p[k])}"/>`
+  const year=k==='ratio'?p.priceYear+' price / '+p.incomeYear+' income':k==='income'?p.incomeYear:p.priceYear
+  points+=`<circle cx="${x(i)}" cy="${y(p[k])}" r="${i===0||i===10?4.2:2.8}"><title>${year} · ${amount(p[k],k)}</title></circle>`
+ })
+ const label=p=>k==='income'?p.incomeYear:p.priceYear
+ return `<button id="history" aria-label="View annual data for ${d.full}"><svg viewBox="0 0 300 72" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M5 8H295M5 36H295M5 64H295" stroke="#30435a" stroke-dasharray="3 4"/>
+  <g stroke="currentColor" stroke-width="2.3" stroke-linecap="round">${lines}</g><g fill="currentColor">${points}</g>
+ </svg><span class="ends"><span>${label(past)} · ${amount(past[k],k)}</span><span>${label(current)} · ${amount(current[k],k)}</span></span></button>`
+}
+function rankChart(d,k){
+ const chart=stats[k].ranked
+ const low=Math.min(0,...chart.map(d=>d[k])),high=Math.max(...chart.map(d=>d[k]))
+ const graph=chart.map((x,i)=>`<button class="${x===d?'active':''}" data-i="${i}" tabindex="-1" aria-label="${x.full}, ${format(x[k])}" style="--h:${3+92*(x[k]-low)/(high-low||1)}%;--color:${color(x)}">${x===d?'<i></i>':''}</button>`).join('')
+ const ends=ui.change?(k==='income'?['More growth','Less growth']:['Lower change','Higher change']):info[k].ends
+ return `<div class="chart" role="group" aria-label="Cities ordered by ${info[k].label.toLowerCase()}">${graph}<div class="bubble" hidden></div></div>
+ <div class="ends"><span>${ends[0]}</span><span>${ends[1]}</span></div>`
+}
+function panel(){
+ const d=ui.city,k=ui.metric,chart=stats[k].ranked
+ $('.distribution').innerHTML=`
+  <div class="flex">
+   <button id="trend-tab" aria-pressed="${!ui.rankChart}">10-year trend</button>
+   <button id="rank-tab" aria-pressed="${ui.rankChart}">Rank ${rank(d,k)} of ${chart.length}</button>
+  </div>
+  ${ui.rankChart?rankChart(d,k):trendChart(d,k)}
+  <button class="annual-link">View annual figures ${icon('right')}</button>`
+ for(const b of all('.distribution .flex button'))b.onclick=()=>{
+  ui.rankChart=b.id==='rank-tab';panel();$('#'+b.id).focus({preventScroll:true})
+ }
+ $('.annual-link').onclick=historyDialog
+ if(!ui.rankChart){$('#history').onclick=historyDialog;return}
+ const bubble=$('.bubble')
+ $('.chart').onpointermove=e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  const i=+b.dataset.i,c=chart[i]
+  bubble.textContent=(i+1)+'. '+c.full+' · '+format(c[k]);bubble.hidden=false
+  const half=bubble.offsetWidth/2,w=$('.chart').clientWidth
+  bubble.style.left=Math.min(w-half,Math.max(half,b.offsetLeft))+'px'
+ }
+ $('.chart').onpointerleave=()=>bubble.hidden=true
+ $('.chart').onclick=e=>{if(e.target.closest('button'))choose(chart[+e.target.closest('button').dataset.i],true)}
 }
 function details(){
- const d=ui.city,k=ui.metric,meta=info[k],value=d[k]
- const diff=(value/midpoint[k]-1)*100,change=Math.round(Math.abs(diff))
- const date=key=>key==='income'?'Individual · 2025':key==='price'?d.period:'Home price ÷ income'
- const sourceLine=key=>key==='ratio'?date(key):`<a target="_blank" rel="noopener" title="Open ${key==='price'?'Redfin':'Census'} data for ${d.city}" href="${key==='price'?d.link:censusURL(d)}">${date(key)}</a>`
- const compareText=(change===0?'About equal to':`<b>${change}% ${diff>0?'above':'below'}</b>`)+' the 100-city median of <b>'+format(midpoint[k])+'</b>'
- const chart=ranked[k],hi=Math.max(...chart.map(d=>d[k]))
- const graph=chart.map((x,i)=>`<button class="${x===d?'active':''}" data-i="${i}" tabindex="-1" aria-label="${x.full}, ${format(x[k])}" style="--h:${(x[k]/hi)*95}%;--color:${color(x)}">${x===d?'<i></i>':''}</button>`).join('')
+ const d=ui.city,k=ui.metric,meta=info[k],{current}=d.values
+ const median=stats[k].median
+ const diff=ui.change||d[k]==null||!median?null:Math.round((d[k]/median-1)*100)
+ const compareText=!diff?`${stats[k].ranked.length}-city median <b>${format(median)}</b>`:
+  `<b>${Math.abs(diff)}% ${diff>0?'above':'below'}</b> the ${stats[k].ranked.length}-city median of <b>${format(median)}</b>`
+ const smallValue=key=>ui.change?amount(current[key],key):delta(d,key)
  $('#detail').innerHTML=`
  <div class="scenery">${skyline(d)}
   <div class="place"><h1 aria-live="polite">${d.city}<span>, ${d.state}</span></h1>
@@ -2938,39 +7183,33 @@ function details(){
  </div>
  <div class="readout">
   <div class="lead">
-   <div class="metric-name">${meta.label}${k==='ratio'?'':' · '+(k==='price'?d.period:'2025')}</div>
-   <div class="big ${k==='ratio'?'':'money'}" style="--color:${color(d)}"><strong>${format(value)}</strong></div>
+   <div class="metric-name">${meta.label}${ui.change?' · 10-year change':''}</div>
+   <div class="big ${k!=='ratio'&&!ui.change?'money':''}" style="--color:${color(d)}"><strong>${format(d[k])}</strong>
+   <button class="change-link" aria-label="View ten-year history">${smallValue(k)} <small>${ui.change?'latest':'over 10 years'}</small></button></div>
+   <div class="basis">${secondary(d,k)}</div>
    <div class="comparison">${compareText}</div>
+   ${d.historyNote&&k!=='income'?'<button class="approx">Approximate price history · Why?</button>':''}
   </div>
   <div class="other-values">
-   ${['income','price','ratio'].filter(key=>key!==k).map(key=>`
-    <div class="other"><span class="tile">${icon(info[key].icon)}</span><div>${info[key].short}<small>${sourceLine(key)}</small></div><b>${format(d[key],key)}</b></div>`).join('')}
+   ${metrics.filter(key=>key!==k).map(key=>`
+    <div class="other"><span class="tile">${icon(info[key].icon)}</span><div>${info[key].short}<small>${secondary(d,key)}</small></div>
+    <div class="numbers"><b>${format(d[key],key)}</b><small title="${ui.change?'Latest':'10-year change'}">${smallValue(key)}</small></div></div>`).join('')}
+   ${ui.post?`<button class="taxes"><span>Estimated income taxes</span><b>−${cash(d.tax.total)}</b>${icon('right')}</button>`:''}
   </div>
-  <div class="distribution">
-   <div class="flex">${meta.rank} <span><b>#${rank(d,k)}</b> of 100</span></div>
-   <div class="chart" role="group" aria-label="Cities ordered by ${meta.label.toLowerCase()}">${graph}<div class="bubble" hidden></div></div>
-   <div class="ends"><span>${meta.ends[0]}</span><span>${meta.ends[1]}</span></div>
-  </div>
+  <div class="distribution"></div>
   <button class="compare">${icon('compare')}Compare cities</button>
  </div>`
  $('#prev').onclick=()=>step(-1)
  $('#next').onclick=()=>step(1)
- const bubble=$('.bubble')
- $('.chart').onpointermove=e=>{
-  const b=e.target.closest('button')
-  if(!b)return
-  const i=+b.dataset.i,c=chart[i]
-  bubble.textContent=(i+1)+'. '+c.city+' · '+format(c[k]);bubble.hidden=false
-  const half=bubble.offsetWidth/2,w=$('.chart').clientWidth
-  bubble.style.left=Math.min(w-half,Math.max(half,b.offsetLeft))+'px'
- }
- $('.chart').onpointerleave=()=>bubble.hidden=true
- $('.chart').onclick=e=>{if(e.target.closest('button'))choose(chart[+e.target.closest('button').dataset.i],true)}
+ $('.change-link').onclick=historyDialog
+ if($('.approx'))$('.approx').onclick=historyDialog
+ if(ui.post)$('.taxes').onclick=taxDialog
  $('.compare').onclick=compare
+ panel()
 }
 function step(n){
- const k=ui.metric,idx=ranked[k].indexOf(ui.city)
- choose(ranked[k][(idx+n+100)%100],true)
+ const chart=stats[ui.metric].ranked,idx=chart.indexOf(ui.city)
+ choose(chart[(idx+n+chart.length)%chart.length],true)
  $(n>0?'#next':'#prev').focus({preventScroll:true})
 }
 for(const btn of all('#metrics button'))btn.onclick=()=>{
@@ -2993,7 +7232,7 @@ let active=-1,matches=[]
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'')
 function filtered(str){
  const term=clean(str)
- return cities.filter(d=>[d.full,d.city+' '+d.stateName,d.state,d.stateName].some(text=>clean(text).includes(term)))
+ return places.filter(d=>[d.full,d.city+' '+d.stateName,d.state,d.stateName].some(text=>clean(text).includes(term)))
 }
 function closeSearch(){
  list.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant')
@@ -3004,7 +7243,7 @@ function suggest(){
  input.setAttribute('aria-expanded','true')
  list.hidden=false;active=0
  $('.erase').hidden=!input.value;$('kbd').hidden=!!input.value
- list.innerHTML=matches.length?matches.map((d,i)=>`<div class="result" role="option" id="option-${i}" data-i="${i}" aria-selected="${i===0}"><span class="dot" style="--color:${color(d)}"></span><div>${d.city}<span>, ${d.state}</span></div><b>${format(d[ui.metric])}</b></div>`).join(''):'<p>No match in the 100 largest US cities.</p>'
+ list.innerHTML=matches.length?matches.map((d,i)=>`<div class="result" role="option" id="option-${i}" data-i="${i}" aria-selected="${i===0}"><span class="dot" style="--color:${color(d)}"></span><div>${d.city}<span>, ${d.state}</span></div><b>${format(d[ui.metric])}</b></div>`).join(''):'<p>No matching cities.</p>'
  list.scrollTop=0
  if(matches.length)input.setAttribute('aria-activedescendant','option-0')
  else input.removeAttribute('aria-activedescendant')
@@ -3038,28 +7277,34 @@ document.addEventListener('keydown',e=>{
 })
 let by='ratio',dir=1
 function renderRows(){
- const short={city:'City',population:'Pop.',income:'Income',price:'Price',ratio:'Ratio'}
- const columns=[['city','City'],['population','Population'],['income','Median income'],['price','Median home price'],['ratio','Price-to-income']]
+ const short={city:'City',population:'Population',income:ui.post?'Net':'Income',price:'Price',ratio:'Ratio',share:'Share'}
+ const columns=[['city','City'],['population','Population'],['income',info.income.short],['price','Home price'],['ratio',info.ratio.short],['share',info.share.short]]
+ const basis=ui.post?'estimated post-tax':'pre-tax'
+ $('#table-summary').textContent=ui.change?
+  `Ten-year changes in ${basis} income, home price and the price-to-income ratio. Population is current. A falling ratio indicates improved affordability.`:
+  `${places.length} cities across 50 states and DC. Each multiple compares a home price with one person’s ${basis} annual income.`
  $('#columns').innerHTML='<th scope="col">'+(by==='city'?'#':'Rank')+'</th>'+columns.map(([k,title])=>`<th class="col-${k}" scope="col" aria-sort="${by===k?(dir>0?'ascending':'descending'):'none'}"><button data-sort="${k}" aria-label="Sort by ${title}"><span class="action-long">${title}</span><span class="action-short">${short[k]}</span>${icon(by===k?(dir===1?'up':'down'):'sort')}</button></th>`).join('')
- const filteredCities=filtered($('#filter').value)
- const sorted=[...cities].sort((a,b)=>dir*(by==='city'?a.city.localeCompare(b.city):a[by]-b[by]))
- $('#rows').innerHTML=sorted.map((d,i)=>filteredCities.includes(d)?`
+ const subset=new Set(filtered($('#filter').value))
+ const sorted=ordered(places,by,dir)
+ const cell=(d,k)=>ui.change?delta(d,k):format(d[k],k)
+ $('#rows').innerHTML=sorted.map((d,i)=>subset.has(d)?`
  <tr data-num="${d.rank}">
-  <td>${i+1}</td><td><button class="row-city">${d.city}<span>, ${d.state}</span></button></td><td class="col-population">${int(d.population)}</td>
-  <td>${cash(d.income)}</td><td>${cash(d.price)}${d.city==='New Orleans'?'*':''}</td>
-  <td><span class="table-ratio" style="--color:${color(d,'ratio')};--len:${(d.ratio/25*100).toFixed(2)}%">${format(d.ratio,'ratio')}</span></td>
- </tr>`:'').join('')||'<tr><td colspan="6" class="no-results">No matching cities.</td></tr>'
+  <td>${d[by]==null?'—':i+1}</td><td><button class="row-city">${d.city}<span>, ${d.state}</span></button></td><td class="col-population">${int(d.population)}</td>
+  <td>${cell(d,'income')}</td><td>${cell(d,'price')}${ui.change&&d.historyNote?'<sup title="Approximate historical price">*</sup>':''}</td>
+  <td>${ui.change?delta(d,'ratio'):`<span class="table-ratio" style="--color:${color(d,'ratio')};--len:${Math.min(100,d.ratio/25*100).toFixed(2)}%">${format(d.ratio,'ratio')}</span>`}</td>
+  <td class="col-share">${cell(d,'share')}</td>
+ </tr>`:'').join('')||'<tr><td colspan="7" class="no-results">No matching cities.</td></tr>'
 }
 $('#columns').onclick=e=>{
  const btn=e.target.closest('button');if(!btn)return
- let col=btn.dataset.sort
- dir=by===col?-dir:['income','population'].includes(col)?-1:1;by=col;renderRows()
+ const col=btn.dataset.sort
+ dir=by===col?-dir:['income','population','share'].includes(col)?-1:1;by=col;renderRows()
  $('[data-sort="'+col+'"]').focus({preventScroll:true})
 }
 $('#filter').oninput=renderRows
 $('#rows').onclick=e=>{
  const tr=e.target.closest('tr');if(!tr?.dataset.num)return
- view(false);map.reset();choose(cities[tr.dataset.num-1],true)
+ view(false);map.reset();choose(places[tr.dataset.num-1],true)
 }
 const dialog=$('#modal'),content=$('#dialog-content')
 function showDialog(title,html){
@@ -3067,49 +7312,84 @@ function showDialog(title,html){
  dialog.showModal();dialog.scrollTop=0
 }
 function method(){showDialog('Methodology',$('#about').innerHTML)}
-$('#sources').onclick=method;$('#sources').ariaLabel='Methodology'
+for(const button of all('#sources,.method'))button.onclick=method
+$('#sources').ariaLabel='Methodology'
 $('#dismiss').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog){
  const r=dialog.getBoundingClientRect()
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
 }}
-let secondCity=cities[0]
+function taxDialog(){
+ const d=ui.city,t=d.tax,c=d.post.current,refs=taxSources(d)
+ const sources=[link(censusURL(d),'Census income'),link('https://www.irs.gov/filing/federal-income-tax-rates-and-brackets','Federal brackets')]
+ if(refs.state)sources.push(link(refs.state,d.state+' taxes'))
+ if(refs.local)sources.push(link(refs.local,'Local taxes'))
+ const rows=[['Median income before tax',d.pre.current.income],['Federal income tax',-t.federal],[d.state==='DC'?'DC income tax':'State income tax',-t.state],['Local taxes and fees',-t.local],['Estimated post-tax income',t.net]]
+ showDialog('Estimated income taxes',`<div class="prose"><h2>${d.full}</h2>
+  <p>Single filer · No dependents · 2025 tax rules</p>
+  <dl class="deductions">${rows.map(([name,v])=>`<div><dt>${name}</dt><dd>${v<0?'−':''}${cash(Math.abs(v))}</dd></div>`).join('')}</dl>
+  <p>Estimated taxes total <b>${cash(t.total)}</b>, or ${(t.total/d.pre.current.income*100).toFixed(1)}% of gross income. That leaves <b>${cash(t.net)}</b>, enough to cover <b>${amount(c.share,'share')}</b> of the median home price.</p>
+  <p class="credit">We treat the ${incomePeriod(d)} median as wages earned evenly throughout the year by a resident working in the city and taking the standard deduction. Social Security, Medicare, other payroll contributions and most special credits are excluded.</p>
+  <p class="credit">${sources.join(' · ')}</p></div>`)
+}
+function historyDialog(){
+ const d=ui.city,{series,past,current,change}=d.values
+ const cols=['income','price','ratio']
+ const diff=k=>{
+  if(past[k]==null)return '—'
+  const v=current[k]-past[k]
+  return sign(v)+amount(Math.abs(v),k)
+ }
+ const years=p=>p.priceYear+' / '+p.incomeYear
+ const note=d.incomePeriod===1?'The Census Bureau did not publish a standard one-year income estimate for 2020.':'Income uses overlapping five-year estimates. Compare periods at least five years apart.'
+ const direction=change.ratio==null?'':Math.abs(change.ratio)<.05?'The price-to-income ratio was nearly unchanged.':`Homes became <b>${change.ratio>0?'less':'more'} affordable</b> relative to ${ui.post?'post-tax':'pre-tax'} income. The ratio ${change.ratio>0?'rose':'fell'} ${Math.abs(change.ratio).toFixed(1)}%.`
+ showDialog('10-year trend',`<div class="history">
+  <h2>${d.full}</h2><p class="takeaway">${direction}</p>
+  <table aria-label="Changes over ten years"><thead><tr><th>Change</th><th>${ui.post?'Post-tax':'Income'}</th><th>Home price</th><th>Ratio</th></tr></thead>
+  <tbody><tr><td>Total</td>${cols.map(k=>`<td>${diff(k)}</td>`).join('')}</tr>
+  <tr><td>Percent</td>${cols.map(k=>`<td>${delta(d,k)}</td>`).join('')}</tr></tbody></table>
+  <p class="credit">Years show sale year / income year. Figures include inflation. ${d.historyNote||''}${ui.post?' We use 2025 tax rules throughout.':''}</p>
+  <table aria-label="Annual history"><thead><tr><th>Years</th><th>${ui.post?'Post-tax':'Income'}</th><th>Home price</th><th>Ratio</th></tr></thead>
+  <tbody>${series.map(p=>`<tr><td>${years(p)}</td>${cols.map(k=>`<td>${amount(p[k],k)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  <p class="credit">${note} Dashes indicate unavailable observations.</p>
+  <p class="credit">${link(censusURL(d),'Census income')} · ${link(d.link,'Redfin prices')} · ${link(d.historySource,'Price history')}</p></div>`)
+}
+let secondCity=places[0]
 function compare(){
- let first=ui.city,second=secondCity===first?cities.find(d=>d!==first):secondCity
- const options=d=>[...cities].sort((a,b)=>a.city.localeCompare(b.city)).map(c=>`<option value="${c.rank}" ${c===d?'selected':''}>${c.full}</option>`).join('')
+ let first=ui.city,second=secondCity===first?places.find(d=>d!==first):secondCity
+ const options=d=>ordered(places,'city',1).map(c=>`<option value="${c.rank}" ${c===d?'selected':''}>${c.full}</option>`).join('')
  showDialog('Compare cities',`<div class="pickers">${[first,second].map((d,i)=>`<div><select aria-label="City ${i+1}">${options(d)}</select>${icon('down')}</div>`).join('')}</div><div id="comparison"></div>`)
  function update(){
   const pickers=all('.pickers select')
-  first=cities[pickers[0].value-1]
-  second=cities[pickers[1].value-1]
+  first=places[pickers[0].value-1];second=places[pickers[1].value-1]
   pickers.forEach((el,i)=>{for(let o of el.options)o.disabled=+o.value===(i?first:second).rank})
   secondCity=second
-  const dates=first.period===second.period?first.period:first.full+' · '+first.period+' / '+second.full+' · '+second.period
-  const low=first.ratio<=second.ratio?first:second,high=first===low?second:first
-  const pct=(1-low.ratio/high.ratio)*100
+  const pair=[first,second]
+  const [low,high]=[...pair].sort((a,b)=>a.values.current.ratio-b.values.current.ratio)
+  const pct=(1-low.values.current.ratio/high.values.current.ratio)*100
   const gap=pct<.5?'less than 1%':Math.round(pct)+'%'
-  $('#comparison').innerHTML=[...keys,'rank','population'].map(k=>`<div class="compare-row"><span>${info[k]?.label||(k==='rank'?'Affordability rank':'Population')}</span>
-   <div>${[first,second].map(d=>`<strong style="color:${k==='ratio'?color(d,'ratio'):'inherit'}">${k==='rank'?'#'+rank(d):k==='population'?int(d.population):format(d[k],k)}</strong>`).join('')}</div></div>`).join('')+`
-   <p class="takeaway">The price-to-income ratio in ${low.city} is ${gap} lower than in ${high.city}.</p>
-   <p class="credit">Individual income · 2025 ACS<br>Sale prices · ${dates}</p><div class="jump">${[first,second].map(d=>`<button aria-label="View ${d.city} on map" class="outline" data-jump="${d.rank}">${icon('pin')}View on map</button>`).join('')}</div>`
-  all('[data-jump]').forEach(el=>el.onclick=()=>{dialog.close();choose(cities[+el.dataset.jump-1],true)})
+  const row=(label,render)=>`<div class="compare-row"><span>${label}</span><div>${pair.map(d=>`<strong>${render(d)}</strong>`).join('')}</div></div>`
+  const dates=pair.map(d=>d.full+' · Income '+incomePeriod(d)+' · Sales '+d.period).join('<br>')
+  $('#comparison').innerHTML=['ratio','income','price'].map(k=>row(info[k].label+' · 10-year change',d=>`${amount(d.values.current[k],k)} <small>${delta(d,k)}</small>`)).join('')+
+   row((ui.post?'Post-tax income':'Income')+' as a share of price',d=>amount(d.values.current.share,'share'))+
+   (ui.post?row('Estimated income taxes',d=>cash(d.tax.total)):'')+
+   row(ui.change?'10-year ratio change rank':'Affordability rank',d=>rank(d))+row('Population',d=>int(d.population))+`
+   <p class="takeaway">The price-to-income ratio is ${gap} lower in ${low.full} than in ${high.full}.</p>
+   <p class="credit">${dates}${ui.post?'<br>2025 income tax rules applied to all years.':''}</p><div class="jump">${pair.map(d=>`<button aria-label="View ${d.full} on map" class="outline" data-jump="${d.rank}">${icon('pin')}View on map</button>`).join('')}</div>`
+  all('[data-jump]').forEach(el=>el.onclick=()=>{dialog.close();choose(places[+el.dataset.jump-1],true)})
  }
  all('.pickers select').forEach((el,i)=>{
-  el.value=String((i?second:first).rank)
-  el.onchange=update
+  el.value=String((i?second:first).rank);el.onchange=update
  })
  update()
 }
 $('#download').ariaLabel='Download data as CSV'
 $('#download').onclick=()=>{
- const head=['City','State','Population rank','Population July 2025','Median individual income USD ACS 2025','90% income margin of error USD','Median home sale price USD including condos','Three months ending','Home price / individual income','Ratio rank (lowest first)','Census place','ACS source','Redfin source']
- const data=cities.map(d=>[d.city,d.state,d.rank,d.population,d.income,d.moe,d.price,d.end,d.ratio.toFixed(6),rank(d),d.censusName,censusURL(d),d.link])
- const csv=[head,...data].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8;'}));a.download='real-us-wages.csv'
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([exportCSV(cities)],{type:'text/csv;charset=utf-8;'}));a.download='real-us-wages.csv'
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 legend();details();map.layout()
-
 
 return {}
 })();

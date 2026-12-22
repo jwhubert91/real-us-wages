@@ -25,10 +25,15 @@ let neighboring=read('near.json').map(f=>path(f)).join('')
 let graticule=path(geoGraticule().extent([[-168,-30],[-15,81]]).step([5,5])())
 let lakes=[[[ -92.1,46.8],[-90.6,47.7],[-89.6,48],[-88.9,48.5],[-88.45,48.44],[-88.3,49],[-86.7,48.7],[-85.9,47.95],[-84.95,47.9],[-84.6,46.6],[-85,46.43],[-86.3,46.68],[-87.5,46.6],[-88.1,47.5],[-89,47],[-90,46.8],[-92.1,46.8]],[[-84.8,46],[-84.2,46.2],[-82.8,46.13],[-81.75,45.94],[-80.4,46.03],[-79.95,45],[-80.8,44.52],[-81.72,45.25],[-81.7,44.52],[-82.47,43.02],[-83.9,43.85],[-83.3,45.1],[-84.8,46]],[[-83.34,41.8],[-83.15,42.1],[-82.5,41.97],[-81.26,42.66],[-80.05,42.55],[-79,42.85],[-78.84,42.8],[-80.3,42.07],[-82.5,41.48],[-83.34,41.8]],[[-79.72,43.3],[-79.37,43.65],[-78.1,43.95],[-76.27,44.15],[-76,43.8],[-76.7,43.35],[-78.5,43.33],[-79.72,43.3]]].map(r=>path({type:'Polygon',coordinates:[r]})).join('')
 if(lakes.includes('-1200'))throw Error('check lake projection')
-let cities=places.map((d,i)=>{
- let price=prices[i]; if(d.city!==price.city||d.state!==price.state||d.rank!==price.rank) throw new Error("bad join")
+const byPlace=new Map(prices.map(p=>[p.city+', '+p.state,p]))
+if(byPlace.size!==places.length||prices.length!==places.length)throw new Error('Mismatched price and income rosters')
+let cities=places.map(d=>{
+ const price=byPlace.get(d.city+', '+d.state)
+ if(!price||d.rank!==price.rank)throw new Error('Check the price for '+d.city+', '+d.state)
  let [x,y]=project(d.state)([d.lon,d.lat]).map(zip)
- return {...d,x,y,price:price.medianSalePrice,end:price.periodEnd,link:price.source}
+ return {...d,x,y,price:price.medianSalePrice,end:price.periodEnd,link:price.source,
+   priceHistory:price.history,historySource:price.historySource,
+   historyNote:price.historyNote}
 })
 let dir=new URL('../dist/',import.meta.url)
 fs.writeFileSync(new URL('atlas.js',dir),'export const atlas='+JSON.stringify({us,neighboring,graticule,lakes})+';\n')

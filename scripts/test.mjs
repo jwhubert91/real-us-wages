@@ -3,6 +3,9 @@ import { serve } from './serve.mjs'
 import { cities } from '../dist/cities.js'
 import { atlas } from '../dist/atlas.js'
 import { skyline } from '../dist/skyline.js'
+import { changePct, distribution, exportCSV, measures, ordered } from '../dist/metrics.js'
+import { estimateTaxes } from '../dist/taxes.js'
+import './test-taxes.mjs'
 import { readFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -11,19 +14,78 @@ import { join } from 'node:path'
 const base = dirname(fileURLToPath(import.meta.url))
 const incomes = JSON.parse(await readFile(join(base,'../data/income/income.json')))
 const prices = JSON.parse(await readFile(join(base,'../data/homes/prices.json')))
-assert.equal(cities.length,100)
-assert.equal(new Set(cities.map(c=>c.geoid)).size,100)
+assert.equal(cities.length,116)
+assert.equal(new Set(cities.map(c=>c.geoid)).size,cities.length)
 assert.equal(atlas.us.length,51)
+assert.deepEqual(new Set(cities.map(c=>c.state)),new Set(atlas.us.map(s=>s.code)))
+assert.equal(new Set(cities.slice(0,100).map(c=>c.state)).size,35)
+assert.deepEqual(Object.fromEntries(cities.slice(100).map(c=>[c.state,c.city])),{
+  AR:'Little Rock',CT:'Bridgeport',DE:'Wilmington',IA:'Des Moines',ME:'Portland',
+  MS:'Jackson',MT:'Billings',NH:'Manchester',ND:'Fargo',RI:'Providence',SC:'Charleston',
+  SD:'Sioux Falls',UT:'Salt Lake City',VT:'Burlington',WV:'Charleston',WY:'Cheyenne'
+})
 cities.forEach((c,i)=>{
   assert.equal(c.rank,i+1)
   assert.equal(c.income,incomes[i].income)
   assert.equal(c.city,prices[i].city)
   assert.equal(c.state,prices[i].state)
   assert.equal(c.price,prices[i].medianSalePrice)
+  assert.deepEqual(c.incomeHistory,incomes[i].incomeHistory)
+  assert.deepEqual(c.priceHistory,prices[i].history)
+  assert.equal(c.priceHistory[2026],c.price)
+  assert.equal(Object.keys(c.priceHistory).length,11)
+  assert.equal(c.historySource,prices[i].historySource)
+  assert.ok(c.historySource.startsWith('https://'))
+  assert.equal(c.incomeYear,c.incomePeriod===1?2025:2024)
+  assert.equal(Object.keys(c.incomeHistory).length,c.incomePeriod===1?10:11)
   assert.ok(c.price>0 && c.income>0 && Number.isFinite(c.x) && Number.isFinite(c.y))
+  assert.ok(c.x>0 && c.x<1100 && c.y>0 && c.y<600)
   assert.ok(skyline(c).includes('<svg'))
+  const gross=measures(c,false),net=measures(c,true)
+  assert.equal(gross.current.income,c.income)
+  assert.equal(gross.past.income,c.pastIncome)
+  assert.equal(net.current.income,estimateTaxes(c).net)
+  assert.equal(net.past.income,estimateTaxes(c,c.pastIncome).net)
+  assert.equal(net.current.price,c.price)
+  assert.equal(net.change.price,gross.change.price)
+  assert.ok(net.current.ratio>gross.current.ratio)
+  assert.ok(net.current.share<gross.current.share)
+  for(const m of [net,gross]){
+    assert.equal(m.series.length,11)
+    assert.equal(m.current.priceYear-m.past.priceYear,10)
+    assert.equal(m.current.incomeYear-m.past.incomeYear,10)
+    assert.ok(m.past.price>0 && m.past.income>0)
+    for(const k of ['income','price','ratio','share']){
+      assert.equal(m.change[k],(m.current[k]/m.past[k]-1)*100)
+    }
+    for(const p of m.series){
+      assert.ok(p.price>0)
+      if(p.incomeYear===2020 && c.incomePeriod===1){
+        assert.equal(p.income,null)
+      }else assert.ok(p.income>0)
+      if(p.price==null || p.income==null){
+        assert.equal(p.ratio,null)
+        assert.equal(p.share,null)
+      }else{
+        assert.equal(p.ratio,p.price/p.income)
+        assert.ok(Math.abs(p.share-100*p.income/p.price)<1e-10)
+      }
+    }
+  }
 })
-for (const file of ['/', '/index.html','/mark.svg','/style.css','/app.js','/cities.js','/icons.js','/map.js','/skyline.js','/landmarks.js','/atlas.js','/fonts/dm-sans.woff2','/fonts/inter.woff2','/../package.json','/data/homes/prices.json']) {
+assert.equal(changePct(null,10),null)
+assert.equal(changePct(10,null),null)
+assert.equal(changePct(100,75),-25)
+assert.equal(changePct(50,100),100)
+const sample=[3,7,null,11,1].map(price=>({price}))
+assert.equal(distribution(sample,'price').median,5)
+assert.equal(distribution(sample.slice(1),'price').median,7)
+assert.deepEqual(ordered(sample,'price',-1).map(c=>c.price),[11,7,3,1,null])
+const csv=exportCSV(cities)
+assert.equal(csv.split('\n').length,cities.length+1)
+assert.doesNotMatch(csv,/NaN|undefined|Infinity/)
+assert.match(csv,/Estimated post-tax income/)
+for (const file of ['/', '/index.html','/mark.svg','/style.css','/app.js','/metrics.js','/taxes.js','/cities.js','/icons.js','/map.js','/skyline.js','/landmarks.js','/atlas.js','/fonts/dm-sans.woff2','/fonts/inter.woff2','/../package.json','/data/homes/prices.json']) {
   const bad = file.includes('..') || file.includes('/data/')
   for(const method of ['HEAD','GET','POST']){
     const res = {writeHead(code,headers){this.code=code;this.headers=headers;return this},end(data){this.body=data}}
@@ -35,4 +97,4 @@ for (const file of ['/', '/index.html','/mark.svg','/style.css','/app.js','/citi
     } else assert.equal(res.body,undefined)
   }
 }
-console.log('Verified 100 cities, 51 map regions, illustrations and local HTTP responses.')
+console.log('Verified '+cities.length+' cities, 51 map regions, decade comparisons, CSV, illustrations and local HTTP responses.')

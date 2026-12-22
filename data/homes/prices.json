@@ -7,7 +7,21 @@
     "sales": 7929,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/30749/NY/New-York/housing-market"
+    "source": "https://www.redfin.com/city/30749/NY/New-York/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 630000,
+      "2017": 687500,
+      "2018": 700000,
+      "2019": 710000,
+      "2020": 710000,
+      "2021": 799000,
+      "2022": 800000,
+      "2023": 789143,
+      "2024": 810000,
+      "2025": 860000,
+      "2026": 874366
+    }
   },
   {
     "rank": 2,
@@ -17,7 +31,21 @@
     "sales": 4111,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/11203/CA/Los-Angeles/housing-market"
+    "source": "https://www.redfin.com/city/11203/CA/Los-Angeles/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 615000,
+      "2017": 669000,
+      "2018": 700000,
+      "2019": 754253,
+      "2020": 850000,
+      "2021": 925000,
+      "2022": 950000,
+      "2023": 1000000,
+      "2024": 1005000,
+      "2025": 1030000,
+      "2026": 999275
+    }
   },
   {
     "rank": 3,
@@ -27,7 +55,21 @@
     "sales": 5580,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/29470/IL/Chicago/housing-market"
+    "source": "https://www.redfin.com/city/29470/IL/Chicago/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 255000,
+      "2017": 263000,
+      "2018": 270000,
+      "2019": 276000,
+      "2020": 315000,
+      "2021": 329000,
+      "2022": 323000,
+      "2023": 330000,
+      "2024": 359000,
+      "2025": 375000,
+      "2026": 399710
+    }
   },
   {
     "rank": 4,
@@ -37,7 +79,21 @@
     "sales": 4107,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/8903/TX/Houston/housing-market"
+    "source": "https://www.redfin.com/city/8903/TX/Houston/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 241995,
+      "2017": 247500,
+      "2018": 252000,
+      "2019": 250000,
+      "2020": 283000,
+      "2021": 310000,
+      "2022": 324900,
+      "2023": 329990,
+      "2024": 345000,
+      "2025": 345000,
+      "2026": 327762
+    }
   },
   {
     "rank": 5,
@@ -47,7 +103,21 @@
     "sales": 3358,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/14240/AZ/Phoenix/housing-market"
+    "source": "https://www.redfin.com/city/14240/AZ/Phoenix/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 219000,
+      "2017": 235000,
+      "2018": 250000,
+      "2019": 270000,
+      "2020": 320000,
+      "2021": 400000,
+      "2022": 425000,
+      "2023": 440000,
+      "2024": 450000,
+      "2025": 457000,
+      "2026": 451173
+    }
   },
   {
     "rank": 6,
@@ -57,7 +127,21 @@
     "sales": 3129,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/15502/PA/Philadelphia/housing-market"
+    "source": "https://www.redfin.com/city/15502/PA/Philadelphia/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 165000,
+      "2017": 185000,
+      "2018": 196500,
+      "2019": 205000,
+      "2020": 240000,
+      "2021": 260000,
+      "2022": 250000,
+      "2023": 235000,
+      "2024": 257000,
+      "2025": 268000,
+      "2026": 273302
+    }
   },
   {
     "rank": 7,
@@ -67,7 +151,21 @@
     "sales": 2395,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/16657/TX/San-Antonio/housing-market"
+    "source": "https://www.redfin.com/city/16657/TX/San-Antonio/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 172000,
+      "2017": 180675,
+      "2018": 187900,
+      "2019": 196000,
+      "2020": 220000,
+      "2021": 256525,
+      "2022": 274855,
+      "2023": 262000,
+      "2024": 257000,
+      "2025": 259000,
+      "2026": 252467
+    }
   },
   {
     "rank": 8,
@@ -77,7 +175,21 @@
     "sales": 2148,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/16904/CA/San-Diego/housing-market"
+    "source": "https://www.redfin.com/city/16904/CA/San-Diego/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 530000,
+      "2017": 573000,
+      "2018": 605000,
+      "2019": 625000,
+      "2020": 690000,
+      "2021": 795000,
+      "2022": 840000,
+      "2023": 900000,
+      "2024": 945000,
+      "2025": 925000,
+      "2026": 949311
+    }
   },
   {
     "rank": 9,
@@ -87,7 +199,21 @@
     "sales": 2014,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/30794/TX/Dallas/housing-market"
+    "source": "https://www.redfin.com/city/30794/TX/Dallas/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 288000,
+      "2017": 292000,
+      "2018": 280165,
+      "2019": 300000,
+      "2020": 350000,
+      "2021": 365000,
+      "2022": 400000,
+      "2023": 422500,
+      "2024": 420000,
+      "2025": 440000,
+      "2026": 469659
+    }
   },
   {
     "rank": 10,
@@ -97,7 +223,21 @@
     "sales": 2224,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/30827/TX/Fort-Worth/housing-market"
+    "source": "https://www.redfin.com/city/30827/TX/Fort-Worth/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 190000,
+      "2017": 208000,
+      "2018": 221500,
+      "2019": 233990,
+      "2020": 255000,
+      "2021": 311000,
+      "2022": 346000,
+      "2023": 334990,
+      "2024": 338930,
+      "2025": 325000,
+      "2026": 324764
+    }
   },
   {
     "rank": 11,
@@ -107,7 +247,21 @@
     "sales": 2880,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/8907/FL/Jacksonville/housing-market"
+    "source": "https://www.redfin.com/city/8907/FL/Jacksonville/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 159900,
+      "2017": 176000,
+      "2018": 186155,
+      "2019": 203000,
+      "2020": 225000,
+      "2021": 271000,
+      "2022": 298000,
+      "2023": 300000,
+      "2024": 305000,
+      "2025": 299900,
+      "2026": 301631
+    }
   },
   {
     "rank": 12,
@@ -117,7 +271,21 @@
     "sales": 1938,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/30818/TX/Austin/housing-market"
+    "source": "https://www.redfin.com/city/30818/TX/Austin/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 324987,
+      "2017": 347000,
+      "2018": 355000,
+      "2019": 393500,
+      "2020": 435000,
+      "2021": 550000,
+      "2022": 550000,
+      "2023": 535000,
+      "2024": 546500,
+      "2025": 524990,
+      "2026": 520229
+    }
   },
   {
     "rank": 13,
@@ -127,7 +295,21 @@
     "sales": 1281,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/17420/CA/San-Jose/housing-market"
+    "source": "https://www.redfin.com/city/17420/CA/San-Jose/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 780000,
+      "2017": 930000,
+      "2018": 1000000,
+      "2019": 930000,
+      "2020": 1080000,
+      "2021": 1250000,
+      "2022": 1240000,
+      "2023": 1329500,
+      "2024": 1413750,
+      "2025": 1430000,
+      "2026": 1339029
+    }
   },
   {
     "rank": 14,
@@ -137,7 +319,21 @@
     "sales": 2298,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/3105/NC/Charlotte/housing-market"
+    "source": "https://www.redfin.com/city/3105/NC/Charlotte/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 196545,
+      "2017": 217500,
+      "2018": 230000,
+      "2019": 253910,
+      "2020": 290000,
+      "2021": 345500,
+      "2022": 390000,
+      "2023": 401000,
+      "2024": 415000,
+      "2025": 420000,
+      "2026": 409703
+    }
   },
   {
     "rank": 15,
@@ -147,7 +343,21 @@
     "sales": 2238,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/4664/OH/Columbus/housing-market"
+    "source": "https://www.redfin.com/city/4664/OH/Columbus/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 146300,
+      "2017": 156500,
+      "2018": 167900,
+      "2019": 179000,
+      "2020": 205000,
+      "2021": 237000,
+      "2022": 250000,
+      "2023": 275000,
+      "2024": 279000,
+      "2025": 280000,
+      "2026": 284738
+    }
   },
   {
     "rank": 16,
@@ -157,7 +367,21 @@
     "sales": 2572,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/9170/IN/Indianapolis/housing-market"
+    "source": "https://www.redfin.com/city/9170/IN/Indianapolis/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 125950,
+      "2017": 135000,
+      "2018": 145000,
+      "2019": 158000,
+      "2020": 179999,
+      "2021": 210000,
+      "2022": 225000,
+      "2023": 229000,
+      "2024": 240000,
+      "2025": 240000,
+      "2026": 244822
+    }
   },
   {
     "rank": 17,
@@ -167,7 +391,21 @@
     "sales": 1436,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/17151/CA/San-Francisco/housing-market"
+    "source": "https://www.redfin.com/city/17151/CA/San-Francisco/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 1200000,
+      "2017": 1325000,
+      "2018": 1375000,
+      "2019": 1417500,
+      "2020": 1405000,
+      "2021": 1500000,
+      "2022": 1383500,
+      "2023": 1360000,
+      "2024": 1420000,
+      "2025": 1425000,
+      "2026": 1698768
+    }
   },
   {
     "rank": 18,
@@ -177,7 +415,21 @@
     "sales": 1732,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/16163/WA/Seattle/housing-market"
+    "source": "https://www.redfin.com/city/16163/WA/Seattle/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 580000,
+      "2017": 680000,
+      "2018": 710000,
+      "2019": 699950,
+      "2020": 755000,
+      "2021": 780000,
+      "2022": 829500,
+      "2023": 819950,
+      "2024": 874950,
+      "2025": 875000,
+      "2026": 849384
+    }
   },
   {
     "rank": 19,
@@ -187,7 +439,21 @@
     "sales": 1732,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/5155/CO/Denver/housing-market"
+    "source": "https://www.redfin.com/city/5155/CO/Denver/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 365000,
+      "2017": 395000,
+      "2018": 429900,
+      "2019": 445000,
+      "2020": 501000,
+      "2021": 547000,
+      "2022": 590000,
+      "2023": 570000,
+      "2024": 580000,
+      "2025": 585000,
+      "2026": 588573
+    }
   },
   {
     "rank": 20,
@@ -197,7 +463,21 @@
     "sales": 2267,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/13415/TN/Nashville/housing-market"
+    "source": "https://www.redfin.com/city/13415/TN/Nashville/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 242000,
+      "2017": 268500,
+      "2018": 278890,
+      "2019": 299900,
+      "2020": 340000,
+      "2021": 390000,
+      "2022": 449790,
+      "2023": 449900,
+      "2024": 460000,
+      "2025": 470000,
+      "2026": 450571
+    }
   },
   {
     "rank": 21,
@@ -207,7 +487,21 @@
     "sales": 2175,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/14237/OK/Oklahoma-City/housing-market"
+    "source": "https://www.redfin.com/city/14237/OK/Oklahoma-City/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 165000,
+      "2017": 167750,
+      "2018": 175000,
+      "2019": 185000,
+      "2020": 212700,
+      "2021": 233896,
+      "2022": 255000,
+      "2023": 253000,
+      "2024": 265000,
+      "2025": 270000,
+      "2026": 264808
+    }
   },
   {
     "rank": 22,
@@ -217,7 +511,21 @@
     "sales": 1304,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/12839/DC/Washington-DC/housing-market"
+    "source": "https://www.redfin.com/city/12839/DC/Washington-DC/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 539000,
+      "2017": 535000,
+      "2018": 565000,
+      "2019": 589900,
+      "2020": 665000,
+      "2021": 694000,
+      "2022": 635000,
+      "2023": 640000,
+      "2024": 660000,
+      "2025": 685000,
+      "2026": 700742
+    }
   },
   {
     "rank": 23,
@@ -227,7 +535,21 @@
     "sales": 1288,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/6171/TX/El-Paso/housing-market"
+    "source": "https://www.redfin.com/city/6171/TX/El-Paso/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 145000,
+      "2017": 147000,
+      "2018": 152250,
+      "2019": 161000,
+      "2020": 184500,
+      "2021": 200000,
+      "2022": 232000,
+      "2023": 246000,
+      "2024": 252500,
+      "2025": 254975,
+      "2026": 258787
+    }
   },
   {
     "rank": 24,
@@ -237,7 +559,21 @@
     "sales": 1789,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/10201/NV/Las-Vegas/housing-market"
+    "source": "https://www.redfin.com/city/10201/NV/Las-Vegas/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 212000,
+      "2017": 240000,
+      "2018": 275000,
+      "2019": 280000,
+      "2020": 308000,
+      "2021": 375000,
+      "2022": 400000,
+      "2023": 420000,
+      "2024": 450000,
+      "2025": 445000,
+      "2026": 449674
+    }
   },
   {
     "rank": 25,
@@ -247,7 +583,21 @@
     "sales": 968,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/1826/MA/Boston/housing-market"
+    "source": "https://www.redfin.com/city/1826/MA/Boston/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 576700,
+      "2017": 625000,
+      "2018": 650000,
+      "2019": 675000,
+      "2020": 699000,
+      "2021": 749000,
+      "2022": 756000,
+      "2023": 805000,
+      "2024": 825000,
+      "2025": 834500,
+      "2026": 869369
+    }
   },
   {
     "rank": 26,
@@ -257,7 +607,21 @@
     "sales": 1274,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/5665/MI/Detroit/housing-market"
+    "source": "https://www.redfin.com/city/5665/MI/Detroit/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 24000,
+      "2017": 31350,
+      "2018": 40000,
+      "2019": 47501,
+      "2020": 60575,
+      "2021": 80000,
+      "2022": 85000,
+      "2023": 84000,
+      "2024": 92000,
+      "2025": 94500,
+      "2026": 97429
+    }
   },
   {
     "rank": 27,
@@ -267,7 +631,21 @@
     "sales": 2051,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/12262/KY/Louisville/housing-market"
+    "source": "https://www.redfin.com/city/12262/KY/Louisville/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 155500,
+      "2017": 160000,
+      "2018": 169900,
+      "2019": 178000,
+      "2020": 209000,
+      "2021": 223425,
+      "2022": 232000,
+      "2023": 235000,
+      "2024": 258000,
+      "2025": 263500,
+      "2026": 279797
+    }
   },
   {
     "rank": 28,
@@ -277,7 +655,21 @@
     "sales": 1578,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/30772/OR/Portland/housing-market"
+    "source": "https://www.redfin.com/city/30772/OR/Portland/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 382650,
+      "2017": 405000,
+      "2018": 410500,
+      "2019": 430000,
+      "2020": 478000,
+      "2021": 515000,
+      "2022": 513000,
+      "2023": 500000,
+      "2024": 504500,
+      "2025": 515000,
+      "2026": 509630
+    }
   },
   {
     "rank": 29,
@@ -287,7 +679,21 @@
     "sales": 1296,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/12260/TN/Memphis/housing-market"
+    "source": "https://www.redfin.com/city/12260/TN/Memphis/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 114000,
+      "2017": 118000,
+      "2018": 125000,
+      "2019": 120000,
+      "2020": 160025,
+      "2021": 175500,
+      "2022": 180000,
+      "2023": 166000,
+      "2024": 175000,
+      "2025": 187500,
+      "2026": 178870
+    }
   },
   {
     "rank": 30,
@@ -297,7 +703,21 @@
     "sales": 1533,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/1073/MD/Baltimore/housing-market"
+    "source": "https://www.redfin.com/city/1073/MD/Baltimore/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 125050,
+      "2017": 128950,
+      "2018": 138000,
+      "2019": 150000,
+      "2020": 184200,
+      "2021": 200000,
+      "2022": 205000,
+      "2023": 205000,
+      "2024": 224000,
+      "2025": 230000,
+      "2026": 224837
+    }
   },
   {
     "rank": 31,
@@ -307,7 +727,21 @@
     "sales": 1315,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/35759/WI/Milwaukee/housing-market"
+    "source": "https://www.redfin.com/city/35759/WI/Milwaukee/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 106000,
+      "2017": 115000,
+      "2018": 127500,
+      "2019": 139900,
+      "2020": 165000,
+      "2021": 175000,
+      "2022": 185000,
+      "2023": 196000,
+      "2024": 220000,
+      "2025": 230000,
+      "2026": 229833
+    }
   },
   {
     "rank": 32,
@@ -317,7 +751,21 @@
     "sales": 1255,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/513/NM/Albuquerque/housing-market"
+    "source": "https://www.redfin.com/city/513/NM/Albuquerque/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 188000,
+      "2017": 190000,
+      "2018": 193000,
+      "2019": 212968,
+      "2020": 243000,
+      "2021": 278000,
+      "2022": 310000,
+      "2023": 330000,
+      "2024": 345000,
+      "2025": 355000,
+      "2026": 359439
+    }
   },
   {
     "rank": 33,
@@ -327,7 +775,21 @@
     "sales": 813,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/6904/CA/Fresno/housing-market"
+    "source": "https://www.redfin.com/city/6904/CA/Fresno/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 215000,
+      "2017": 240000,
+      "2018": 250000,
+      "2019": 270000,
+      "2020": 306000,
+      "2021": 350000,
+      "2022": 375000,
+      "2023": 375000,
+      "2024": 395000,
+      "2025": 393000,
+      "2026": 397212
+    }
   },
   {
     "rank": 34,
@@ -337,7 +799,21 @@
     "sales": 935,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/19459/AZ/Tucson/housing-market"
+    "source": "https://www.redfin.com/city/19459/AZ/Tucson/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 155000,
+      "2017": 170000,
+      "2018": 179500,
+      "2019": 197500,
+      "2020": 230000,
+      "2021": 275000,
+      "2022": 300000,
+      "2023": 315000,
+      "2024": 325000,
+      "2025": 320000,
+      "2026": 304779
+    }
   },
   {
     "rank": 35,
@@ -347,7 +823,21 @@
     "sales": 855,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/16409/CA/Sacramento/housing-market"
+    "source": "https://www.redfin.com/city/16409/CA/Sacramento/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 295000,
+      "2017": 315000,
+      "2018": 336500,
+      "2019": 359500,
+      "2020": 415000,
+      "2021": 475000,
+      "2022": 475000,
+      "2023": 500000,
+      "2024": 505000,
+      "2025": 491426,
+      "2026": 503884
+    }
   },
   {
     "rank": 36,
@@ -357,7 +847,21 @@
     "sales": 1294,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/30756/GA/Atlanta/housing-market"
+    "source": "https://www.redfin.com/city/30756/GA/Atlanta/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 242000,
+      "2017": 253500,
+      "2018": 280000,
+      "2019": 300000,
+      "2020": 340000,
+      "2021": 370000,
+      "2022": 400000,
+      "2023": 406000,
+      "2024": 407000,
+      "2025": 405000,
+      "2026": 413700
+    }
   },
   {
     "rank": 37,
@@ -367,7 +871,21 @@
     "sales": 1627,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/35751/MO/Kansas-City/housing-market"
+    "source": "https://www.redfin.com/city/35751/MO/Kansas-City/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 159900,
+      "2017": 177000,
+      "2018": 182250,
+      "2019": 184400,
+      "2020": 224250,
+      "2021": 238000,
+      "2022": 256000,
+      "2023": 260000,
+      "2024": 275000,
+      "2025": 290000,
+      "2026": 304779
+    }
   },
   {
     "rank": 38,
@@ -377,7 +895,21 @@
     "sales": 1097,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/11736/AZ/Mesa/housing-market"
+    "source": "https://www.redfin.com/city/11736/AZ/Mesa/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 225000,
+      "2017": 235000,
+      "2018": 255000,
+      "2019": 287500,
+      "2020": 333000,
+      "2021": 415000,
+      "2022": 446500,
+      "2023": 460000,
+      "2024": 465000,
+      "2025": 467460,
+      "2026": 464663
+    }
   },
   {
     "rank": 39,
@@ -387,7 +919,21 @@
     "sales": 1128,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/35711/NC/Raleigh/housing-market"
+    "source": "https://www.redfin.com/city/35711/NC/Raleigh/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 215000,
+      "2017": 235000,
+      "2018": 260000,
+      "2019": 264000,
+      "2020": 300000,
+      "2021": 360000,
+      "2022": 394000,
+      "2023": 404000,
+      "2024": 433790,
+      "2025": 437500,
+      "2026": 424692
+    }
   },
   {
     "rank": 40,
@@ -397,7 +943,21 @@
     "sales": 1414,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/4147/CO/Colorado-Springs/housing-market"
+    "source": "https://www.redfin.com/city/4147/CO/Colorado-Springs/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 260750,
+      "2017": 269900,
+      "2018": 290000,
+      "2019": 311750,
+      "2020": 366717,
+      "2021": 425000,
+      "2022": 436250,
+      "2023": 450000,
+      "2024": 449900,
+      "2025": 450000,
+      "2026": 444677
+    }
   },
   {
     "rank": 41,
@@ -407,7 +967,21 @@
     "sales": 926,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/11458/FL/Miami/housing-market"
+    "source": "https://www.redfin.com/city/11458/FL/Miami/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 295000,
+      "2017": 309000,
+      "2018": 330000,
+      "2019": 340000,
+      "2020": 374000,
+      "2021": 450000,
+      "2022": 570000,
+      "2023": 610000,
+      "2024": 645000,
+      "2025": 620000,
+      "2026": 679507
+    }
   },
   {
     "rank": 42,
@@ -417,7 +991,21 @@
     "sales": 1116,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/9417/NE/Omaha/housing-market"
+    "source": "https://www.redfin.com/city/9417/NE/Omaha/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 150000,
+      "2017": 158000,
+      "2018": 171000,
+      "2019": 180000,
+      "2020": 203000,
+      "2021": 216000,
+      "2022": 245000,
+      "2023": 256000,
+      "2024": 270000,
+      "2025": 280000,
+      "2026": 279297
+    }
   },
   {
     "rank": 43,
@@ -427,7 +1015,21 @@
     "sales": 1296,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/20418/VA/Virginia-Beach/housing-market"
+    "source": "https://www.redfin.com/city/20418/VA/Virginia-Beach/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 250000,
+      "2017": 250000,
+      "2018": 262500,
+      "2019": 269900,
+      "2020": 300000,
+      "2021": 315000,
+      "2022": 330000,
+      "2023": 360000,
+      "2024": 385000,
+      "2025": 403750,
+      "2026": 414699
+    }
   },
   {
     "rank": 44,
@@ -437,7 +1039,21 @@
     "sales": 568,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/10940/CA/Long-Beach/housing-market"
+    "source": "https://www.redfin.com/city/10940/CA/Long-Beach/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 515000,
+      "2017": 550000,
+      "2018": 599000,
+      "2019": 622500,
+      "2020": 689000,
+      "2021": 770000,
+      "2022": 780000,
+      "2023": 815000,
+      "2024": 820000,
+      "2025": 860000,
+      "2026": 889355
+    }
   },
   {
     "rank": 45,
@@ -447,7 +1063,21 @@
     "sales": 749,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/13654/CA/Oakland/housing-market"
+    "source": "https://www.redfin.com/city/13654/CA/Oakland/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 650000,
+      "2017": 675500,
+      "2018": 751000,
+      "2019": 760000,
+      "2020": 860000,
+      "2021": 905000,
+      "2022": 865000,
+      "2023": 865000,
+      "2024": 800000,
+      "2025": 795000,
+      "2026": 838392
+    }
   },
   {
     "rank": 46,
@@ -457,7 +1087,21 @@
     "sales": 1036,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/10943/MN/Minneapolis/housing-market"
+    "source": "https://www.redfin.com/city/10943/MN/Minneapolis/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 235000,
+      "2017": 242500,
+      "2018": 266000,
+      "2019": 281000,
+      "2020": 310000,
+      "2021": 315000,
+      "2022": 320000,
+      "2023": 320000,
+      "2024": 334118,
+      "2025": 350000,
+      "2026": 356242
+    }
   },
   {
     "rank": 47,
@@ -467,7 +1111,21 @@
     "sales": 738,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/953/CA/Bakersfield/housing-market"
+    "source": "https://www.redfin.com/city/953/CA/Bakersfield/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 228000,
+      "2017": 240000,
+      "2018": 250000,
+      "2019": 265825,
+      "2020": 291990,
+      "2021": 347000,
+      "2022": 379000,
+      "2023": 395000,
+      "2024": 413560,
+      "2025": 411000,
+      "2026": 417697
+    }
   },
   {
     "rank": 48,
@@ -477,7 +1135,21 @@
     "sales": 976,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/35765/OK/Tulsa/housing-market"
+    "source": "https://www.redfin.com/city/35765/OK/Tulsa/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 135000,
+      "2017": 145000,
+      "2018": 150000,
+      "2019": 159000,
+      "2020": 192250,
+      "2021": 199000,
+      "2022": 225000,
+      "2023": 225000,
+      "2024": 230000,
+      "2025": 250000,
+      "2026": 247321
+    }
   },
   {
     "rank": 49,
@@ -487,7 +1159,21 @@
     "sales": 1114,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/18142/FL/Tampa/housing-market"
+    "source": "https://www.redfin.com/city/18142/FL/Tampa/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 207250,
+      "2017": 214450,
+      "2018": 238000,
+      "2019": 250750,
+      "2020": 302750,
+      "2021": 348000,
+      "2022": 420800,
+      "2023": 420000,
+      "2024": 463500,
+      "2025": 420000,
+      "2026": 459667
+    }
   },
   {
     "rank": 50,
@@ -497,7 +1183,21 @@
     "sales": 1033,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/30839/CO/Aurora/housing-market"
+    "source": "https://www.redfin.com/city/30839/CO/Aurora/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 270000,
+      "2017": 301000,
+      "2018": 326608,
+      "2019": 340000,
+      "2020": 375000,
+      "2021": 435000,
+      "2022": 454995,
+      "2023": 456990,
+      "2024": 475000,
+      "2025": 450000,
+      "2026": 448675
+    }
   },
   {
     "rank": 51,
@@ -507,7 +1207,21 @@
     "sales": 650,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/1067/TX/Arlington/housing-market"
+    "source": "https://www.redfin.com/city/1067/TX/Arlington/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 175000,
+      "2017": 195000,
+      "2018": 209967,
+      "2019": 232000,
+      "2020": 248000,
+      "2021": 298000,
+      "2022": 328000,
+      "2023": 325000,
+      "2024": 326000,
+      "2025": 329950,
+      "2026": 324764
+    }
   },
   {
     "rank": 52,
@@ -517,7 +1231,21 @@
     "sales": 1224,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/19878/KS/Wichita/housing-market"
+    "source": "https://www.redfin.com/city/19878/KS/Wichita/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 139900,
+      "2017": 140000,
+      "2018": 151750,
+      "2019": 159900,
+      "2020": 179900,
+      "2021": 194000,
+      "2022": 211050,
+      "2023": 225000,
+      "2024": 231000,
+      "2025": 245000,
+      "2026": 240825
+    }
   },
   {
     "rank": 53,
@@ -527,7 +1255,21 @@
     "sales": 975,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/4145/OH/Cleveland/housing-market"
+    "source": "https://www.redfin.com/city/4145/OH/Cleveland/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 52685,
+      "2017": 68000,
+      "2018": 75000,
+      "2019": 80000,
+      "2020": 105000,
+      "2021": 119000,
+      "2022": 114250,
+      "2023": 108000,
+      "2024": 125000,
+      "2025": 132840,
+      "2026": 144895
+    }
   },
   {
     "rank": 54,
@@ -537,7 +1279,22 @@
     "sales": 908,
     "periodEnd": "2026-09-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/14233/LA/New-Orleans/housing-market"
+    "source": "https://www.redfin.com/city/14233/LA/New-Orleans/housing-market",
+    "historySource": "https://townratings.com/la/new-orleans/housing",
+    "historyNote": "New Orleans uses rounded, sales-weighted monthly medians for 2016–2025 and the Redfin July–September median for 2026. The ten-year change is approximate.",
+    "history": {
+      "2016": 247000,
+      "2017": 245000,
+      "2018": 275000,
+      "2019": 281000,
+      "2020": 304000,
+      "2021": 336000,
+      "2022": 348000,
+      "2023": 329000,
+      "2024": 332000,
+      "2025": 325000,
+      "2026": 326844
+    }
   },
   {
     "rank": 55,
@@ -547,7 +1304,21 @@
     "sales": 1265,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/8147/NV/Henderson/housing-market"
+    "source": "https://www.redfin.com/city/8147/NV/Henderson/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 265000,
+      "2017": 292500,
+      "2018": 325000,
+      "2019": 337000,
+      "2020": 375000,
+      "2021": 450000,
+      "2022": 470000,
+      "2023": 460000,
+      "2024": 486500,
+      "2025": 490000,
+      "2026": 498638
+    }
   },
   {
     "rank": 56,
@@ -557,7 +1328,21 @@
     "sales": 745,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/34945/HI/Honolulu/housing-market"
+    "source": "https://www.redfin.com/city/34945/HI/Honolulu/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 532000,
+      "2017": 575000,
+      "2018": 495000,
+      "2019": 535000,
+      "2020": 525000,
+      "2021": 536950,
+      "2022": 565000,
+      "2023": 599750,
+      "2024": 584500,
+      "2025": 710000,
+      "2026": 588573
+    }
   },
   {
     "rank": 57,
@@ -567,7 +1352,21 @@
     "sales": 288,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/517/CA/Anaheim/housing-market"
+    "source": "https://www.redfin.com/city/517/CA/Anaheim/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 528500,
+      "2017": 573500,
+      "2018": 585000,
+      "2019": 610000,
+      "2020": 662000,
+      "2021": 785000,
+      "2022": 799000,
+      "2023": 856759,
+      "2024": 910000,
+      "2025": 932500,
+      "2026": 928327
+    }
   },
   {
     "rank": 58,
@@ -577,7 +1376,21 @@
     "sales": 825,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/13655/FL/Orlando/housing-market"
+    "source": "https://www.redfin.com/city/13655/FL/Orlando/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 182000,
+      "2017": 196000,
+      "2018": 218000,
+      "2019": 250000,
+      "2020": 282000,
+      "2021": 302700,
+      "2022": 350000,
+      "2023": 360000,
+      "2024": 394400,
+      "2025": 420000,
+      "2026": 399710
+    }
   },
   {
     "rank": 59,
@@ -587,7 +1400,21 @@
     "sales": 832,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/11746/KY/Lexington/housing-market"
+    "source": "https://www.redfin.com/city/11746/KY/Lexington/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 178000,
+      "2017": 180000,
+      "2018": 196000,
+      "2019": 211550,
+      "2020": 236000,
+      "2021": 260000,
+      "2022": 294000,
+      "2023": 325000,
+      "2024": 330000,
+      "2025": 342500,
+      "2026": 365381
+    }
   },
   {
     "rank": 60,
@@ -597,7 +1424,21 @@
     "sales": 407,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/19009/CA/Stockton/housing-market"
+    "source": "https://www.redfin.com/city/19009/CA/Stockton/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 248900,
+      "2017": 279000,
+      "2018": 299500,
+      "2019": 325000,
+      "2020": 360000,
+      "2021": 425000,
+      "2022": 424000,
+      "2023": 443500,
+      "2024": 450000,
+      "2025": 430000,
+      "2026": 429688
+    }
   },
   {
     "rank": 61,
@@ -607,7 +1448,21 @@
     "sales": 266,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/13136/NJ/Newark/housing-market"
+    "source": "https://www.redfin.com/city/13136/NJ/Newark/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 175000,
+      "2017": 180000,
+      "2018": 238000,
+      "2019": 265000,
+      "2020": 320000,
+      "2021": 400000,
+      "2022": 437000,
+      "2023": 487000,
+      "2024": 530000,
+      "2025": 572500,
+      "2026": 589572
+    }
   },
   {
     "rank": 62,
@@ -617,7 +1472,21 @@
     "sales": 404,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/15935/CA/Riverside/housing-market"
+    "source": "https://www.redfin.com/city/15935/CA/Riverside/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 345000,
+      "2017": 369250,
+      "2018": 398750,
+      "2019": 415000,
+      "2020": 458000,
+      "2021": 550000,
+      "2022": 575000,
+      "2023": 619000,
+      "2024": 635000,
+      "2025": 640000,
+      "2026": 629543
+    }
   },
   {
     "rank": 63,
@@ -627,7 +1496,21 @@
     "sales": 495,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/9361/CA/Irvine/housing-market"
+    "source": "https://www.redfin.com/city/9361/CA/Irvine/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 739000,
+      "2017": 795000,
+      "2018": 860000,
+      "2019": 861500,
+      "2020": 865000,
+      "2021": 1110000,
+      "2022": 1255000,
+      "2023": 1428000,
+      "2024": 1610000,
+      "2025": 1522500,
+      "2026": 1448949
+    }
   },
   {
     "rank": 64,
@@ -637,7 +1520,21 @@
     "sales": 694,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/35781/TX/Corpus-Christi/housing-market"
+    "source": "https://www.redfin.com/city/35781/TX/Corpus-Christi/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 186900,
+      "2017": 184150,
+      "2018": 188000,
+      "2019": 193950,
+      "2020": 222000,
+      "2021": 242250,
+      "2022": 265000,
+      "2023": 265000,
+      "2024": 271193,
+      "2025": 270000,
+      "2026": 266254
+    }
   },
   {
     "rank": 65,
@@ -647,7 +1544,21 @@
     "sales": 180,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/17650/CA/Santa-Ana/housing-market"
+    "source": "https://www.redfin.com/city/17650/CA/Santa-Ana/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 450000,
+      "2017": 475000,
+      "2018": 530000,
+      "2019": 550000,
+      "2020": 570000,
+      "2021": 674000,
+      "2022": 685000,
+      "2023": 750000,
+      "2024": 809750,
+      "2025": 810000,
+      "2026": 856379
+    }
   },
   {
     "rank": 66,
@@ -657,7 +1568,21 @@
     "sales": 696,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/3879/OH/Cincinnati/housing-market"
+    "source": "https://www.redfin.com/city/3879/OH/Cincinnati/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 136280,
+      "2017": 143000,
+      "2018": 145650,
+      "2019": 149900,
+      "2020": 181500,
+      "2021": 215000,
+      "2022": 217280,
+      "2023": 240000,
+      "2024": 251500,
+      "2025": 275000,
+      "2026": 269804
+    }
   },
   {
     "rank": 67,
@@ -667,7 +1592,21 @@
     "sales": 684,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/7161/NC/Greensboro/housing-market"
+    "source": "https://www.redfin.com/city/7161/NC/Greensboro/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 144500,
+      "2017": 155000,
+      "2018": 165000,
+      "2019": 170000,
+      "2020": 198000,
+      "2021": 225000,
+      "2022": 256000,
+      "2023": 280000,
+      "2024": 285100,
+      "2025": 277500,
+      "2026": 275800
+    }
   },
   {
     "rank": 68,
@@ -677,7 +1616,21 @@
     "sales": 626,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/15702/PA/Pittsburgh/housing-market"
+    "source": "https://www.redfin.com/city/15702/PA/Pittsburgh/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 143500,
+      "2017": 153500,
+      "2018": 159000,
+      "2019": 170000,
+      "2020": 201000,
+      "2021": 218000,
+      "2022": 210000,
+      "2023": 215000,
+      "2024": 230000,
+      "2025": 245000,
+      "2026": 246821
+    }
   },
   {
     "rank": 69,
@@ -687,7 +1640,21 @@
     "sales": 651,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/15027/MN/St-Paul/housing-market"
+    "source": "https://www.redfin.com/city/15027/MN/St-Paul/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 175500,
+      "2017": 195000,
+      "2018": 209305,
+      "2019": 224950,
+      "2020": 245000,
+      "2021": 269900,
+      "2022": 265000,
+      "2023": 281000,
+      "2024": 288099,
+      "2025": 300000,
+      "2026": 298783
+    }
   },
   {
     "rank": 70,
@@ -697,7 +1664,21 @@
     "sales": 674,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/4909/NC/Durham/housing-market"
+    "source": "https://www.redfin.com/city/4909/NC/Durham/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 209000,
+      "2017": 231000,
+      "2018": 246990,
+      "2019": 272250,
+      "2020": 292000,
+      "2021": 370000,
+      "2022": 400000,
+      "2023": 420000,
+      "2024": 425000,
+      "2025": 417500,
+      "2026": 419696
+    }
   },
   {
     "rank": 71,
@@ -707,7 +1688,21 @@
     "sales": 363,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/9168/NJ/Jersey-City/housing-market"
+    "source": "https://www.redfin.com/city/9168/NJ/Jersey-City/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 416060,
+      "2017": 460000,
+      "2018": 499000,
+      "2019": 530000,
+      "2020": 549000,
+      "2021": 599000,
+      "2022": 640000,
+      "2023": 705000,
+      "2024": 715000,
+      "2025": 745000,
+      "2026": 749456
+    }
   },
   {
     "rank": 72,
@@ -717,7 +1712,21 @@
     "sales": 888,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/7163/NE/Lincoln/housing-market"
+    "source": "https://www.redfin.com/city/7163/NE/Lincoln/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 169000,
+      "2017": 175000,
+      "2018": 187000,
+      "2019": 195000,
+      "2020": 224000,
+      "2021": 249000,
+      "2022": 268889,
+      "2023": 275000,
+      "2024": 290000,
+      "2025": 304741,
+      "2026": 314772
+    }
   },
   {
     "rank": 73,
@@ -727,7 +1736,21 @@
     "sales": 695,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/13363/NV/North-Las-Vegas/housing-market"
+    "source": "https://www.redfin.com/city/13363/NV/North-Las-Vegas/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 195545,
+      "2017": 228000,
+      "2018": 260000,
+      "2019": 274000,
+      "2020": 298000,
+      "2021": 375000,
+      "2022": 400000,
+      "2023": 405000,
+      "2024": 414445,
+      "2025": 410000,
+      "2026": 414699
+    }
   },
   {
     "rank": 74,
@@ -737,7 +1760,21 @@
     "sales": 532,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/30868/TX/Plano/housing-market"
+    "source": "https://www.redfin.com/city/30868/TX/Plano/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 300000,
+      "2017": 329250,
+      "2018": 330000,
+      "2019": 335000,
+      "2020": 370000,
+      "2021": 438250,
+      "2022": 485000,
+      "2023": 505000,
+      "2024": 525000,
+      "2025": 510000,
+      "2026": 499638
+    }
   },
   {
     "rank": 75,
@@ -747,7 +1784,21 @@
     "sales": 669,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/6998/AZ/Gilbert/housing-market"
+    "source": "https://www.redfin.com/city/6998/AZ/Gilbert/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 279000,
+      "2017": 305000,
+      "2018": 324250,
+      "2019": 350000,
+      "2020": 401000,
+      "2021": 517000,
+      "2022": 550000,
+      "2023": 569950,
+      "2024": 585000,
+      "2025": 570000,
+      "2026": 579580
+    }
   },
   {
     "rank": 76,
@@ -757,7 +1808,21 @@
     "sales": 874,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/781/AK/Anchorage/housing-market"
+    "source": "https://www.redfin.com/city/781/AK/Anchorage/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 310000,
+      "2017": 310000,
+      "2018": 309500,
+      "2019": 305000,
+      "2020": 335000,
+      "2021": 350000,
+      "2022": 366000,
+      "2023": 380000,
+      "2024": 415000,
+      "2025": 425000,
+      "2026": 437682
+    }
   },
   {
     "rank": 77,
@@ -767,7 +1832,21 @@
     "sales": 605,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/12257/WI/Madison/housing-market"
+    "source": "https://www.redfin.com/city/12257/WI/Madison/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 227000,
+      "2017": 250000,
+      "2018": 254750,
+      "2019": 275000,
+      "2020": 296000,
+      "2021": 330000,
+      "2022": 352000,
+      "2023": 385000,
+      "2024": 408500,
+      "2025": 425419,
+      "2026": 449674
+    }
   },
   {
     "rank": 78,
@@ -777,7 +1856,21 @@
     "sales": 745,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/15627/NV/Reno/housing-market"
+    "source": "https://www.redfin.com/city/15627/NV/Reno/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 289500,
+      "2017": 326500,
+      "2018": 352610,
+      "2019": 370000,
+      "2020": 425000,
+      "2021": 495000,
+      "2022": 510000,
+      "2023": 510000,
+      "2024": 540000,
+      "2025": 535000,
+      "2026": 584576
+    }
   },
   {
     "rank": 79,
@@ -787,7 +1880,21 @@
     "sales": 563,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/3104/AZ/Chandler/housing-market"
+    "source": "https://www.redfin.com/city/3104/AZ/Chandler/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 270000,
+      "2017": 299000,
+      "2018": 314000,
+      "2019": 329900,
+      "2020": 380000,
+      "2021": 472500,
+      "2022": 509895,
+      "2023": 520000,
+      "2024": 520000,
+      "2025": 528000,
+      "2026": 509630
+    }
   },
   {
     "rank": 80,
@@ -797,7 +1904,21 @@
     "sales": 1056,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/16661/MO/St-Louis/housing-market"
+    "source": "https://www.redfin.com/city/16661/MO/St-Louis/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 145000,
+      "2017": 153000,
+      "2018": 154950,
+      "2019": 161750,
+      "2020": 189000,
+      "2021": 196000,
+      "2022": 200000,
+      "2023": 210000,
+      "2024": 225000,
+      "2025": 245000,
+      "2026": 249819
+    }
   },
   {
     "rank": 81,
@@ -807,7 +1928,21 @@
     "sales": 328,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/3494/CA/Chula-Vista/housing-market"
+    "source": "https://www.redfin.com/city/3494/CA/Chula-Vista/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 449500,
+      "2017": 500000,
+      "2018": 510000,
+      "2019": 535000,
+      "2020": 590000,
+      "2021": 720000,
+      "2022": 710000,
+      "2023": 765000,
+      "2024": 813750,
+      "2025": 800000,
+      "2026": 836893
+    }
   },
   {
     "rank": 82,
@@ -817,7 +1952,21 @@
     "sales": 806,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/6438/IN/Fort-Wayne/housing-market"
+    "source": "https://www.redfin.com/city/6438/IN/Fort-Wayne/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 110000,
+      "2017": 120000,
+      "2018": 126950,
+      "2019": 139804,
+      "2020": 157000,
+      "2021": 170000,
+      "2022": 191250,
+      "2023": 200000,
+      "2024": 220000,
+      "2025": 215000,
+      "2026": 235829
+    }
   },
   {
     "rank": 83,
@@ -827,7 +1976,21 @@
     "sales": 491,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/2832/NY/Buffalo/housing-market"
+    "source": "https://www.redfin.com/city/2832/NY/Buffalo/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 80000,
+      "2017": 95000,
+      "2018": 105900,
+      "2019": 125000,
+      "2020": 135000,
+      "2021": 167000,
+      "2022": 180000,
+      "2023": 185000,
+      "2024": 192000,
+      "2025": 217750,
+      "2026": 224837
+    }
   },
   {
     "rank": 84,
@@ -837,7 +2000,21 @@
     "sales": 878,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/11455/TX/Lubbock/housing-market"
+    "source": "https://www.redfin.com/city/11455/TX/Lubbock/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 154700,
+      "2017": 156000,
+      "2018": 172000,
+      "2019": 174900,
+      "2020": 199000,
+      "2021": 215000,
+      "2022": 242000,
+      "2023": 239900,
+      "2024": 238000,
+      "2025": 235255,
+      "2026": 239826
+    }
   },
   {
     "rank": 85,
@@ -847,7 +2024,21 @@
     "sales": 233,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/10568/TX/Laredo/housing-market"
+    "source": "https://www.redfin.com/city/10568/TX/Laredo/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 169000,
+      "2017": 169000,
+      "2018": 173000,
+      "2019": 184687,
+      "2020": 194450,
+      "2021": 217000,
+      "2022": 229000,
+      "2023": 230900,
+      "2024": 239250,
+      "2025": 250650,
+      "2026": 234830
+    }
   },
   {
     "rank": 86,
@@ -857,7 +2048,21 @@
     "sales": 1026,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/15203/FL/Port-St-Lucie/housing-market"
+    "source": "https://www.redfin.com/city/15203/FL/Port-St-Lucie/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 185000,
+      "2017": 211000,
+      "2018": 225465,
+      "2019": 239900,
+      "2020": 258000,
+      "2021": 335000,
+      "2022": 395770,
+      "2023": 400665,
+      "2024": 413000,
+      "2025": 409000,
+      "2026": 404706
+    }
   },
   {
     "rank": 87,
@@ -867,7 +2072,21 @@
     "sales": 963,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/16164/FL/St-Petersburg/housing-market"
+    "source": "https://www.redfin.com/city/16164/FL/St-Petersburg/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 180000,
+      "2017": 192500,
+      "2018": 227500,
+      "2019": 237000,
+      "2020": 290000,
+      "2021": 331700,
+      "2022": 385000,
+      "2023": 469900,
+      "2024": 439000,
+      "2025": 405000,
+      "2026": 411701
+    }
   },
   {
     "rank": 88,
@@ -877,7 +2096,21 @@
     "sales": 771,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/19458/OH/Toledo/housing-market"
+    "source": "https://www.redfin.com/city/19458/OH/Toledo/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 63000,
+      "2017": 67000,
+      "2018": 74200,
+      "2019": 84000,
+      "2020": 100000,
+      "2021": 110000,
+      "2022": 105500,
+      "2023": 118950,
+      "2024": 128000,
+      "2025": 138000,
+      "2026": 139899
+    }
   },
   {
     "rank": 89,
@@ -887,7 +2120,21 @@
     "sales": 439,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/7102/AZ/Glendale/housing-market"
+    "source": "https://www.redfin.com/city/7102/AZ/Glendale/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 207500,
+      "2017": 219500,
+      "2018": 235000,
+      "2019": 264153,
+      "2020": 300000,
+      "2021": 385000,
+      "2022": 403990,
+      "2023": 425000,
+      "2024": 425000,
+      "2025": 429995,
+      "2026": 419696
+    }
   },
   {
     "rank": 90,
@@ -897,7 +2144,21 @@
     "sales": 648,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/19017/NC/Winston-Salem/housing-market"
+    "source": "https://www.redfin.com/city/19017/NC/Winston-Salem/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 139950,
+      "2017": 143000,
+      "2018": 155990,
+      "2019": 165000,
+      "2020": 205000,
+      "2021": 220000,
+      "2022": 256500,
+      "2023": 260000,
+      "2024": 269900,
+      "2025": 272250,
+      "2026": 284793
+    }
   },
   {
     "rank": 91,
@@ -907,7 +2168,21 @@
     "sales": 241,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/9410/TX/Irving/housing-market"
+    "source": "https://www.redfin.com/city/9410/TX/Irving/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 255000,
+      "2017": 252000,
+      "2018": 265125,
+      "2019": 269450,
+      "2020": 302750,
+      "2021": 329000,
+      "2022": 370000,
+      "2023": 381000,
+      "2024": 395000,
+      "2025": 385000,
+      "2026": 379725
+    }
   },
   {
     "rank": 92,
@@ -917,7 +2192,21 @@
     "sales": 758,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/4144/VA/Chesapeake/housing-market"
+    "source": "https://www.redfin.com/city/4144/VA/Chesapeake/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 265450,
+      "2017": 265000,
+      "2018": 274900,
+      "2019": 281725,
+      "2020": 302000,
+      "2021": 330000,
+      "2022": 358563,
+      "2023": 362000,
+      "2024": 399000,
+      "2025": 400000,
+      "2026": 414699
+    }
   },
   {
     "rank": 93,
@@ -927,7 +2216,21 @@
     "sales": 350,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/30821/TX/Garland/housing-market"
+    "source": "https://www.redfin.com/city/30821/TX/Garland/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 173250,
+      "2017": 194000,
+      "2018": 199950,
+      "2019": 208000,
+      "2020": 232500,
+      "2021": 275000,
+      "2022": 312000,
+      "2023": 313950,
+      "2024": 310000,
+      "2025": 295000,
+      "2026": 298783
+    }
   },
   {
     "rank": 94,
@@ -937,7 +2240,21 @@
     "sales": 1141,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/16660/AZ/Scottsdale/housing-market"
+    "source": "https://www.redfin.com/city/16660/AZ/Scottsdale/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 390000,
+      "2017": 421950,
+      "2018": 455000,
+      "2019": 475000,
+      "2020": 587500,
+      "2021": 690000,
+      "2022": 789500,
+      "2023": 816000,
+      "2024": 875000,
+      "2025": 870000,
+      "2026": 923930
+    }
   },
   {
     "rank": 95,
@@ -947,7 +2264,21 @@
     "sales": 750,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/2287/ID/Boise/housing-market"
+    "source": "https://www.redfin.com/city/2287/ID/Boise/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 224500,
+      "2017": 249200,
+      "2018": 290000,
+      "2019": 324900,
+      "2020": 390000,
+      "2021": 485000,
+      "2022": 490618,
+      "2023": 499995,
+      "2024": 507700,
+      "2025": 524990,
+      "2026": 529616
+    }
   },
   {
     "rank": 96,
@@ -957,7 +2288,21 @@
     "sales": 593,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/17149/VA/Richmond/housing-market"
+    "source": "https://www.redfin.com/city/17149/VA/Richmond/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 214900,
+      "2017": 220000,
+      "2018": 219000,
+      "2019": 250000,
+      "2020": 306500,
+      "2021": 330000,
+      "2022": 335000,
+      "2023": 361250,
+      "2024": 400000,
+      "2025": 395000,
+      "2026": 404706
+    }
   },
   {
     "rank": 97,
@@ -967,7 +2312,21 @@
     "sales": 470,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/30844/TX/Frisco/housing-market"
+    "source": "https://www.redfin.com/city/30844/TX/Frisco/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 381000,
+      "2017": 405000,
+      "2018": 416000,
+      "2019": 414900,
+      "2020": 445000,
+      "2021": 574900,
+      "2022": 650000,
+      "2023": 670000,
+      "2024": 685000,
+      "2025": 675000,
+      "2026": 624547
+    }
   },
   {
     "rank": 98,
@@ -977,7 +2336,21 @@
     "sales": 1323,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/2654/FL/Cape-Coral/housing-market"
+    "source": "https://www.redfin.com/city/2654/FL/Cape-Coral/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 205000,
+      "2017": 223500,
+      "2018": 228065,
+      "2019": 235750,
+      "2020": 272000,
+      "2021": 356000,
+      "2022": 395000,
+      "2023": 389000,
+      "2024": 385000,
+      "2025": 365000,
+      "2026": 364735
+    }
   },
   {
     "rank": 99,
@@ -987,7 +2360,21 @@
     "sales": 511,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/11666/TX/McKinney/housing-market"
+    "source": "https://www.redfin.com/city/11666/TX/McKinney/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 293000,
+      "2017": 310000,
+      "2018": 310000,
+      "2019": 318000,
+      "2020": 359000,
+      "2021": 450000,
+      "2022": 505000,
+      "2023": 512300,
+      "2024": 500000,
+      "2025": 499990,
+      "2026": 499638
+    }
   },
   {
     "rank": 100,
@@ -997,6 +2384,404 @@
     "sales": 800,
     "periodEnd": "2026-11-30",
     "periodMonths": 3,
-    "source": "https://www.redfin.com/city/9408/AL/Huntsville/housing-market"
+    "source": "https://www.redfin.com/city/9408/AL/Huntsville/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 185155,
+      "2017": 197931,
+      "2018": 217900,
+      "2019": 230900,
+      "2020": 259900,
+      "2021": 290000,
+      "2022": 325000,
+      "2023": 330400,
+      "2024": 333000,
+      "2025": 325000,
+      "2026": 324764
+    }
+  },
+  {
+    "rank": 101,
+    "city": "Salt Lake City",
+    "state": "UT",
+    "medianSalePrice": 644532,
+    "sales": 401,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/17150/UT/Salt-Lake-City/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 285000,
+      "2017": 313750,
+      "2018": 348950,
+      "2019": 369990,
+      "2020": 410000,
+      "2021": 515000,
+      "2022": 557500,
+      "2023": 520000,
+      "2024": 558500,
+      "2025": 575000,
+      "2026": 644532
+    }
+  },
+  {
+    "rank": 102,
+    "city": "Sioux Falls",
+    "state": "SD",
+    "medianSalePrice": 332009,
+    "sales": 631,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/15282/SD/Sioux-Falls/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 185000,
+      "2017": 192415,
+      "2018": 203000,
+      "2019": 223900,
+      "2020": 242000,
+      "2021": 262000,
+      "2022": 294950,
+      "2023": 305000,
+      "2024": 325000,
+      "2025": 330000,
+      "2026": 332009
+    }
+  },
+  {
+    "rank": 103,
+    "city": "Des Moines",
+    "state": "IA",
+    "medianSalePrice": 219786,
+    "sales": 599,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/5415/IA/Des-Moines/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 125000,
+      "2017": 134000,
+      "2018": 142500,
+      "2019": 150000,
+      "2020": 167250,
+      "2021": 182500,
+      "2022": 190750,
+      "2023": 201000,
+      "2024": 205000,
+      "2025": 220000,
+      "2026": 219786
+    }
+  },
+  {
+    "rank": 104,
+    "city": "Little Rock",
+    "state": "AR",
+    "medianSalePrice": 269804,
+    "sales": 579,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/10455/AR/Little-Rock/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 185000,
+      "2017": 175000,
+      "2018": 174000,
+      "2019": 182250,
+      "2020": 216250,
+      "2021": 215000,
+      "2022": 227000,
+      "2023": 238000,
+      "2024": 245000,
+      "2025": 275000,
+      "2026": 269804
+    }
+  },
+  {
+    "rank": 105,
+    "city": "Providence",
+    "state": "RI",
+    "medianSalePrice": 547053,
+    "sales": 308,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/15272/RI/Providence/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 169250,
+      "2017": 210000,
+      "2018": 231000,
+      "2019": 262500,
+      "2020": 305000,
+      "2021": 346500,
+      "2022": 385000,
+      "2023": 430000,
+      "2024": 510000,
+      "2025": 540000,
+      "2026": 547053
+    }
+  },
+  {
+    "rank": 106,
+    "city": "Charleston",
+    "state": "SC",
+    "medianSalePrice": 684194,
+    "sales": 711,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/3478/SC/Charleston/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 295250,
+      "2017": 309995,
+      "2018": 334448,
+      "2019": 332300,
+      "2020": 365000,
+      "2021": 437500,
+      "2022": 515000,
+      "2023": 575000,
+      "2024": 650000,
+      "2025": 625000,
+      "2026": 684194
+    }
+  },
+  {
+    "rank": 107,
+    "city": "Bridgeport",
+    "state": "CT",
+    "medianSalePrice": 424692,
+    "sales": 203,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/2070/CT/Bridgeport/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 124000,
+      "2017": 152500,
+      "2018": 175000,
+      "2019": 191250,
+      "2020": 240000,
+      "2021": 274150,
+      "2022": 300000,
+      "2023": 341000,
+      "2024": 361000,
+      "2025": 398500,
+      "2026": 424692
+    }
+  },
+  {
+    "rank": 108,
+    "city": "Jackson",
+    "state": "MS",
+    "medianSalePrice": 129906,
+    "sales": 255,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/9165/MS/Jackson/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 91250,
+      "2017": 97500,
+      "2018": 105000,
+      "2019": 110625,
+      "2020": 137500,
+      "2021": 150000,
+      "2022": 138200,
+      "2023": 72250,
+      "2024": 102000,
+      "2025": 140000,
+      "2026": 129906
+    }
+  },
+  {
+    "rank": 109,
+    "city": "Fargo",
+    "state": "ND",
+    "medianSalePrice": 340153,
+    "sales": 302,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/6610/ND/Fargo/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 214900,
+      "2017": 214500,
+      "2018": 219500,
+      "2019": 227900,
+      "2020": 237900,
+      "2021": 251750,
+      "2022": 271000,
+      "2023": 275000,
+      "2024": 300900,
+      "2025": 306000,
+      "2026": 340153
+    }
+  },
+  {
+    "rank": 110,
+    "city": "Billings",
+    "state": "MT",
+    "medianSalePrice": 394714,
+    "sales": 365,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/1720/MT/Billings/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 230000,
+      "2017": 229900,
+      "2018": 235000,
+      "2019": 239900,
+      "2020": 269900,
+      "2021": 300000,
+      "2022": 352250,
+      "2023": 359450,
+      "2024": 379900,
+      "2025": 369500,
+      "2026": 394714
+    }
+  },
+  {
+    "rank": 111,
+    "city": "Manchester",
+    "state": "NH",
+    "medianSalePrice": 459667,
+    "sales": 304,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/11504/NH/Manchester/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 213000,
+      "2017": 214000,
+      "2018": 240000,
+      "2019": 260000,
+      "2020": 295000,
+      "2021": 325000,
+      "2022": 365000,
+      "2023": 415000,
+      "2024": 450000,
+      "2025": 460000,
+      "2026": 459667
+    }
+  },
+  {
+    "rank": 112,
+    "city": "Wilmington",
+    "state": "DE",
+    "medianSalePrice": 229833,
+    "sales": 187,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/19583/DE/Wilmington/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 129900,
+      "2017": 138000,
+      "2018": 132000,
+      "2019": 128500,
+      "2020": 199000,
+      "2021": 175000,
+      "2022": 208500,
+      "2023": 225000,
+      "2024": 245000,
+      "2025": 235000,
+      "2026": 229833
+    }
+  },
+  {
+    "rank": 113,
+    "city": "Portland",
+    "state": "ME",
+    "medianSalePrice": 599565,
+    "sales": 209,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/15614/ME/Portland/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 289500,
+      "2017": 317500,
+      "2018": 330000,
+      "2019": 330000,
+      "2020": 400000,
+      "2021": 486500,
+      "2022": 525000,
+      "2023": 580000,
+      "2024": 610000,
+      "2025": 650000,
+      "2026": 599565
+    }
+  },
+  {
+    "rank": 114,
+    "city": "Cheyenne",
+    "state": "WY",
+    "medianSalePrice": 384721,
+    "sales": 232,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/3616/WY/Cheyenne/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 219900,
+      "2017": 229000,
+      "2018": 248500,
+      "2019": 260000,
+      "2020": 285000,
+      "2021": 331500,
+      "2022": 339500,
+      "2023": 345000,
+      "2024": 355000,
+      "2025": 380000,
+      "2026": 384721
+    }
+  },
+  {
+    "rank": 115,
+    "city": "Charleston",
+    "state": "WV",
+    "medianSalePrice": 193610,
+    "sales": 119,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/3787/WV/Charleston/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 164000,
+      "2017": 184500,
+      "2018": 148600,
+      "2019": 142000,
+      "2020": 160000,
+      "2021": 189450,
+      "2022": 178500,
+      "2023": 200500,
+      "2024": 215000,
+      "2025": 180000,
+      "2026": 193610
+    }
+  },
+  {
+    "rank": 116,
+    "city": "Burlington",
+    "state": "VT",
+    "medianSalePrice": 492143,
+    "sales": 62,
+    "periodEnd": "2026-11-30",
+    "periodMonths": 3,
+    "source": "https://www.redfin.com/city/2749/VT/Burlington/housing-market",
+    "historySource": "https://www.redfin.com/news/data-center/downloads/",
+    "history": {
+      "2016": 272000,
+      "2017": 292500,
+      "2018": 353500,
+      "2019": 320000,
+      "2020": 382500,
+      "2021": 450000,
+      "2022": 499500,
+      "2023": 508000,
+      "2024": 512500,
+      "2025": 505000,
+      "2026": 492143
+    }
   }
 ]
