@@ -37,10 +37,12 @@ export function createMap(cities,ui,select){
   return el
  })
  baseMap()
+ const mapValue=(d,k=ui.metric)=>ui.isScore(k)?ui.rankNumber(d,k):ui.format(d[k],k)
  function showTip(i){
   const d=cities[i],p=positions[i]
   if(!p||d===ui.city)return
-  tip.innerHTML=`<strong>${d.full}${ui.periodLabel?' · '+ui.periodLabel:''}</strong>`+(ui.labor?['laborScore','unemployment','longTerm','underemployment']:['income','price','ratio','share']).map(k=>`<div><span>${ui.info[k].short}</span><b style="color:${k===ui.metric?ui.color(d):'white'}">${ui.format(d[k],k)}</b></div>`).join('')
+  const keys=ui.overall?['overall','affordabilityScore','laborScore','income','price']:ui.labor?['laborScore','fullTime','anyWork','prime','unemployment']:['income','price','ratio','share']
+  tip.innerHTML=`<strong>${d.full}${ui.periodLabel?' · '+ui.periodLabel:''}</strong>`+keys.map(k=>`<div><span>${ui.info[k].short}</span><b style="color:${ui.isScore(k)||k===ui.metric||ui.change?ui.color(d,k):'white'}">${mapValue(d,k)}</b></div>`).join('')
   tip.hidden=false
   const a=tip.offsetWidth/2,b=tip.offsetHeight/2
   tip.style.left=clip(p.x,a+7,w-a-7)+'px'
@@ -97,7 +99,7 @@ export function createMap(cities,ui,select){
    }
    el.style.cssText=locationStyle(p.x,p.y)+'--hit:'+hit+'px;--size:'+p.r*2+'px;--color:'+ui.color(d)+';'
    el.setAttribute('aria-pressed',d===ui.city)
-   el.setAttribute('aria-label',d.city+', '+d.state+', '+ui.info[ui.metric].label+(ui.periodLabel?' '+ui.periodLabel+' ':' ')+ui.format(d[ui.metric]))
+   el.setAttribute('aria-label',d.full+', '+ui.info[ui.metric].label+(ui.periodLabel?' '+ui.periodLabel:'')+' '+mapValue(d)+(ui.snapshot?' of '+cities.length:''))
    el.hidden=p.x<0||p.y<0||p.x>w||p.y>h
    if(!el.hidden)occupied.push([p.x-r,p.y-r,p.x+r,p.y+r])
   }
@@ -109,7 +111,7 @@ export function createMap(cities,ui,select){
    if(i<0||points[i].hidden)continue
    const d=cities[i],sel=d===ui.city,pt=positions[i],label=['Washington','Charleston','Portland'].includes(d.city)?d.full:d.city
    const size=mob?12:13
-   const value=sel?ui.format(d[ui.metric]):''
+   const value=sel?(ui.snapshot?ui.rank(d,ui.metric):mapValue(d)):''
    const bw=sel?(textWidth(label+' '+value,14)+40)/2:(textWidth(label,size)+7)/2
    const bh=sel?18:9, gap=pt.r+(sel?15:5)
    let target=null

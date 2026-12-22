@@ -15,7 +15,8 @@
 <header id="mast">
  <a href="./" class="brand" aria-label="Real US Wages home"><img width="35" height="35" src="mark.svg" alt="">Real US Wages</a>
  <nav aria-label="Page sections">
-  <a href="#explore"><i data-icon="map"></i>Map</a>
+  <a href="#explore" aria-current="location"><i data-icon="map"></i>Map</a>
+  <a href="#conclusions"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-5 4 3 6-8m-5 0h5v5"/></svg>Conclusions</a>
   <a href="#ranking"><i data-icon="list"></i>Rankings</a>
  </nav>
  <div class="switch" id="tax-mode" role="group" aria-label="Income basis">
@@ -47,6 +48,7 @@
      <div id="suggestions" role="listbox" aria-label="Matching cities" hidden></div>
     </div>
     <div id="metrics" role="group" aria-label="Map metric">
+     <button data-metric="overall" aria-pressed="false">Overall</button>
      <button data-metric="ratio" aria-pressed="true"><i data-icon="ratio"></i><span>Price-to-income</span></button>
      <button data-metric="income" aria-pressed="false"><i data-icon="wallet"></i>Income</button>
      <button data-metric="price" aria-pressed="false"><i data-icon="house"></i>Home price</button>
@@ -66,8 +68,46 @@
     <p id="ratio-guide"></p>
    </div>
   </div>
-  <a class="rankings-link" href="#ranking"><i data-icon="list"></i><span>View city rankings</span><i data-icon="down"></i></a>
+  <div class="map-links">
+   <a href="#conclusions"><span>Conclusions</span><i data-icon="down"></i></a>
+   <a class="rankings-link" href="#ranking"><span><span class="link-prefix">View all </span><span class="city-count"></span>city rankings</span><i data-icon="down"></i></a>
+  </div>
   <aside id="detail" aria-label="Selected city"></aside>
+ </section>
+ <section id="conclusions" tabindex="-1" aria-labelledby="conclusions-title">
+  <div class="findings-head">
+   <h1 id="conclusions-title">Conclusions</h1>
+   <div class="finding-controls">
+    <label class="finding-select">
+     <select id="finding-metric" aria-label="Conclusions and map metric">
+      <option value="overall">Overall</option>
+      <option value="ratio">Price-to-income</option>
+      <option value="income">Income</option>
+      <option value="price">Home price</option>
+      <option value="laborScore">Labor health</option>
+     </select><i data-icon="down"></i>
+    </label>
+    <div class="time-mode switch" role="group" aria-label="Conclusions period"></div>
+   </div>
+  </div>
+  <p id="finding-scope"></p>
+  <div class="findings-layout">
+   <article id="city-outlook" aria-live="polite" aria-atomic="true"></article>
+   <aside class="city-benchmark" aria-label="Compare a city with the median">
+    <div class="benchmark-head">
+     <label class="finding-select"><select id="finding-city" aria-label="City to compare with the median"></select><i data-icon="down"></i></label>
+     <a href="#explore">View on map <i data-icon="up"></i></a>
+    </div>
+    <div id="benchmark" aria-live="polite" aria-atomic="true"></div>
+   </aside>
+  </div>
+  <p class="outlook-note">The latest surveys describe residents, including people outside the labor force. They can’t predict your chances of finding or keeping a job. Individual income includes part-time workers. The price-to-income ratio doesn’t measure mortgage eligibility.</p>
+  <h2 id="all-findings"></h2>
+  <div id="findings" aria-live="polite" aria-atomic="true"></div>
+  <div class="findings-footer">
+   <p id="finding-note"></p>
+   <a href="#ranking">See rankings <i data-icon="down"></i></a>
+  </div>
  </section>
  <section id="ranking" tabindex="-1" aria-labelledby="rankings-title">
   <div class="table-head">
@@ -75,6 +115,8 @@
    <div class="time-mode switch" role="group" aria-label="Rankings view"></div>
    <div class="searchbox"><i data-icon="search"></i><input id="filter" type="search" placeholder="Filter by city or state" aria-label="Filter by city or state"></div>
   </div>
+  <button id="labor-columns" class="outline" aria-controls="columns rows" hidden></button>
+  <div id="leaders" hidden></div>
   <div class="scroll"><table aria-labelledby="rankings-title">
    <thead><tr id="columns"></tr></thead><tbody id="rows"></tbody>
   </table></div>
@@ -88,6 +130,13 @@
 <template id="about">
  <div class="prose">
   <p>Explore the 100 most populous US cities plus the largest city in each of the 16 states that would otherwise be missing. The sample includes Washington, DC.</p>
+  <section class="overall-method">
+   <h3>Overall rank · Work and homeownership</h3>
+   <p>Rank #1 is best. We order cities by their unrounded scores, so cities with the same displayed score may have different ranks. Exact ties share a rank. Map colors in Overall and Labor health show rank ranges from green for the highest-ranked cities to red for the lowest.</p>
+   <p>Housing affordability and labor health each carry 50% of the weight. We multiply the two scores and take the square root. This geometric mean rewards cities that do well on both measures. For example, two scores of 60 give 60 overall, while 90 and 30 give about 52.</p>
+   <p>For affordability, we divide median home sale price by estimated median annual post-tax individual income. Lower ratios earn higher scores. Labor health combines the four city employment measures in the Labor health view. Each component scores 0 to 100 based on the share of other cities it beats, with ties counting half.</p>
+   <p>A score of zero on either component gives an overall score of zero. This means the city ranked last on one measure. It says nothing about your personal odds of finding a job or buying a home. We use the latest data, regardless of other views. Small differences can reflect survey uncertainty.</p>
+  </section>
   <h3>What the ratio means</h3>
   <p>We divide the median home sale price by one person’s annual median income. At 8×, the home costs eight years of income, so one year of income covers 12.5% of the price. A rising multiple means homes have become more expensive relative to income. In the rankings, the income / price column shows the share of the home price covered by a year’s income.</p>
   <p>The ratio ignores other earners, living expenses, down payments, financing and property taxes. It can’t tell you how long it would take to save for a home.</p>
@@ -102,17 +151,19 @@
   <p><a target="_blank" rel="noopener" href="https://www.redfin.com/news/data-center/">Redfin</a> reports the median sale price of all home types, including condos. Current prices cover September–November 2026 except for New Orleans, which uses July–September 2026. For 115 cities we use the same three-month window every year from 2016 to 2026. The mix of homes sold can affect the median.</p>
   <p>Redfin’s bulk price series is missing for New Orleans. Its 2016–2025 values come from <a target="_blank" rel="noopener" href="https://townratings.com/la/new-orleans/housing">TownRatings</a>, which weights Redfin’s monthly median sale prices by sales volume and rounds them to thousands of dollars. The 2026 median comes from the city’s Redfin page. Its ten-year price and ratio changes are approximate.</p>
   <h3>Ten-year changes</h3>
+  <p>Green indicates a change that helps buyers, such as rising income or a falling price-to-income ratio. Gray means no visible change. Yellow, orange, red and crimson signal worsening conditions. The deeper colors start at 10%, 20% and 35% for income losses, declining income share and rising ratios. For home price increases they start at 50%, 75% and 100%. Each chart segment compares consecutive years. The headline compares the full decade.</p>
   <p>We compare the latest figure with its value ten years earlier. Each ratio pairs a home price with the income release one year earlier, or two years earlier for cities using five-year estimates. Dollar changes include inflation. The map and rankings show percentage changes relative to the starting value. Home prices and price-to-income ratios use the sale year on the chart. Select View annual figures to see the exact pairings.</p>
-  <h3>10-year projection</h3>
-  <p>We calculate separate compound annual growth rates for each city’s home prices and income using the two ends of the last decade. We apply those rates to the latest figures for ten more years, then divide each projected price by that year’s projected income. A lower price-to-income ratio means fewer years of income are needed to match the price. A higher ratio means more.</p>
-  <p>Prices extend to 2036 and income to 2035, or 2034 for the three cities with five-year estimates. In post-tax mode we extend the growth of estimated post-tax income directly. We make no prediction about future tax laws. Population stays at its latest value. The projections include inflation and illustrate what would happen if past growth continued. Rapid growth can produce extreme results.</p>
   <section class="labor-method">
    <h3>Labor health</h3>
-   <p>Higher scores mean fewer people out of work or working fewer hours than they want, relative to the other cities. We add the unemployment rate and the estimated underemployment rate, then add the estimated long-term unemployment rate again so prolonged unemployment counts twice. All three rates use the civilian labor force as the denominator.</p>
-   <p>We rank cities by that sum, from 100 for the lowest to 0 for the highest, spacing ranks evenly and averaging ties. A score of 80 means the city ranks ahead of roughly 80% of this sample. Small differences can reflect sampling error.</p>
-   <h3>How we estimate city rates</h3>
-   <p>City employment and unemployment come from the Census Bureau’s American Community Survey, table B23025, for 2025. Burlington, Vermont and Charleston, West Virginia use 2020–2024 averages. We apply the same statewide shares to cities in each state. Local conditions can differ.</p>
-   <p>For long-term unemployment, we apply the share unemployed for at least 27 weeks among all unemployed people in the state to the city’s unemployed population. See the <a href="https://www.bls.gov/opub/geographic-profile/2025/home.htm#table26" target="_blank" rel="noopener">Bureau of Labor Statistics duration table</a>.</p>
+   <p>We use four city survey measures. For residents aged 25–54, we give 45% weight to the share who usually worked at least 35 hours per week for 50 to 52 weeks, 25% to the share who worked at any point in the past 12 months and 20% to the share of civilians employed at survey time. The remaining 10% rewards lower unemployment in the civilian labor force aged 16 and over.</p>
+   <p>The first two measures overlap by design. Both come from Census table B23027 and include all residents in the age group. Unemployment comes from table B23025. Both tables use 2025 data except for Burlington, Vermont and Charleston, West Virginia, which use 2020–2024 estimates.</p>
+   <p>We subtract the unemployment rate from 100% before weighting. The highest weighted total ranks #1. Labor health scores run from 100 for the highest total to 0 for the lowest, spacing scores evenly and averaging ties. A score of 80 places a city ahead of roughly 80% of this sample. Small differences can reflect sampling error.</p>
+   <p>Prime-age employment divides employed civilians aged 25–54 by all civilians that age, including those who stopped looking. Other reasons for being out of work include caregiving, study and disability. We use Census tables B23001 or C23001 from 2025, with 2020–2024 estimates for Burlington, Charleston (West Virginia), Portland (Maine) and Wilmington (Delaware).</p>
+   <h3>Supplementary estimates from state data</h3>
+   <p>These estimates have no effect on the score. We apply the same statewide shares to cities in each state. Local conditions can differ.</p>
+   <p>Discouraged workers want a job, are available and looked within the past year, but stopped searching in the last four weeks because they saw poor prospects. They are outside the labor force. We estimate their number per 100 labor force participants using state rates, 100 × (U-4 − U-3) / (100 − U-4). Small differences between rounded state rates make these counts approximate.</p>
+   <p>Broad unemployment (U-6) includes the unemployed, involuntary part-time workers and everyone marginally attached, including discouraged workers. The denominator is the labor force plus marginally attached workers. We estimate this latter group using U-5 in place of U-4 in the formula above. These city estimates are modeled, and people who last searched more than a year ago fall outside both groups.</p>
+   <p>Unemployment, long-term unemployment and underemployment use the civilian labor force as their denominator. For long-term unemployment, we apply the share unemployed for at least 27 weeks among all unemployed people in the state to the city’s unemployed population. See the <a href="https://www.bls.gov/opub/geographic-profile/2025/home.htm#table26" target="_blank" rel="noopener">Bureau of Labor Statistics duration table</a>.</p>
    <p>Underemployment covers people working part time for economic reasons who want full-time work. It excludes skill mismatch. We multiply city employment by the statewide share working part time involuntarily, calculated as (U-6 − U-5) / (100 − U-5) from <a href="https://www.bls.gov/lau/stalt25q4.htm" target="_blank" rel="noopener">state labor underutilization rates</a>. Both state sources average 2025 excluding October. Published figures are rounded.</p>
   </section>
   <h3>Geography and rankings</h3>

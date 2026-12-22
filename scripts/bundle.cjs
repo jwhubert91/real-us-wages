@@ -3,7 +3,7 @@ const read=name=>fs.readFileSync(dir+name,'utf8')
 const url=(file,mime)=>'data:'+mime+';base64,'+fs.readFileSync(dir+file).toString('base64')
 let css=read('style.css'),head=''
 for(let name of ['inter','dm-sans']){css=css.replace('fonts/'+name+'.woff2',url('fonts/'+name+'.woff2','font/woff2'));head+='<!-- '+read('fonts/'+name+'-license.txt')+' -->\n'}
-const source=['atlas','cities','icons','landmarks','skyline','taxes','metrics','map','app']
+const source=['atlas','cities','icons','landmarks','skyline','taxes','metrics','conclusions','map','app']
 let js=source.map(key=>{
  let src=read(key+'.js').replace(/^import .+?$/gm,'')
  let vars=[...src.matchAll(/^export (?:function|const) (\w+)/gm)].map(m=>m[1])

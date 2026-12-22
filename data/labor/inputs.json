@@ -4,697 +4,1509 @@
       "period": "2025",
       "laborForce": 39044,
       "employed": 37158,
-      "unemployed": 1886
+      "unemployed": 1886,
+      "primePeriod": "2020\u20132024",
+      "primeTable": "B23001",
+      "primePopulation": 30186,
+      "primeEmployed": 24061,
+      "workPopulation": 32396,
+      "fullTimeWorkers": 20240,
+      "workedPastYear": 26459
     },
     "1150000": {
       "period": "2025",
       "laborForce": 406918,
       "employed": 377470,
-      "unemployed": 29448
+      "unemployed": 29448,
+      "primeTable": "B23001",
+      "primePopulation": 340426,
+      "primeEmployed": 282055,
+      "primePeriod": "2025",
+      "workPopulation": 344405,
+      "fullTimeWorkers": 242042,
+      "workedPastYear": 301369
     },
     "1210275": {
       "period": "2025",
       "laborForce": 124778,
       "employed": 117131,
-      "unemployed": 7647
+      "unemployed": 7647,
+      "primeTable": "B23001",
+      "primePopulation": 86748,
+      "primeEmployed": 74521,
+      "primePeriod": "2025",
+      "workPopulation": 86748,
+      "fullTimeWorkers": 58575,
+      "workedPastYear": 78021
     },
     "1235000": {
       "period": "2025",
       "laborForce": 525077,
       "employed": 499121,
-      "unemployed": 25956
+      "unemployed": 25956,
+      "primeTable": "B23001",
+      "primePopulation": 407453,
+      "primeEmployed": 327003,
+      "primePeriod": "2025",
+      "workPopulation": 414838,
+      "fullTimeWorkers": 273040,
+      "workedPastYear": 353527
     },
     "1245000": {
       "period": "2025",
       "laborForce": 285964,
       "employed": 274871,
-      "unemployed": 11093
+      "unemployed": 11093,
+      "primeTable": "B23001",
+      "primePopulation": 231955,
+      "primeEmployed": 196066,
+      "primePeriod": "2025",
+      "workPopulation": 231955,
+      "fullTimeWorkers": 164919,
+      "workedPastYear": 202664
     },
     "1253000": {
       "period": "2025",
       "laborForce": 195342,
       "employed": 189781,
-      "unemployed": 5561
+      "unemployed": 5561,
+      "primeTable": "B23001",
+      "primePopulation": 165210,
+      "primeEmployed": 143751,
+      "primePeriod": "2025",
+      "workPopulation": 165269,
+      "fullTimeWorkers": 118290,
+      "workedPastYear": 147851
     },
     "1258715": {
       "period": "2025",
       "laborForce": 137657,
       "employed": 132177,
-      "unemployed": 5480
+      "unemployed": 5480,
+      "primeTable": "B23001",
+      "primePopulation": 99655,
+      "primeEmployed": 85622,
+      "primePeriod": "2025",
+      "workPopulation": 99749,
+      "fullTimeWorkers": 70409,
+      "workedPastYear": 88746
     },
     "1263000": {
       "period": "2025",
       "laborForce": 150196,
       "employed": 144274,
-      "unemployed": 5922
+      "unemployed": 5922,
+      "primeTable": "B23001",
+      "primePopulation": 112659,
+      "primeEmployed": 94602,
+      "primePeriod": "2025",
+      "workPopulation": 112862,
+      "fullTimeWorkers": 75876,
+      "workedPastYear": 99775
     },
     "1271000": {
       "period": "2025",
       "laborForce": 245924,
       "employed": 232859,
-      "unemployed": 13065
+      "unemployed": 13065,
+      "primeTable": "B23001",
+      "primePopulation": 175884,
+      "primeEmployed": 150382,
+      "primePeriod": "2025",
+      "workPopulation": 177489,
+      "fullTimeWorkers": 125712,
+      "workedPastYear": 158165
     },
     "1304000": {
       "period": "2025",
       "laborForce": 327523,
       "employed": 312350,
-      "unemployed": 15173
+      "unemployed": 15173,
+      "primeTable": "B23001",
+      "primePopulation": 259665,
+      "primeEmployed": 223187,
+      "primePeriod": "2025",
+      "workPopulation": 260334,
+      "fullTimeWorkers": 188241,
+      "workedPastYear": 235912
     },
     "1571550": {
       "period": "2025",
       "laborForce": 181295,
       "employed": 176498,
-      "unemployed": 4797
+      "unemployed": 4797,
+      "primeTable": "B23001",
+      "primePopulation": 127019,
+      "primeEmployed": 106391,
+      "primePeriod": "2025",
+      "workPopulation": 133556,
+      "fullTimeWorkers": 91538,
+      "workedPastYear": 117860
     },
     "1608830": {
       "period": "2025",
       "laborForce": 137725,
       "employed": 133903,
-      "unemployed": 3822
+      "unemployed": 3822,
+      "primeTable": "B23001",
+      "primePopulation": 98779,
+      "primeEmployed": 85609,
+      "primePeriod": "2025",
+      "workPopulation": 98870,
+      "fullTimeWorkers": 66990,
+      "workedPastYear": 89348
     },
     "1714000": {
       "period": "2025",
       "laborForce": 1577086,
       "employed": 1460699,
-      "unemployed": 116387
+      "unemployed": 116387,
+      "primeTable": "B23001",
+      "primePopulation": 1289083,
+      "primeEmployed": 1052007,
+      "primePeriod": "2025",
+      "workPopulation": 1289222,
+      "fullTimeWorkers": 828981,
+      "workedPastYear": 1111867
     },
     "1825000": {
       "period": "2025",
       "laborForce": 142695,
       "employed": 134533,
-      "unemployed": 8162
+      "unemployed": 8162,
+      "primeTable": "B23001",
+      "primePopulation": 102646,
+      "primeEmployed": 82731,
+      "primePeriod": "2025",
+      "workPopulation": 102927,
+      "fullTimeWorkers": 65031,
+      "workedPastYear": 87989
     },
     "1836003": {
       "period": "2025",
       "laborForce": 496882,
       "employed": 469537,
-      "unemployed": 27345
+      "unemployed": 27345,
+      "primeTable": "B23001",
+      "primePopulation": 378055,
+      "primeEmployed": 317219,
+      "primePeriod": "2025",
+      "workPopulation": 378361,
+      "fullTimeWorkers": 258303,
+      "workedPastYear": 336546
     },
     "1921000": {
       "period": "2025",
       "laborForce": 124406,
       "employed": 117188,
-      "unemployed": 7218
+      "unemployed": 7218,
+      "primeTable": "B23001",
+      "primePopulation": 90130,
+      "primeEmployed": 78282,
+      "primePeriod": "2025",
+      "workPopulation": 90130,
+      "fullTimeWorkers": 62769,
+      "workedPastYear": 83941
     },
     "2079000": {
       "period": "2025",
       "laborForce": 212493,
       "employed": 204292,
-      "unemployed": 8201
+      "unemployed": 8201,
+      "primeTable": "B23001",
+      "primePopulation": 153304,
+      "primeEmployed": 125314,
+      "primePeriod": "2025",
+      "workPopulation": 154688,
+      "fullTimeWorkers": 101056,
+      "workedPastYear": 132241
     },
     "2146027": {
       "period": "2025",
       "laborForce": 185650,
       "employed": 176708,
-      "unemployed": 8942
+      "unemployed": 8942,
+      "primeTable": "B23001",
+      "primePopulation": 129373,
+      "primeEmployed": 109425,
+      "primePeriod": "2025",
+      "workPopulation": 129659,
+      "fullTimeWorkers": 88124,
+      "workedPastYear": 116168
     },
     "2148006": {
       "period": "2025",
       "laborForce": 339636,
       "employed": 318449,
-      "unemployed": 21187
+      "unemployed": 21187,
+      "primeTable": "B23001",
+      "primePopulation": 260223,
+      "primeEmployed": 212362,
+      "primePeriod": "2025",
+      "workPopulation": 260587,
+      "fullTimeWorkers": 169645,
+      "workedPastYear": 222510
     },
     "2255000": {
       "period": "2025",
       "laborForce": 193758,
       "employed": 183065,
-      "unemployed": 10693
+      "unemployed": 10693,
+      "primeTable": "B23001",
+      "primePopulation": 149626,
+      "primeEmployed": 121718,
+      "primePeriod": "2025",
+      "workPopulation": 150121,
+      "fullTimeWorkers": 96496,
+      "workedPastYear": 129316
     },
     "2360545": {
       "period": "2025",
       "laborForce": 43020,
       "employed": 40867,
-      "unemployed": 2153
+      "unemployed": 2153,
+      "primePeriod": "2020\u20132024",
+      "primeTable": "B23001",
+      "primePopulation": 32221,
+      "primeEmployed": 27315,
+      "workPopulation": 33008,
+      "fullTimeWorkers": 21995,
+      "workedPastYear": 29437
     },
     "2404000": {
       "period": "2025",
       "laborForce": 305852,
       "employed": 283785,
-      "unemployed": 22067
+      "unemployed": 22067,
+      "primeTable": "B23001",
+      "primePopulation": 245746,
+      "primeEmployed": 196399,
+      "primePeriod": "2025",
+      "workPopulation": 247292,
+      "fullTimeWorkers": 161965,
+      "workedPastYear": 211547
     },
     "2507000": {
       "period": "2025",
       "laborForce": 409134,
       "employed": 388987,
-      "unemployed": 20147
+      "unemployed": 20147,
+      "primeTable": "B23001",
+      "primePopulation": 310650,
+      "primeEmployed": 260809,
+      "primePeriod": "2025",
+      "workPopulation": 311024,
+      "fullTimeWorkers": 206323,
+      "workedPastYear": 279315
     },
     "2622000": {
       "period": "2025",
       "laborForce": 288590,
       "employed": 254220,
-      "unemployed": 34370
+      "unemployed": 34370,
+      "primeTable": "B23001",
+      "primePopulation": 257313,
+      "primeEmployed": 169509,
+      "primePeriod": "2025",
+      "workPopulation": 257313,
+      "fullTimeWorkers": 123789,
+      "workedPastYear": 190941
     },
     "2743000": {
       "period": "2025",
       "laborForce": 270638,
       "employed": 251904,
-      "unemployed": 18734
+      "unemployed": 18734,
+      "primeTable": "B23001",
+      "primePopulation": 206002,
+      "primeEmployed": 171633,
+      "primePeriod": "2025",
+      "workPopulation": 206002,
+      "fullTimeWorkers": 133426,
+      "workedPastYear": 184029
     },
     "2758000": {
       "period": "2025",
       "laborForce": 173851,
       "employed": 165520,
-      "unemployed": 8331
+      "unemployed": 8331,
+      "primeTable": "B23001",
+      "primePopulation": 131820,
+      "primeEmployed": 111355,
+      "primePeriod": "2025",
+      "workPopulation": 131820,
+      "fullTimeWorkers": 88413,
+      "workedPastYear": 117159
     },
     "2836000": {
       "period": "2025",
       "laborForce": 71994,
       "employed": 66305,
-      "unemployed": 5689
+      "unemployed": 5689,
+      "primeTable": "B23001",
+      "primePopulation": 55099,
+      "primeEmployed": 43239,
+      "primePeriod": "2025",
+      "workPopulation": 55831,
+      "fullTimeWorkers": 35197,
+      "workedPastYear": 46312
     },
     "2938000": {
       "period": "2025",
       "laborForce": 293361,
       "employed": 280309,
-      "unemployed": 13052
+      "unemployed": 13052,
+      "primeTable": "B23001",
+      "primePopulation": 222610,
+      "primeEmployed": 187556,
+      "primePeriod": "2025",
+      "workPopulation": 222807,
+      "fullTimeWorkers": 156271,
+      "workedPastYear": 194732
     },
     "2965000": {
       "period": "2025",
       "laborForce": 154544,
       "employed": 148043,
-      "unemployed": 6501
+      "unemployed": 6501,
+      "primeTable": "B23001",
+      "primePopulation": 126555,
+      "primeEmployed": 104712,
+      "primePeriod": "2025",
+      "workPopulation": 127431,
+      "fullTimeWorkers": 83400,
+      "workedPastYear": 111046
     },
     "3006550": {
       "period": "2025",
       "laborForce": 67485,
       "employed": 65712,
-      "unemployed": 1773
+      "unemployed": 1773,
+      "primeTable": "C23001",
+      "primePopulation": 46649,
+      "primeEmployed": 40219,
+      "primePeriod": "2025",
+      "workPopulation": 46649,
+      "fullTimeWorkers": 31804,
+      "workedPastYear": 42456
     },
     "3128000": {
       "period": "2025",
       "laborForce": 168243,
       "employed": 162697,
-      "unemployed": 5546
+      "unemployed": 5546,
+      "primeTable": "B23001",
+      "primePopulation": 110837,
+      "primeEmployed": 94954,
+      "primePeriod": "2025",
+      "workPopulation": 111285,
+      "fullTimeWorkers": 78910,
+      "workedPastYear": 100554
     },
     "3137000": {
       "period": "2025",
       "laborForce": 274063,
       "employed": 262817,
-      "unemployed": 11246
+      "unemployed": 11246,
+      "primeTable": "B23001",
+      "primePopulation": 192447,
+      "primeEmployed": 164576,
+      "primePeriod": "2025",
+      "workPopulation": 194439,
+      "fullTimeWorkers": 137522,
+      "workedPastYear": 173517
     },
     "3231900": {
       "period": "2025",
       "laborForce": 187945,
       "employed": 178154,
-      "unemployed": 9791
+      "unemployed": 9791,
+      "primeTable": "B23001",
+      "primePopulation": 140628,
+      "primeEmployed": 115605,
+      "primePeriod": "2025",
+      "workPopulation": 141204,
+      "fullTimeWorkers": 93096,
+      "workedPastYear": 123374
     },
     "3240000": {
       "period": "2025",
       "laborForce": 357175,
       "employed": 335312,
-      "unemployed": 21863
+      "unemployed": 21863,
+      "primeTable": "B23001",
+      "primePopulation": 276100,
+      "primeEmployed": 221241,
+      "primePeriod": "2025",
+      "workPopulation": 280374,
+      "fullTimeWorkers": 180292,
+      "workedPastYear": 237925
     },
     "3251800": {
       "period": "2025",
       "laborForce": 150609,
       "employed": 139361,
-      "unemployed": 11248
+      "unemployed": 11248,
+      "primeTable": "B23001",
+      "primePopulation": 118241,
+      "primeEmployed": 91448,
+      "primePeriod": "2025",
+      "workPopulation": 120416,
+      "fullTimeWorkers": 77852,
+      "workedPastYear": 98702
     },
     "3260600": {
       "period": "2025",
       "laborForce": 161468,
       "employed": 151597,
-      "unemployed": 9871
+      "unemployed": 9871,
+      "primeTable": "B23001",
+      "primePopulation": 117411,
+      "primeEmployed": 96723,
+      "primePeriod": "2025",
+      "workPopulation": 118654,
+      "fullTimeWorkers": 79882,
+      "workedPastYear": 104281
     },
     "3345140": {
       "period": "2025",
       "laborForce": 66159,
       "employed": 62845,
-      "unemployed": 3314
+      "unemployed": 3314,
+      "primeTable": "C23001",
+      "primePopulation": 47912,
+      "primeEmployed": 39839,
+      "primePeriod": "2025",
+      "workPopulation": 47912,
+      "fullTimeWorkers": 34692,
+      "workedPastYear": 41574
     },
     "3436000": {
       "period": "2025",
       "laborForce": 179826,
       "employed": 170252,
-      "unemployed": 9574
+      "unemployed": 9574,
+      "primeTable": "B23001",
+      "primePopulation": 158601,
+      "primeEmployed": 130185,
+      "primePeriod": "2025",
+      "workPopulation": 158601,
+      "fullTimeWorkers": 109695,
+      "workedPastYear": 136240
     },
     "3451000": {
       "period": "2025",
       "laborForce": 166612,
       "employed": 148386,
-      "unemployed": 18226
+      "unemployed": 18226,
+      "primeTable": "B23001",
+      "primePopulation": 138621,
+      "primeEmployed": 99445,
+      "primePeriod": "2025",
+      "workPopulation": 138621,
+      "fullTimeWorkers": 73490,
+      "workedPastYear": 108291
     },
     "3502000": {
       "period": "2025",
       "laborForce": 297959,
       "employed": 284360,
-      "unemployed": 13599
+      "unemployed": 13599,
+      "primeTable": "B23001",
+      "primePopulation": 220211,
+      "primeEmployed": 185572,
+      "primePeriod": "2025",
+      "workPopulation": 221665,
+      "fullTimeWorkers": 149248,
+      "workedPastYear": 195673
     },
     "3611000": {
       "period": "2025",
       "laborForce": 137156,
       "employed": 126779,
-      "unemployed": 10377
+      "unemployed": 10377,
+      "primeTable": "B23001",
+      "primePopulation": 113594,
+      "primeEmployed": 85942,
+      "primePeriod": "2025",
+      "workPopulation": 113594,
+      "fullTimeWorkers": 63880,
+      "workedPastYear": 94022
     },
     "3651000": {
       "period": "2025",
       "laborForce": 4563744,
       "employed": 4246241,
-      "unemployed": 317503
+      "unemployed": 317503,
+      "primeTable": "B23001",
+      "primePopulation": 3738861,
+      "primeEmployed": 2965006,
+      "primePeriod": "2025",
+      "workPopulation": 3741053,
+      "fullTimeWorkers": 2313611,
+      "workedPastYear": 3132125
     },
     "3712000": {
       "period": "2025",
       "laborForce": 568349,
       "employed": 544572,
-      "unemployed": 23777
+      "unemployed": 23777,
+      "primeTable": "B23001",
+      "primePopulation": 447789,
+      "primeEmployed": 383188,
+      "primePeriod": "2025",
+      "workPopulation": 448534,
+      "fullTimeWorkers": 317400,
+      "workedPastYear": 397919
     },
     "3719000": {
       "period": "2025",
       "laborForce": 180266,
       "employed": 172316,
-      "unemployed": 7950
+      "unemployed": 7950,
+      "primeTable": "B23001",
+      "primePopulation": 138958,
+      "primeEmployed": 122048,
+      "primePeriod": "2025",
+      "workPopulation": 139137,
+      "fullTimeWorkers": 98758,
+      "workedPastYear": 127315
     },
     "3728000": {
       "period": "2025",
       "laborForce": 162460,
       "employed": 154375,
-      "unemployed": 8085
+      "unemployed": 8085,
+      "primeTable": "B23001",
+      "primePopulation": 117390,
+      "primeEmployed": 95709,
+      "primePeriod": "2025",
+      "workPopulation": 117614,
+      "fullTimeWorkers": 80046,
+      "workedPastYear": 101722
     },
     "3755000": {
       "period": "2025",
       "laborForce": 307812,
       "employed": 293013,
-      "unemployed": 14799
+      "unemployed": 14799,
+      "primeTable": "B23001",
+      "primePopulation": 231122,
+      "primeEmployed": 204130,
+      "primePeriod": "2025",
+      "workPopulation": 231122,
+      "fullTimeWorkers": 166382,
+      "workedPastYear": 212102
     },
     "3775000": {
       "period": "2025",
       "laborForce": 130858,
       "employed": 124878,
-      "unemployed": 5980
+      "unemployed": 5980,
+      "primeTable": "B23001",
+      "primePopulation": 96241,
+      "primeEmployed": 76819,
+      "primePeriod": "2025",
+      "workPopulation": 98041,
+      "fullTimeWorkers": 64621,
+      "workedPastYear": 83104
     },
     "3825700": {
       "period": "2025",
       "laborForce": 81615,
       "employed": 78503,
-      "unemployed": 3112
+      "unemployed": 3112,
+      "primeTable": "C23001",
+      "primePopulation": 52419,
+      "primeEmployed": 47589,
+      "primePeriod": "2025",
+      "workPopulation": 52588,
+      "fullTimeWorkers": 41311,
+      "workedPastYear": 49699
     },
     "3915000": {
       "period": "2025",
       "laborForce": 180343,
       "employed": 169836,
-      "unemployed": 10507
+      "unemployed": 10507,
+      "primeTable": "B23001",
+      "primePopulation": 132701,
+      "primeEmployed": 109818,
+      "primePeriod": "2025",
+      "workPopulation": 132701,
+      "fullTimeWorkers": 87168,
+      "workedPastYear": 116562
     },
     "3916000": {
       "period": "2025",
       "laborForce": 191116,
       "employed": 174382,
-      "unemployed": 16734
+      "unemployed": 16734,
+      "primeTable": "B23001",
+      "primePopulation": 150663,
+      "primeEmployed": 111817,
+      "primePeriod": "2025",
+      "workPopulation": 150663,
+      "fullTimeWorkers": 92534,
+      "workedPastYear": 122297
     },
     "3918000": {
       "period": "2025",
       "laborForce": 545976,
       "employed": 518672,
-      "unemployed": 27304
+      "unemployed": 27304,
+      "primeTable": "B23001",
+      "primePopulation": 425372,
+      "primeEmployed": 353042,
+      "primePeriod": "2025",
+      "workPopulation": 426592,
+      "fullTimeWorkers": 275725,
+      "workedPastYear": 374188
     },
     "3977000": {
       "period": "2025",
       "laborForce": 131187,
       "employed": 122214,
-      "unemployed": 8973
+      "unemployed": 8973,
+      "primeTable": "B23001",
+      "primePopulation": 103953,
+      "primeEmployed": 78738,
+      "primePeriod": "2025",
+      "workPopulation": 104009,
+      "fullTimeWorkers": 60659,
+      "workedPastYear": 85354
     },
     "4055000": {
       "period": "2025",
       "laborForce": 382980,
       "employed": 367302,
-      "unemployed": 15678
+      "unemployed": 15678,
+      "primeTable": "B23001",
+      "primePopulation": 296121,
+      "primeEmployed": 244932,
+      "primePeriod": "2025",
+      "workPopulation": 299471,
+      "fullTimeWorkers": 199782,
+      "workedPastYear": 257957
     },
     "4075000": {
       "period": "2025",
       "laborForce": 213258,
       "employed": 202923,
-      "unemployed": 10335
+      "unemployed": 10335,
+      "primeTable": "B23001",
+      "primePopulation": 165891,
+      "primeEmployed": 129255,
+      "primePeriod": "2025",
+      "workPopulation": 166219,
+      "fullTimeWorkers": 103676,
+      "workedPastYear": 138849
     },
     "4159000": {
       "period": "2025",
       "laborForce": 378495,
       "employed": 357994,
-      "unemployed": 20501
+      "unemployed": 20501,
+      "primeTable": "B23001",
+      "primePopulation": 314391,
+      "primeEmployed": 260800,
+      "primePeriod": "2025",
+      "workPopulation": 314487,
+      "fullTimeWorkers": 193704,
+      "workedPastYear": 275186
     },
     "4260000": {
       "period": "2025",
       "laborForce": 835220,
       "employed": 778732,
-      "unemployed": 56488
+      "unemployed": 56488,
+      "primeTable": "B23001",
+      "primePopulation": 689141,
+      "primeEmployed": 550590,
+      "primePeriod": "2025",
+      "workPopulation": 689507,
+      "fullTimeWorkers": 448042,
+      "workedPastYear": 584898
     },
     "4261000": {
       "period": "2025",
       "laborForce": 183824,
       "employed": 176103,
-      "unemployed": 7721
+      "unemployed": 7721,
+      "primeTable": "B23001",
+      "primePopulation": 137617,
+      "primeEmployed": 118765,
+      "primePeriod": "2025",
+      "workPopulation": 137617,
+      "fullTimeWorkers": 95064,
+      "workedPastYear": 125128
     },
     "4459000": {
       "period": "2025",
       "laborForce": 104714,
       "employed": 98947,
-      "unemployed": 5767
+      "unemployed": 5767,
+      "primeTable": "B23001",
+      "primePopulation": 82436,
+      "primeEmployed": 64464,
+      "primePeriod": "2025",
+      "workPopulation": 82625,
+      "fullTimeWorkers": 49897,
+      "workedPastYear": 69197
     },
     "4513330": {
       "period": "2025",
       "laborForce": 92848,
       "employed": 90442,
-      "unemployed": 2406
+      "unemployed": 2406,
+      "primeTable": "B23001",
+      "primePopulation": 72135,
+      "primeEmployed": 63180,
+      "primePeriod": "2025",
+      "workPopulation": 72248,
+      "fullTimeWorkers": 49491,
+      "workedPastYear": 65338
     },
     "4659020": {
       "period": "2025",
       "laborForce": 124891,
       "employed": 121092,
-      "unemployed": 3799
+      "unemployed": 3799,
+      "primeTable": "B23001",
+      "primePopulation": 89142,
+      "primeEmployed": 77481,
+      "primePeriod": "2025",
+      "workPopulation": 90072,
+      "fullTimeWorkers": 64896,
+      "workedPastYear": 82555
     },
     "4748000": {
       "period": "2025",
       "laborForce": 305889,
       "employed": 288340,
-      "unemployed": 17549
+      "unemployed": 17549,
+      "primeTable": "B23001",
+      "primePopulation": 240059,
+      "primeEmployed": 188913,
+      "primePeriod": "2025",
+      "workPopulation": 240115,
+      "fullTimeWorkers": 148972,
+      "workedPastYear": 198065
     },
     "4752006": {
       "period": "2025",
       "laborForce": 443326,
       "employed": 427132,
-      "unemployed": 16194
+      "unemployed": 16194,
+      "primeTable": "B23001",
+      "primePopulation": 341288,
+      "primeEmployed": 302137,
+      "primePeriod": "2025",
+      "workPopulation": 341288,
+      "fullTimeWorkers": 247589,
+      "workedPastYear": 312968
     },
     "4804000": {
       "period": "2025",
       "laborForce": 225845,
       "employed": 213548,
-      "unemployed": 12297
+      "unemployed": 12297,
+      "primeTable": "B23001",
+      "primePopulation": 165507,
+      "primeEmployed": 139333,
+      "primePeriod": "2025",
+      "workPopulation": 165697,
+      "fullTimeWorkers": 113593,
+      "workedPastYear": 144263
     },
     "4805000": {
       "period": "2025",
       "laborForce": 633672,
       "employed": 604875,
-      "unemployed": 28797
+      "unemployed": 28797,
+      "primeTable": "B23001",
+      "primePopulation": 528145,
+      "primeEmployed": 448760,
+      "primePeriod": "2025",
+      "workPopulation": 528601,
+      "fullTimeWorkers": 373107,
+      "workedPastYear": 469218
     },
     "4817000": {
       "period": "2025",
       "laborForce": 160139,
       "employed": 152906,
-      "unemployed": 7233
+      "unemployed": 7233,
+      "primeTable": "B23001",
+      "primePopulation": 122874,
+      "primeEmployed": 98303,
+      "primePeriod": "2025",
+      "workPopulation": 123800,
+      "fullTimeWorkers": 82293,
+      "workedPastYear": 103560
     },
     "4819000": {
       "period": "2025",
       "laborForce": 731580,
       "employed": 691640,
-      "unemployed": 39940
+      "unemployed": 39940,
+      "primeTable": "B23001",
+      "primePopulation": 595242,
+      "primeEmployed": 473451,
+      "primePeriod": "2025",
+      "workPopulation": 595737,
+      "fullTimeWorkers": 389827,
+      "workedPastYear": 502384
     },
     "4824000": {
       "period": "2025",
       "laborForce": 325259,
       "employed": 307232,
-      "unemployed": 18027
+      "unemployed": 18027,
+      "primeTable": "B23001",
+      "primePopulation": 258776,
+      "primeEmployed": 195128,
+      "primePeriod": "2025",
+      "workPopulation": 266631,
+      "fullTimeWorkers": 164638,
+      "workedPastYear": 215125
     },
     "4827000": {
       "period": "2025",
       "laborForce": 558429,
       "employed": 529830,
-      "unemployed": 28599
+      "unemployed": 28599,
+      "primeTable": "B23001",
+      "primePopulation": 443043,
+      "primeEmployed": 361087,
+      "primePeriod": "2025",
+      "workPopulation": 445539,
+      "fullTimeWorkers": 293701,
+      "workedPastYear": 382547
     },
     "4827684": {
       "period": "2025",
       "laborForce": 137118,
       "employed": 129485,
-      "unemployed": 7633
+      "unemployed": 7633,
+      "primeTable": "B23001",
+      "primePopulation": 107533,
+      "primeEmployed": 92250,
+      "primePeriod": "2025",
+      "workPopulation": 107533,
+      "fullTimeWorkers": 77466,
+      "workedPastYear": 95405
     },
     "4829000": {
       "period": "2025",
       "laborForce": 128061,
       "employed": 123278,
-      "unemployed": 4783
+      "unemployed": 4783,
+      "primeTable": "B23001",
+      "primePopulation": 92049,
+      "primeEmployed": 72508,
+      "primePeriod": "2025",
+      "workPopulation": 92049,
+      "fullTimeWorkers": 61176,
+      "workedPastYear": 74927
     },
     "4835000": {
       "period": "2025",
       "laborForce": 1294830,
       "employed": 1214952,
-      "unemployed": 79878
+      "unemployed": 79878,
+      "primeTable": "B23001",
+      "primePopulation": 1059458,
+      "primeEmployed": 846874,
+      "primePeriod": "2025",
+      "workPopulation": 1061193,
+      "fullTimeWorkers": 680728,
+      "workedPastYear": 903089
     },
     "4837000": {
       "period": "2025",
       "laborForce": 146502,
       "employed": 140000,
-      "unemployed": 6502
+      "unemployed": 6502,
+      "primeTable": "B23001",
+      "primePopulation": 120303,
+      "primeEmployed": 99179,
+      "primePeriod": "2025",
+      "workPopulation": 120303,
+      "fullTimeWorkers": 83012,
+      "workedPastYear": 101363
     },
     "4841464": {
       "period": "2025",
       "laborForce": 127413,
       "employed": 121324,
-      "unemployed": 6089
+      "unemployed": 6089,
+      "primeTable": "B23001",
+      "primePopulation": 102402,
+      "primeEmployed": 79715,
+      "primePeriod": "2025",
+      "workPopulation": 102669,
+      "fullTimeWorkers": 68889,
+      "workedPastYear": 83911
     },
     "4845000": {
       "period": "2025",
       "laborForce": 144583,
       "employed": 139146,
-      "unemployed": 5437
+      "unemployed": 5437,
+      "primeTable": "B23001",
+      "primePopulation": 101201,
+      "primeEmployed": 82092,
+      "primePeriod": "2025",
+      "workPopulation": 101258,
+      "fullTimeWorkers": 65647,
+      "workedPastYear": 88122
     },
     "4845744": {
       "period": "2025",
       "laborForce": 134329,
       "employed": 125759,
-      "unemployed": 8570
+      "unemployed": 8570,
+      "primeTable": "C23001",
+      "primePopulation": 104423,
+      "primeEmployed": 88320,
+      "primePeriod": "2025",
+      "workPopulation": 104493,
+      "fullTimeWorkers": 76588,
+      "workedPastYear": 91059
     },
     "4858016": {
       "period": "2025",
       "laborForce": 163192,
       "employed": 153903,
-      "unemployed": 9289
+      "unemployed": 9289,
+      "primeTable": "B23001",
+      "primePopulation": 122440,
+      "primeEmployed": 98183,
+      "primePeriod": "2025",
+      "workPopulation": 122440,
+      "fullTimeWorkers": 78308,
+      "workedPastYear": 102492
     },
     "4865000": {
       "period": "2025",
       "laborForce": 800701,
       "employed": 751970,
-      "unemployed": 48731
+      "unemployed": 48731,
+      "primeTable": "B23001",
+      "primePopulation": 621936,
+      "primeEmployed": 489680,
+      "primePeriod": "2025",
+      "workPopulation": 629471,
+      "fullTimeWorkers": 391311,
+      "workedPastYear": 521932
     },
     "4967000": {
       "period": "2025",
       "laborForce": 135733,
       "employed": 130763,
-      "unemployed": 4970
+      "unemployed": 4970,
+      "primeTable": "B23001",
+      "primePopulation": 104776,
+      "primeEmployed": 85586,
+      "primePeriod": "2025",
+      "workPopulation": 104929,
+      "fullTimeWorkers": 66535,
+      "workedPastYear": 90324
     },
     "5010675": {
-      "period": "2020–2024",
+      "period": "2020\u20132024",
       "laborForce": 26390,
       "employed": 25255,
-      "unemployed": 1135
+      "unemployed": 1135,
+      "primeTable": "B23001",
+      "primePopulation": 14857,
+      "primeEmployed": 12512,
+      "primePeriod": "2020\u20132024",
+      "workPopulation": 14887,
+      "fullTimeWorkers": 9169,
+      "workedPastYear": 13309
     },
     "5116000": {
       "period": "2025",
       "laborForce": 128057,
       "employed": 123455,
-      "unemployed": 4602
+      "unemployed": 4602,
+      "primeTable": "B23001",
+      "primePopulation": 94455,
+      "primeEmployed": 77734,
+      "primePeriod": "2025",
+      "workPopulation": 100850,
+      "fullTimeWorkers": 66232,
+      "workedPastYear": 89304
     },
     "5167000": {
       "period": "2025",
       "laborForce": 148827,
       "employed": 140259,
-      "unemployed": 8568
+      "unemployed": 8568,
+      "primeTable": "B23001",
+      "primePopulation": 111776,
+      "primeEmployed": 100435,
+      "primePeriod": "2025",
+      "workPopulation": 112036,
+      "fullTimeWorkers": 75170,
+      "workedPastYear": 103822
     },
     "5182000": {
       "period": "2025",
       "laborForce": 236368,
       "employed": 228860,
-      "unemployed": 7508
+      "unemployed": 7508,
+      "primeTable": "B23001",
+      "primePopulation": 168094,
+      "primeEmployed": 145074,
+      "primePeriod": "2025",
+      "workPopulation": 183264,
+      "fullTimeWorkers": 132088,
+      "workedPastYear": 166704
     },
     "5363000": {
       "period": "2025",
       "laborForce": 508075,
       "employed": 481679,
-      "unemployed": 26396
+      "unemployed": 26396,
+      "primeTable": "B23001",
+      "primePopulation": 422074,
+      "primeEmployed": 363060,
+      "primePeriod": "2025",
+      "workPopulation": 422485,
+      "fullTimeWorkers": 289690,
+      "workedPastYear": 381906
     },
     "5414600": {
-      "period": "2020–2024",
+      "period": "2020\u20132024",
       "laborForce": 22833,
       "employed": 21346,
-      "unemployed": 1487
+      "unemployed": 1487,
+      "primeTable": "B23001",
+      "primePopulation": 17864,
+      "primeEmployed": 13361,
+      "primePeriod": "2020\u20132024",
+      "workPopulation": 17974,
+      "fullTimeWorkers": 10721,
+      "workedPastYear": 14167
     },
     "5548000": {
       "period": "2025",
       "laborForce": 174972,
       "employed": 170415,
-      "unemployed": 4557
+      "unemployed": 4557,
+      "primeTable": "B23001",
+      "primePopulation": 120634,
+      "primeEmployed": 107202,
+      "primePeriod": "2025",
+      "workPopulation": 120714,
+      "fullTimeWorkers": 88661,
+      "workedPastYear": 112170
     },
     "5553000": {
       "period": "2025",
       "laborForce": 287144,
       "employed": 269372,
-      "unemployed": 17772
+      "unemployed": 17772,
+      "primeTable": "B23001",
+      "primePopulation": 226999,
+      "primeEmployed": 178333,
+      "primePeriod": "2025",
+      "workPopulation": 226999,
+      "fullTimeWorkers": 133380,
+      "workedPastYear": 190459
     },
     "5613900": {
       "period": "2025",
       "laborForce": 33915,
       "employed": 30972,
-      "unemployed": 2943
+      "unemployed": 2943,
+      "primeTable": "C23001",
+      "primePopulation": 25417,
+      "primeEmployed": 21278,
+      "primePeriod": "2025",
+      "workPopulation": 26545,
+      "fullTimeWorkers": 18832,
+      "workedPastYear": 24249
     },
     "0644000": {
       "period": "2025",
       "laborForce": 2186491,
       "employed": 2042098,
-      "unemployed": 144393
+      "unemployed": 144393,
+      "primeTable": "B23001",
+      "primePopulation": 1753258,
+      "primeEmployed": 1413702,
+      "primePeriod": "2025",
+      "workPopulation": 1754044,
+      "fullTimeWorkers": 1037995,
+      "workedPastYear": 1495430
     },
     "0455000": {
       "period": "2025",
       "laborForce": 933466,
       "employed": 881388,
-      "unemployed": 52078
+      "unemployed": 52078,
+      "primeTable": "B23001",
+      "primePopulation": 716720,
+      "primeEmployed": 586410,
+      "primePeriod": "2025",
+      "workPopulation": 716997,
+      "fullTimeWorkers": 476721,
+      "workedPastYear": 617437
     },
     "0666000": {
       "period": "2025",
       "laborForce": 759052,
       "employed": 711404,
-      "unemployed": 47648
+      "unemployed": 47648,
+      "primeTable": "B23001",
+      "primePopulation": 601892,
+      "primeEmployed": 499720,
+      "primePeriod": "2025",
+      "workPopulation": 621477,
+      "fullTimeWorkers": 404184,
+      "workedPastYear": 541818
     },
     "0668000": {
       "period": "2025",
       "laborForce": 559085,
       "employed": 525588,
-      "unemployed": 33497
+      "unemployed": 33497,
+      "primeTable": "B23001",
+      "primePopulation": 436376,
+      "primeEmployed": 356080,
+      "primePeriod": "2025",
+      "workPopulation": 437199,
+      "fullTimeWorkers": 287349,
+      "workedPastYear": 376536
     },
     "0667000": {
       "period": "2025",
       "laborForce": 497675,
       "employed": 468257,
-      "unemployed": 29418
+      "unemployed": 29418,
+      "primeTable": "B23001",
+      "primePopulation": 410064,
+      "primeEmployed": 346618,
+      "primePeriod": "2025",
+      "workPopulation": 410170,
+      "fullTimeWorkers": 274200,
+      "workedPastYear": 365067
     },
     "0820000": {
       "period": "2025",
       "laborForce": 450699,
       "employed": 432634,
-      "unemployed": 18065
+      "unemployed": 18065,
+      "primeTable": "B23001",
+      "primePopulation": 388279,
+      "primeEmployed": 331291,
+      "primePeriod": "2025",
+      "workPopulation": 389501,
+      "fullTimeWorkers": 268178,
+      "workedPastYear": 348419
     },
     "0627000": {
       "period": "2025",
       "laborForce": 264430,
       "employed": 244639,
-      "unemployed": 19791
+      "unemployed": 19791,
+      "primeTable": "B23001",
+      "primePopulation": 227237,
+      "primeEmployed": 173342,
+      "primePeriod": "2025",
+      "workPopulation": 227557,
+      "fullTimeWorkers": 129625,
+      "workedPastYear": 183340
     },
     "0477000": {
       "period": "2025",
       "laborForce": 275244,
       "employed": 259912,
-      "unemployed": 15332
+      "unemployed": 15332,
+      "primeTable": "B23001",
+      "primePopulation": 203247,
+      "primeEmployed": 157326,
+      "primePeriod": "2025",
+      "workPopulation": 206675,
+      "fullTimeWorkers": 127783,
+      "workedPastYear": 172409
     },
     "0664000": {
       "period": "2025",
       "laborForce": 287158,
       "employed": 266780,
-      "unemployed": 20378
+      "unemployed": 20378,
+      "primeTable": "B23001",
+      "primePopulation": 237740,
+      "primeEmployed": 189122,
+      "primePeriod": "2025",
+      "workPopulation": 238978,
+      "fullTimeWorkers": 149592,
+      "workedPastYear": 201563
     },
     "0446000": {
       "period": "2025",
       "laborForce": 268969,
       "employed": 255547,
-      "unemployed": 13422
+      "unemployed": 13422,
+      "primeTable": "B23001",
+      "primePopulation": 202500,
+      "primeEmployed": 168649,
+      "primePeriod": "2025",
+      "workPopulation": 202500,
+      "fullTimeWorkers": 130659,
+      "workedPastYear": 174741
     },
     "0816000": {
       "period": "2025",
       "laborForce": 268840,
       "employed": 253981,
-      "unemployed": 14859
+      "unemployed": 14859,
+      "primeTable": "B23001",
+      "primePopulation": 197036,
+      "primeEmployed": 164279,
+      "primePeriod": "2025",
+      "workPopulation": 206048,
+      "fullTimeWorkers": 136650,
+      "workedPastYear": 184623
     },
     "0643000": {
       "period": "2025",
       "laborForce": 256688,
       "employed": 240813,
-      "unemployed": 15875
+      "unemployed": 15875,
+      "primeTable": "B23001",
+      "primePopulation": 204480,
+      "primeEmployed": 165591,
+      "primePeriod": "2025",
+      "workPopulation": 204544,
+      "fullTimeWorkers": 130747,
+      "workedPastYear": 172696
     },
     "0653000": {
       "period": "2025",
       "laborForce": 247634,
       "employed": 232599,
-      "unemployed": 15035
+      "unemployed": 15035,
+      "primeTable": "B23001",
+      "primePopulation": 209958,
+      "primeEmployed": 170380,
+      "primePeriod": "2025",
+      "workPopulation": 210009,
+      "fullTimeWorkers": 131204,
+      "workedPastYear": 180781
     },
     "0603526": {
       "period": "2025",
       "laborForce": 198097,
       "employed": 184365,
-      "unemployed": 13732
+      "unemployed": 13732,
+      "primeTable": "B23001",
+      "primePopulation": 160242,
+      "primeEmployed": 126512,
+      "primePeriod": "2025",
+      "workPopulation": 160561,
+      "fullTimeWorkers": 99577,
+      "workedPastYear": 132661
     },
     "0804000": {
       "period": "2025",
       "laborForce": 244331,
       "employed": 231285,
-      "unemployed": 13046
+      "unemployed": 13046,
+      "primeTable": "B23001",
+      "primePopulation": 175692,
+      "primeEmployed": 150769,
+      "primePeriod": "2025",
+      "workPopulation": 179144,
+      "fullTimeWorkers": 120762,
+      "workedPastYear": 161135
     },
     "0602000": {
       "period": "2025",
       "laborForce": 194980,
       "employed": 184933,
-      "unemployed": 10047
+      "unemployed": 10047,
+      "primeTable": "B23001",
+      "primePopulation": 147157,
+      "primeEmployed": 120028,
+      "primePeriod": "2025",
+      "workPopulation": 147693,
+      "fullTimeWorkers": 98284,
+      "workedPastYear": 124614
     },
     "0675000": {
       "period": "2025",
       "laborForce": 160554,
       "employed": 143604,
-      "unemployed": 16950
+      "unemployed": 16950,
+      "primeTable": "B23001",
+      "primePopulation": 127651,
+      "primeEmployed": 95759,
+      "primePeriod": "2025",
+      "workPopulation": 127730,
+      "fullTimeWorkers": 73572,
+      "workedPastYear": 102208
     },
     "0662000": {
       "period": "2025",
       "laborForce": 163423,
       "employed": 152191,
-      "unemployed": 11232
+      "unemployed": 11232,
+      "primeTable": "B23001",
+      "primePopulation": 131967,
+      "primeEmployed": 102681,
+      "primePeriod": "2025",
+      "workPopulation": 132004,
+      "fullTimeWorkers": 80046,
+      "workedPastYear": 107124
     },
     "0636770": {
       "period": "2025",
       "laborForce": 172421,
       "employed": 159891,
-      "unemployed": 12530
+      "unemployed": 12530,
+      "primeTable": "B23001",
+      "primePopulation": 137859,
+      "primeEmployed": 108076,
+      "primePeriod": "2025",
+      "workPopulation": 138426,
+      "fullTimeWorkers": 84191,
+      "workedPastYear": 116349
     },
     "0669000": {
       "period": "2025",
       "laborForce": 167417,
       "employed": 159358,
-      "unemployed": 8059
+      "unemployed": 8059,
+      "primeTable": "B23001",
+      "primePopulation": 129755,
+      "primeEmployed": 106022,
+      "primePeriod": "2025",
+      "workPopulation": 129755,
+      "fullTimeWorkers": 83729,
+      "workedPastYear": 109492
     },
     "0427400": {
       "period": "2025",
       "laborForce": 157196,
       "employed": 150520,
-      "unemployed": 6676
+      "unemployed": 6676,
+      "primeTable": "B23001",
+      "primePopulation": 119732,
+      "primeEmployed": 100377,
+      "primePeriod": "2025",
+      "workPopulation": 119921,
+      "fullTimeWorkers": 83411,
+      "workedPastYear": 106030
     },
     "0203000": {
       "period": "2025",
       "laborForce": 145493,
       "employed": 139737,
-      "unemployed": 5756
+      "unemployed": 5756,
+      "primeTable": "B23001",
+      "primePopulation": 113486,
+      "primeEmployed": 94173,
+      "primePeriod": "2025",
+      "workPopulation": 118842,
+      "fullTimeWorkers": 72627,
+      "workedPastYear": 106169
     },
     "0412000": {
       "period": "2025",
       "laborForce": 157877,
       "employed": 151052,
-      "unemployed": 6825
+      "unemployed": 6825,
+      "primeTable": "B23001",
+      "primePopulation": 120256,
+      "primeEmployed": 101654,
+      "primePeriod": "2025",
+      "workPopulation": 120353,
+      "fullTimeWorkers": 79356,
+      "workedPastYear": 105834
     },
     "0613392": {
       "period": "2025",
       "laborForce": 138441,
       "employed": 129399,
-      "unemployed": 9042
+      "unemployed": 9042,
+      "primeTable": "B23001",
+      "primePopulation": 108013,
+      "primeEmployed": 85308,
+      "primePeriod": "2025",
+      "workPopulation": 111651,
+      "fullTimeWorkers": 70883,
+      "workedPastYear": 91094
     },
     "0427820": {
       "period": "2025",
       "laborForce": 143074,
       "employed": 135679,
-      "unemployed": 7395
+      "unemployed": 7395,
+      "primeTable": "B23001",
+      "primePopulation": 102764,
+      "primeEmployed": 85507,
+      "primePeriod": "2025",
+      "workPopulation": 103281,
+      "fullTimeWorkers": 67111,
+      "workedPastYear": 90430
     },
     "0465000": {
       "period": "2025",
       "laborForce": 126217,
       "employed": 121387,
-      "unemployed": 4830
+      "unemployed": 4830,
+      "primeTable": "B23001",
+      "primePopulation": 83030,
+      "primeEmployed": 69035,
+      "primePeriod": "2025",
+      "workPopulation": 83030,
+      "fullTimeWorkers": 55773,
+      "workedPastYear": 71227
     },
     "0137000": {
       "period": "2025",
       "laborForce": 119822,
       "employed": 112185,
-      "unemployed": 7637
+      "unemployed": 7637,
+      "primeTable": "B23001",
+      "primePopulation": 91431,
+      "primeEmployed": 71921,
+      "primePeriod": "2025",
+      "workPopulation": 91431,
+      "fullTimeWorkers": 59853,
+      "workedPastYear": 78418
     },
     "0541000": {
       "period": "2025",
       "laborForce": 111750,
       "employed": 106961,
-      "unemployed": 4789
+      "unemployed": 4789,
+      "primeTable": "B23001",
+      "primePopulation": 81541,
+      "primeEmployed": 65635,
+      "primePeriod": "2025",
+      "workPopulation": 81687,
+      "fullTimeWorkers": 50530,
+      "workedPastYear": 67643
     },
     "0908000": {
       "period": "2025",
       "laborForce": 79158,
       "employed": 71251,
-      "unemployed": 7907
+      "unemployed": 7907,
+      "primeTable": "B23001",
+      "primePopulation": 58758,
+      "primeEmployed": 41454,
+      "primePeriod": "2025",
+      "workPopulation": 58758,
+      "fullTimeWorkers": 31817,
+      "workedPastYear": 47006
     }
   },
   "states": {
@@ -702,307 +1514,409 @@
       "unemployedThousands": 422,
       "longTermThousands": 135,
       "u5": 5.4,
-      "u6": 8
+      "u6": 8,
+      "u3": 4.2,
+      "u4": 4.6
     },
     "CA": {
       "unemployedThousands": 1048,
       "longTermThousands": 311,
       "u5": 6.3,
-      "u6": 10.2
+      "u6": 10.2,
+      "u3": 5.3,
+      "u4": 5.6
     },
     "IL": {
       "unemployedThousands": 301,
       "longTermThousands": 89,
       "u5": 5.7,
-      "u6": 8.6
+      "u6": 8.6,
+      "u3": 4.6,
+      "u4": 5
     },
     "TX": {
       "unemployedThousands": 656,
       "longTermThousands": 145,
       "u5": 4.9,
-      "u6": 8
+      "u6": 8,
+      "u3": 4.1,
+      "u4": 4.4
     },
     "AZ": {
       "unemployedThousands": 165,
       "longTermThousands": 27,
       "u5": 5.4,
-      "u6": 8.5
+      "u6": 8.5,
+      "u3": 4.3,
+      "u4": 4.6
     },
     "PA": {
       "unemployedThousands": 285,
       "longTermThousands": 61,
       "u5": 5.3,
-      "u6": 7.4
+      "u6": 7.4,
+      "u3": 4.3,
+      "u4": 4.6
     },
     "FL": {
       "unemployedThousands": 427,
       "longTermThousands": 103,
       "u5": 5,
-      "u6": 7.9
+      "u6": 7.9,
+      "u3": 3.8,
+      "u4": 4.3
     },
     "NC": {
       "unemployedThousands": 188,
       "longTermThousands": 45,
       "u5": 4.4,
-      "u6": 6.4
+      "u6": 6.4,
+      "u3": 3.5,
+      "u4": 3.8
     },
     "OH": {
       "unemployedThousands": 287,
       "longTermThousands": 54,
       "u5": 5.7,
-      "u6": 8.1
+      "u6": 8.1,
+      "u3": 4.8,
+      "u4": 5
     },
     "IN": {
       "unemployedThousands": 122,
       "longTermThousands": 21,
       "u5": 4.5,
-      "u6": 7.1
+      "u6": 7.1,
+      "u3": 3.5,
+      "u4": 3.7
     },
     "WA": {
       "unemployedThousands": 200,
       "longTermThousands": 44,
       "u5": 5.8,
-      "u6": 9.2
+      "u6": 9.2,
+      "u3": 5,
+      "u4": 5.2
     },
     "CO": {
       "unemployedThousands": 131,
       "longTermThousands": 30,
       "u5": 4.8,
-      "u6": 8.1
+      "u6": 8.1,
+      "u3": 4,
+      "u4": 4.2
     },
     "TN": {
       "unemployedThousands": 125,
       "longTermThousands": 22,
       "u5": 4.6,
-      "u6": 6.8
+      "u6": 6.8,
+      "u3": 3.6,
+      "u4": 3.9
     },
     "OK": {
       "unemployedThousands": 77,
       "longTermThousands": 17,
       "u5": 4.7,
-      "u6": 7.2
+      "u6": 7.2,
+      "u3": 3.8,
+      "u4": 4
     },
     "DC": {
       "unemployedThousands": 25,
       "longTermThousands": 7,
       "u5": 7,
-      "u6": 10
+      "u6": 10,
+      "u3": 6,
+      "u4": 6.2
     },
     "NV": {
       "unemployedThousands": 81,
       "longTermThousands": 19,
       "u5": 5.6,
-      "u6": 9.8
+      "u6": 9.8,
+      "u3": 4.8,
+      "u4": 5.1
     },
     "MA": {
       "unemployedThousands": 179,
       "longTermThousands": 47,
       "u5": 5.3,
-      "u6": 7.6
+      "u6": 7.6,
+      "u3": 4.5,
+      "u4": 4.8
     },
     "MI": {
       "unemployedThousands": 259,
       "longTermThousands": 48,
       "u5": 6.3,
-      "u6": 9.2
+      "u6": 9.2,
+      "u3": 5.2,
+      "u4": 5.5
     },
     "KY": {
       "unemployedThousands": 97,
       "longTermThousands": 15,
       "u5": 5.7,
-      "u6": 8.3
+      "u6": 8.3,
+      "u3": 4.6,
+      "u4": 4.9
     },
     "OR": {
       "unemployedThousands": 119,
       "longTermThousands": 31,
       "u5": 6.5,
-      "u6": 9.6
+      "u6": 9.6,
+      "u3": 5.4,
+      "u4": 5.7
     },
     "MD": {
       "unemployedThousands": 142,
       "longTermThousands": 23,
       "u5": 5.6,
-      "u6": 8
+      "u6": 8,
+      "u3": 4.4,
+      "u4": 4.7
     },
     "WI": {
       "unemployedThousands": 106,
       "longTermThousands": 17,
       "u5": 4.1,
-      "u6": 6.5
+      "u6": 6.5,
+      "u3": 3.4,
+      "u4": 3.5
     },
     "NM": {
       "unemployedThousands": 41,
       "longTermThousands": 8,
       "u5": 5.3,
-      "u6": 8.4
+      "u6": 8.4,
+      "u3": 4.2,
+      "u4": 4.5
     },
     "GA": {
       "unemployedThousands": 179,
       "longTermThousands": 45,
       "u5": 4.3,
-      "u6": 6.5
+      "u6": 6.5,
+      "u3": 3.3,
+      "u4": 3.5
     },
     "MO": {
       "unemployedThousands": 122,
       "longTermThousands": 17,
       "u5": 4.5,
-      "u6": 6.4
+      "u6": 6.4,
+      "u3": 3.8,
+      "u4": 4
     },
     "NE": {
       "unemployedThousands": 36,
       "longTermThousands": 7,
       "u5": 4,
-      "u6": 6.3
+      "u6": 6.3,
+      "u3": 3.2,
+      "u4": 3.4
     },
     "VA": {
       "unemployedThousands": 191,
       "longTermThousands": 43,
       "u5": 5.3,
-      "u6": 8.2
+      "u6": 8.2,
+      "u3": 4.3,
+      "u4": 4.6
     },
     "MN": {
       "unemployedThousands": 136,
       "longTermThousands": 21,
       "u5": 5.2,
-      "u6": 7.9
+      "u6": 7.9,
+      "u3": 4.3,
+      "u4": 4.4
     },
     "KS": {
       "unemployedThousands": 56,
       "longTermThousands": 10,
       "u5": 4.2,
-      "u6": 6.7
+      "u6": 6.7,
+      "u3": 3.6,
+      "u4": 3.7
     },
     "LA": {
       "unemployedThousands": 90,
       "longTermThousands": 23,
       "u5": 5.1,
-      "u6": 7.6
+      "u6": 7.6,
+      "u3": 4.3,
+      "u4": 4.6
     },
     "HI": {
       "unemployedThousands": 17,
       "longTermThousands": 3,
       "u5": 3.7,
-      "u6": 5.7
+      "u6": 5.7,
+      "u3": 2.5,
+      "u4": 2.7
     },
     "NJ": {
       "unemployedThousands": 239,
       "longTermThousands": 54,
       "u5": 5.9,
-      "u6": 8.7
+      "u6": 8.7,
+      "u3": 4.9,
+      "u4": 5.2
     },
     "AK": {
       "unemployedThousands": 19,
       "longTermThousands": 4,
       "u5": 6.4,
-      "u6": 9
+      "u6": 9,
+      "u3": 5.1,
+      "u4": 5.5
     },
     "ID": {
       "unemployedThousands": 35,
       "longTermThousands": 5,
       "u5": 4.2,
-      "u6": 6.5
+      "u6": 6.5,
+      "u3": 3.5,
+      "u4": 3.7
     },
     "AL": {
       "unemployedThousands": 65,
       "longTermThousands": 13,
       "u5": 3.5,
-      "u6": 5.3
+      "u6": 5.3,
+      "u3": 2.7,
+      "u4": 3
     },
     "UT": {
       "unemployedThousands": 68,
       "longTermThousands": 12,
       "u5": 4.3,
-      "u6": 7
+      "u6": 7,
+      "u3": 3.7,
+      "u4": 3.9
     },
     "SD": {
       "unemployedThousands": 12,
       "longTermThousands": 2,
       "u5": 3,
-      "u6": 5
+      "u6": 5,
+      "u3": 2.5,
+      "u4": 2.7
     },
     "IA": {
       "unemployedThousands": 68,
       "longTermThousands": 12,
       "u5": 4.5,
-      "u6": 7.1
+      "u6": 7.1,
+      "u3": 4,
+      "u4": 4.1
     },
     "AR": {
       "unemployedThousands": 65,
       "longTermThousands": 14,
       "u5": 5.5,
-      "u6": 7.9
+      "u6": 7.9,
+      "u3": 4.5,
+      "u4": 4.8
     },
     "RI": {
       "unemployedThousands": 28,
       "longTermThousands": 8,
       "u5": 5.7,
-      "u6": 8.6
+      "u6": 8.6,
+      "u3": 4.8,
+      "u4": 5
     },
     "SC": {
       "unemployedThousands": 112,
       "longTermThousands": 18,
       "u5": 5.2,
-      "u6": 7.5
+      "u6": 7.5,
+      "u3": 4.2,
+      "u4": 4.4
     },
     "CT": {
       "unemployedThousands": 88,
       "longTermThousands": 24,
       "u5": 5.4,
-      "u6": 8.2
+      "u6": 8.2,
+      "u3": 4.5,
+      "u4": 4.7
     },
     "MS": {
       "unemployedThousands": 51,
       "longTermThousands": 12,
       "u5": 4.9,
-      "u6": 7.1
+      "u6": 7.1,
+      "u3": 3.9,
+      "u4": 4.4
     },
     "ND": {
       "unemployedThousands": 12,
       "longTermThousands": 2,
       "u5": 3.3,
-      "u6": 5.5
+      "u6": 5.5,
+      "u3": 2.8,
+      "u4": 2.9
     },
     "MT": {
       "unemployedThousands": 19,
       "longTermThousands": 2,
       "u5": 4.1,
-      "u6": 6.8
+      "u6": 6.8,
+      "u3": 3.3,
+      "u4": 3.5
     },
     "NH": {
       "unemployedThousands": 25,
       "longTermThousands": 4,
       "u5": 4,
-      "u6": 5.9
+      "u6": 5.9,
+      "u3": 3.2,
+      "u4": 3.4
     },
     "DE": {
       "unemployedThousands": 29,
       "longTermThousands": 6,
       "u5": 6.4,
-      "u6": 9
+      "u6": 9,
+      "u3": 5.5,
+      "u4": 5.7
     },
     "ME": {
       "unemployedThousands": 23,
       "longTermThousands": 4,
       "u5": 4.4,
-      "u6": 7.5
+      "u6": 7.5,
+      "u3": 3.2,
+      "u4": 3.4
     },
     "WY": {
       "unemployedThousands": 10,
       "longTermThousands": 1,
       "u5": 3.9,
-      "u6": 6.4
+      "u6": 6.4,
+      "u3": 3.4,
+      "u4": 3.5
     },
     "WV": {
       "unemployedThousands": 30,
       "longTermThousands": 8,
       "u5": 4.7,
-      "u6": 7.1
+      "u6": 7.1,
+      "u3": 3.9,
+      "u4": 4.1
     },
     "VT": {
       "unemployedThousands": 10,
       "longTermThousands": 1,
       "u5": 3.5,
-      "u6": 5.8
+      "u6": 5.8,
+      "u3": 2.8,
+      "u4": 2.9
     }
   }
 }
