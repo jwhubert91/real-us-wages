@@ -59,6 +59,7 @@ export function exportCSV(cities){
   'Prime-age survey period','Census age table','Civilian population 25–54','Employed civilians 25–54','Prime-age employment %','Estimated discouraged workers per 100 labor force participants','Estimated discouraged workers (nearest 100)','Estimated marginally attached per 100 labor force participants','Modeled broad unemployment U-6 %',
   'Overall rank','Overall score out of 100 (higher is better)','Post-tax affordability score out of 100','% of residents aged 25–54 who usually worked 35+ hours a week for 50+ weeks in the past 12 months','Residents ages 25–54','Residents aged 25–54 who usually worked 35+ hours a week for 50+ weeks in the past 12 months','Full-time survey period',
   'Residents aged 25–54 who worked in the past 12 months','% of residents aged 25–54 who worked in the past 12 months',
+  'Worker earnings survey period','Median annual earnings for full-time year-round civilian workers 16+ (B24022)','Earnings margin of error','Estimated post-tax worker earnings','Employment-adjusted price-to-earnings ratio',
   ...years.flatMap(n=>['Income year','Gross income in US dollars','Post-tax income in US dollars (2025 rules)','Sale year','Home price in US dollars','Price / gross income','Price / post-tax income'].map(k=>k+' ('+(n===0?'latest':n===1?'1 year earlier':n+' years earlier')+')'))]
  const data=rows.map(({d,tax,before,after})=>[d.city,d.state,d.rank,d.population,d.censusName,d.geoid,d.incomeYear,d.incomePeriod,d.income,d.moe,
   tax.federal,tax.state,tax.local,tax.total,tax.net,d.price,d.end,decimal(before.current.ratio),decimal(after.current.ratio),decimal(before.current.share),decimal(after.current.share),preRank.get(d.geoid),postRank.get(d.geoid),
@@ -67,6 +68,7 @@ export function exportCSV(cities){
   d.primePeriod,d.primeTable,d.primePopulation,d.primeEmployed,decimal(d.prime),decimal(d.discouragedPer100),Math.round(d.discouragedPer100*d.laborForce/10000)*100,decimal(d.marginalPer100),decimal(d.broad),
   d.overallRank,decimal(d.overall),decimal(d.affordabilityScore),decimal(100*d.fullTime),d.workPopulation,d.fullTimeWorkers,d.laborPeriod,
   d.workedPastYear,decimal(100*d.anyWork),
+  d.laborPeriod,d.workerGross,d.workerMargin,d.workerNet,decimal(d.adjustedRatio),
   ...before.series.flatMap((p,i)=>[p.incomeYear,p.gross,after.series[i].income,p.priceYear,p.price,decimal(p.ratio),decimal(after.series[i].ratio)])])
  return '\uFEFF'+[head,...data].map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n')
 }

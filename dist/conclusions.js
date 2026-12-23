@@ -21,10 +21,8 @@ const change=(key,n,signed=true)=>{
 function overallFindings(rows){
  const both=rows.filter(d=>d.affordabilityScore>=75&&d.laborScore>=75)
  const improving=both.filter(d=>d.post.change.ratio<-.05)
- const affordable=rows.filter(d=>d.affordabilityScore>=75)
- const weak=affordable.filter(d=>d.laborScore<25)
- const cheapest=distribution(rows,'ratio').ranked[0]
- const laborRank=rows.filter(d=>d.laborScore>cheapest.laborScore).length+1
+ const leader=rows[0]
+ const laborRank=rows.filter(d=>d.laborScore>leader.laborScore).length+1
  const trend=!improving.length?' None of them became more affordable over the past decade.'
   :improving.length===1
   ?` Of these, only ${city(improving[0])} became more affordable over the past decade. Its price-to-income ratio fell by ${change('ratio',improving[0].post.change.ratio,false)}.`
@@ -32,8 +30,8 @@ function overallFindings(rows){
  return [
   finding(`${count(both.length)} rank${both.length===1?'s':''} in the top quarter for both labor health and affordability`,
    both.length?(both.length>6?'The highest-ranked are ':both.length===1?'It is ':'They are ')+list(both.slice(0,6))+'.'+trend:'No city ranks in the top quarter on both measures.'),
-  finding('Low prices can come with a weaker job market',
-   `Of the ${affordable.length} cities in the top quarter for housing affordability, ${weak.length} rank in the bottom quarter for labor health. ${city(cheapest)} has the lowest price-to-income ratio of any city (${ratio(cheapest.ratio)}), yet ranks ${laborRank===rows.length?'last':laborRank+' of '+rows.length} for labor health.`)
+  finding('What puts '+leader.city+' first overall?',
+   `${city(leader)} has a median home price of ${dollars(leader.price)} and estimated median post-tax earnings of ${dollars(leader.workerNet)} for people working full time all year. Among residents aged 25–54, ${rate(100*leader.fullTime)} ${steadyWork}. Adjusting for this share gives the lowest ratio, ${leader.adjustedRatio.toFixed(2)}×. Its separate labor health rank is ${laborRank===rows.length?'last among '+rows.length+' cities':'#'+laborRank+' of '+rows.length}.`)
  ]
 }
 
@@ -174,8 +172,10 @@ export function cityOutlook(ui,stats){
  const workMedian=distribution(rows,'fullTime').median
  const basis=post?'estimated median post-tax':'median pre-tax'
  const work=`In the ${d.laborPeriod} Census survey, <b>${rate(100*d.fullTime)}</b> of residents aged 25–54 ${steadyWork}. The median across all ${rows.length} cities was ${rate(100*workMedian)}.`
- const housing=`The median home sells for <b>${dollars(home.price)}</b>. That’s <b>${ratio(home.ratio)}</b> the ${basis} income of ${dollars(home.income)} a year for one person. The median across all ${rows.length} cities is ${ratio(homes.median)}.`
- return {headline,advice,work,housing,laborRank,housingRank,housingScore,total:rows.length}
+ const housing=`${ui.metric==='overall'?'For comparison, this separate affordability rank includes people outside full-time work. ':''}The median home sells for <b>${dollars(home.price)}</b>. That’s <b>${ratio(home.ratio)}</b> the ${basis} income of ${dollars(home.income)} a year for one person. The median across all ${rows.length} cities is ${ratio(homes.median)}.`
+ const overallNote=ui.metric==='overall'
+  ?`Overall rank #${d.overallRank} reflects an adjusted ratio of ${d.adjustedRatio.toFixed(2)}×. The median home costs ${ratio(d.price/d.workerNet)} the estimated post-tax earnings of someone working 35+ hours a week for 50+ weeks (${dollars(d.workerNet)}). Among residents aged 25–54, ${rate(100*d.fullTime)} met that threshold. `:''
+ return {headline,advice:overallNote+advice,work,housing,laborRank,housingRank,housingScore,total:rows.length}
 }
 
 // Context for the selected city. The two bars always start at the same zero,
@@ -198,7 +198,7 @@ export function benchmark(ui,stats){
   const diff=d.post.change
   const movement=k=>(diff[k]>0?'rose':'fell')+' by '+change(k,diff[k],false)
   const trend=+diff.ratio.toFixed(1)===0?'barely changed':movement('ratio')+', making homes '+(diff.ratio>0?'less':'more')+' affordable'
-  note=`Over the past decade, home prices ${movement('price')} and post-tax income ${movement('income')}. The price-to-income ratio ${trend}.`+
+  note=`For context, the historical series uses individual income across work schedules. Over the past decade, home prices ${movement('price')} and post-tax income ${movement('income')}. The price-to-income ratio ${trend}.`+
    (d.historyNote?' Historical prices are approximate.':'')
  }else if(k==='laborScore'){
   note=`Unemployment was ${rate(d.unemployment)} among people aged 16 and older who were working or looking for work. The median across all ${stats[k].ranked.length} cities was ${rate(distribution(stats[k].ranked,'unemployment').median)}.`

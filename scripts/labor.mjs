@@ -14,7 +14,14 @@ export function addLabor(cities,inputs){
   const net=estimateTaxes(city).net
   if(!(workPopulation>=workedPastYear && workedPastYear>=fullTimeWorkers && fullTimeWorkers>0 && net>0 && city.price>0))
    throw Error('Invalid overall score inputs for '+city.city)
+  const {workerGross,workerMargin}=inputs.cities[city.geoid]
+  if(!(workerGross>0 && workerMargin>=0))throw Error('Invalid worker inputs for '+city.city)
+  const workerNet=estimateTaxes(city,workerGross).net
+  // B23027 counts all residents aged 25–54, including those outside the labor force.
   const fullTime=fullTimeWorkers/workPopulation
+  const adjustedRatio=city.price/(workerNet*fullTime)
+  if(!Number.isFinite(adjustedRatio)||adjustedRatio<=0)throw Error('Invalid ratio for '+city.city)
+  Object.assign(city,{workerGross,workerMargin,workerNet,adjustedRatio})
   const anyWork=workedPastYear/workPopulation
   affordability.set(city,-city.price/net)
   Object.assign(city,{workedPastYear,anyWork,workPopulation,fullTimeWorkers,fullTime})
@@ -35,11 +42,10 @@ export function addLabor(cities,inputs){
  }
  // Rank city survey rates only. Higher unemployment lowers the weighted total.
  const strength=d=>45*d.fullTime+25*d.anyWork+0.20*d.prime+0.10*(100-d.unemployment)
- const laborPoints=assignPercentiles(cities,strength,'laborScore')
- const housingPoints=assignPercentiles(cities,d=>affordability.get(d),'affordabilityScore')
- // Multiply midrank points before scaling to keep equal products exactly tied.
- for(const d of cities)d.overall=cities.length===1?50:
-  100*Math.sqrt(housingPoints.get(d)*laborPoints.get(d))/(cities.length-1)
+ assignPercentiles(cities,strength,'laborScore')
+ assignPercentiles(cities,d=>affordability.get(d),'affordabilityScore')
+ // Only the display score is percentile-based. Rank the underlying multiples.
+ assignPercentiles(cities,d=>-d.adjustedRatio,'overall')
  const overallOrder=[...cities].sort((a,b)=>b.overall-a.overall)
  overallOrder.forEach((city,i)=>{
   city.overallRank=i && overallOrder[i-1].overall===city.overall?overallOrder[i-1].overallRank:i+1
@@ -48,7 +54,6 @@ export function addLabor(cities,inputs){
 
 // The best city scores 100, the worst scores 0, and ties share their midrank.
 function assignPercentiles(cities,strength,key){
- const points=new Map()
  const sorted=[...cities].sort((a,b)=>strength(b)-strength(a))
  for(let start=0,end;start<sorted.length;start=end){
   end=start+1
@@ -56,9 +61,7 @@ function assignPercentiles(cities,strength,key){
   const mid=(start+end-1)/2
   const beaten=sorted.length-1-mid
   for(let i=start;i<end;i++){
-   points.set(sorted[i],beaten)
    sorted[i][key]=sorted.length===1?50:100*beaten/(sorted.length-1)
   }
  }
- return points
 }

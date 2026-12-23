@@ -101,6 +101,9 @@ records.forEach((data,i)=>{
   assert.equal(field('City'),city.city)
   assert.equal(field('State'),city.state)
   assert.equal(+field('Overall rank'),city.overallRank)
+  assert.equal(+field('Estimated post-tax worker earnings'),city.workerNet)
+  assert.equal(field('Employment-adjusted price-to-earnings ratio'),city.adjustedRatio.toFixed(6))
+  assert.equal(field('% of residents aged 25–54 who usually worked 35+ hours a week for 50+ weeks in the past 12 months'),(100*city.fullTime).toFixed(6))
   assert.equal(+field('Median individual income in US dollars'),gross.current.income)
   assert.equal(+field('Estimated post-tax income in US dollars'),net.current.income)
   assert.equal(+field('Median home sale price in US dollars including condos'),city.price)
@@ -219,9 +222,16 @@ for(const [i,d] of overallOrder.entries()){
  const beat=netRatios.filter(v=>v>ratio).length
  const ties=netRatios.filter(v=>v===ratio).length-1
  closeEnough(d.affordabilityScore,100*(beat+ties/2)/(cities.length-1))
- closeEnough(d.overall,Math.sqrt(d.affordabilityScore*d.laborScore))
+ const raw=laborInputs.cities[d.geoid]
+ assert.equal(d.workerNet,estimateTaxes(d,raw.workerGross).net)
+ const residentShare=raw.fullTimeWorkers/raw.workPopulation
+ assert.ok(residentShare>0 && residentShare<=1)
+ closeEnough(d.adjustedRatio,d.price/(d.workerNet*residentShare))
+ const higher=cities.filter(c=>c.adjustedRatio>d.adjustedRatio).length
+ const equal=cities.filter(c=>c.adjustedRatio===d.adjustedRatio).length-1
+ closeEnough(d.overall,100*(higher+equal/2)/(cities.length-1))
+ assert.equal(d.overallRank,1+cities.filter(c=>c.adjustedRatio<d.adjustedRatio).length)
  assert.ok(d.overall>=0 && d.overall<=100)
- assert.ok(d.overall<=(d.affordabilityScore+d.laborScore)/2+1e-9)
  assert.equal(d.overallRank,overallOrder.findIndex(x=>x.overall===d.overall)+1)
  if(i)assert.ok(overallOrder[i-1].overall>=d.overall)
 }
@@ -243,9 +253,32 @@ assert.deepEqual(rerated.map(d=>d.overall),cities.map(d=>d.overall))
 assert.match(csv,/Post-tax affordability score/)
 assert.equal(overallOrder.at(-1).overall,0)
 
-// Different pairs of percentile ranks can have the same product.
-const products=cities.map(d=>Math.round(d.affordabilityScore*(cities.length-1)/50)*Math.round(d.laborScore*(cities.length-1)/50))
-cities.forEach((d,i)=>assert.equal(d.overallRank,1+products.filter(p=>p>products[i]).length))
+const tieSample=Array.from({length:3},()=>structuredClone(cities[0]))
+tieSample[2].price*=2
+addLabor(tieSample,laborInputs)
+assert.deepEqual(tieSample.map(d=>d.overallRank),[1,1,3])
+assert.deepEqual(tieSample.map(d=>d.overall),[75,75,0])
+const lessWork=structuredClone(laborInputs)
+lessWork.cities[tieSample[0].geoid].fullTimeWorkers=Math.floor(tieSample[0].fullTimeWorkers/2)
+const reduced=structuredClone(tieSample[0])
+addLabor([reduced],lessWork)
+assert.ok(reduced.adjustedRatio>tieSample[0].adjustedRatio)
+// Changing the share who worked at all affects Labor Health, not Overall.
+const differentWorkHistory=structuredClone(laborInputs)
+const inputs=differentWorkHistory.cities[tieSample[0].geoid]
+inputs.workedPastYear=inputs.fullTimeWorkers
+const unchanged=structuredClone(tieSample[0])
+addLabor([unchanged],differentWorkHistory)
+assert.notEqual(unchanged.anyWork,tieSample[0].anyWork)
+assert.equal(unchanged.adjustedRatio,tieSample[0].adjustedRatio)
+inputs.workPopulation*=2
+addLabor([unchanged],differentWorkHistory)
+closeEnough(unchanged.adjustedRatio,2*tieSample[0].adjustedRatio)
+for(const [name,gross,rank] of [['Seattle',103060,90],['San Antonio',49443,36]]){
+ const d=cities.find(d=>d.city===name)
+ assert.equal(d.workerGross,gross)
+ assert.equal(d.overallRank,rank)
+}
 
 // Check all active views, including the threshold counts on each tax basis.
 for(const post of [true,false])for(const change of [false,true]){
@@ -270,7 +303,8 @@ for(const post of [true,false])for(const change of [false,true]){
   if(metric==='overall'){
    assert.match(html,/6 cities rank in the top quarter/)
    assert.match(html,/Fargo.*7\.8%/)
-   assert.match(html,/Detroit.*ranks last/)
+   assert.match(html,/Detroit.*lowest ratio.*last/)
+   assert.ok(html.includes(overallOrder[0].adjustedRatio.toFixed(2)+'×'))
   }
   if(metric==='laborScore')assert.match(html,/78\.6%.*18 of the 50 cities/)
   if(metric==='ratio'){

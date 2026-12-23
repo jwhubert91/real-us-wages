@@ -115,8 +115,8 @@ ${labels}
 <div class="brand">${mark}Real US Wages</div>
 <div class="url">${site}</div>
 <h1>Where can an ordinary American find steady work and buy a home?</h1>
-<p class="intro">${n} US cities ranked on full-time employment and home prices relative to post-tax income.</p>
-<div class="top"><h2>Top 3 of ${n} cities</h2>${top.map(d=>`<div class="row"><b>${d.overallRank}</b><div><strong>${d.city}, ${d.state}</strong><small>A home costs ${d.ratio.toFixed(1)}× income</small></div></div>`).join('')}</div>
+<p class="intro">${n} US cities ranked by home prices, post-tax pay and the share of residents aged 25–54 working full time all year.</p>
+<div class="top"><h2>Top 3 of ${n} cities</h2>${top.map(d=>`<div class="row"><b>${d.overallRank}</b><div><strong>${d.city}, ${d.state}</strong><small>${d.adjustedRatio.toFixed(2)}× adjusted earnings</small></div></div>`).join('')}</div>
 ${v.stat?`<p class="stat">In <b>${costly} of the ${n} cities</b>, a home costs 10 or more years of one person’s post-tax income.</p>`:''}
 <div class="legend"><em>Overall rank</em>${legend}<small>#1 is best</small></div>
 <p class="source">Sources: Census Bureau, 2025 · Redfin sale prices, Sep–Nov 2026</p>

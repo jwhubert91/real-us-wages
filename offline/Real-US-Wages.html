@@ -1188,10 +1188,11 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
   <p>Explore the 100 most populous US cities plus the largest city in each of the 16 states that would otherwise be missing. The sample includes Washington, DC.</p>
   <section class="overall-method">
    <h3>Overall rank · Work and homeownership</h3>
-   <p>Rank #1 is best. We order cities by their unrounded scores, so cities with the same displayed score may have different ranks. Exact ties share a rank. Map colors in Overall and Labor health show rank ranges from green for the highest-ranked cities to red for the lowest.</p>
-   <p>Housing affordability and labor health each carry 50% of the weight. We multiply the two scores and take the square root. This geometric mean rewards cities that do well on both measures. For example, two scores of 60 give 60 overall, while 90 and 30 give about 52.</p>
-   <p>For affordability, we divide median home sale price by estimated median annual post-tax individual income. Lower ratios earn higher scores. Labor health combines four measures of each city’s residents: full-time work all year, any work in the past year, employment at survey time and the unemployment rate. Each component scores 0 to 100 based on the share of other cities it beats, with ties counting half.</p>
-   <p>A score of zero on either component gives an overall score of zero. This means the city ranked last on one measure. It says nothing about your personal odds of finding a job or buying a home. Overall ranks always use the latest figures and post-tax income, whichever period or income basis you have selected. Small differences can reflect survey uncertainty.</p>
+   <p>We divide the median home sale price by the product of median post-tax worker earnings and the share of residents aged 25–54 who worked full time all year. A smaller multiple ranks higher. A lower share raises the multiple, even if pay and home prices stay the same.</p>
+   <p>We apply our single-filer income tax estimate to median annual earnings for employed civilians aged 16 and older who usually worked at least 35 hours a week for 50 or more weeks. The individual income views cover a broader population.</p>
+   <p>We use the same hours and weeks threshold for the work share. The denominator includes everyone aged 25–54, including discouraged job seekers, caregivers and people who choose shorter hours. The measure describes the past year and cannot predict whether a newcomer will find or keep a job.</p>
+   <p>A 10% relative increase in the work share has the same effect as a 10% increase in earnings. That proportional adjustment is a modeling choice. It avoids assigning weights to separate city rankings.</p>
+   <p>We rank unrounded multiples, sharing ranks for ties. The Overall score is the percentage of other cities beaten, counting ties as half. The separate Labor health and individual affordability ranks do not enter this calculation.</p>
   </section>
   <h3>What the ratio means</h3>
   <p>We divide the median home sale price by one person’s annual median income. At 8×, the home costs eight years of income, so one year of income covers 12.5% of the price. A rising multiple means homes have become more expensive relative to income. In the rankings table, the “income / price” column shows the same comparison the other way round: the share of the home price that one year of income covers.</p>
@@ -1283,6 +1284,10 @@ const cities=[
    "2026": 874366
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 74029,
+  "workerMargin": 1394,
+  "workerNet": 60600,
+  "adjustedRatio": 23.330505994135297,
   "workedPastYear": 3132125,
   "anyWork": 0.8372308545214409,
   "workPopulation": 3741053,
@@ -1306,8 +1311,8 @@ const cities=[
   "partTimeShare": 0.02748414376321353,
   "laborScore": 16.52173913043478,
   "affordabilityScore": 5.217391304347826,
-  "overall": 9.284415871331575,
-  "overallRank": 107
+  "overall": 6.956521739130435,
+  "overallRank": 108
  },
  {
   "rank": 2,
@@ -1354,6 +1359,10 @@ const cities=[
    "2026": 999275
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 63759,
+  "workerMargin": 1505,
+  "workerNet": 56361,
+  "adjustedRatio": 29.960672274530058,
   "workedPastYear": 1495430,
   "anyWork": 0.8525612812449402,
   "workPopulation": 1754044,
@@ -1377,8 +1386,8 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 12.173913043478262,
   "affordabilityScore": 0.8695652173913043,
-  "overall": 3.253615118933862,
-  "overallRank": 113
+  "overall": 0,
+  "overallRank": 116
  },
  {
   "rank": 3,
@@ -1425,6 +1434,10 @@ const cities=[
    "2026": 399710
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 72385,
+  "workerMargin": 1661,
+  "workerNet": 61569,
+  "adjustedRatio": 10.096388301682916,
   "workedPastYear": 1111867,
   "anyWork": 0.8624325368322912,
   "workPopulation": 1289222,
@@ -1448,8 +1461,8 @@ const cities=[
   "partTimeShare": 0.03075291622481442,
   "laborScore": 36.52173913043478,
   "affordabilityScore": 50.43478260869565,
-  "overall": 42.918131058271534,
-  "overallRank": 61
+  "overall": 53.04347826086956,
+  "overallRank": 55
  },
  {
   "rank": 4,
@@ -1496,6 +1509,10 @@ const cities=[
    "2026": 327762
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 56325,
+  "workerMargin": 1214,
+  "workerNet": 51694,
+  "adjustedRatio": 9.884147655211128,
   "workedPastYear": 903089,
   "anyWork": 0.8510129637115963,
   "workPopulation": 1061193,
@@ -1519,8 +1536,8 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 26.956521739130434,
   "affordabilityScore": 61.73913043478261,
-  "overall": 40.795492541704,
-  "overallRank": 66
+  "overall": 57.391304347826086,
+  "overallRank": 50
  },
  {
   "rank": 5,
@@ -1567,6 +1584,10 @@ const cities=[
    "2026": 451173
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 58157,
+  "workerMargin": 2490,
+  "workerNet": 52247,
+  "adjustedRatio": 12.987776260055748,
   "workedPastYear": 617437,
   "anyWork": 0.8611430731230396,
   "workPopulation": 716997,
@@ -1590,8 +1611,8 @@ const cities=[
   "partTimeShare": 0.032769556025369975,
   "laborScore": 50.43478260869565,
   "affordabilityScore": 32.17391304347826,
-  "overall": 40.28255590226251,
-  "overallRank": 68
+  "overall": 32.17391304347826,
+  "overallRank": 79
  },
  {
   "rank": 6,
@@ -1638,6 +1659,10 @@ const cities=[
    "2026": 273302
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 63178,
+  "workerMargin": 2923,
+  "workerNet": 53419,
+  "adjustedRatio": 7.873485071968085,
   "workedPastYear": 584898,
   "anyWork": 0.848284353893434,
   "workPopulation": 689507,
@@ -1661,8 +1686,8 @@ const cities=[
   "partTimeShare": 0.0221752903907075,
   "laborScore": 31.304347826086957,
   "affordabilityScore": 73.91304347826087,
-  "overall": 48.101971081528106,
-  "overallRank": 53
+  "overall": 86.95652173913044,
+  "overallRank": 16
  },
  {
   "rank": 7,
@@ -1709,6 +1734,10 @@ const cities=[
    "2026": 252467
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 49443,
+  "workerMargin": 2109,
+  "workerNet": 45638,
+  "adjustedRatio": 8.898804911821141,
   "workedPastYear": 521932,
   "anyWork": 0.8291597230055078,
   "workPopulation": 629471,
@@ -1732,8 +1761,8 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 15.652173913043478,
   "affordabilityScore": 80,
-  "overall": 35.38606947717531,
-  "overallRank": 77
+  "overall": 69.56521739130434,
+  "overallRank": 36
  },
  {
   "rank": 8,
@@ -1780,6 +1809,10 @@ const cities=[
    "2026": 949311
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 84590,
+  "workerMargin": 4799,
+  "workerNet": 70909,
+  "adjustedRatio": 20.585105425414433,
   "workedPastYear": 541818,
   "anyWork": 0.8718230924072814,
   "workPopulation": 621477,
@@ -1803,8 +1836,8 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 48.69565217391305,
   "affordabilityScore": 9.565217391304348,
-  "overall": 21.582041123462357,
-  "overallRank": 97
+  "overall": 8.695652173913043,
+  "overallRank": 106
  },
  {
   "rank": 9,
@@ -1851,6 +1884,10 @@ const cities=[
    "2026": 469659
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 59305,
+  "workerMargin": 2564,
+  "workerNet": 54317,
+  "adjustedRatio": 13.213854857552436,
   "workedPastYear": 502384,
   "anyWork": 0.8432983010959534,
   "workPopulation": 595737,
@@ -1874,7 +1911,7 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 32.17391304347826,
   "affordabilityScore": 26.08695652173913,
-  "overall": 28.971010867752494,
+  "overall": 29.565217391304348,
   "overallRank": 82
  },
  {
@@ -1922,6 +1959,10 @@ const cities=[
    "2026": 324764
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 56940,
+  "workerMargin": 2773,
+  "workerNet": 52236,
+  "adjustedRatio": 9.431445709401082,
   "workedPastYear": 382547,
   "anyWork": 0.8586161929707613,
   "workPopulation": 445539,
@@ -1945,8 +1986,8 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 47.82608695652174,
   "affordabilityScore": 68.69565217391305,
-  "overall": 57.31879477452868,
-  "overallRank": 37
+  "overall": 64.34782608695652,
+  "overallRank": 42
  },
  {
   "rank": 11,
@@ -1993,6 +2034,10 @@ const cities=[
    "2026": 301631
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 56378,
+  "workerMargin": 1923,
+  "workerNet": 51741,
+  "adjustedRatio": 8.857138021198272,
   "workedPastYear": 353527,
   "anyWork": 0.8522049571157898,
   "workPopulation": 414838,
@@ -2016,8 +2061,8 @@ const cities=[
   "partTimeShare": 0.03052631578947369,
   "laborScore": 42.608695652173914,
   "affordabilityScore": 76.52173913043478,
-  "overall": 57.100713597850444,
-  "overallRank": 39
+  "overall": 70.43478260869566,
+  "overallRank": 35
  },
  {
   "rank": 12,
@@ -2064,6 +2109,10 @@ const cities=[
    "2026": 520229
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 75722,
+  "workerMargin": 2722,
+  "workerNet": 67614,
+  "adjustedRatio": 10.90065292952766,
   "workedPastYear": 469218,
   "anyWork": 0.8876600687475052,
   "workPopulation": 528601,
@@ -2087,8 +2136,8 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 81.73913043478261,
   "affordabilityScore": 47.82608695652174,
-  "overall": 62.52409743390452,
-  "overallRank": 25
+  "overall": 41.73913043478261,
+  "overallRank": 68
  },
  {
   "rank": 13,
@@ -2135,6 +2184,10 @@ const cities=[
    "2026": 1339029
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 91821,
+  "workerMargin": 3917,
+  "workerNet": 75877,
+  "adjustedRatio": 26.85030980852001,
   "workedPastYear": 376536,
   "anyWork": 0.8612462517068886,
   "workPopulation": 437199,
@@ -2158,8 +2211,8 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 46.08695652173913,
   "affordabilityScore": 1.7391304347826086,
-  "overall": 8.952721861727825,
-  "overallRank": 109
+  "overall": 4.3478260869565215,
+  "overallRank": 111
  },
  {
   "rank": 14,
@@ -2206,6 +2259,10 @@ const cities=[
    "2026": 409703
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 63559,
+  "workerMargin": 3514,
+  "workerNet": 55901,
+  "adjustedRatio": 10.357096289938351,
   "workedPastYear": 397919,
   "anyWork": 0.887154596975926,
   "workPopulation": 448534,
@@ -2229,8 +2286,8 @@ const cities=[
   "partTimeShare": 0.020920502092050212,
   "laborScore": 85.21739130434783,
   "affordabilityScore": 55.65217391304348,
-  "overall": 68.86605173295072,
-  "overallRank": 19
+  "overall": 49.56521739130435,
+  "overallRank": 59
  },
  {
   "rank": 15,
@@ -2277,6 +2334,10 @@ const cities=[
    "2026": 284738
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 57711,
+  "workerMargin": 1992,
+  "workerNet": 50317,
+  "adjustedRatio": 8.755223798498966,
   "workedPastYear": 374188,
   "anyWork": 0.8771566274097967,
   "workPopulation": 426592,
@@ -2300,8 +2361,8 @@ const cities=[
   "partTimeShare": 0.025450689289501584,
   "laborScore": 49.56521739130435,
   "affordabilityScore": 75.65217391304348,
-  "overall": 61.23492831811566,
-  "overallRank": 30
+  "overall": 73.91304347826087,
+  "overallRank": 31
  },
  {
   "rank": 16,
@@ -2348,6 +2409,10 @@ const cities=[
    "2026": 244822
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 56403,
+  "workerMargin": 1542,
+  "workerNet": 48982,
+  "adjustedRatio": 7.3213444862221095,
   "workedPastYear": 336546,
   "anyWork": 0.8894838527226643,
   "workPopulation": 378361,
@@ -2371,8 +2436,8 @@ const cities=[
   "partTimeShare": 0.02722513089005235,
   "laborScore": 69.56521739130434,
   "affordabilityScore": 92.17391304347827,
-  "overall": 80.07557866588758,
-  "overallRank": 6
+  "overall": 90.43478260869566,
+  "overallRank": 12
  },
  {
   "rank": 17,
@@ -2419,6 +2484,10 @@ const cities=[
    "2026": 1698768
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 118604,
+  "workerMargin": 6427,
+  "workerNet": 94277,
+  "adjustedRatio": 26.954095293795188,
   "workedPastYear": 365067,
   "anyWork": 0.8900382768120535,
   "workPopulation": 410170,
@@ -2442,8 +2511,8 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 64.34782608695652,
   "affordabilityScore": 0,
-  "overall": 0,
-  "overallRank": 115
+  "overall": 3.4782608695652173,
+  "overallRank": 112
  },
  {
   "rank": 18,
@@ -2490,6 +2559,10 @@ const cities=[
    "2026": 849384
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 103060,
+  "workerMargin": 3348,
+  "workerNet": 88938,
+  "adjustedRatio": 13.928184382122803,
   "workedPastYear": 381906,
   "anyWork": 0.9039516195841273,
   "workPopulation": 422485,
@@ -2513,8 +2586,8 @@ const cities=[
   "partTimeShare": 0.03609341825902335,
   "laborScore": 78.26086956521739,
   "affordabilityScore": 20,
-  "overall": 39.56282840374722,
-  "overallRank": 70
+  "overall": 22.608695652173914,
+  "overallRank": 90
  },
  {
   "rank": 19,
@@ -2561,6 +2634,10 @@ const cities=[
    "2026": 588573
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 77378,
+  "workerMargin": 2953,
+  "workerNet": 66125,
+  "adjustedRatio": 12.92766471390126,
   "workedPastYear": 348419,
   "anyWork": 0.8945265865812925,
   "workPopulation": 389501,
@@ -2584,8 +2661,8 @@ const cities=[
   "partTimeShare": 0.03466386554621848,
   "laborScore": 76.52173913043478,
   "affordabilityScore": 33.91304347826087,
-  "overall": 50.941977446528036,
-  "overallRank": 51
+  "overall": 33.04347826086956,
+  "overallRank": 78
  },
  {
   "rank": 20,
@@ -2632,6 +2709,10 @@ const cities=[
    "2026": 450571
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 65102,
+  "workerMargin": 2322,
+  "workerNet": 59331,
+  "adjustedRatio": 10.468181410964906,
   "workedPastYear": 312968,
   "anyWork": 0.9170202292491971,
   "workPopulation": 341288,
@@ -2655,8 +2736,8 @@ const cities=[
   "partTimeShare": 0.023060796645702306,
   "laborScore": 98.26086956521739,
   "affordabilityScore": 48.69565217391305,
-  "overall": 69.17280626556989,
-  "overallRank": 17
+  "overall": 48.69565217391305,
+  "overallRank": 60
  },
  {
   "rank": 21,
@@ -2703,6 +2784,10 @@ const cities=[
    "2026": 264808
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 53478,
+  "workerMargin": 3021,
+  "workerNet": 47186,
+  "adjustedRatio": 8.41233103197477,
   "workedPastYear": 257957,
   "anyWork": 0.8613755589021975,
   "workPopulation": 299471,
@@ -2726,8 +2811,8 @@ const cities=[
   "partTimeShare": 0.026232948583420776,
   "laborScore": 55.65217391304348,
   "affordabilityScore": 86.95652173913044,
-  "overall": 69.56521739130434,
-  "overallRank": 16
+  "overall": 78.26086956521739,
+  "overallRank": 26
  },
  {
   "rank": 22,
@@ -2774,6 +2859,10 @@ const cities=[
    "2026": 700742
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 101919,
+  "workerMargin": 2108,
+  "workerNet": 82260,
+  "adjustedRatio": 12.121270919292161,
   "workedPastYear": 301369,
   "anyWork": 0.8750424645402941,
   "workPopulation": 344405,
@@ -2797,8 +2886,8 @@ const cities=[
   "partTimeShare": 0.03225806451612903,
   "laborScore": 70.43478260869566,
   "affordabilityScore": 31.304347826086957,
-  "overall": 46.95652173913044,
-  "overallRank": 57
+  "overall": 34.78260869565217,
+  "overallRank": 76
  },
  {
   "rank": 23,
@@ -2845,6 +2934,10 @@ const cities=[
    "2026": 258787
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 47307,
+  "workerMargin": 2647,
+  "workerNet": 43759,
+  "adjustedRatio": 9.577576445600629,
   "workedPastYear": 215125,
   "anyWork": 0.8068266630661851,
   "workPopulation": 266631,
@@ -2868,8 +2961,8 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 8.695652173913043,
   "affordabilityScore": 65.21739130434783,
-  "overall": 23.81402423935505,
-  "overallRank": 91
+  "overall": 60.869565217391305,
+  "overallRank": 46
  },
  {
   "rank": 24,
@@ -2916,6 +3009,10 @@ const cities=[
    "2026": 449674
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 55901,
+  "workerMargin": 2446,
+  "workerNet": 51321,
+  "adjustedRatio": 13.625860821264766,
   "workedPastYear": 237925,
   "anyWork": 0.8485986575074722,
   "workPopulation": 280374,
@@ -2939,7 +3036,7 @@ const cities=[
   "partTimeShare": 0.04449152542372882,
   "laborScore": 27.82608695652174,
   "affordabilityScore": 27.82608695652174,
-  "overall": 27.82608695652174,
+  "overall": 26.08695652173913,
   "overallRank": 86
  },
  {
@@ -2987,6 +3084,10 @@ const cities=[
    "2026": 869369
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 86849,
+  "workerMargin": 2912,
+  "workerNet": 72271,
+  "adjustedRatio": 18.13369657273281,
   "workedPastYear": 279315,
   "anyWork": 0.8980496681928083,
   "workPopulation": 311024,
@@ -3010,8 +3111,8 @@ const cities=[
   "partTimeShare": 0.024287222808870114,
   "laborScore": 63.47826086956522,
   "affordabilityScore": 8.695652173913043,
-  "overall": 23.494358410619643,
-  "overallRank": 92
+  "overall": 13.043478260869565,
+  "overallRank": 101
  },
  {
   "rank": 26,
@@ -3058,6 +3159,10 @@ const cities=[
    "2026": 97429
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 46600,
+  "workerMargin": 1474,
+  "workerNet": 40298,
+  "adjustedRatio": 5.025559580519262,
   "workedPastYear": 190941,
   "anyWork": 0.742057338727542,
   "workPopulation": 257313,
@@ -3081,8 +3186,8 @@ const cities=[
   "partTimeShare": 0.030949839914621125,
   "laborScore": 0,
   "affordabilityScore": 100,
-  "overall": 0,
-  "overallRank": 115
+  "overall": 100,
+  "overallRank": 1
  },
  {
   "rank": 27,
@@ -3129,6 +3234,10 @@ const cities=[
    "2026": 279797
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 57133,
+  "workerMargin": 2170,
+  "workerNet": 48994,
+  "adjustedRatio": 8.772266920698213,
   "workedPastYear": 222510,
   "anyWork": 0.8538798942387763,
   "workPopulation": 260587,
@@ -3152,8 +3261,8 @@ const cities=[
   "partTimeShare": 0.02757158006362673,
   "laborScore": 39.130434782608695,
   "affordabilityScore": 72.17391304347827,
-  "overall": 53.14317074990442,
-  "overallRank": 48
+  "overall": 72.17391304347827,
+  "overallRank": 33
  },
  {
   "rank": 28,
@@ -3200,6 +3309,10 @@ const cities=[
    "2026": 509630
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 76359,
+  "workerMargin": 2253,
+  "workerNet": 62930,
+  "adjustedRatio": 13.14805046250204,
   "workedPastYear": 275186,
   "anyWork": 0.8750314003440524,
   "workPopulation": 314487,
@@ -3223,8 +3336,8 @@ const cities=[
   "partTimeShare": 0.03315508021390374,
   "laborScore": 29.565217391304348,
   "affordabilityScore": 26.956521739130434,
-  "overall": 28.230753183909435,
-  "overallRank": 85
+  "overall": 30.434782608695652,
+  "overallRank": 81
  },
  {
   "rank": 29,
@@ -3271,6 +3384,10 @@ const cities=[
    "2026": 178870
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 50594,
+  "workerMargin": 1383,
+  "workerNet": 46651,
+  "adjustedRatio": 6.1800386663193345,
   "workedPastYear": 198065,
   "anyWork": 0.8248755804510339,
   "workPopulation": 240115,
@@ -3294,8 +3411,8 @@ const cities=[
   "partTimeShare": 0.023060796645702306,
   "laborScore": 14.782608695652174,
   "affordabilityScore": 96.52173913043478,
-  "overall": 37.773576746040824,
-  "overallRank": 73
+  "overall": 94.78260869565217,
+  "overallRank": 7
  },
  {
   "rank": 30,
@@ -3342,6 +3459,10 @@ const cities=[
    "2026": 224837
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 65536,
+  "workerMargin": 3906,
+  "workerNet": 55032,
+  "adjustedRatio": 6.237942641462091,
   "workedPastYear": 211547,
   "anyWork": 0.855454280769293,
   "workPopulation": 247292,
@@ -3365,8 +3486,8 @@ const cities=[
   "partTimeShare": 0.025423728813559324,
   "laborScore": 37.391304347826086,
   "affordabilityScore": 93.04347826086956,
-  "overall": 58.983192633431734,
-  "overallRank": 35
+  "overall": 93.91304347826087,
+  "overallRank": 8
  },
  {
   "rank": 31,
@@ -3413,6 +3534,10 @@ const cities=[
    "2026": 229833
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 55640,
+  "workerMargin": 1740,
+  "workerNet": 49212,
+  "adjustedRatio": 7.948306419837914,
   "workedPastYear": 190459,
   "anyWork": 0.8390301278860259,
   "workPopulation": 226999,
@@ -3436,8 +3561,8 @@ const cities=[
   "partTimeShare": 0.02502606882168926,
   "laborScore": 9.565217391304348,
   "affordabilityScore": 90.43478260869566,
-  "overall": 29.411364391804806,
-  "overallRank": 81
+  "overall": 86.08695652173913,
+  "overallRank": 17
  },
  {
   "rank": 32,
@@ -3484,6 +3609,10 @@ const cities=[
    "2026": 359439
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 61265,
+  "workerMargin": 1002,
+  "workerNet": 54312,
+  "adjustedRatio": 9.829196261369534,
   "workedPastYear": 195673,
   "anyWork": 0.8827419755035752,
   "workPopulation": 221665,
@@ -3507,8 +3636,8 @@ const cities=[
   "partTimeShare": 0.0327349524815206,
   "laborScore": 66.95652173913044,
   "affordabilityScore": 52.17391304347826,
-  "overall": 59.10485380162236,
-  "overallRank": 34
+  "overall": 58.26086956521739,
+  "overallRank": 49
  },
  {
   "rank": 33,
@@ -3555,6 +3684,10 @@ const cities=[
    "2026": 397212
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 52682,
+  "workerMargin": 1980,
+  "workerNet": 47289,
+  "adjustedRatio": 14.745641134277374,
   "workedPastYear": 183340,
   "anyWork": 0.8056882451429752,
   "workPopulation": 227557,
@@ -3578,8 +3711,8 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 3.4782608695652173,
   "affordabilityScore": 25.217391304347824,
-  "overall": 9.365504012407833,
-  "overallRank": 106
+  "overall": 20,
+  "overallRank": 93
  },
  {
   "rank": 34,
@@ -3626,6 +3759,10 @@ const cities=[
    "2026": 304779
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 50579,
+  "workerMargin": 1485,
+  "workerNet": 45767,
+  "adjustedRatio": 10.770787570181438,
   "workedPastYear": 172409,
   "anyWork": 0.8342034595379219,
   "workPopulation": 206675,
@@ -3649,8 +3786,8 @@ const cities=[
   "partTimeShare": 0.032769556025369975,
   "laborScore": 13.043478260869565,
   "affordabilityScore": 53.04347826086956,
-  "overall": 26.303449499572476,
-  "overallRank": 87
+  "overall": 42.608695652173914,
+  "overallRank": 67
  },
  {
   "rank": 35,
@@ -3697,6 +3834,10 @@ const cities=[
    "2026": 503884
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 67069,
+  "workerMargin": 2880,
+  "workerNet": 58725,
+  "adjustedRatio": 13.707463446537401,
   "workedPastYear": 201563,
   "anyWork": 0.8434374712316615,
   "workPopulation": 238978,
@@ -3720,8 +3861,8 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 22.608695652173914,
   "affordabilityScore": 24.347826086956523,
-  "overall": 23.46215228388181,
-  "overallRank": 93
+  "overall": 25.217391304347824,
+  "overallRank": 87
  },
  {
   "rank": 36,
@@ -3768,6 +3909,10 @@ const cities=[
    "2026": 413700
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 85565,
+  "workerMargin": 4208,
+  "workerNet": 71474,
+  "adjustedRatio": 8.004866678072744,
   "workedPastYear": 235912,
   "anyWork": 0.9061897408713422,
   "workPopulation": 260334,
@@ -3791,8 +3936,8 @@ const cities=[
   "partTimeShare": 0.022988505747126436,
   "laborScore": 93.91304347826087,
   "affordabilityScore": 66.95652173913044,
-  "overall": 79.29748254036868,
-  "overallRank": 7
+  "overall": 85.21739130434783,
+  "overallRank": 18
  },
  {
   "rank": 37,
@@ -3839,6 +3984,10 @@ const cities=[
    "2026": 304779
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 61104,
+  "workerMargin": 1396,
+  "workerNet": 53370,
+  "adjustedRatio": 8.142134585610851,
   "workedPastYear": 194732,
   "anyWork": 0.8739940845664633,
   "workPopulation": 222807,
@@ -3862,8 +4011,8 @@ const cities=[
   "partTimeShare": 0.019895287958115185,
   "laborScore": 75.65217391304348,
   "affordabilityScore": 80.8695652173913,
-  "overall": 78.21737922033888,
-  "overallRank": 9
+  "overall": 81.73913043478261,
+  "overallRank": 22
  },
  {
   "rank": 38,
@@ -3910,6 +4059,10 @@ const cities=[
    "2026": 464663
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 61608,
+  "workerMargin": 1192,
+  "workerNet": 55198,
+  "adjustedRatio": 13.046693128367187,
   "workedPastYear": 174741,
   "anyWork": 0.8629185185185185,
   "workPopulation": 202500,
@@ -3933,8 +4086,8 @@ const cities=[
   "partTimeShare": 0.032769556025369975,
   "laborScore": 44.34782608695652,
   "affordabilityScore": 30.434782608695652,
-  "overall": 36.73848725961323,
-  "overallRank": 75
+  "overall": 31.304347826086957,
+  "overallRank": 80
  },
  {
   "rank": 39,
@@ -3981,6 +4134,10 @@ const cities=[
    "2026": 424692
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 67423,
+  "workerMargin": 3303,
+  "workerNet": 58817,
+  "adjustedRatio": 10.030120659136454,
   "workedPastYear": 212102,
   "anyWork": 0.9177058003997889,
   "workPopulation": 231122,
@@ -4004,8 +4161,8 @@ const cities=[
   "partTimeShare": 0.020920502092050212,
   "laborScore": 97.3913043478261,
   "affordabilityScore": 51.30434782608695,
-  "overall": 70.68661367965765,
-  "overallRank": 15
+  "overall": 54.78260869565217,
+  "overallRank": 53
  },
  {
   "rank": 40,
@@ -4052,6 +4209,10 @@ const cities=[
    "2026": 444677
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 66046,
+  "workerMargin": 1981,
+  "workerNet": 57854,
+  "adjustedRatio": 11.589642592629204,
   "workedPastYear": 184623,
   "anyWork": 0.8960193741264172,
   "workPopulation": 206048,
@@ -4075,8 +4236,8 @@ const cities=[
   "partTimeShare": 0.03466386554621848,
   "laborScore": 61.73913043478261,
   "affordabilityScore": 46.95652173913044,
-  "overall": 53.842871584044246,
-  "overallRank": 46
+  "overall": 35.65217391304348,
+  "overallRank": 75
  },
  {
   "rank": 41,
@@ -4123,6 +4284,10 @@ const cities=[
    "2026": 679507
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 56706,
+  "workerMargin": 6657,
+  "workerNet": 52030,
+  "adjustedRatio": 18.36847725922872,
   "workedPastYear": 202664,
   "anyWork": 0.8737211959216227,
   "workPopulation": 231955,
@@ -4146,8 +4311,8 @@ const cities=[
   "partTimeShare": 0.03052631578947369,
   "laborScore": 79.1304347826087,
   "affordabilityScore": 10.434782608695652,
-  "overall": 28.735150681492705,
-  "overallRank": 83
+  "overall": 12.173913043478262,
+  "overallRank": 102
  },
  {
   "rank": 42,
@@ -4194,6 +4359,10 @@ const cities=[
    "2026": 279297
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 58515,
+  "workerMargin": 2254,
+  "workerNet": 51675,
+  "adjustedRatio": 7.641823181783461,
   "workedPastYear": 173517,
   "anyWork": 0.892398130004783,
   "workPopulation": 194439,
@@ -4217,8 +4386,8 @@ const cities=[
   "partTimeShare": 0.02395833333333333,
   "laborScore": 88.69565217391305,
   "affordabilityScore": 83.47826086956522,
-  "overall": 86.04742175202074,
-  "overallRank": 4
+  "overall": 88.69565217391305,
+  "overallRank": 14
  },
  {
   "rank": 43,
@@ -4265,6 +4434,10 @@ const cities=[
    "2026": 414699
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 66929,
+  "workerMargin": 3030,
+  "workerNet": 57722,
+  "adjustedRatio": 9.967939988479614,
   "workedPastYear": 166704,
   "anyWork": 0.9096385542168675,
   "workPopulation": 183264,
@@ -4288,8 +4461,8 @@ const cities=[
   "partTimeShare": 0.030623020063357966,
   "laborScore": 95.65217391304348,
   "affordabilityScore": 57.391304347826086,
-  "overall": 74.09185531875059,
-  "overallRank": 12
+  "overall": 55.65217391304348,
+  "overallRank": 52
  },
  {
   "rank": 44,
@@ -4336,6 +4509,10 @@ const cities=[
    "2026": 889355
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 65374,
+  "workerMargin": 3697,
+  "workerNet": 57539,
+  "adjustedRatio": 24.18064344022827,
   "workedPastYear": 172696,
   "anyWork": 0.8442975594493116,
   "workPopulation": 204544,
@@ -4359,8 +4536,8 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 26.08695652173913,
   "affordabilityScore": 6.086956521739131,
-  "overall": 12.60119717059951,
-  "overallRank": 102
+  "overall": 6.086956521739131,
+  "overallRank": 109
  },
  {
   "rank": 45,
@@ -4407,6 +4584,10 @@ const cities=[
    "2026": 838392
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 81363,
+  "workerMargin": 2923,
+  "workerNet": 68692,
+  "adjustedRatio": 19.535826777760086,
   "workedPastYear": 180781,
   "anyWork": 0.8608250122613793,
   "workPopulation": 210009,
@@ -4430,8 +4611,8 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 24.347826086956523,
   "affordabilityScore": 12.173913043478262,
-  "overall": 17.21651293323768,
-  "overallRank": 100
+  "overall": 10.434782608695652,
+  "overallRank": 104
  },
  {
   "rank": 46,
@@ -4478,6 +4659,10 @@ const cities=[
    "2026": 356242
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 72234,
+  "workerMargin": 3712,
+  "workerNet": 61471,
+  "adjustedRatio": 8.947584581909762,
   "workedPastYear": 184029,
   "anyWork": 0.8933359870292521,
   "workPopulation": 206002,
@@ -4501,8 +4686,8 @@ const cities=[
   "partTimeShare": 0.02848101265822785,
   "laborScore": 53.91304347826087,
   "affordabilityScore": 70.43478260869566,
-  "overall": 61.62267031835331,
-  "overallRank": 29
+  "overall": 68.69565217391305,
+  "overallRank": 37
  },
  {
   "rank": 47,
@@ -4549,6 +4734,10 @@ const cities=[
    "2026": 417697
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 56786,
+  "workerMargin": 3540,
+  "workerNet": 50653,
+  "adjustedRatio": 13.296496091879504,
   "workedPastYear": 132661,
   "anyWork": 0.8262342661044711,
   "workPopulation": 160561,
@@ -4572,8 +4761,8 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 13.91304347826087,
   "affordabilityScore": 28.695652173913043,
-  "overall": 19.981087466219233,
-  "overallRank": 98
+  "overall": 27.82608695652174,
+  "overallRank": 84
  },
  {
   "rank": 48,
@@ -4620,6 +4809,10 @@ const cities=[
    "2026": 247321
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 51154,
+  "workerMargin": 920,
+  "workerNet": 45252,
+  "adjustedRatio": 8.762451911292551,
   "workedPastYear": 138849,
   "anyWork": 0.8353377171081525,
   "workPopulation": 166219,
@@ -4643,8 +4836,8 @@ const cities=[
   "partTimeShare": 0.026232948583420776,
   "laborScore": 19.130434782608695,
   "affordabilityScore": 82.6086956521739,
-  "overall": 39.753493741434646,
-  "overallRank": 69
+  "overall": 73.04347826086956,
+  "overallRank": 32
  },
  {
   "rank": 49,
@@ -4691,6 +4884,10 @@ const cities=[
    "2026": 459667
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 66920,
+  "workerMargin": 4922,
+  "workerNet": 60749,
+  "adjustedRatio": 10.683139508874678,
   "workedPastYear": 158165,
   "anyWork": 0.8911256472232082,
   "workPopulation": 177489,
@@ -4714,8 +4911,8 @@ const cities=[
   "partTimeShare": 0.03052631578947369,
   "laborScore": 86.08695652173913,
   "affordabilityScore": 34.78260869565217,
-  "overall": 54.72046164366008,
-  "overallRank": 44
+  "overall": 45.21739130434783,
+  "overallRank": 64
  },
  {
   "rank": 50,
@@ -4762,6 +4959,10 @@ const cities=[
    "2026": 448675
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 66181,
+  "workerMargin": 2980,
+  "workerNet": 57953,
+  "adjustedRatio": 11.484918534748083,
   "workedPastYear": 161135,
   "anyWork": 0.8994719331934087,
   "workPopulation": 179144,
@@ -4785,8 +4986,8 @@ const cities=[
   "partTimeShare": 0.03466386554621848,
   "laborScore": 73.91304347826087,
   "affordabilityScore": 43.47826086956522,
-  "overall": 56.68871656697955,
-  "overallRank": 41
+  "overall": 36.52173913043478,
+  "overallRank": 74
  },
  {
   "rank": 51,
@@ -4833,6 +5034,10 @@ const cities=[
    "2026": 324764
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 55264,
+  "workerMargin": 4387,
+  "workerNet": 50761,
+  "adjustedRatio": 9.33255995483444,
   "workedPastYear": 144263,
   "anyWork": 0.8706434033205188,
   "workPopulation": 165697,
@@ -4856,8 +5061,8 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 68.69565217391305,
   "affordabilityScore": 63.47826086956522,
-  "overall": 66.03544903535197,
-  "overallRank": 23
+  "overall": 66.08695652173913,
+  "overallRank": 40
  },
  {
   "rank": 52,
@@ -4904,6 +5109,10 @@ const cities=[
    "2026": 240825
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 51406,
+  "workerMargin": 1195,
+  "workerNet": 45297,
+  "adjustedRatio": 8.13816797315887,
   "workedPastYear": 132241,
   "anyWork": 0.8548885498551924,
   "workPopulation": 154688,
@@ -4927,8 +5136,8 @@ const cities=[
   "partTimeShare": 0.026096033402922755,
   "laborScore": 43.47826086956522,
   "affordabilityScore": 87.82608695652173,
-  "overall": 61.794219145877804,
-  "overallRank": 28
+  "overall": 82.6086956521739,
+  "overallRank": 21
  },
  {
   "rank": 53,
@@ -4975,6 +5184,10 @@ const cities=[
    "2026": 144895
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 51691,
+  "workerMargin": 2876,
+  "workerNet": 45337,
+  "adjustedRatio": 5.203623844588667,
   "workedPastYear": 122297,
   "anyWork": 0.8117255065941871,
   "workPopulation": 150663,
@@ -4998,8 +5211,8 @@ const cities=[
   "partTimeShare": 0.025450689289501584,
   "laborScore": 6.956521739130435,
   "affordabilityScore": 97.3913043478261,
-  "overall": 26.028920951470894,
-  "overallRank": 88
+  "overall": 99.1304347826087,
+  "overallRank": 2
  },
  {
   "rank": 54,
@@ -5047,6 +5260,10 @@ const cities=[
   },
   "historySource": "https://townratings.com/la/new-orleans/housing",
   "historyNote": "New Orleans uses rounded, sales-weighted monthly medians for 2016–2025 and the Redfin July–September median for 2026. The ten-year change is approximate.",
+  "workerGross": 60007,
+  "workerMargin": 5138,
+  "workerNet": 53510,
+  "adjustedRatio": 9.502496175385625,
   "workedPastYear": 129316,
   "anyWork": 0.8614117944857814,
   "workPopulation": 150121,
@@ -5070,8 +5287,8 @@ const cities=[
   "partTimeShare": 0.026343519494204423,
   "laborScore": 38.26086956521739,
   "affordabilityScore": 58.26086956521739,
-  "overall": 47.213467688689484,
-  "overallRank": 55
+  "overall": 62.608695652173914,
+  "overallRank": 44
  },
  {
   "rank": 55,
@@ -5118,6 +5335,10 @@ const cities=[
    "2026": 498638
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 67497,
+  "workerMargin": 5726,
+  "workerNet": 61199,
+  "adjustedRatio": 12.358251362949133,
   "workedPastYear": 123374,
   "anyWork": 0.8737287895527039,
   "workPopulation": 141204,
@@ -5141,8 +5362,8 @@ const cities=[
   "partTimeShare": 0.04449152542372882,
   "laborScore": 53.04347826086956,
   "affordabilityScore": 35.65217391304348,
-  "overall": 43.48695565234778,
-  "overallRank": 60
+  "overall": 33.91304347826087,
+  "overallRank": 77
  },
  {
   "rank": 56,
@@ -5189,6 +5410,10 @@ const cities=[
    "2026": 588573
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 65986,
+  "workerMargin": 4204,
+  "workerNet": 56535,
+  "adjustedRatio": 15.189550536351579,
   "workedPastYear": 117860,
   "anyWork": 0.8824762646380544,
   "workPopulation": 133556,
@@ -5212,8 +5437,8 @@ const cities=[
   "partTimeShare": 0.020768431983385256,
   "laborScore": 71.30434782608695,
   "affordabilityScore": 17.391304347826086,
-  "overall": 35.21470735881146,
-  "overallRank": 78
+  "overall": 19.130434782608695,
+  "overallRank": 94
  },
  {
   "rank": 57,
@@ -5260,6 +5485,10 @@ const cities=[
    "2026": 928327
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 56681,
+  "workerMargin": 4004,
+  "workerNet": 50568,
+  "adjustedRatio": 27.58686143508317,
   "workedPastYear": 124614,
   "anyWork": 0.8437366699843595,
   "workPopulation": 147693,
@@ -5283,8 +5512,8 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 46.95652173913044,
   "affordabilityScore": 3.4782608695652173,
-  "overall": 12.779946484086148,
-  "overallRank": 101
+  "overall": 2.608695652173913,
+  "overallRank": 113
  },
  {
   "rank": 58,
@@ -5331,6 +5560,10 @@ const cities=[
    "2026": 399710
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 54292,
+  "workerMargin": 5049,
+  "workerNet": 49905,
+  "adjustedRatio": 11.190366775917273,
   "workedPastYear": 147851,
   "anyWork": 0.8946081842329777,
   "workPopulation": 165269,
@@ -5354,8 +5587,8 @@ const cities=[
   "partTimeShare": 0.03052631578947369,
   "laborScore": 93.04347826086956,
   "affordabilityScore": 45.21739130434783,
-  "overall": 64.8628041703357,
-  "overallRank": 24
+  "overall": 38.26086956521739,
+  "overallRank": 72
  },
  {
   "rank": 59,
@@ -5402,6 +5635,10 @@ const cities=[
    "2026": 365381
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 62147,
+  "workerMargin": 2636,
+  "workerNet": 52754,
+  "adjustedRatio": 10.190583010723376,
   "workedPastYear": 116168,
   "anyWork": 0.8959501461526003,
   "workPopulation": 129659,
@@ -5425,8 +5662,8 @@ const cities=[
   "partTimeShare": 0.02757158006362673,
   "laborScore": 72.17391304347827,
   "affordabilityScore": 44.34782608695652,
-  "overall": 56.57522552908912,
-  "overallRank": 42
+  "overall": 51.30434782608695,
+  "overallRank": 57
  },
  {
   "rank": 60,
@@ -5473,6 +5710,10 @@ const cities=[
    "2026": 429688
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 53278,
+  "workerMargin": 2572,
+  "workerNet": 47777,
+  "adjustedRatio": 15.614018839389049,
   "workedPastYear": 102208,
   "anyWork": 0.8001878963438503,
   "workPopulation": 127730,
@@ -5496,8 +5737,8 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 2.608695652173913,
   "affordabilityScore": 21.73913043478261,
-  "overall": 7.530655685082076,
-  "overallRank": 110
+  "overall": 17.391304347826086,
+  "overallRank": 96
  },
  {
   "rank": 61,
@@ -5544,6 +5785,10 @@ const cities=[
    "2026": 589572
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 47605,
+  "workerMargin": 2840,
+  "workerNet": 42939,
+  "adjustedRatio": 25.89916150722266,
   "workedPastYear": 108291,
   "anyWork": 0.7812019823836215,
   "workPopulation": 138621,
@@ -5567,8 +5812,8 @@ const cities=[
   "partTimeShare": 0.02975557917109457,
   "laborScore": 0.8695652173913043,
   "affordabilityScore": 7.826086956521739,
-  "overall": 2.608695652173913,
-  "overallRank": 114
+  "overall": 5.217391304347826,
+  "overallRank": 110
  },
  {
   "rank": 62,
@@ -5615,6 +5860,10 @@ const cities=[
    "2026": 629543
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 59534,
+  "workerMargin": 4732,
+  "workerNet": 52906,
+  "adjustedRatio": 19.62311407737889,
   "workedPastYear": 107124,
   "anyWork": 0.8115208630041514,
   "workPopulation": 132004,
@@ -5638,7 +5887,7 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 7.826086956521739,
   "affordabilityScore": 13.043478260869565,
-  "overall": 10.10343481619326,
+  "overall": 9.565217391304348,
   "overallRank": 105
  },
  {
@@ -5686,6 +5935,10 @@ const cities=[
    "2026": 1448949
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 106379,
+  "workerMargin": 10876,
+  "workerNet": 85879,
+  "adjustedRatio": 27.74074513349043,
   "workedPastYear": 116349,
   "anyWork": 0.8405140652767543,
   "workPopulation": 138426,
@@ -5709,8 +5962,8 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 11.304347826086957,
   "affordabilityScore": 4.3478260869565215,
-  "overall": 7.010658911563956,
-  "overallRank": 111
+  "overall": 1.7391304347826086,
+  "overallRank": 114
  },
  {
   "rank": 64,
@@ -5757,6 +6010,10 @@ const cities=[
    "2026": 266254
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 50946,
+  "workerMargin": 1715,
+  "workerNet": 46961,
+  "adjustedRatio": 8.52936214816521,
   "workedPastYear": 103560,
   "anyWork": 0.8365105008077545,
   "workPopulation": 123800,
@@ -5780,8 +6037,8 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 40.869565217391305,
   "affordabilityScore": 74.78260869565217,
-  "overall": 55.284108957399425,
-  "overallRank": 43
+  "overall": 75.65217391304348,
+  "overallRank": 29
  },
  {
   "rank": 65,
@@ -5828,6 +6085,10 @@ const cities=[
    "2026": 856379
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 49789,
+  "workerMargin": 3078,
+  "workerNet": 44916,
+  "adjustedRatio": 29.546982406295264,
   "workedPastYear": 109492,
   "anyWork": 0.8438364610226966,
   "workPopulation": 129755,
@@ -5851,8 +6112,8 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 33.04347826086956,
   "affordabilityScore": 2.608695652173913,
-  "overall": 9.284415871331575,
-  "overallRank": 107
+  "overall": 0.8695652173913043,
+  "overallRank": 115
  },
  {
   "rank": 66,
@@ -5899,6 +6160,10 @@ const cities=[
    "2026": 269804
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 61341,
+  "workerMargin": 3294,
+  "workerNet": 53752,
+  "adjustedRatio": 7.641363683540977,
   "workedPastYear": 116562,
   "anyWork": 0.8783807205672903,
   "workPopulation": 132701,
@@ -5922,8 +6187,8 @@ const cities=[
   "partTimeShare": 0.025450689289501584,
   "laborScore": 54.78260869565217,
   "affordabilityScore": 71.30434782608695,
-  "overall": 62.49990548197011,
-  "overallRank": 26
+  "overall": 89.56521739130434,
+  "overallRank": 13
  },
  {
   "rank": 67,
@@ -5970,6 +6235,10 @@ const cities=[
    "2026": 275800
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 53986,
+  "workerMargin": 6140,
+  "workerNet": 47883,
+  "adjustedRatio": 8.463155008677688,
   "workedPastYear": 101722,
   "anyWork": 0.8648800312887922,
   "workPopulation": 117614,
@@ -5993,8 +6262,8 @@ const cities=[
   "partTimeShare": 0.020920502092050212,
   "laborScore": 58.26086956521739,
   "affordabilityScore": 79.1304347826087,
-  "overall": 67.89851205666076,
-  "overallRank": 21
+  "overall": 76.52173913043478,
+  "overallRank": 28
  },
  {
   "rank": 68,
@@ -6041,6 +6310,10 @@ const cities=[
    "2026": 246821
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 63821,
+  "workerMargin": 3656,
+  "workerNet": 54365,
+  "adjustedRatio": 6.57232025031853,
   "workedPastYear": 125128,
   "anyWork": 0.9092481306815292,
   "workPopulation": 137617,
@@ -6064,8 +6337,8 @@ const cities=[
   "partTimeShare": 0.0221752903907075,
   "laborScore": 83.47826086956522,
   "affordabilityScore": 88.69565217391305,
-  "overall": 86.04742175202074,
-  "overallRank": 4
+  "overall": 92.17391304347827,
+  "overallRank": 10
  },
  {
   "rank": 69,
@@ -6112,6 +6385,10 @@ const cities=[
    "2026": 298783
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 65554,
+  "workerMargin": 2180,
+  "workerNet": 56714,
+  "adjustedRatio": 7.854721386697949,
   "workedPastYear": 117159,
   "anyWork": 0.8887801547564861,
   "workPopulation": 131820,
@@ -6135,8 +6412,8 @@ const cities=[
   "partTimeShare": 0.02848101265822785,
   "laborScore": 67.82608695652173,
   "affordabilityScore": 85.21739130434783,
-  "overall": 76.0260625891979,
-  "overallRank": 11
+  "overall": 87.82608695652173,
+  "overallRank": 15
  },
  {
   "rank": 70,
@@ -6183,6 +6460,10 @@ const cities=[
    "2026": 419696
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 68561,
+  "workerMargin": 3918,
+  "workerNet": 59657,
+  "adjustedRatio": 9.911600044627967,
   "workedPastYear": 127315,
   "anyWork": 0.9150333843621754,
   "workPopulation": 139137,
@@ -6206,8 +6487,8 @@ const cities=[
   "partTimeShare": 0.020920502092050212,
   "laborScore": 94.78260869565217,
   "affordabilityScore": 53.91304347826087,
-  "overall": 71.48439622457255,
-  "overallRank": 14
+  "overall": 56.52173913043478,
+  "overallRank": 51
  },
  {
   "rank": 71,
@@ -6254,6 +6535,10 @@ const cities=[
    "2026": 749456
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 90708,
+  "workerMargin": 3490,
+  "workerNet": 75715,
+  "adjustedRatio": 14.311438971445012,
   "workedPastYear": 136240,
   "anyWork": 0.8590109772321738,
   "workPopulation": 158601,
@@ -6277,8 +6562,8 @@ const cities=[
   "partTimeShare": 0.02975557917109457,
   "laborScore": 62.608695652173914,
   "affordabilityScore": 19.130434782608695,
-  "overall": 34.60825868196939,
-  "overallRank": 79
+  "overall": 20.869565217391305,
+  "overallRank": 92
  },
  {
   "rank": 72,
@@ -6325,6 +6610,10 @@ const cities=[
    "2026": 314772
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 60350,
+  "workerMargin": 1427,
+  "workerNet": 53194,
+  "adjustedRatio": 8.34522463252952,
   "workedPastYear": 100554,
   "anyWork": 0.9035719099609112,
   "workPopulation": 111285,
@@ -6348,8 +6637,8 @@ const cities=[
   "partTimeShare": 0.02395833333333333,
   "laborScore": 91.30434782608695,
   "affordabilityScore": 67.82608695652173,
-  "overall": 78.6944511078175,
-  "overallRank": 8
+  "overall": 79.1304347826087,
+  "overallRank": 25
  },
  {
   "rank": 73,
@@ -6396,6 +6685,10 @@ const cities=[
    "2026": 414699
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 51413,
+  "workerMargin": 2235,
+  "workerNet": 47372,
+  "adjustedRatio": 13.540219045866875,
   "workedPastYear": 98702,
   "anyWork": 0.8196751262290726,
   "workPopulation": 120416,
@@ -6419,8 +6712,8 @@ const cities=[
   "partTimeShare": 0.04449152542372882,
   "laborScore": 21.73913043478261,
   "affordabilityScore": 29.565217391304348,
-  "overall": 25.35196476019696,
-  "overallRank": 89
+  "overall": 26.956521739130434,
+  "overallRank": 85
  },
  {
   "rank": 74,
@@ -6467,6 +6760,10 @@ const cities=[
    "2026": 499638
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 82639,
+  "workerMargin": 4903,
+  "workerNet": 73009,
+  "adjustedRatio": 10.700307294313703,
   "workedPastYear": 102492,
   "anyWork": 0.8370793858216269,
   "workPopulation": 122440,
@@ -6490,8 +6787,8 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 23.47826086956522,
   "affordabilityScore": 54.78260869565217,
-  "overall": 35.863635873567446,
-  "overallRank": 76
+  "overall": 44.34782608695652,
+  "overallRank": 65
  },
  {
   "rank": 75,
@@ -6538,6 +6835,10 @@ const cities=[
    "2026": 579580
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 84382,
+  "workerMargin": 4510,
+  "workerNet": 72653,
+  "adjustedRatio": 11.46916371396884,
   "workedPastYear": 106030,
   "anyWork": 0.8841654088941887,
   "workPopulation": 119921,
@@ -6561,8 +6862,8 @@ const cities=[
   "partTimeShare": 0.032769556025369975,
   "laborScore": 74.78260869565217,
   "affordabilityScore": 38.26086956521739,
-  "overall": 53.490631301668515,
-  "overallRank": 47
+  "overall": 37.391304347826086,
+  "overallRank": 73
  },
  {
   "rank": 76,
@@ -6609,6 +6910,10 @@ const cities=[
    "2026": 437682
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 71191,
+  "workerMargin": 5641,
+  "workerNet": 64080,
+  "adjustedRatio": 11.17655681183353,
   "workedPastYear": 106169,
   "anyWork": 0.8933626159102,
   "workPopulation": 118842,
@@ -6632,8 +6937,8 @@ const cities=[
   "partTimeShare": 0.027777777777777776,
   "laborScore": 35.65217391304348,
   "affordabilityScore": 40.869565217391305,
-  "overall": 38.171833161126905,
-  "overallRank": 72
+  "overall": 39.130434782608695,
+  "overallRank": 71
  },
  {
   "rank": 77,
@@ -6680,6 +6985,10 @@ const cities=[
    "2026": 449674
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 73822,
+  "workerMargin": 2734,
+  "workerNet": 63217,
+  "adjustedRatio": 9.684761071465806,
   "workedPastYear": 112170,
   "anyWork": 0.9292211342512053,
   "workPopulation": 120714,
@@ -6703,8 +7012,8 @@ const cities=[
   "partTimeShare": 0.02502606882168926,
   "laborScore": 99.1304347826087,
   "affordabilityScore": 37.391304347826086,
-  "overall": 60.881986310310594,
-  "overallRank": 31
+  "overall": 60,
+  "overallRank": 47
  },
  {
   "rank": 78,
@@ -6751,6 +7060,10 @@ const cities=[
    "2026": 584576
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 61341,
+  "workerMargin": 1654,
+  "workerNet": 56109,
+  "adjustedRatio": 15.475400826352715,
   "workedPastYear": 104281,
   "anyWork": 0.8788662834796973,
   "workPopulation": 118654,
@@ -6774,8 +7087,8 @@ const cities=[
   "partTimeShare": 0.04449152542372882,
   "laborScore": 60,
   "affordabilityScore": 18.26086956521739,
-  "overall": 33.100637062042225,
-  "overallRank": 80
+  "overall": 18.26086956521739,
+  "overallRank": 95
  },
  {
   "rank": 79,
@@ -6822,6 +7135,10 @@ const cities=[
    "2026": 509630
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 80616,
+  "workerMargin": 3930,
+  "workerNet": 69809,
+  "adjustedRatio": 11.071863425513428,
   "workedPastYear": 105834,
   "anyWork": 0.8793632065673477,
   "workPopulation": 120353,
@@ -6845,8 +7162,8 @@ const cities=[
   "partTimeShare": 0.032769556025369975,
   "laborScore": 59.130434782608695,
   "affordabilityScore": 46.08695652173913,
-  "overall": 52.20289050366481,
-  "overallRank": 50
+  "overall": 40,
+  "overallRank": 70
  },
  {
   "rank": 80,
@@ -6893,6 +7210,10 @@ const cities=[
    "2026": 249819
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 62118,
+  "workerMargin": 2289,
+  "workerNet": 54205,
+  "adjustedRatio": 7.041986001052493,
   "workedPastYear": 111046,
   "anyWork": 0.8714206119390101,
   "workPopulation": 127431,
@@ -6916,8 +7237,8 @@ const cities=[
   "partTimeShare": 0.019895287958115185,
   "laborScore": 52.17391304347826,
   "affordabilityScore": 91.30434782608695,
-  "overall": 69.01959941907627,
-  "overallRank": 18
+  "overall": 91.30434782608695,
+  "overallRank": 11
  },
  {
   "rank": 81,
@@ -6964,6 +7285,10 @@ const cities=[
    "2026": 836893
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 65176,
+  "workerMargin": 3858,
+  "workerNet": 57399,
+  "adjustedRatio": 22.96604102252168,
   "workedPastYear": 91094,
   "anyWork": 0.8158816311542216,
   "workPopulation": 111651,
@@ -6987,8 +7312,8 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 20,
   "affordabilityScore": 6.956521739130435,
-  "overall": 11.79535649239177,
-  "overallRank": 104
+  "overall": 7.826086956521739,
+  "overallRank": 107
  },
  {
   "rank": 82,
@@ -7035,6 +7360,10 @@ const cities=[
    "2026": 235829
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 51049,
+  "workerMargin": 1162,
+  "workerNet": 44755,
+  "adjustedRatio": 8.339970803711514,
   "workedPastYear": 87989,
   "anyWork": 0.8548680132521107,
   "workPopulation": 102927,
@@ -7058,8 +7387,8 @@ const cities=[
   "partTimeShare": 0.02722513089005235,
   "laborScore": 25.217391304347824,
   "affordabilityScore": 89.56521739130434,
-  "overall": 47.5247423371816,
-  "overallRank": 54
+  "overall": 80,
+  "overallRank": 24
  },
  {
   "rank": 83,
@@ -7106,6 +7435,10 @@ const cities=[
    "2026": 224837
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 56678,
+  "workerMargin": 5084,
+  "workerNet": 49493,
+  "adjustedRatio": 8.078197891554614,
   "workedPastYear": 94022,
   "anyWork": 0.8277021673679947,
   "workPopulation": 113594,
@@ -7129,8 +7462,8 @@ const cities=[
   "partTimeShare": 0.02748414376321353,
   "laborScore": 4.3478260869565215,
   "affordabilityScore": 84.34782608695652,
-  "overall": 19.150187430908904,
-  "overallRank": 99
+  "overall": 83.47826086956522,
+  "overallRank": 20
  },
  {
   "rank": 84,
@@ -7177,6 +7510,10 @@ const cities=[
    "2026": 239826
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 49762,
+  "workerMargin": 3052,
+  "workerNet": 45919,
+  "adjustedRatio": 8.055978592007248,
   "workedPastYear": 88122,
   "anyWork": 0.8702719785103399,
   "workPopulation": 101258,
@@ -7200,8 +7537,8 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 45.21739130434783,
   "affordabilityScore": 86.08695652173913,
-  "overall": 62.390925616181214,
-  "overallRank": 27
+  "overall": 84.34782608695652,
+  "overallRank": 19
  },
  {
   "rank": 85,
@@ -7248,6 +7585,10 @@ const cities=[
    "2026": 234830
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 46005,
+  "workerMargin": 4066,
+  "workerNet": 42613,
+  "adjustedRatio": 8.212982917153063,
   "workedPastYear": 83911,
   "anyWork": 0.8172963601476589,
   "workPopulation": 102669,
@@ -7271,8 +7612,8 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 30.434782608695652,
   "affordabilityScore": 73.04347826086956,
-  "overall": 47.149362475568545,
-  "overallRank": 56
+  "overall": 80.8695652173913,
+  "overallRank": 23
  },
  {
   "rank": 86,
@@ -7319,6 +7660,10 @@ const cities=[
    "2026": 404706
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 61569,
+  "workerMargin": 3083,
+  "workerNet": 56309,
+  "adjustedRatio": 10.18221358567358,
   "workedPastYear": 88746,
   "anyWork": 0.8896931297556868,
   "workPopulation": 99749,
@@ -7342,8 +7687,8 @@ const cities=[
   "partTimeShare": 0.03052631578947369,
   "laborScore": 87.82608695652173,
   "affordabilityScore": 41.73913043478261,
-  "overall": 60.545722384449434,
-  "overallRank": 32
+  "overall": 52.17391304347826,
+  "overallRank": 56
  },
  {
   "rank": 87,
@@ -7390,6 +7735,10 @@ const cities=[
    "2026": 411701
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 67151,
+  "workerMargin": 4314,
+  "workerNet": 60929,
+  "adjustedRatio": 10.050812836281708,
   "workedPastYear": 99775,
   "anyWork": 0.8840442310077794,
   "workPopulation": 112862,
@@ -7413,8 +7762,8 @@ const cities=[
   "partTimeShare": 0.03052631578947369,
   "laborScore": 66.08695652173913,
   "affordabilityScore": 49.56521739130435,
-  "overall": 57.23298320662377,
-  "overallRank": 38
+  "overall": 53.91304347826087,
+  "overallRank": 54
  },
  {
   "rank": 88,
@@ -7461,6 +7810,10 @@ const cities=[
    "2026": 139899
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 48335,
+  "workerMargin": 2219,
+  "workerNet": 42559,
+  "adjustedRatio": 5.636361888988445,
   "workedPastYear": 85354,
   "anyWork": 0.8206405214933323,
   "workPopulation": 104009,
@@ -7484,8 +7837,8 @@ const cities=[
   "partTimeShare": 0.025450689289501584,
   "laborScore": 6.086956521739131,
   "affordabilityScore": 98.26086956521739,
-  "overall": 24.456280192043884,
-  "overallRank": 90
+  "overall": 97.3913043478261,
+  "overallRank": 4
  },
  {
   "rank": 89,
@@ -7532,6 +7885,10 @@ const cities=[
    "2026": 419696
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 51811,
+  "workerMargin": 2440,
+  "workerNet": 46820,
+  "adjustedRatio": 13.795268093050888,
   "workedPastYear": 90430,
   "anyWork": 0.8755724673463657,
   "workPopulation": 103281,
@@ -7555,8 +7912,8 @@ const cities=[
   "partTimeShare": 0.032769556025369975,
   "laborScore": 51.30434782608695,
   "affordabilityScore": 33.04347826086956,
-  "overall": 41.17370644087553,
-  "overallRank": 65
+  "overall": 24.347826086956523,
+  "overallRank": 88
  },
  {
   "rank": 90,
@@ -7603,6 +7960,10 @@ const cities=[
    "2026": 284793
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 51682,
+  "workerMargin": 2298,
+  "workerNet": 45954,
+  "adjustedRatio": 9.402428693880255,
   "workedPastYear": 83104,
   "anyWork": 0.847645372854214,
   "workPopulation": 98041,
@@ -7626,8 +7987,8 @@ const cities=[
   "partTimeShare": 0.020920502092050212,
   "laborScore": 40,
   "affordabilityScore": 69.56521739130434,
-  "overall": 52.75043787166296,
-  "overallRank": 49
+  "overall": 65.21739130434783,
+  "overallRank": 41
  },
  {
   "rank": 91,
@@ -7674,6 +8035,10 @@ const cities=[
    "2026": 379725
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 61238,
+  "workerMargin": 3708,
+  "workerNet": 56018,
+  "adjustedRatio": 9.823747056141789,
   "workedPastYear": 101363,
   "anyWork": 0.8425641920816604,
   "workPopulation": 120303,
@@ -7697,8 +8062,8 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 60.869565217391305,
   "affordabilityScore": 60,
-  "overall": 60.43321862224019,
-  "overallRank": 33
+  "overall": 59.130434782608695,
+  "overallRank": 48
  },
  {
   "rank": 92,
@@ -7745,6 +8110,10 @@ const cities=[
    "2026": 414699
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 66956,
+  "workerMargin": 3742,
+  "workerNet": 57741,
+  "adjustedRatio": 10.935955139621308,
   "workedPastYear": 89304,
   "anyWork": 0.8855131383242439,
   "workPopulation": 100850,
@@ -7768,8 +8137,8 @@ const cities=[
   "partTimeShare": 0.030623020063357966,
   "laborScore": 56.52173913043478,
   "affordabilityScore": 42.608695652173914,
-  "overall": 49.0746123809477,
-  "overallRank": 52
+  "overall": 40.869565217391305,
+  "overallRank": 69
  },
  {
   "rank": 93,
@@ -7816,6 +8185,10 @@ const cities=[
    "2026": 298783
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 45803,
+  "workerMargin": 3244,
+  "workerNet": 42435,
+  "adjustedRatio": 10.594236768689177,
   "workedPastYear": 74927,
   "anyWork": 0.8139903746917403,
   "workPopulation": 92049,
@@ -7839,8 +8212,8 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 28.695652173913043,
   "affordabilityScore": 66.08695652173913,
-  "overall": 43.5477705236484,
-  "overallRank": 59
+  "overall": 46.95652173913044,
+  "overallRank": 62
  },
  {
   "rank": 94,
@@ -7887,6 +8260,10 @@ const cities=[
    "2026": 923930
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 90063,
+  "workerMargin": 6172,
+  "workerNet": 76942,
+  "adjustedRatio": 17.876670287758202,
   "workedPastYear": 71227,
   "anyWork": 0.857846561483801,
   "workPopulation": 83030,
@@ -7910,8 +8287,8 @@ const cities=[
   "partTimeShare": 0.032769556025369975,
   "laborScore": 57.391304347826086,
   "affordabilityScore": 13.91304347826087,
-  "overall": 28.257524885690298,
-  "overallRank": 84
+  "overall": 13.91304347826087,
+  "overallRank": 100
  },
  {
   "rank": 95,
@@ -7958,6 +8335,10 @@ const cities=[
    "2026": 529616
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 67445,
+  "workerMargin": 5550,
+  "workerNet": 58828,
+  "adjustedRatio": 13.287141791494632,
   "workedPastYear": 89348,
   "anyWork": 0.9036917163952665,
   "workPopulation": 98870,
@@ -7981,8 +8362,8 @@ const cities=[
   "partTimeShare": 0.024008350730688934,
   "laborScore": 77.3913043478261,
   "affordabilityScore": 23.47826086956522,
-  "overall": 42.626438187047455,
-  "overallRank": 62
+  "overall": 28.695652173913043,
+  "overallRank": 83
  },
  {
   "rank": 96,
@@ -8029,6 +8410,10 @@ const cities=[
    "2026": 404706
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 65021,
+  "workerMargin": 4326,
+  "workerNet": 56342,
+  "adjustedRatio": 10.705832110380719,
   "workedPastYear": 103822,
   "anyWork": 0.9266842800528402,
   "workPopulation": 112036,
@@ -8052,8 +8437,8 @@ const cities=[
   "partTimeShare": 0.030623020063357966,
   "laborScore": 86.95652173913044,
   "affordabilityScore": 39.130434782608695,
-  "overall": 58.33220810869016,
-  "overallRank": 36
+  "overall": 43.47826086956522,
+  "overallRank": 66
  },
  {
   "rank": 97,
@@ -8100,6 +8485,10 @@ const cities=[
    "2026": 624547
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 106288,
+  "workerMargin": 10225,
+  "workerNet": 91456,
+  "adjustedRatio": 9.479459040667509,
   "workedPastYear": 95405,
   "anyWork": 0.8872160174086094,
   "workPopulation": 107533,
@@ -8123,8 +8512,8 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 90.43478260869566,
   "affordabilityScore": 64.34782608695652,
-  "overall": 76.28421634595237,
-  "overallRank": 10
+  "overall": 63.47826086956522,
+  "overallRank": 43
  },
  {
   "rank": 98,
@@ -8171,6 +8560,10 @@ const cities=[
    "2026": 364735
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 57174,
+  "workerMargin": 4211,
+  "workerNet": 52442,
+  "adjustedRatio": 10.300193123543938,
   "workedPastYear": 78021,
   "anyWork": 0.8993982570203347,
   "workPopulation": 86748,
@@ -8194,8 +8587,8 @@ const cities=[
   "partTimeShare": 0.03052631578947369,
   "laborScore": 73.04347826086956,
   "affordabilityScore": 62.608695652173914,
-  "overall": 67.62512033121246,
-  "overallRank": 22
+  "overall": 50.43478260869565,
+  "overallRank": 58
  },
  {
   "rank": 99,
@@ -8242,6 +8635,10 @@ const cities=[
    "2026": 499638
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 80485,
+  "workerMargin": 5985,
+  "workerNet": 71329,
+  "adjustedRatio": 9.556872568604224,
   "workedPastYear": 91059,
   "anyWork": 0.8714363641583647,
   "workPopulation": 104493,
@@ -8265,8 +8662,8 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 89.56521739130434,
   "affordabilityScore": 60.869565217391305,
-  "overall": 73.83627727079576,
-  "overallRank": 13
+  "overall": 61.73913043478261,
+  "overallRank": 45
  },
  {
   "rank": 100,
@@ -8313,6 +8710,10 @@ const cities=[
    "2026": 324764
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 61897,
+  "workerMargin": 2488,
+  "workerNet": 54008,
+  "adjustedRatio": 9.185807357339659,
   "workedPastYear": 78418,
   "anyWork": 0.8576740930319039,
   "workPopulation": 91431,
@@ -8336,8 +8737,8 @@ const cities=[
   "partTimeShare": 0.01865284974093264,
   "laborScore": 33.91304347826087,
   "affordabilityScore": 59.130434782608695,
-  "overall": 44.78049805072603,
-  "overallRank": 58
+  "overall": 66.95652173913044,
+  "overallRank": 39
  },
  {
   "rank": 101,
@@ -8384,6 +8785,10 @@ const cities=[
    "2026": 644532
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 63170,
+  "workerMargin": 3834,
+  "workerNet": 55236,
+  "adjustedRatio": 18.40211057834226,
   "workedPastYear": 90324,
   "anyWork": 0.8608106433874334,
   "workPopulation": 104929,
@@ -8407,8 +8812,8 @@ const cities=[
   "partTimeShare": 0.02821316614420063,
   "laborScore": 34.78260869565217,
   "affordabilityScore": 15.652173913043478,
-  "overall": 23.33288324347607,
-  "overallRank": 94
+  "overall": 11.304347826086957,
+  "overallRank": 103
  },
  {
   "rank": 102,
@@ -8455,6 +8860,10 @@ const cities=[
    "2026": 332009
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 58474,
+  "workerMargin": 4259,
+  "workerNet": 53586,
+  "adjustedRatio": 8.599444421531544,
   "workedPastYear": 82555,
   "anyWork": 0.9165445421440626,
   "workPopulation": 90072,
@@ -8478,8 +8887,8 @@ const cities=[
   "partTimeShare": 0.020618556701030927,
   "laborScore": 96.52173913043478,
   "affordabilityScore": 78.26086956521739,
-  "overall": 86.91303260325746,
-  "overallRank": 3
+  "overall": 74.78260869565217,
+  "overallRank": 30
  },
  {
   "rank": 103,
@@ -8526,6 +8935,10 @@ const cities=[
    "2026": 219786
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 55001,
+  "workerMargin": 2745,
+  "workerNet": 49077,
+  "adjustedRatio": 6.430521273494933,
   "workedPastYear": 83941,
   "anyWork": 0.9313325196937756,
   "workPopulation": 90130,
@@ -8549,8 +8962,8 @@ const cities=[
   "partTimeShare": 0.02722513089005235,
   "laborScore": 92.17391304347827,
   "affordabilityScore": 93.91304347826087,
-  "overall": 93.03941478327134,
-  "overallRank": 1
+  "overall": 93.04347826086956,
+  "overallRank": 9
  },
  {
   "rank": 104,
@@ -8597,6 +9010,10 @@ const cities=[
    "2026": 269804
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 55560,
+  "workerMargin": 2710,
+  "workerNet": 49399,
+  "adjustedRatio": 8.829454543113469,
   "workedPastYear": 67643,
   "anyWork": 0.8280754587633283,
   "workPopulation": 81687,
@@ -8620,8 +9037,8 @@ const cities=[
   "partTimeShare": 0.0253968253968254,
   "laborScore": 20.869565217391305,
   "affordabilityScore": 81.73913043478261,
-  "overall": 41.302059433175366,
-  "overallRank": 64
+  "overall": 71.30434782608695,
+  "overallRank": 34
  },
  {
   "rank": 105,
@@ -8668,6 +9085,10 @@ const cities=[
    "2026": 547053
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 60581,
+  "workerMargin": 5932,
+  "workerNet": 53768,
+  "adjustedRatio": 16.84777520318549,
   "workedPastYear": 69197,
   "anyWork": 0.8374826021180031,
   "workPopulation": 82625,
@@ -8691,8 +9112,8 @@ const cities=[
   "partTimeShare": 0.03075291622481442,
   "laborScore": 10.434782608695652,
   "affordabilityScore": 14.782608695652174,
-  "overall": 12.41987552790061,
-  "overallRank": 103
+  "overall": 14.782608695652174,
+  "overallRank": 99
  },
  {
   "rank": 106,
@@ -8739,6 +9160,10 @@ const cities=[
    "2026": 684194
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 72494,
+  "workerMargin": 5599,
+  "workerNet": 62288,
+  "adjustedRatio": 16.035203472817447,
   "workedPastYear": 65338,
   "anyWork": 0.904357214040527,
   "workPopulation": 72248,
@@ -8762,8 +9187,8 @@ const cities=[
   "partTimeShare": 0.024261603375527425,
   "laborScore": 84.34782608695652,
   "affordabilityScore": 16.52173913043478,
-  "overall": 37.330587710722924,
-  "overallRank": 74
+  "overall": 15.652173913043478,
+  "overallRank": 98
  },
  {
   "rank": 107,
@@ -8810,6 +9235,10 @@ const cities=[
    "2026": 424692
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 56148,
+  "workerMargin": 5086,
+  "workerNet": 49435,
+  "adjustedRatio": 15.865264563140506,
   "workedPastYear": 47006,
   "anyWork": 0.7999931924163518,
   "workPopulation": 58758,
@@ -8833,8 +9262,8 @@ const cities=[
   "partTimeShare": 0.0295983086680761,
   "laborScore": 1.7391304347826086,
   "affordabilityScore": 20.869565217391305,
-  "overall": 6.02452454806566,
-  "overallRank": 112
+  "overall": 16.52173913043478,
+  "overallRank": 97
  },
  {
   "rank": 108,
@@ -8881,6 +9310,10 @@ const cities=[
    "2026": 129906
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 43604,
+  "workerMargin": 2557,
+  "workerNet": 39387,
+  "adjustedRatio": 5.231738951640038,
   "workedPastYear": 46312,
   "anyWork": 0.8295033225269116,
   "workPopulation": 55831,
@@ -8904,8 +9337,8 @@ const cities=[
   "partTimeShare": 0.023133543638275494,
   "laborScore": 18.26086956521739,
   "affordabilityScore": 99.1304347826087,
-  "overall": 42.54653851382632,
-  "overallRank": 63
+  "overall": 98.26086956521739,
+  "overallRank": 3
  },
  {
   "rank": 109,
@@ -8952,6 +9385,10 @@ const cities=[
    "2026": 340153
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 55926,
+  "workerMargin": 2426,
+  "workerNet": 51343,
+  "adjustedRatio": 8.433619650912044,
   "workedPastYear": 49699,
   "anyWork": 0.9450635125884232,
   "workPopulation": 52588,
@@ -8975,8 +9412,8 @@ const cities=[
   "partTimeShare": 0.022750775594622547,
   "laborScore": 100,
   "affordabilityScore": 77.3913043478261,
-  "overall": 87.97232766491182,
-  "overallRank": 2
+  "overall": 77.3913043478261,
+  "overallRank": 27
  },
  {
   "rank": 110,
@@ -9023,6 +9460,10 @@ const cities=[
    "2026": 394714
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 62015,
+  "workerMargin": 4659,
+  "workerNet": 54226,
+  "adjustedRatio": 10.676663481177355,
   "workedPastYear": 42456,
   "anyWork": 0.9101159724752942,
   "workPopulation": 46649,
@@ -9046,8 +9487,8 @@ const cities=[
   "partTimeShare": 0.028154327424400417,
   "laborScore": 80.8695652173913,
   "affordabilityScore": 40,
-  "overall": 56.875149307018546,
-  "overallRank": 40
+  "overall": 46.08695652173913,
+  "overallRank": 63
  },
  {
   "rank": 111,
@@ -9094,6 +9535,10 @@ const cities=[
    "2026": 459667
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 66315,
+  "workerMargin": 5209,
+  "workerNet": 60277,
+  "adjustedRatio": 10.531898366949871,
   "workedPastYear": 41574,
   "anyWork": 0.8677158123225914,
   "workPopulation": 47912,
@@ -9117,8 +9562,8 @@ const cities=[
   "partTimeShare": 0.01979166666666667,
   "laborScore": 80,
   "affordabilityScore": 36.52173913043478,
-  "overall": 54.0531139753741,
-  "overallRank": 45
+  "overall": 47.82608695652174,
+  "overallRank": 61
  },
  {
   "rank": 112,
@@ -9165,6 +9610,10 @@ const cities=[
    "2026": 229833
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 75395,
+  "workerMargin": 11527,
+  "workerNet": 62782,
+  "adjustedRatio": 5.859467118354081,
   "workedPastYear": 26459,
   "anyWork": 0.8167366341523645,
   "workPopulation": 32396,
@@ -9188,8 +9637,8 @@ const cities=[
   "partTimeShare": 0.027777777777777776,
   "laborScore": 17.391304347826086,
   "affordabilityScore": 94.78260869565217,
-  "overall": 40.60040879975218,
-  "overallRank": 67
+  "overall": 96.52173913043478,
+  "overallRank": 5
  },
  {
   "rank": 113,
@@ -9236,6 +9685,10 @@ const cities=[
    "2026": 599565
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 76368,
+  "workerMargin": 9202,
+  "workerNet": 64578,
+  "adjustedRatio": 13.933073443308944,
   "workedPastYear": 29437,
   "anyWork": 0.8918141056713524,
   "workPopulation": 33008,
@@ -9259,8 +9712,8 @@ const cities=[
   "partTimeShare": 0.032426778242677826,
   "laborScore": 65.21739130434783,
   "affordabilityScore": 22.608695652173914,
-  "overall": 38.39896028838194,
-  "overallRank": 71
+  "overall": 21.73913043478261,
+  "overallRank": 91
  },
  {
   "rank": 114,
@@ -9308,6 +9761,10 @@ const cities=[
    "2026": 384721
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 64764,
+  "workerMargin": 6011,
+  "workerNet": 59067,
+  "adjustedRatio": 9.180942414996412,
   "workedPastYear": 24249,
   "anyWork": 0.9135053682426069,
   "workPopulation": 26545,
@@ -9331,8 +9788,8 @@ const cities=[
   "partTimeShare": 0.02601456815816858,
   "laborScore": 82.6086956521739,
   "affordabilityScore": 56.52173913043478,
-  "overall": 68.33145063261613,
-  "overallRank": 20
+  "overall": 67.82608695652173,
+  "overallRank": 38
  },
  {
   "rank": 115,
@@ -9380,6 +9837,10 @@ const cities=[
    "2026": 193610
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 61145,
+  "workerMargin": 3238,
+  "workerNet": 53764,
+  "adjustedRatio": 6.037340271450375,
   "workedPastYear": 14167,
   "anyWork": 0.788194058083899,
   "workPopulation": 17974,
@@ -9403,8 +9864,8 @@ const cities=[
   "partTimeShare": 0.02518363064008394,
   "laborScore": 5.217391304347826,
   "affordabilityScore": 95.65217391304348,
-  "overall": 22.339534919417616,
-  "overallRank": 95
+  "overall": 95.65217391304348,
+  "overallRank": 6
  },
  {
   "rank": 116,
@@ -9452,6 +9913,10 @@ const cities=[
    "2026": 492143
   },
   "historySource": "https://www.redfin.com/news/data-center/downloads/",
+  "workerGross": 65185,
+  "workerMargin": 2900,
+  "workerNet": 57553,
+  "adjustedRatio": 13.883806793026181,
   "workedPastYear": 13309,
   "anyWork": 0.8940014777994223,
   "workPopulation": 14887,
@@ -9475,8 +9940,8 @@ const cities=[
   "partTimeShare": 0.02383419689119171,
   "laborScore": 41.73913043478261,
   "affordabilityScore": 11.304347826086957,
-  "overall": 21.721732168342257,
-  "overallRank": 96
+  "overall": 23.47826086956522,
+  "overallRank": 89
  }
 ];
 
@@ -10096,6 +10561,7 @@ function exportCSV(cities){
   'Prime-age survey period','Census age table','Civilian population 25–54','Employed civilians 25–54','Prime-age employment %','Estimated discouraged workers per 100 labor force participants','Estimated discouraged workers (nearest 100)','Estimated marginally attached per 100 labor force participants','Modeled broad unemployment U-6 %',
   'Overall rank','Overall score out of 100 (higher is better)','Post-tax affordability score out of 100','% of residents aged 25–54 who usually worked 35+ hours a week for 50+ weeks in the past 12 months','Residents ages 25–54','Residents aged 25–54 who usually worked 35+ hours a week for 50+ weeks in the past 12 months','Full-time survey period',
   'Residents aged 25–54 who worked in the past 12 months','% of residents aged 25–54 who worked in the past 12 months',
+  'Worker earnings survey period','Median annual earnings for full-time year-round civilian workers 16+ (B24022)','Earnings margin of error','Estimated post-tax worker earnings','Employment-adjusted price-to-earnings ratio',
   ...years.flatMap(n=>['Income year','Gross income in US dollars','Post-tax income in US dollars (2025 rules)','Sale year','Home price in US dollars','Price / gross income','Price / post-tax income'].map(k=>k+' ('+(n===0?'latest':n===1?'1 year earlier':n+' years earlier')+')'))]
  const data=rows.map(({d,tax,before,after})=>[d.city,d.state,d.rank,d.population,d.censusName,d.geoid,d.incomeYear,d.incomePeriod,d.income,d.moe,
   tax.federal,tax.state,tax.local,tax.total,tax.net,d.price,d.end,decimal(before.current.ratio),decimal(after.current.ratio),decimal(before.current.share),decimal(after.current.share),preRank.get(d.geoid),postRank.get(d.geoid),
@@ -10104,6 +10570,7 @@ function exportCSV(cities){
   d.primePeriod,d.primeTable,d.primePopulation,d.primeEmployed,decimal(d.prime),decimal(d.discouragedPer100),Math.round(d.discouragedPer100*d.laborForce/10000)*100,decimal(d.marginalPer100),decimal(d.broad),
   d.overallRank,decimal(d.overall),decimal(d.affordabilityScore),decimal(100*d.fullTime),d.workPopulation,d.fullTimeWorkers,d.laborPeriod,
   d.workedPastYear,decimal(100*d.anyWork),
+  d.laborPeriod,d.workerGross,d.workerMargin,d.workerNet,decimal(d.adjustedRatio),
   ...before.series.flatMap((p,i)=>[p.incomeYear,p.gross,after.series[i].income,p.priceYear,p.price,decimal(p.ratio),decimal(after.series[i].ratio)])])
  return '\uFEFF'+[head,...data].map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n')
 }
@@ -10149,10 +10616,8 @@ const change=(key,n,signed=true)=>{
 function overallFindings(rows){
  const both=rows.filter(d=>d.affordabilityScore>=75&&d.laborScore>=75)
  const improving=both.filter(d=>d.post.change.ratio<-.05)
- const affordable=rows.filter(d=>d.affordabilityScore>=75)
- const weak=affordable.filter(d=>d.laborScore<25)
- const cheapest=distribution(rows,'ratio').ranked[0]
- const laborRank=rows.filter(d=>d.laborScore>cheapest.laborScore).length+1
+ const leader=rows[0]
+ const laborRank=rows.filter(d=>d.laborScore>leader.laborScore).length+1
  const trend=!improving.length?' None of them became more affordable over the past decade.'
   :improving.length===1
   ?` Of these, only ${city(improving[0])} became more affordable over the past decade. Its price-to-income ratio fell by ${change('ratio',improving[0].post.change.ratio,false)}.`
@@ -10160,8 +10625,8 @@ function overallFindings(rows){
  return [
   finding(`${count(both.length)} rank${both.length===1?'s':''} in the top quarter for both labor health and affordability`,
    both.length?(both.length>6?'The highest-ranked are ':both.length===1?'It is ':'They are ')+list(both.slice(0,6))+'.'+trend:'No city ranks in the top quarter on both measures.'),
-  finding('Low prices can come with a weaker job market',
-   `Of the ${affordable.length} cities in the top quarter for housing affordability, ${weak.length} rank in the bottom quarter for labor health. ${city(cheapest)} has the lowest price-to-income ratio of any city (${ratio(cheapest.ratio)}), yet ranks ${laborRank===rows.length?'last':laborRank+' of '+rows.length} for labor health.`)
+  finding('What puts '+leader.city+' first overall?',
+   `${city(leader)} has a median home price of ${dollars(leader.price)} and estimated median post-tax earnings of ${dollars(leader.workerNet)} for people working full time all year. Among residents aged 25–54, ${rate(100*leader.fullTime)} ${steadyWork}. Adjusting for this share gives the lowest ratio, ${leader.adjustedRatio.toFixed(2)}×. Its separate labor health rank is ${laborRank===rows.length?'last among '+rows.length+' cities':'#'+laborRank+' of '+rows.length}.`)
  ]
 }
 
@@ -10302,8 +10767,10 @@ function cityOutlook(ui,stats){
  const workMedian=distribution(rows,'fullTime').median
  const basis=post?'estimated median post-tax':'median pre-tax'
  const work=`In the ${d.laborPeriod} Census survey, <b>${rate(100*d.fullTime)}</b> of residents aged 25–54 ${steadyWork}. The median across all ${rows.length} cities was ${rate(100*workMedian)}.`
- const housing=`The median home sells for <b>${dollars(home.price)}</b>. That’s <b>${ratio(home.ratio)}</b> the ${basis} income of ${dollars(home.income)} a year for one person. The median across all ${rows.length} cities is ${ratio(homes.median)}.`
- return {headline,advice,work,housing,laborRank,housingRank,housingScore,total:rows.length}
+ const housing=`${ui.metric==='overall'?'For comparison, this separate affordability rank includes people outside full-time work. ':''}The median home sells for <b>${dollars(home.price)}</b>. That’s <b>${ratio(home.ratio)}</b> the ${basis} income of ${dollars(home.income)} a year for one person. The median across all ${rows.length} cities is ${ratio(homes.median)}.`
+ const overallNote=ui.metric==='overall'
+  ?`Overall rank #${d.overallRank} reflects an adjusted ratio of ${d.adjustedRatio.toFixed(2)}×. The median home costs ${ratio(d.price/d.workerNet)} the estimated post-tax earnings of someone working 35+ hours a week for 50+ weeks (${dollars(d.workerNet)}). Among residents aged 25–54, ${rate(100*d.fullTime)} met that threshold. `:''
+ return {headline,advice:overallNote+advice,work,housing,laborRank,housingRank,housingScore,total:rows.length}
 }
 
 // Context for the selected city. The two bars always start at the same zero,
@@ -10326,7 +10793,7 @@ function benchmark(ui,stats){
   const diff=d.post.change
   const movement=k=>(diff[k]>0?'rose':'fell')+' by '+change(k,diff[k],false)
   const trend=+diff.ratio.toFixed(1)===0?'barely changed':movement('ratio')+', making homes '+(diff.ratio>0?'less':'more')+' affordable'
-  note=`Over the past decade, home prices ${movement('price')} and post-tax income ${movement('income')}. The price-to-income ratio ${trend}.`+
+  note=`For context, the historical series uses individual income across work schedules. Over the past decade, home prices ${movement('price')} and post-tax income ${movement('income')}. The price-to-income ratio ${trend}.`+
    (d.historyNote?' Historical prices are approximate.':'')
  }else if(k==='laborScore'){
   note=`Unemployment was ${rate(d.unemployment)} among people aged 16 and older who were working or looking for work. The median across all ${stats[k].ranked.length} cities was ${rate(distribution(stats[k].ranked,'unemployment').median)}.`
@@ -10392,7 +10859,7 @@ function createMap(cities,ui,select){
  function showTip(i){
   const d=cities[i],p=positions[i]
   if(!p||d===ui.city)return
-  const keys=ui.overall?['overall','affordabilityScore','laborScore','income','price']:ui.labor?['laborScore','fullTime','anyWork','prime','unemployment']:['income','price','ratio','share']
+  const keys=ui.overall?['overall','price','workerNet','fullTime','adjustedRatio']:ui.labor?['laborScore','fullTime','anyWork','prime','unemployment']:['income','price','ratio','share']
   tip.innerHTML=`<strong>${d.full}${ui.periodLabel?' · '+ui.periodLabel:''}</strong>`+keys.map(k=>`<div><span>${ui.info[k].short}</span><b style="color:${ui.isScore(k)||k===ui.metric||ui.change?ui.color(d,k):'white'}">${mapValue(d,k)}</b></div>`).join('')
   tip.hidden=false
   const a=tip.offsetWidth/2,b=tip.offsetHeight/2
@@ -10595,6 +11062,8 @@ const workLabel='Worked 35+ hours a week for 50+ weeks'
 const laborWeights={fullTime:45,anyWork:25,prime:20,unemployment:10}
 const workDefinition='residents aged 25–54 who usually worked at least 35 hours a week for 50 to 52 weeks in the past 12 months'
 const info={
+ workerNet:{short:'Post-tax full-time pay'},
+ adjustedRatio:{short:'Adjusted ratio'},
  overall:{label:'Overall rank',short:'Overall rank'},
  affordabilityScore:{short:'Affordability rank'},
  anyWork:{short:'Worked in past 12 months · Ages 25–54'},
@@ -10639,6 +11108,7 @@ const rankColor=n=>palette[rankBand(n)]
 // The labor health legend splits the last band so the ten lowest ranks stand apart.
 const laborEnds=[...rankEnds.slice(0,-1),places.length-laborTail,places.length]
 function format(v,k=ui.metric){
+ if(k==='adjustedRatio')return v.toFixed(2)+'×'
  if(isScore(k))return 'Score '+Math.round(v)+'/100'
  if(k==='fullTime'||k==='anyWork')return laborRate(100*v)
  if(k==='discouragedPer100')return v.toFixed(1)
@@ -10697,7 +11167,7 @@ function refresh(){
  all('[data-time]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.time===(ui.overall?'overall':ui.labor?'labor':ui.time)))
  all('[data-metric]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.metric===ui.metric))
  all('[data-tax]').forEach(b=>b.disabled=ui.snapshot)
- $('#tax-mode').title=ui.overall?'Overall ranks always use post-tax income':ui.labor?'Labor health does not depend on income or taxes':''
+ $('#tax-mode').title=ui.overall?'Overall uses estimated post-tax earnings for full-time workers':ui.labor?'Labor health does not depend on income or taxes':''
  $('#legend .time-mode').hidden=ui.snapshot
  $('#conclusions .time-mode').hidden=ui.snapshot
  renderConclusions()
@@ -10740,7 +11210,7 @@ function legend(){
   const ends=ui.labor?laborEnds:rankEnds
   $('#scale').innerHTML=ends.map((end,i)=>`<div><span class="dot" style="--color:${marks[i]}"></span>${i?ends[i-1]+1:1}–${end}</div>`).join('')
   $('#ratio-guide').hidden=false
-  $('#ratio-guide').textContent=ui.overall?'50% housing affordability · 50% labor health':'Based on four city employment measures'
+  $('#ratio-guide').textContent=ui.overall?'Lower employment-adjusted price-to-earnings ratios rank higher':'Based on four city employment measures'
   return
  }
  const k=ui.metric,desc=info[k]
@@ -10919,15 +11389,16 @@ function overallReadout(d){
   <span class="component-rank"><b style="color:${color(d,key)}">${rank(d,key)}</b></span>${icon('right')}</button>`
  return `<div class="lead">
   ${rankHeading(d)}
-  <div class="basis">Housing and labor health count equally</div>
- </div>
- <div class="other-values">
-  ${component('affordabilityScore','Housing affordability','Home price is '+amount(d.ratio,'ratio')+' post-tax income')}
-  ${component('laborScore','Labor health',laborLabel(d))}
+  <div class="basis">${format(d.adjustedRatio,'adjustedRatio')} employment-adjusted earnings · Lower is better</div>
  </div>
  <div class="other-values">
   <div class="other"><div>Median home price<small>${link(d.link,d.period)}</small></div><b class="numbers">${cash(d.price)}</b></div>
-  <div class="other"><div>Post-tax income<small>Estimated · ${incomePeriod(d)}</small></div><b class="numbers">${cash(d.tax.net)}</b></div>
+  <div class="other"><div>Median post-tax earnings<small>35+ hours a week for 50+ weeks · ${d.laborPeriod}</small></div><b class="numbers">${cash(d.workerNet)}</b></div>
+  <div class="other"><div>Full-time work share<small>All residents aged 25–54 · 35+ hours a week for 50+ weeks</small></div><b class="numbers">${format(d.fullTime,'fullTime')}</b></div>
+ </div>
+ <div class="other-values">
+  ${component('affordabilityScore','Housing affordability','Broader income measure · Separate rank')}
+  ${component('laborScore','Labor health',laborLabel(d))}
  </div>
  <button class="assumptions overall-help">How we rank cities ${icon('right')}</button>`
 }
@@ -10935,10 +11406,11 @@ function overallDialog(){
  const d=ui.city
  showDialog('Overall rank · '+d.full,`<div class="prose">
   <p><b>Overall rank ${rankNumber(d,'overall')} of ${places.length}</b></p>
-  <p>The median home price of ${cash(d.price)} is ${amount(d.ratio,'ratio')} the estimated post-tax income of ${cash(d.tax.net)}.</p>
-  <p>Affordability rank ${rankNumber(d,'affordabilityScore')} · Labor health rank ${rankNumber(d,'laborScore')}</p>
+  <p>The ${d.laborPeriod} survey puts median full-time, year-round earnings at ${cash(d.workerGross)} (±${cash(d.workerMargin)}). Estimated income taxes of ${cash(d.workerGross-d.workerNet)} leave ${cash(d.workerNet)}.</p>
+  <p>Of ${d.workPopulation.toLocaleString('en-US')} residents aged 25–54, ${d.fullTimeWorkers.toLocaleString('en-US')} usually worked at least 35 hours a week for 50 or more weeks in the past year (${d.laborPeriod}). That’s ${format(d.fullTime,'fullTime')} of all residents in this age group.</p>
+  <p><b>${cash(d.price)} ÷ (${cash(d.workerNet)} × ${format(d.fullTime,'fullTime')}) ≈ ${d.adjustedRatio.toFixed(2)}×</b></p>
   ${$('#about').content.querySelector('.overall-method').innerHTML}
-  <p>${link(censusURL(d),'Income · '+incomePeriod(d))} · ${link(d.link,'Home sales · '+d.period)}</p></div>`)
+  <p>${link('https://data.census.gov/table/ACSDT'+(d.laborPeriod==='2025'?'1Y2025':'5Y2024')+'.B24022?g=160XX00US'+d.geoid,'Worker earnings · '+d.laborPeriod)} · ${link(d.link,'Home sales · '+d.period)}</p></div>`)
 }
 function details(){
  const d=ui.city,k=ui.metric,meta=info[k],{current}=d.values
@@ -11044,7 +11516,7 @@ function renderCityConclusions(outlook){
   <p class="moving-advice">${advice}</p>
   <h4>Full-time work <span style="color:${color(d,'laborScore')}">Labor health rank #${laborRank} of ${total}</span></h4>
   <p>${work}</p>
-  <h4>Buying a home <span style="color:${rankColor(housingRank)}">Affordability rank #${housingRank} of ${total}</span></h4>
+  <h4>${ui.overall?'Housing across all work schedules':'Buying a home'} <span style="color:${rankColor(housingRank)}">Affordability rank #${housingRank} of ${total}</span></h4>
   <p>${housing}</p>`
  $('#benchmark').innerHTML=benchmark(ui,stats)
 }
@@ -11052,10 +11524,10 @@ function renderConclusions(){
  $('#finding-metric').value=ui.metric
  const basis=ui.post?'Estimated post-tax income':'Pre-tax income'
  const time=ui.change?'Change over the past 10 years':'Latest figures'
- $('#finding-scope').textContent=ui.labor?'Census surveys of city residents · Latest figures':basis+' · '+time
+ $('#finding-scope').textContent=ui.overall?'Home prices and employment-adjusted earnings':ui.labor?'Census surveys of city residents · Latest figures':basis+' · '+time
  $('#all-findings').textContent='Across all '+places.length+' cities'
  $('#findings').innerHTML=conclusions(ui,stats).map(f=>`<article><h4>${f.title}</h4><p>${f.body}</p></article>`).join('')
- $('#finding-note').textContent=ui.labor?`Employment figures are from ${usualPeriod} surveys, or 2020–2024 for a few smaller cities. Labor health ranks compare cities with each other and leave out the estimates based on state data.`:
+ $('#finding-note').textContent=ui.overall?'The full-time work share includes everyone aged 25–54 in the denominator, even people who chose not to work. It cannot predict your hiring chances. Labor health and individual affordability ranks provide separate context.':ui.labor?`Employment figures are from ${usualPeriod} surveys, or 2020–2024 for a few smaller cities. Labor health ranks compare cities with each other and leave out the estimates based on state data.`:
   ui.change?'Dollar changes are not adjusted for inflation. Changes under 0.05% count as nearly unchanged. New Orleans uses approximate price history.':
   'Each city counts equally, whatever its size. Income is for one person, not a household. Counts use unrounded figures.'
 }
@@ -11133,8 +11605,8 @@ $('#labor-columns').onclick=()=>{
  renderRows()
 }
 function renderRows(){
- const short={affordabilityScore:'Affordability rank',anyWork:'Worked in past year',overall:'Overall rank',fullTime:workLabel,prime:'Employed 25–54',broad:'Broad',discouragedPer100:'Discouraged per 100',laborScore:'Labor rank',unemployment:'Jobless',longTerm:'Long-term',underemployment:'Underemployed',city:'City',population:'Population',income:ui.post?'Post-tax':'Income',price:'Price',ratio:'Ratio',share:'Share'}
- const columns=ui.overall?[['overall','Overall rank'],['city','City'],['affordabilityScore','Affordability rank'],['laborScore','Labor health rank'],['income','Post-tax income'],['price','Home price'],['ratio','Price / post-tax income']]:ui.labor?
+ const short={workerNet:'Post-tax pay',adjustedRatio:'Adjusted ratio',affordabilityScore:'Affordability rank',anyWork:'Worked in past year',overall:'Overall rank',fullTime:workLabel,prime:'Employed 25–54',broad:'Broad',discouragedPer100:'Discouraged per 100',laborScore:'Labor rank',unemployment:'Jobless',longTerm:'Long-term',underemployment:'Underemployed',city:'City',population:'Population',income:ui.post?'Post-tax':'Income',price:'Price',ratio:'Ratio',share:'Share'}
+ const columns=ui.overall?[['overall','Overall rank'],['city','City'],['price','Home price'],['workerNet','Post-tax full-time earnings'],['fullTime','Full-time work share, ages 25–54'],['adjustedRatio','Adjusted ratio'],['laborScore','Labor health rank']]:ui.labor?
   [['laborScore','Labor health rank'],['city','City'],['fullTime',workLabel],['anyWork','Worked in past 12 months'],['prime','Employed at survey'],['unemployment','Unemployment'],
    ...(showEstimates?[['broad','Estimated broad unemployment'],['discouragedPer100','Estimated discouraged per 100'],['longTerm','Estimated long-term unemployment'],['underemployment','Estimated underemployment']]:[])]:[['city','City'],['population','Population'],['income',info.income.short],['price','Home price'],['ratio',info.ratio.short],['share',info.share.short]]
  const basis=ui.post?'estimated post-tax':'pre-tax'
@@ -11147,7 +11619,7 @@ function renderRows(){
  $('#labor-columns').textContent=(showEstimates?'Hide':'Show')+' supplementary estimates from state data'
  $('#rankings-title').textContent=ui.overall?'Where to work and buy a home':ui.labor?'Labor health rankings':'City rankings'
  $('#table-summary').textContent=ui.overall?
-  `Rank #1 is best among ${places.length} cities. Housing affordability and labor health count equally. Ranks use unrounded scores.`:ui.labor?
+  `Rank #1 is best among ${places.length} cities. Lower is better. Adjusted ratio = home price ÷ (post-tax earnings × full-time work share). Earnings are the median for people working 35+ hours a week for 50+ weeks. The share uses all residents aged 25–54, including those outside the labor force. Labor health is shown separately.`:ui.labor?
   `Rank #1 is best among ${places.length} cities. The rank combines four measures: working 35+ hours a week for 50+ weeks counts for ${laborWeights.fullTime}%, working at any point in the past 12 months for ${laborWeights.anyWork}%, being employed at the time of the survey for ${laborWeights.prime}% and low unemployment for ${laborWeights.unemployment}%. The first three cover residents aged 25–54. Unemployment covers people aged 16 and older who are working or looking for work. Figures are from ${usualPeriod} unless a cell shows another period.${showEstimates?' The estimates from state data do not affect ranks.':''}`:ui.change?
   `Ten-year changes in ${basis} income, home price and the price-to-income ratio. Population is current. A falling ratio means homes became more affordable.`:
   `${places.length} cities across 50 states and DC. The price-to-income ratio divides the median home price by one person’s ${basis} annual income.`
@@ -11166,8 +11638,8 @@ function renderRows(){
  <tr data-num="${d.rank}">
   ${ui.snapshot?rankCell(d,ui.metric):`<td class="order-cell">${d[by]==null?'—':by==='city'?i+1:'#'+(i+1)}</td>`}
   <td><button class="row-city">${d.city}<span>, ${d.state}</span></button>${ui.labor?`<small class="ratio-note">${laborLabel(d)}</small>`:''}</td>
-  ${ui.overall?`${rankCell(d,'affordabilityScore')}${rankCell(d,'laborScore')}
-  <td>${cash(d.tax.net)}</td><td>${cash(d.price)}</td><td>${amount(d.ratio,'ratio')}</td>`:ui.labor?`
+  ${ui.overall?`<td>${cash(d.price)}</td><td>${cash(d.workerNet)}${period(d.laborPeriod)}</td>
+  <td>${format(d.fullTime,'fullTime')}${period(d.laborPeriod)}</td><td>${d.adjustedRatio.toFixed(2)}×</td>${rankCell(d,'laborScore')}`:ui.labor?`
   <td>${format(d.fullTime,'fullTime')}${period(d.laborPeriod)}</td>
   <td>${format(d.anyWork,'anyWork')}${period(d.laborPeriod)}</td>
   <td>${laborRate(d.prime)}${period(d.primePeriod)}</td>
@@ -11183,7 +11655,7 @@ function renderRows(){
 $('#columns').onclick=e=>{
  const btn=e.target.closest('button');if(!btn)return
  const col=btn.dataset.sort
- dir=by===col?-dir:['income','population','share','overall','affordabilityScore','laborScore','prime','fullTime','anyWork'].includes(col)?-1:1;by=col;renderRows()
+ dir=by===col?-dir:['workerNet','income','population','share','overall','affordabilityScore','laborScore','prime','fullTime','anyWork'].includes(col)?-1:1;by=col;renderRows()
  $('[data-sort="'+col+'"]').focus({preventScroll:true})
 }
 $('#filter').oninput=renderRows
@@ -11278,10 +11750,12 @@ function compare(){
    'The price-to-income ratio is '+gap+' lower in '+low.full+' than in '+high.full+'.'
   const row=(label,render)=>`<div class="compare-row"><span>${label}</span><div>${pair.map(d=>`<strong>${render(d)}</strong>`).join('')}</div></div>`
   const dates=pair.map(d=>d.full+' · Income '+incomePeriod(d)+' · Sales '+d.period).join('<br>')
-  const rankRow=k=>row(info[k].short+(k==='laborScore'?' · Latest surveys':' · Latest post-tax income'),d=>
+  const rankRow=k=>row(info[k].short+(k==='laborScore'?' · Latest surveys':k==='overall'?' · Adjusted earnings':' · Latest post-tax income'),d=>
    `<b class="compare-rank" style="color:${color(d,k)}">${rank(d,k)}</b>`)
   const comparisonKeys=ui.labor?['laborScore','overall','affordabilityScore']:['overall','affordabilityScore','laborScore']
   $('#comparison').innerHTML=comparisonKeys.map(rankRow).join('')+
+   row('Median post-tax earnings · 35+ hours for 50+ weeks',d=>cash(d.workerNet))+
+   row('Employment-adjusted ratio',d=>d.adjustedRatio.toFixed(2)+'×')+
    row('Share of '+workDefinition,d=>format(d.fullTime,'fullTime')+' <small>'+d.laborPeriod+'</small>')+
    ['ratio','income','price'].map(k=>row(info[k].label+' · Latest and 10-year change',d=>`${amount(d.values.current[k],k)} <small>${delta(d,k)}</small>`)).join('')+
    row((ui.post?'Post-tax income':'Income')+' as a share of price',d=>amount(d.values.current.share,'share'))+

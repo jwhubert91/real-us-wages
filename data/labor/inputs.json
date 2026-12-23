@@ -11,7 +11,9 @@
       "primeEmployed": 24061,
       "workPopulation": 32396,
       "fullTimeWorkers": 20240,
-      "workedPastYear": 26459
+      "workedPastYear": 26459,
+      "workerGross": 75395,
+      "workerMargin": 11527
     },
     "1150000": {
       "period": "2025",
@@ -24,7 +26,9 @@
       "primePeriod": "2025",
       "workPopulation": 344405,
       "fullTimeWorkers": 242042,
-      "workedPastYear": 301369
+      "workedPastYear": 301369,
+      "workerGross": 101919,
+      "workerMargin": 2108
     },
     "1210275": {
       "period": "2025",
@@ -37,7 +41,9 @@
       "primePeriod": "2025",
       "workPopulation": 86748,
       "fullTimeWorkers": 58575,
-      "workedPastYear": 78021
+      "workedPastYear": 78021,
+      "workerGross": 57174,
+      "workerMargin": 4211
     },
     "1235000": {
       "period": "2025",
@@ -50,7 +56,9 @@
       "primePeriod": "2025",
       "workPopulation": 414838,
       "fullTimeWorkers": 273040,
-      "workedPastYear": 353527
+      "workedPastYear": 353527,
+      "workerGross": 56378,
+      "workerMargin": 1923
     },
     "1245000": {
       "period": "2025",
@@ -63,7 +71,9 @@
       "primePeriod": "2025",
       "workPopulation": 231955,
       "fullTimeWorkers": 164919,
-      "workedPastYear": 202664
+      "workedPastYear": 202664,
+      "workerGross": 56706,
+      "workerMargin": 6657
     },
     "1253000": {
       "period": "2025",
@@ -76,7 +86,9 @@
       "primePeriod": "2025",
       "workPopulation": 165269,
       "fullTimeWorkers": 118290,
-      "workedPastYear": 147851
+      "workedPastYear": 147851,
+      "workerGross": 54292,
+      "workerMargin": 5049
     },
     "1258715": {
       "period": "2025",
@@ -89,7 +101,9 @@
       "primePeriod": "2025",
       "workPopulation": 99749,
       "fullTimeWorkers": 70409,
-      "workedPastYear": 88746
+      "workedPastYear": 88746,
+      "workerGross": 61569,
+      "workerMargin": 3083
     },
     "1263000": {
       "period": "2025",
@@ -102,7 +116,9 @@
       "primePeriod": "2025",
       "workPopulation": 112862,
       "fullTimeWorkers": 75876,
-      "workedPastYear": 99775
+      "workedPastYear": 99775,
+      "workerGross": 67151,
+      "workerMargin": 4314
     },
     "1271000": {
       "period": "2025",
@@ -115,7 +131,9 @@
       "primePeriod": "2025",
       "workPopulation": 177489,
       "fullTimeWorkers": 125712,
-      "workedPastYear": 158165
+      "workedPastYear": 158165,
+      "workerGross": 66920,
+      "workerMargin": 4922
     },
     "1304000": {
       "period": "2025",
@@ -128,7 +146,9 @@
       "primePeriod": "2025",
       "workPopulation": 260334,
       "fullTimeWorkers": 188241,
-      "workedPastYear": 235912
+      "workedPastYear": 235912,
+      "workerGross": 85565,
+      "workerMargin": 4208
     },
     "1571550": {
       "period": "2025",
@@ -141,7 +161,9 @@
       "primePeriod": "2025",
       "workPopulation": 133556,
       "fullTimeWorkers": 91538,
-      "workedPastYear": 117860
+      "workedPastYear": 117860,
+      "workerGross": 65986,
+      "workerMargin": 4204
     },
     "1608830": {
       "period": "2025",
@@ -154,7 +176,9 @@
       "primePeriod": "2025",
       "workPopulation": 98870,
       "fullTimeWorkers": 66990,
-      "workedPastYear": 89348
+      "workedPastYear": 89348,
+      "workerGross": 67445,
+      "workerMargin": 5550
     },
     "1714000": {
       "period": "2025",
@@ -167,7 +191,9 @@
       "primePeriod": "2025",
       "workPopulation": 1289222,
       "fullTimeWorkers": 828981,
-      "workedPastYear": 1111867
+      "workedPastYear": 1111867,
+      "workerGross": 72385,
+      "workerMargin": 1661
     },
     "1825000": {
       "period": "2025",
@@ -180,7 +206,9 @@
       "primePeriod": "2025",
       "workPopulation": 102927,
       "fullTimeWorkers": 65031,
-      "workedPastYear": 87989
+      "workedPastYear": 87989,
+      "workerGross": 51049,
+      "workerMargin": 1162
     },
     "1836003": {
       "period": "2025",
@@ -193,7 +221,9 @@
       "primePeriod": "2025",
       "workPopulation": 378361,
       "fullTimeWorkers": 258303,
-      "workedPastYear": 336546
+      "workedPastYear": 336546,
+      "workerGross": 56403,
+      "workerMargin": 1542
     },
     "1921000": {
       "period": "2025",
@@ -206,7 +236,9 @@
       "primePeriod": "2025",
       "workPopulation": 90130,
       "fullTimeWorkers": 62769,
-      "workedPastYear": 83941
+      "workedPastYear": 83941,
+      "workerGross": 55001,
+      "workerMargin": 2745
     },
     "2079000": {
       "period": "2025",
@@ -219,7 +251,9 @@
       "primePeriod": "2025",
       "workPopulation": 154688,
       "fullTimeWorkers": 101056,
-      "workedPastYear": 132241
+      "workedPastYear": 132241,
+      "workerGross": 51406,
+      "workerMargin": 1195
     },
     "2146027": {
       "period": "2025",
@@ -232,7 +266,9 @@
       "primePeriod": "2025",
       "workPopulation": 129659,
       "fullTimeWorkers": 88124,
-      "workedPastYear": 116168
+      "workedPastYear": 116168,
+      "workerGross": 62147,
+      "workerMargin": 2636
     },
     "2148006": {
       "period": "2025",
@@ -245,7 +281,9 @@
       "primePeriod": "2025",
       "workPopulation": 260587,
       "fullTimeWorkers": 169645,
-      "workedPastYear": 222510
+      "workedPastYear": 222510,
+      "workerGross": 57133,
+      "workerMargin": 2170
     },
     "2255000": {
       "period": "2025",
@@ -258,7 +296,9 @@
       "primePeriod": "2025",
       "workPopulation": 150121,
       "fullTimeWorkers": 96496,
-      "workedPastYear": 129316
+      "workedPastYear": 129316,
+      "workerGross": 60007,
+      "workerMargin": 5138
     },
     "2360545": {
       "period": "2025",
@@ -271,7 +311,9 @@
       "primeEmployed": 27315,
       "workPopulation": 33008,
       "fullTimeWorkers": 21995,
-      "workedPastYear": 29437
+      "workedPastYear": 29437,
+      "workerGross": 76368,
+      "workerMargin": 9202
     },
     "2404000": {
       "period": "2025",
@@ -284,7 +326,9 @@
       "primePeriod": "2025",
       "workPopulation": 247292,
       "fullTimeWorkers": 161965,
-      "workedPastYear": 211547
+      "workedPastYear": 211547,
+      "workerGross": 65536,
+      "workerMargin": 3906
     },
     "2507000": {
       "period": "2025",
@@ -297,7 +341,9 @@
       "primePeriod": "2025",
       "workPopulation": 311024,
       "fullTimeWorkers": 206323,
-      "workedPastYear": 279315
+      "workedPastYear": 279315,
+      "workerGross": 86849,
+      "workerMargin": 2912
     },
     "2622000": {
       "period": "2025",
@@ -310,7 +356,9 @@
       "primePeriod": "2025",
       "workPopulation": 257313,
       "fullTimeWorkers": 123789,
-      "workedPastYear": 190941
+      "workedPastYear": 190941,
+      "workerGross": 46600,
+      "workerMargin": 1474
     },
     "2743000": {
       "period": "2025",
@@ -323,7 +371,9 @@
       "primePeriod": "2025",
       "workPopulation": 206002,
       "fullTimeWorkers": 133426,
-      "workedPastYear": 184029
+      "workedPastYear": 184029,
+      "workerGross": 72234,
+      "workerMargin": 3712
     },
     "2758000": {
       "period": "2025",
@@ -336,7 +386,9 @@
       "primePeriod": "2025",
       "workPopulation": 131820,
       "fullTimeWorkers": 88413,
-      "workedPastYear": 117159
+      "workedPastYear": 117159,
+      "workerGross": 65554,
+      "workerMargin": 2180
     },
     "2836000": {
       "period": "2025",
@@ -349,7 +401,9 @@
       "primePeriod": "2025",
       "workPopulation": 55831,
       "fullTimeWorkers": 35197,
-      "workedPastYear": 46312
+      "workedPastYear": 46312,
+      "workerGross": 43604,
+      "workerMargin": 2557
     },
     "2938000": {
       "period": "2025",
@@ -362,7 +416,9 @@
       "primePeriod": "2025",
       "workPopulation": 222807,
       "fullTimeWorkers": 156271,
-      "workedPastYear": 194732
+      "workedPastYear": 194732,
+      "workerGross": 61104,
+      "workerMargin": 1396
     },
     "2965000": {
       "period": "2025",
@@ -375,7 +431,9 @@
       "primePeriod": "2025",
       "workPopulation": 127431,
       "fullTimeWorkers": 83400,
-      "workedPastYear": 111046
+      "workedPastYear": 111046,
+      "workerGross": 62118,
+      "workerMargin": 2289
     },
     "3006550": {
       "period": "2025",
@@ -388,7 +446,9 @@
       "primePeriod": "2025",
       "workPopulation": 46649,
       "fullTimeWorkers": 31804,
-      "workedPastYear": 42456
+      "workedPastYear": 42456,
+      "workerGross": 62015,
+      "workerMargin": 4659
     },
     "3128000": {
       "period": "2025",
@@ -401,7 +461,9 @@
       "primePeriod": "2025",
       "workPopulation": 111285,
       "fullTimeWorkers": 78910,
-      "workedPastYear": 100554
+      "workedPastYear": 100554,
+      "workerGross": 60350,
+      "workerMargin": 1427
     },
     "3137000": {
       "period": "2025",
@@ -414,7 +476,9 @@
       "primePeriod": "2025",
       "workPopulation": 194439,
       "fullTimeWorkers": 137522,
-      "workedPastYear": 173517
+      "workedPastYear": 173517,
+      "workerGross": 58515,
+      "workerMargin": 2254
     },
     "3231900": {
       "period": "2025",
@@ -427,7 +491,9 @@
       "primePeriod": "2025",
       "workPopulation": 141204,
       "fullTimeWorkers": 93096,
-      "workedPastYear": 123374
+      "workedPastYear": 123374,
+      "workerGross": 67497,
+      "workerMargin": 5726
     },
     "3240000": {
       "period": "2025",
@@ -440,7 +506,9 @@
       "primePeriod": "2025",
       "workPopulation": 280374,
       "fullTimeWorkers": 180292,
-      "workedPastYear": 237925
+      "workedPastYear": 237925,
+      "workerGross": 55901,
+      "workerMargin": 2446
     },
     "3251800": {
       "period": "2025",
@@ -453,7 +521,9 @@
       "primePeriod": "2025",
       "workPopulation": 120416,
       "fullTimeWorkers": 77852,
-      "workedPastYear": 98702
+      "workedPastYear": 98702,
+      "workerGross": 51413,
+      "workerMargin": 2235
     },
     "3260600": {
       "period": "2025",
@@ -466,7 +536,9 @@
       "primePeriod": "2025",
       "workPopulation": 118654,
       "fullTimeWorkers": 79882,
-      "workedPastYear": 104281
+      "workedPastYear": 104281,
+      "workerGross": 61341,
+      "workerMargin": 1654
     },
     "3345140": {
       "period": "2025",
@@ -479,7 +551,9 @@
       "primePeriod": "2025",
       "workPopulation": 47912,
       "fullTimeWorkers": 34692,
-      "workedPastYear": 41574
+      "workedPastYear": 41574,
+      "workerGross": 66315,
+      "workerMargin": 5209
     },
     "3436000": {
       "period": "2025",
@@ -492,7 +566,9 @@
       "primePeriod": "2025",
       "workPopulation": 158601,
       "fullTimeWorkers": 109695,
-      "workedPastYear": 136240
+      "workedPastYear": 136240,
+      "workerGross": 90708,
+      "workerMargin": 3490
     },
     "3451000": {
       "period": "2025",
@@ -505,7 +581,9 @@
       "primePeriod": "2025",
       "workPopulation": 138621,
       "fullTimeWorkers": 73490,
-      "workedPastYear": 108291
+      "workedPastYear": 108291,
+      "workerGross": 47605,
+      "workerMargin": 2840
     },
     "3502000": {
       "period": "2025",
@@ -518,7 +596,9 @@
       "primePeriod": "2025",
       "workPopulation": 221665,
       "fullTimeWorkers": 149248,
-      "workedPastYear": 195673
+      "workedPastYear": 195673,
+      "workerGross": 61265,
+      "workerMargin": 1002
     },
     "3611000": {
       "period": "2025",
@@ -531,7 +611,9 @@
       "primePeriod": "2025",
       "workPopulation": 113594,
       "fullTimeWorkers": 63880,
-      "workedPastYear": 94022
+      "workedPastYear": 94022,
+      "workerGross": 56678,
+      "workerMargin": 5084
     },
     "3651000": {
       "period": "2025",
@@ -544,7 +626,9 @@
       "primePeriod": "2025",
       "workPopulation": 3741053,
       "fullTimeWorkers": 2313611,
-      "workedPastYear": 3132125
+      "workedPastYear": 3132125,
+      "workerGross": 74029,
+      "workerMargin": 1394
     },
     "3712000": {
       "period": "2025",
@@ -557,7 +641,9 @@
       "primePeriod": "2025",
       "workPopulation": 448534,
       "fullTimeWorkers": 317400,
-      "workedPastYear": 397919
+      "workedPastYear": 397919,
+      "workerGross": 63559,
+      "workerMargin": 3514
     },
     "3719000": {
       "period": "2025",
@@ -570,7 +656,9 @@
       "primePeriod": "2025",
       "workPopulation": 139137,
       "fullTimeWorkers": 98758,
-      "workedPastYear": 127315
+      "workedPastYear": 127315,
+      "workerGross": 68561,
+      "workerMargin": 3918
     },
     "3728000": {
       "period": "2025",
@@ -583,7 +671,9 @@
       "primePeriod": "2025",
       "workPopulation": 117614,
       "fullTimeWorkers": 80046,
-      "workedPastYear": 101722
+      "workedPastYear": 101722,
+      "workerGross": 53986,
+      "workerMargin": 6140
     },
     "3755000": {
       "period": "2025",
@@ -596,7 +686,9 @@
       "primePeriod": "2025",
       "workPopulation": 231122,
       "fullTimeWorkers": 166382,
-      "workedPastYear": 212102
+      "workedPastYear": 212102,
+      "workerGross": 67423,
+      "workerMargin": 3303
     },
     "3775000": {
       "period": "2025",
@@ -609,7 +701,9 @@
       "primePeriod": "2025",
       "workPopulation": 98041,
       "fullTimeWorkers": 64621,
-      "workedPastYear": 83104
+      "workedPastYear": 83104,
+      "workerGross": 51682,
+      "workerMargin": 2298
     },
     "3825700": {
       "period": "2025",
@@ -622,7 +716,9 @@
       "primePeriod": "2025",
       "workPopulation": 52588,
       "fullTimeWorkers": 41311,
-      "workedPastYear": 49699
+      "workedPastYear": 49699,
+      "workerGross": 55926,
+      "workerMargin": 2426
     },
     "3915000": {
       "period": "2025",
@@ -635,7 +731,9 @@
       "primePeriod": "2025",
       "workPopulation": 132701,
       "fullTimeWorkers": 87168,
-      "workedPastYear": 116562
+      "workedPastYear": 116562,
+      "workerGross": 61341,
+      "workerMargin": 3294
     },
     "3916000": {
       "period": "2025",
@@ -648,7 +746,9 @@
       "primePeriod": "2025",
       "workPopulation": 150663,
       "fullTimeWorkers": 92534,
-      "workedPastYear": 122297
+      "workedPastYear": 122297,
+      "workerGross": 51691,
+      "workerMargin": 2876
     },
     "3918000": {
       "period": "2025",
@@ -661,7 +761,9 @@
       "primePeriod": "2025",
       "workPopulation": 426592,
       "fullTimeWorkers": 275725,
-      "workedPastYear": 374188
+      "workedPastYear": 374188,
+      "workerGross": 57711,
+      "workerMargin": 1992
     },
     "3977000": {
       "period": "2025",
@@ -674,7 +776,9 @@
       "primePeriod": "2025",
       "workPopulation": 104009,
       "fullTimeWorkers": 60659,
-      "workedPastYear": 85354
+      "workedPastYear": 85354,
+      "workerGross": 48335,
+      "workerMargin": 2219
     },
     "4055000": {
       "period": "2025",
@@ -687,7 +791,9 @@
       "primePeriod": "2025",
       "workPopulation": 299471,
       "fullTimeWorkers": 199782,
-      "workedPastYear": 257957
+      "workedPastYear": 257957,
+      "workerGross": 53478,
+      "workerMargin": 3021
     },
     "4075000": {
       "period": "2025",
@@ -700,7 +806,9 @@
       "primePeriod": "2025",
       "workPopulation": 166219,
       "fullTimeWorkers": 103676,
-      "workedPastYear": 138849
+      "workedPastYear": 138849,
+      "workerGross": 51154,
+      "workerMargin": 920
     },
     "4159000": {
       "period": "2025",
@@ -713,7 +821,9 @@
       "primePeriod": "2025",
       "workPopulation": 314487,
       "fullTimeWorkers": 193704,
-      "workedPastYear": 275186
+      "workedPastYear": 275186,
+      "workerGross": 76359,
+      "workerMargin": 2253
     },
     "4260000": {
       "period": "2025",
@@ -726,7 +836,9 @@
       "primePeriod": "2025",
       "workPopulation": 689507,
       "fullTimeWorkers": 448042,
-      "workedPastYear": 584898
+      "workedPastYear": 584898,
+      "workerGross": 63178,
+      "workerMargin": 2923
     },
     "4261000": {
       "period": "2025",
@@ -739,7 +851,9 @@
       "primePeriod": "2025",
       "workPopulation": 137617,
       "fullTimeWorkers": 95064,
-      "workedPastYear": 125128
+      "workedPastYear": 125128,
+      "workerGross": 63821,
+      "workerMargin": 3656
     },
     "4459000": {
       "period": "2025",
@@ -752,7 +866,9 @@
       "primePeriod": "2025",
       "workPopulation": 82625,
       "fullTimeWorkers": 49897,
-      "workedPastYear": 69197
+      "workedPastYear": 69197,
+      "workerGross": 60581,
+      "workerMargin": 5932
     },
     "4513330": {
       "period": "2025",
@@ -765,7 +881,9 @@
       "primePeriod": "2025",
       "workPopulation": 72248,
       "fullTimeWorkers": 49491,
-      "workedPastYear": 65338
+      "workedPastYear": 65338,
+      "workerGross": 72494,
+      "workerMargin": 5599
     },
     "4659020": {
       "period": "2025",
@@ -778,7 +896,9 @@
       "primePeriod": "2025",
       "workPopulation": 90072,
       "fullTimeWorkers": 64896,
-      "workedPastYear": 82555
+      "workedPastYear": 82555,
+      "workerGross": 58474,
+      "workerMargin": 4259
     },
     "4748000": {
       "period": "2025",
@@ -791,7 +911,9 @@
       "primePeriod": "2025",
       "workPopulation": 240115,
       "fullTimeWorkers": 148972,
-      "workedPastYear": 198065
+      "workedPastYear": 198065,
+      "workerGross": 50594,
+      "workerMargin": 1383
     },
     "4752006": {
       "period": "2025",
@@ -804,7 +926,9 @@
       "primePeriod": "2025",
       "workPopulation": 341288,
       "fullTimeWorkers": 247589,
-      "workedPastYear": 312968
+      "workedPastYear": 312968,
+      "workerGross": 65102,
+      "workerMargin": 2322
     },
     "4804000": {
       "period": "2025",
@@ -817,7 +941,9 @@
       "primePeriod": "2025",
       "workPopulation": 165697,
       "fullTimeWorkers": 113593,
-      "workedPastYear": 144263
+      "workedPastYear": 144263,
+      "workerGross": 55264,
+      "workerMargin": 4387
     },
     "4805000": {
       "period": "2025",
@@ -830,7 +956,9 @@
       "primePeriod": "2025",
       "workPopulation": 528601,
       "fullTimeWorkers": 373107,
-      "workedPastYear": 469218
+      "workedPastYear": 469218,
+      "workerGross": 75722,
+      "workerMargin": 2722
     },
     "4817000": {
       "period": "2025",
@@ -843,7 +971,9 @@
       "primePeriod": "2025",
       "workPopulation": 123800,
       "fullTimeWorkers": 82293,
-      "workedPastYear": 103560
+      "workedPastYear": 103560,
+      "workerGross": 50946,
+      "workerMargin": 1715
     },
     "4819000": {
       "period": "2025",
@@ -856,7 +986,9 @@
       "primePeriod": "2025",
       "workPopulation": 595737,
       "fullTimeWorkers": 389827,
-      "workedPastYear": 502384
+      "workedPastYear": 502384,
+      "workerGross": 59305,
+      "workerMargin": 2564
     },
     "4824000": {
       "period": "2025",
@@ -869,7 +1001,9 @@
       "primePeriod": "2025",
       "workPopulation": 266631,
       "fullTimeWorkers": 164638,
-      "workedPastYear": 215125
+      "workedPastYear": 215125,
+      "workerGross": 47307,
+      "workerMargin": 2647
     },
     "4827000": {
       "period": "2025",
@@ -882,7 +1016,9 @@
       "primePeriod": "2025",
       "workPopulation": 445539,
       "fullTimeWorkers": 293701,
-      "workedPastYear": 382547
+      "workedPastYear": 382547,
+      "workerGross": 56940,
+      "workerMargin": 2773
     },
     "4827684": {
       "period": "2025",
@@ -895,7 +1031,9 @@
       "primePeriod": "2025",
       "workPopulation": 107533,
       "fullTimeWorkers": 77466,
-      "workedPastYear": 95405
+      "workedPastYear": 95405,
+      "workerGross": 106288,
+      "workerMargin": 10225
     },
     "4829000": {
       "period": "2025",
@@ -908,7 +1046,9 @@
       "primePeriod": "2025",
       "workPopulation": 92049,
       "fullTimeWorkers": 61176,
-      "workedPastYear": 74927
+      "workedPastYear": 74927,
+      "workerGross": 45803,
+      "workerMargin": 3244
     },
     "4835000": {
       "period": "2025",
@@ -921,7 +1061,9 @@
       "primePeriod": "2025",
       "workPopulation": 1061193,
       "fullTimeWorkers": 680728,
-      "workedPastYear": 903089
+      "workedPastYear": 903089,
+      "workerGross": 56325,
+      "workerMargin": 1214
     },
     "4837000": {
       "period": "2025",
@@ -934,7 +1076,9 @@
       "primePeriod": "2025",
       "workPopulation": 120303,
       "fullTimeWorkers": 83012,
-      "workedPastYear": 101363
+      "workedPastYear": 101363,
+      "workerGross": 61238,
+      "workerMargin": 3708
     },
     "4841464": {
       "period": "2025",
@@ -947,7 +1091,9 @@
       "primePeriod": "2025",
       "workPopulation": 102669,
       "fullTimeWorkers": 68889,
-      "workedPastYear": 83911
+      "workedPastYear": 83911,
+      "workerGross": 46005,
+      "workerMargin": 4066
     },
     "4845000": {
       "period": "2025",
@@ -960,7 +1106,9 @@
       "primePeriod": "2025",
       "workPopulation": 101258,
       "fullTimeWorkers": 65647,
-      "workedPastYear": 88122
+      "workedPastYear": 88122,
+      "workerGross": 49762,
+      "workerMargin": 3052
     },
     "4845744": {
       "period": "2025",
@@ -973,7 +1121,9 @@
       "primePeriod": "2025",
       "workPopulation": 104493,
       "fullTimeWorkers": 76588,
-      "workedPastYear": 91059
+      "workedPastYear": 91059,
+      "workerGross": 80485,
+      "workerMargin": 5985
     },
     "4858016": {
       "period": "2025",
@@ -986,7 +1136,9 @@
       "primePeriod": "2025",
       "workPopulation": 122440,
       "fullTimeWorkers": 78308,
-      "workedPastYear": 102492
+      "workedPastYear": 102492,
+      "workerGross": 82639,
+      "workerMargin": 4903
     },
     "4865000": {
       "period": "2025",
@@ -999,7 +1151,9 @@
       "primePeriod": "2025",
       "workPopulation": 629471,
       "fullTimeWorkers": 391311,
-      "workedPastYear": 521932
+      "workedPastYear": 521932,
+      "workerGross": 49443,
+      "workerMargin": 2109
     },
     "4967000": {
       "period": "2025",
@@ -1012,7 +1166,9 @@
       "primePeriod": "2025",
       "workPopulation": 104929,
       "fullTimeWorkers": 66535,
-      "workedPastYear": 90324
+      "workedPastYear": 90324,
+      "workerGross": 63170,
+      "workerMargin": 3834
     },
     "5010675": {
       "period": "2020\u20132024",
@@ -1025,7 +1181,9 @@
       "primePeriod": "2020\u20132024",
       "workPopulation": 14887,
       "fullTimeWorkers": 9169,
-      "workedPastYear": 13309
+      "workedPastYear": 13309,
+      "workerGross": 65185,
+      "workerMargin": 2900
     },
     "5116000": {
       "period": "2025",
@@ -1038,7 +1196,9 @@
       "primePeriod": "2025",
       "workPopulation": 100850,
       "fullTimeWorkers": 66232,
-      "workedPastYear": 89304
+      "workedPastYear": 89304,
+      "workerGross": 66956,
+      "workerMargin": 3742
     },
     "5167000": {
       "period": "2025",
@@ -1051,7 +1211,9 @@
       "primePeriod": "2025",
       "workPopulation": 112036,
       "fullTimeWorkers": 75170,
-      "workedPastYear": 103822
+      "workedPastYear": 103822,
+      "workerGross": 65021,
+      "workerMargin": 4326
     },
     "5182000": {
       "period": "2025",
@@ -1064,7 +1226,9 @@
       "primePeriod": "2025",
       "workPopulation": 183264,
       "fullTimeWorkers": 132088,
-      "workedPastYear": 166704
+      "workedPastYear": 166704,
+      "workerGross": 66929,
+      "workerMargin": 3030
     },
     "5363000": {
       "period": "2025",
@@ -1077,7 +1241,9 @@
       "primePeriod": "2025",
       "workPopulation": 422485,
       "fullTimeWorkers": 289690,
-      "workedPastYear": 381906
+      "workedPastYear": 381906,
+      "workerGross": 103060,
+      "workerMargin": 3348
     },
     "5414600": {
       "period": "2020\u20132024",
@@ -1090,7 +1256,9 @@
       "primePeriod": "2020\u20132024",
       "workPopulation": 17974,
       "fullTimeWorkers": 10721,
-      "workedPastYear": 14167
+      "workedPastYear": 14167,
+      "workerGross": 61145,
+      "workerMargin": 3238
     },
     "5548000": {
       "period": "2025",
@@ -1103,7 +1271,9 @@
       "primePeriod": "2025",
       "workPopulation": 120714,
       "fullTimeWorkers": 88661,
-      "workedPastYear": 112170
+      "workedPastYear": 112170,
+      "workerGross": 73822,
+      "workerMargin": 2734
     },
     "5553000": {
       "period": "2025",
@@ -1116,7 +1286,9 @@
       "primePeriod": "2025",
       "workPopulation": 226999,
       "fullTimeWorkers": 133380,
-      "workedPastYear": 190459
+      "workedPastYear": 190459,
+      "workerGross": 55640,
+      "workerMargin": 1740
     },
     "5613900": {
       "period": "2025",
@@ -1129,7 +1301,9 @@
       "primePeriod": "2025",
       "workPopulation": 26545,
       "fullTimeWorkers": 18832,
-      "workedPastYear": 24249
+      "workedPastYear": 24249,
+      "workerGross": 64764,
+      "workerMargin": 6011
     },
     "0644000": {
       "period": "2025",
@@ -1142,7 +1316,9 @@
       "primePeriod": "2025",
       "workPopulation": 1754044,
       "fullTimeWorkers": 1037995,
-      "workedPastYear": 1495430
+      "workedPastYear": 1495430,
+      "workerGross": 63759,
+      "workerMargin": 1505
     },
     "0455000": {
       "period": "2025",
@@ -1155,7 +1331,9 @@
       "primePeriod": "2025",
       "workPopulation": 716997,
       "fullTimeWorkers": 476721,
-      "workedPastYear": 617437
+      "workedPastYear": 617437,
+      "workerGross": 58157,
+      "workerMargin": 2490
     },
     "0666000": {
       "period": "2025",
@@ -1168,7 +1346,9 @@
       "primePeriod": "2025",
       "workPopulation": 621477,
       "fullTimeWorkers": 404184,
-      "workedPastYear": 541818
+      "workedPastYear": 541818,
+      "workerGross": 84590,
+      "workerMargin": 4799
     },
     "0668000": {
       "period": "2025",
@@ -1181,7 +1361,9 @@
       "primePeriod": "2025",
       "workPopulation": 437199,
       "fullTimeWorkers": 287349,
-      "workedPastYear": 376536
+      "workedPastYear": 376536,
+      "workerGross": 91821,
+      "workerMargin": 3917
     },
     "0667000": {
       "period": "2025",
@@ -1194,7 +1376,9 @@
       "primePeriod": "2025",
       "workPopulation": 410170,
       "fullTimeWorkers": 274200,
-      "workedPastYear": 365067
+      "workedPastYear": 365067,
+      "workerGross": 118604,
+      "workerMargin": 6427
     },
     "0820000": {
       "period": "2025",
@@ -1207,7 +1391,9 @@
       "primePeriod": "2025",
       "workPopulation": 389501,
       "fullTimeWorkers": 268178,
-      "workedPastYear": 348419
+      "workedPastYear": 348419,
+      "workerGross": 77378,
+      "workerMargin": 2953
     },
     "0627000": {
       "period": "2025",
@@ -1220,7 +1406,9 @@
       "primePeriod": "2025",
       "workPopulation": 227557,
       "fullTimeWorkers": 129625,
-      "workedPastYear": 183340
+      "workedPastYear": 183340,
+      "workerGross": 52682,
+      "workerMargin": 1980
     },
     "0477000": {
       "period": "2025",
@@ -1233,7 +1421,9 @@
       "primePeriod": "2025",
       "workPopulation": 206675,
       "fullTimeWorkers": 127783,
-      "workedPastYear": 172409
+      "workedPastYear": 172409,
+      "workerGross": 50579,
+      "workerMargin": 1485
     },
     "0664000": {
       "period": "2025",
@@ -1246,7 +1436,9 @@
       "primePeriod": "2025",
       "workPopulation": 238978,
       "fullTimeWorkers": 149592,
-      "workedPastYear": 201563
+      "workedPastYear": 201563,
+      "workerGross": 67069,
+      "workerMargin": 2880
     },
     "0446000": {
       "period": "2025",
@@ -1259,7 +1451,9 @@
       "primePeriod": "2025",
       "workPopulation": 202500,
       "fullTimeWorkers": 130659,
-      "workedPastYear": 174741
+      "workedPastYear": 174741,
+      "workerGross": 61608,
+      "workerMargin": 1192
     },
     "0816000": {
       "period": "2025",
@@ -1272,7 +1466,9 @@
       "primePeriod": "2025",
       "workPopulation": 206048,
       "fullTimeWorkers": 136650,
-      "workedPastYear": 184623
+      "workedPastYear": 184623,
+      "workerGross": 66046,
+      "workerMargin": 1981
     },
     "0643000": {
       "period": "2025",
@@ -1285,7 +1481,9 @@
       "primePeriod": "2025",
       "workPopulation": 204544,
       "fullTimeWorkers": 130747,
-      "workedPastYear": 172696
+      "workedPastYear": 172696,
+      "workerGross": 65374,
+      "workerMargin": 3697
     },
     "0653000": {
       "period": "2025",
@@ -1298,7 +1496,9 @@
       "primePeriod": "2025",
       "workPopulation": 210009,
       "fullTimeWorkers": 131204,
-      "workedPastYear": 180781
+      "workedPastYear": 180781,
+      "workerGross": 81363,
+      "workerMargin": 2923
     },
     "0603526": {
       "period": "2025",
@@ -1311,7 +1511,9 @@
       "primePeriod": "2025",
       "workPopulation": 160561,
       "fullTimeWorkers": 99577,
-      "workedPastYear": 132661
+      "workedPastYear": 132661,
+      "workerGross": 56786,
+      "workerMargin": 3540
     },
     "0804000": {
       "period": "2025",
@@ -1324,7 +1526,9 @@
       "primePeriod": "2025",
       "workPopulation": 179144,
       "fullTimeWorkers": 120762,
-      "workedPastYear": 161135
+      "workedPastYear": 161135,
+      "workerGross": 66181,
+      "workerMargin": 2980
     },
     "0602000": {
       "period": "2025",
@@ -1337,7 +1541,9 @@
       "primePeriod": "2025",
       "workPopulation": 147693,
       "fullTimeWorkers": 98284,
-      "workedPastYear": 124614
+      "workedPastYear": 124614,
+      "workerGross": 56681,
+      "workerMargin": 4004
     },
     "0675000": {
       "period": "2025",
@@ -1350,7 +1556,9 @@
       "primePeriod": "2025",
       "workPopulation": 127730,
       "fullTimeWorkers": 73572,
-      "workedPastYear": 102208
+      "workedPastYear": 102208,
+      "workerGross": 53278,
+      "workerMargin": 2572
     },
     "0662000": {
       "period": "2025",
@@ -1363,7 +1571,9 @@
       "primePeriod": "2025",
       "workPopulation": 132004,
       "fullTimeWorkers": 80046,
-      "workedPastYear": 107124
+      "workedPastYear": 107124,
+      "workerGross": 59534,
+      "workerMargin": 4732
     },
     "0636770": {
       "period": "2025",
@@ -1376,7 +1586,9 @@
       "primePeriod": "2025",
       "workPopulation": 138426,
       "fullTimeWorkers": 84191,
-      "workedPastYear": 116349
+      "workedPastYear": 116349,
+      "workerGross": 106379,
+      "workerMargin": 10876
     },
     "0669000": {
       "period": "2025",
@@ -1389,7 +1601,9 @@
       "primePeriod": "2025",
       "workPopulation": 129755,
       "fullTimeWorkers": 83729,
-      "workedPastYear": 109492
+      "workedPastYear": 109492,
+      "workerGross": 49789,
+      "workerMargin": 3078
     },
     "0427400": {
       "period": "2025",
@@ -1402,7 +1616,9 @@
       "primePeriod": "2025",
       "workPopulation": 119921,
       "fullTimeWorkers": 83411,
-      "workedPastYear": 106030
+      "workedPastYear": 106030,
+      "workerGross": 84382,
+      "workerMargin": 4510
     },
     "0203000": {
       "period": "2025",
@@ -1415,7 +1631,9 @@
       "primePeriod": "2025",
       "workPopulation": 118842,
       "fullTimeWorkers": 72627,
-      "workedPastYear": 106169
+      "workedPastYear": 106169,
+      "workerGross": 71191,
+      "workerMargin": 5641
     },
     "0412000": {
       "period": "2025",
@@ -1428,7 +1646,9 @@
       "primePeriod": "2025",
       "workPopulation": 120353,
       "fullTimeWorkers": 79356,
-      "workedPastYear": 105834
+      "workedPastYear": 105834,
+      "workerGross": 80616,
+      "workerMargin": 3930
     },
     "0613392": {
       "period": "2025",
@@ -1441,7 +1661,9 @@
       "primePeriod": "2025",
       "workPopulation": 111651,
       "fullTimeWorkers": 70883,
-      "workedPastYear": 91094
+      "workedPastYear": 91094,
+      "workerGross": 65176,
+      "workerMargin": 3858
     },
     "0427820": {
       "period": "2025",
@@ -1454,7 +1676,9 @@
       "primePeriod": "2025",
       "workPopulation": 103281,
       "fullTimeWorkers": 67111,
-      "workedPastYear": 90430
+      "workedPastYear": 90430,
+      "workerGross": 51811,
+      "workerMargin": 2440
     },
     "0465000": {
       "period": "2025",
@@ -1467,7 +1691,9 @@
       "primePeriod": "2025",
       "workPopulation": 83030,
       "fullTimeWorkers": 55773,
-      "workedPastYear": 71227
+      "workedPastYear": 71227,
+      "workerGross": 90063,
+      "workerMargin": 6172
     },
     "0137000": {
       "period": "2025",
@@ -1480,7 +1706,9 @@
       "primePeriod": "2025",
       "workPopulation": 91431,
       "fullTimeWorkers": 59853,
-      "workedPastYear": 78418
+      "workedPastYear": 78418,
+      "workerGross": 61897,
+      "workerMargin": 2488
     },
     "0541000": {
       "period": "2025",
@@ -1493,7 +1721,9 @@
       "primePeriod": "2025",
       "workPopulation": 81687,
       "fullTimeWorkers": 50530,
-      "workedPastYear": 67643
+      "workedPastYear": 67643,
+      "workerGross": 55560,
+      "workerMargin": 2710
     },
     "0908000": {
       "period": "2025",
@@ -1506,7 +1736,9 @@
       "primePeriod": "2025",
       "workPopulation": 58758,
       "fullTimeWorkers": 31817,
-      "workedPastYear": 47006
+      "workedPastYear": 47006,
+      "workerGross": 56148,
+      "workerMargin": 5086
     }
   },
   "states": {
