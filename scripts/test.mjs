@@ -124,7 +124,7 @@ records.forEach((data,i)=>{
     assert.equal(field('Price / post-tax income'+suffix),net.series[step].ratio?.toFixed(6)??'')
   }
 })
-for (const file of ['/', '/index.html','/mark.svg','/style.css','/app.js','/metrics.js','/conclusions.js','/taxes.js','/cities.js','/icons.js','/map.js','/skyline.js','/landmarks.js','/atlas.js','/fonts/dm-sans.woff2','/fonts/inter.woff2','/../package.json','/data/homes/prices.json']) {
+for (const file of ['/', '/index.html','/mark.svg','/social-card.png','/style.css','/app.js','/metrics.js','/conclusions.js','/taxes.js','/cities.js','/icons.js','/map.js','/skyline.js','/landmarks.js','/atlas.js','/fonts/dm-sans.woff2','/fonts/inter.woff2','/../package.json','/data/homes/prices.json']) {
   const bad = file.includes('..') || file.includes('/data/')
   for(const method of ['HEAD','GET','POST']){
     const res = {writeHead(code,headers){this.code=code;this.headers=headers;return this},end(data){this.body=data}}
@@ -137,6 +137,25 @@ for (const file of ['/', '/index.html','/mark.svg','/style.css','/app.js','/metr
   }
 }
 console.log('Verified '+cities.length+' cities, 51 map regions, decade comparisons, CSV, illustrations and local HTTP responses.')
+
+// The link preview: the page must point at the address the workflow publishes the image to, and state its real size.
+{
+  const page=await readFile(join(base,'../dist/index.html'),'utf8')
+  const meta=name=>page.match(new RegExp('<meta (?:property|name)="'+name+'" content="([^"]*)">'))?.[1]
+  assert.equal(meta('twitter:card'),'summary_large_image')
+  assert.equal(meta('og:url'),'https://jameshubert.xyz/real-us-wages')
+  assert.equal(meta('og:description'),meta('description'))
+  const image=new URL(meta('og:image'))
+  assert.equal(image.origin,'https://jameshubert.xyz')
+  const workflow=await readFile(join(base,'../.github/workflows/publish.yml'),'utf8')
+  assert.ok(workflow.includes('cp ../dist/social-card.png public'+image.pathname+'\n'))
+  const png=await readFile(join(base,'../dist/social-card.png'))
+  assert.equal(png.subarray(1,4).toString('latin1'),'PNG')
+  assert.equal(png.readUInt32BE(16),+meta('og:image:width'))
+  assert.equal(png.readUInt32BE(20),+meta('og:image:height'))
+  assert.ok(png.length<5e6)
+  console.log('Verified the link preview tags and image.')
+}
 
 const laborInputs=JSON.parse(await readFile(join(base,'../data/labor/inputs.json')))
 assert.equal(Object.keys(laborInputs.states).length,51)
@@ -260,7 +279,7 @@ for(const post of [true,false])for(const change of [false,true]){
   }else if(metric==='price')assert.match(findings[0].title,change?/31 cities/:/19 cities/)
   else if(metric==='income')assert.match(html,change?/Miami.*Jersey City/:(post?/8 of the 10/:/5 of the 10/))
   for(const city of rows){
-   const chart=benchmark({...state,city,info:{[metric]:{short:metric}},format:String,color:()=>'green'},stats)
+   const chart=benchmark({...state,city,info:{[metric]:{short:metric}},format:String,color:()=>'green',mark:()=>'green'},stats)
    assert.doesNotMatch(chart,/NaN|undefined|Infinity|width:-/)
    assert.ok(chart.includes(city.full)&&chart.includes('>'+stats[metric].median+'</b>'))
    if(metric==='overall'||metric==='laborScore'){

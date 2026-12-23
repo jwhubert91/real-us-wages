@@ -99,7 +99,7 @@ export function createMap(cities,ui,select){
     const q=positions[j]
     if(Math.abs(q.x-p.x)<hit&&Math.abs(q.y-p.y)<hit)hit=Math.min(hit,Math.hypot(q.x-p.x,q.y-p.y)-q.r+p.r)
    }
-   el.style.cssText=locationStyle(p.x,p.y)+'--hit:'+hit+'px;--size:'+p.r*2+'px;--color:'+ui.color(d)+';'
+   el.style.cssText=locationStyle(p.x,p.y)+'--hit:'+hit+'px;--size:'+p.r*2+'px;--color:'+ui.mark(d)+';'
    el.setAttribute('aria-pressed',d===ui.city)
    el.setAttribute('aria-label',d.full+', '+ui.info[ui.metric].label+(ui.periodLabel?' '+ui.periodLabel:'')+' '+mapValue(d)+(ui.snapshot?' of '+cities.length:''))
    el.hidden=p.x<0||p.y<0||p.x>w||p.y>h

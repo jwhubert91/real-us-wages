@@ -5,7 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c1523">
 <title>Real US Wages — Where steady work can buy a home</title>
-<meta name="description" content="Where can an ordinary worker find steady work and buy a home? Compare 116 US cities across all 50 states and Washington, DC on full-time employment, post-tax income and home prices.">
+<meta name="description" content="Where can an ordinary American find steady work and buy a home? Compare 116 US cities across all 50 states and Washington, DC on full-time employment, post-tax income and home prices.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Real US Wages">
+<meta property="og:url" content="https://jameshubert.xyz/real-us-wages">
+<meta property="og:title" content="Real US Wages — Where steady work can buy a home">
+<meta property="og:description" content="Where can an ordinary American find steady work and buy a home? Compare 116 US cities across all 50 states and Washington, DC on full-time employment, post-tax income and home prices.">
+<meta property="og:image" content="https://jameshubert.xyz/real-us-wages.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A map of US cities colored by overall rank, next to the three top-ranked cities.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZD0iTTIgMzBWMTlsOC01djE2eiIgZmlsbD0iIzMwYTk5YiIvPjxwYXRoIGQ9Ik0xNCAzMFYxMmw4LTV2MjN6IiBmaWxsPSIjNDhkNWI0Ii8+PHBhdGggZD0iTTI2IDMwVjVsOC01djMweiIgZmlsbD0iIzc1ZjBjOCIvPjwvc3ZnPgo=">
 
 <!-- Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
@@ -355,7 +366,7 @@ td:nth-child(2),th:nth-child(2){text-align:left}
 #rows tr:hover{background:#1a3046;cursor:pointer}
 #rows tr:hover button{color:var(--accent)}
 .table-ratio{display:inline-grid;grid-template-columns:95px 65px;align-items:center;justify-content:flex-end;font-weight:650;color:var(--color)}
-.table-ratio:before{content:'';height:6px;border-radius:8px;background:linear-gradient(to right,var(--color) var(--len),#293b52 var(--len))}
+.table-ratio:before{content:'';height:6px;border-radius:8px;background:linear-gradient(to right,var(--bar) var(--len),#293b52 var(--len))}
 .footnote{font-size:.875rem;margin-top:18px}
 td.no-results{padding:50px}
 dialog{width:min(540px,calc(100% - 24px));max-height:88dvh;background:var(--surface);color:var(--ink);border:1px solid #374962;border-radius:18px;box-shadow:0 26px 100px #01091199;padding:0;overscroll-behavior:contain}
@@ -1063,7 +1074,7 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
 <main>
  <section id="explore" tabindex="-1" aria-label="City map covering all 50 states and Washington, DC">
   <div id="intro">
-   <h1>Where can an ordinary worker find steady work and buy a home?</h1>
+   <h1>Where can an ordinary American find steady work and buy a home?</h1>
    <div class="top-cities">
     <span id="leaders-label"></span>
     <div id="leaders" role="group" aria-label="Top-ranked cities overall"></div>
@@ -1213,7 +1224,7 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
   </section>
   <h3>Geography and rankings</h3>
   <p>We use <a target="_blank" rel="noopener" href="https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-cities-and-towns.html">Census city population estimates</a> for July 1, 2025, including Washington, DC and Urban Honolulu. Figures cover each city itself, not its metropolitan area. Where a city and county share one government, we use the Census Bureau’s “balance” area for the city. Redfin’s boundaries can differ slightly.</p>
-  <p>Larger dots represent bigger populations. Each city counts equally in every median, whatever its population. Ranks use unrounded figures. Color bands use the rounded values shown, and each band includes its lower limit. Income and income growth rank from highest to lowest. Prices, ratios and their changes rank from lowest to highest. Close rankings can fall within survey uncertainty.</p>
+  <p>Larger dots represent bigger populations. Each city counts equally in every median, whatever its population. Ranks use unrounded figures. Color bands use the rounded values shown, and each band includes its lower limit. Deep crimson marks the extremes: a price-to-income ratio of 20× or more, a median home price of $1 million or more, and the ten lowest labor health ranks. Income and income growth rank from highest to lowest. Prices, ratios and their changes rank from lowest to highest. Close rankings can fall within survey uncertainty.</p>
   <p>Nearby dots spread apart for visibility. Zoom in to see them closer to their city centers. Alaska and Hawaii appear as insets.</p>
   <p class="credit">Geography from <a target="_blank" rel="noopener" href="https://github.com/PublicaMundi/MappingAPI/blob/master/data/geojson/us-states.json">PublicaMundi</a>, <a target="_blank" rel="noopener" href="https://www.naturalearthdata.com/">Natural Earth</a> and the <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population">US cities population table</a>. Cityscapes are illustrations.</p>
  </div>
@@ -10305,9 +10316,10 @@ function benchmark(ui,stats){
  const zero=scale(0)
  const bar=(label,value,selected)=>{
   const color=ui.change?changeColor(k,value):selected?ui.color(d):'#93a8c0'
+  const fill=!ui.change&&selected?ui.mark(d):color
   const left=Math.min(zero,scale(value))
   return `<div class="measure-row"><div>${label}<b style="color:${color}">${ui.format(value,k)}</b></div>
-   <div class="measure-track" aria-hidden="true" style="--zero:${zero}%"><span style="background:${color};left:${left}%;width:${Math.abs(scale(value)-zero)}%"></span></div></div>`
+   <div class="measure-track" aria-hidden="true" style="--zero:${zero}%"><span style="background:${fill};left:${left}%;width:${Math.abs(scale(value)-zero)}%"></span></div></div>`
  }
  let note
  if(k==='overall'){
@@ -10438,7 +10450,7 @@ function createMap(cities,ui,select){
     const q=positions[j]
     if(Math.abs(q.x-p.x)<hit&&Math.abs(q.y-p.y)<hit)hit=Math.min(hit,Math.hypot(q.x-p.x,q.y-p.y)-q.r+p.r)
    }
-   el.style.cssText=locationStyle(p.x,p.y)+'--hit:'+hit+'px;--size:'+p.r*2+'px;--color:'+ui.color(d)+';'
+   el.style.cssText=locationStyle(p.x,p.y)+'--hit:'+hit+'px;--size:'+p.r*2+'px;--color:'+ui.mark(d)+';'
    el.setAttribute('aria-pressed',d===ui.city)
    el.setAttribute('aria-label',d.full+', '+ui.info[ui.metric].label+(ui.periodLabel?' '+ui.periodLabel:'')+' '+mapValue(d)+(ui.snapshot?' of '+cities.length:''))
    el.hidden=p.x<0||p.y<0||p.x>w||p.y>h
@@ -10591,17 +10603,21 @@ const info={
  prime:{short:'Employed · Ages 25–54'},broad:{short:'Broad unemployment · estimated'},discouragedPer100:{short:'Discouraged per 100 · estimated'},
  unemployment:{short:'Unemployment'},longTerm:{short:'Long-term · estimated'},underemployment:{short:'Underemployment · estimated'},
  share:{label:'Income / price',short:'Income / price'},
- ratio:{label:'Price-to-income ratio',short:'Price-to-income',breaks:[7,9,11,15],icon:'ratio',ends:['Lower ratio','Higher ratio']},
+ ratio:{label:'Price-to-income ratio',short:'Price-to-income',breaks:[7,9,11,15,20],icon:'ratio',ends:['Lower ratio','Higher ratio']},
  income:{label:'Median individual income',short:'Median income',breaks:[36000,41000,46000,55000],icon:'wallet',ends:['Higher income','Lower income']},
- price:{label:'Median home price',short:'Median home price',breaks:[250000,350000,500000,750000],icon:'house',ends:['Lower price','Higher price']}
+ price:{label:'Median home price',short:'Median home price',breaks:[250000,350000,500000,750000,1000000],icon:'house',ends:['Lower price','Higher price']}
 }
 const palette=['#37d59c','#4bcedb','#ffd16a','#ff985a','#ff667b']
+// A sixth, deeper red marks the extremes: a price-to-income ratio of 20× or more, a median home price of
+// $1 million or more, and the ten lowest labor health ranks. Dots and bars use it. It is too dark to read
+// as text on these backgrounds, so text in that band keeps the last palette red.
+const crimson='#dc143c',marks=[...palette,crimson],inks=[...palette,palette[4]],laborTail=10
 const places=cities.map(d=>({
  ...d,full:d.city+', '+d.state,stateName:d.censusName.split(', ').pop(),
  period:d.end==='2026-09-30'?'July–September 2026':'September–November 2026',
  tax:estimateTaxes(d),pre:measures(d,false),post:measures(d,true)
 }))
-const ui={city:places.find(d=>d.city==='Seattle'),info,metric:'ratio',post:$('#tax-mode [aria-pressed=true]').dataset.tax==='post',time:'latest',rankChart:false,format,color,rank,rankNumber,isScore,
+const ui={city:places.find(d=>d.city==='Seattle'),info,metric:'ratio',post:$('#tax-mode [aria-pressed=true]').dataset.tax==='post',time:'latest',rankChart:false,format,color,mark,rank,rankNumber,isScore,
  get overall(){return this.metric==='overall'},
  get snapshot(){return this.overall||this.labor},
  get labor(){return this.metric==='laborScore'},
@@ -10618,20 +10634,33 @@ function isScore(k){return scoreKeys.includes(k)}
 const stats=Object.fromEntries(scoreKeys.map(k=>[k,distribution(places,k)]))
 // Convert the existing rounded percentile bands into rank ranges, best first.
 const rankEnds=[80,60,40,20,0].map(min=>places.filter((_,i)=>Math.round(100*(1-i/(places.length-1)))>=min).length)
-const rankColor=n=>palette[rankEnds.findIndex(end=>n<=end)]
+const rankBand=n=>rankEnds.findIndex(end=>n<=end)
+const rankColor=n=>palette[rankBand(n)]
+// The labor health legend splits the last band so the ten lowest ranks stand apart.
+const laborEnds=[...rankEnds.slice(0,-1),places.length-laborTail,places.length]
 function format(v,k=ui.metric){
  if(isScore(k))return 'Score '+Math.round(v)+'/100'
  if(k==='fullTime'||k==='anyWork')return laborRate(100*v)
  if(k==='discouragedPer100')return v.toFixed(1)
  if(['broad','prime','unemployment','longTerm','underemployment'].includes(k))return laborRate(v)
  return ui.change?percent(v):amount(v,k)}
-function color(d,k=ui.metric){
- if(d[k]==null)return '#91a6bf'
- if(isScore(k))return rankColor(stats[k].rankOf(d))
- if(ui.change)return changeColor(k,d[k])
+// Band 0 is the best and 4 the worst. Band 5 is the extreme band, which only some views have.
+function band(d,k){
+ if(isScore(k)){
+  const n=stats[k].rankOf(d)
+  return k==='laborScore'&&n>places.length-laborTail?5:rankBand(n)
+ }
  const idx=info[k].breaks.filter(x=>+d[k].toFixed(1)>=x).length
- return palette[k==='income'?4-idx:idx]
+ return k==='income'?4-idx:idx
 }
+function tone(d,k,tones){
+ if(d[k]==null)return '#91a6bf'
+ if(ui.change&&!isScore(k))return changeColor(k,d[k])
+ return tones[band(d,k)]
+}
+// color() is safe for text. mark() is for dots and bars, where the extreme band shows as crimson.
+function color(d,k=ui.metric){return tone(d,k,inks)}
+function mark(d,k=ui.metric){return tone(d,k,marks)}
 function updateMeasures(){
  info.ratio.label=ui.post?'Price / post-tax income':'Price-to-income ratio'
  info.ratio.short=ui.post?'Price / post-tax income':'Price-to-income'
@@ -10708,7 +10737,8 @@ function legend(){
  if(ui.snapshot){
   $('#legend-name').textContent=info[ui.metric].label+' · #1 is best'
   $('#scale').className='bins ranks'
-  $('#scale').innerHTML=rankEnds.map((end,i)=>`<div><span class="dot" style="--color:${palette[i]}"></span>${i?rankEnds[i-1]+1:1}–${end}</div>`).join('')
+  const ends=ui.labor?laborEnds:rankEnds
+  $('#scale').innerHTML=ends.map((end,i)=>`<div><span class="dot" style="--color:${marks[i]}"></span>${i?ends[i-1]+1:1}–${end}</div>`).join('')
   $('#ratio-guide').hidden=false
   $('#ratio-guide').textContent=ui.overall?'50% housing affordability · 50% labor health':'Based on four city employment measures'
   return
@@ -10724,10 +10754,10 @@ function legend(){
   ranges=[up?'Income up':k==='price'?'Price down':'Ratio down','0%',bad+'&lt;'+a+'%',bad+a+'–'+b+'%',bad+b+'–'+c+'%',bad+c+'%+']
   $('#ratio-guide').textContent=up?'Rising income helps buyers · Deeper red = bigger drop':k==='ratio'?'Falling ratio = more affordable · Rising ratio = less affordable':'Falling prices help buyers · Deeper red = bigger rise'
  }else{
-  colors=k==='income'?[...palette].reverse():palette
+  colors=k==='income'?[...palette].reverse():marks
   const v=desc.breaks.map(x=>k==='ratio'?x:cash(x))
   const suf=k==='ratio'?'×':''
-  ranges=['&lt;'+v[0]+suf,...v.slice(1).map((x,i)=>v[i]+'–'+String(x).replace('$','')+suf),v[3]+suf+'+']
+  ranges=['&lt;'+v[0]+suf,...v.slice(1).map((x,i)=>v[i]+'–'+String(x).replace('$','')+suf),v.at(-1)+suf+'+']
   $('#ratio-guide').textContent='Lower ratio = more affordable relative to income'
  }
  $('#scale').className='bins '+k+(ui.change?' growth':'')
@@ -10805,7 +10835,7 @@ function trendChart(d,k){
 function rankChart(d,k){
  const chart=stats[k].ranked
  const low=Math.min(0,...chart.map(d=>d[k])),high=Math.max(...chart.map(d=>d[k]))
- const graph=chart.map((x,i)=>`<button class="${x===d?'active':''}" data-i="${i}" tabindex="-1" aria-label="${x.full}, ${rank(x,k)}, ${format(x[k])}" style="--h:${3+92*(x[k]-low)/(high-low||1)}%;--color:${color(x)}">${x===d?'<i></i>':''}</button>`).join('')
+ const graph=chart.map((x,i)=>`<button class="${x===d?'active':''}" data-i="${i}" tabindex="-1" aria-label="${x.full}, ${rank(x,k)}, ${format(x[k])}" style="--h:${3+92*(x[k]-low)/(high-low||1)}%;--color:${mark(x)}">${x===d?'<i></i>':''}</button>`).join('')
  const ends=ui.change?(k==='income'?['More growth','Less growth']:['Lower change','Higher change']):info[k].ends
  return `<div class="chart" role="group" aria-label="Cities ordered by ${info[k].label.toLowerCase()}">${graph}<div class="bubble" hidden></div></div>
  <div class="ends"><span>${ends[0]}</span><span>${ends[1]}</span></div>`
@@ -11063,7 +11093,7 @@ function suggest(){
  input.setAttribute('aria-expanded','true')
  list.hidden=false;active=0
  $('.erase').hidden=!input.value;$('kbd').hidden=!!input.value
- list.innerHTML=matches.length?matches.map((d,i)=>`<div class="result" role="option" id="option-${i}" data-i="${i}" aria-selected="${i===0}"><span class="dot" style="--color:${color(d)}"></span><div>${d.city}<span>, ${d.state}</span></div><b>${ui.snapshot?rank(d,ui.metric):ui.change?delta(d,ui.metric):format(d[ui.metric])}</b></div>`).join(''):'<p>No matching cities.</p>'
+ list.innerHTML=matches.length?matches.map((d,i)=>`<div class="result" role="option" id="option-${i}" data-i="${i}" aria-selected="${i===0}"><span class="dot" style="--color:${mark(d)}"></span><div>${d.city}<span>, ${d.state}</span></div><b>${ui.snapshot?rank(d,ui.metric):ui.change?delta(d,ui.metric):format(d[ui.metric])}</b></div>`).join(''):'<p>No matching cities.</p>'
  list.scrollTop=0
  if(matches.length)input.setAttribute('aria-activedescendant','option-0')
  else input.removeAttribute('aria-activedescendant')
@@ -11146,7 +11176,7 @@ function renderRows(){
   <td>${d.discouragedPer100.toFixed(1)}<small class="ratio-note">≈ ${int(Math.round(d.discouragedPer100*d.laborForce/10000)*100)} people</small></td>
   <td>${laborRate(d.longTerm)}</td><td>${laborRate(d.underemployment)}</td>`:''}`:`<td class="col-population">${int(d.population)}</td>
   <td>${cell(d,'income')}</td><td>${cell(d,'price')}${ui.change&&d.historyNote?'<sup title="Approximate historical price">*</sup>':''}</td>
-  <td>${ui.change?delta(d,'ratio'):`<span class="table-ratio" style="--color:${color(d,'ratio')};--len:${Math.min(100,d.ratio/25*100).toFixed(2)}%">${format(d.ratio,'ratio')}</span>`}${ui.change?`<small class="ratio-note" style="color:${changeColor('ratio',d.values.change.ratio)}">${affordability(d)}</small>`:''}</td>
+  <td>${ui.change?delta(d,'ratio'):`<span class="table-ratio" style="--color:${color(d,'ratio')};--bar:${mark(d,'ratio')};--len:${Math.min(100,d.ratio/25*100).toFixed(2)}%">${format(d.ratio,'ratio')}</span>`}${ui.change?`<small class="ratio-note" style="color:${changeColor('ratio',d.values.change.ratio)}">${affordability(d)}</small>`:''}</td>
   <td class="col-share">${cell(d,'share')}</td>`}
  </tr>`:'').join('')||`<tr><td colspan="${columns.length+Number(!ui.snapshot)}" class="no-results">No matching cities.</td></tr>`
 }

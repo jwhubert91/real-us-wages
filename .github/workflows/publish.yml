@@ -33,6 +33,7 @@ jobs:
           npm run build
           npm test
           test -s offline/Real-US-Wages.html
+          test -s dist/social-card.png
 
       - name: Check out the website
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -41,10 +42,13 @@ jobs:
           ref: main
           path: website
           ssh-key: ${{ secrets.WAGES_SITE_DEPLOY_KEY }}
-          sparse-checkout: public/real-us-wages.html
+          sparse-checkout: |
+            public/real-us-wages.html
+            public/real-us-wages.png
           sparse-checkout-cone-mode: false
 
-      - name: Publish the page to the website
+      # The page's link preview tags point at this image's address.
+      - name: Publish the page and its link preview image to the website
         working-directory: website
         run: |
           latest=$(git ls-remote https://github.com/jwhubert91/real-us-wages.git refs/heads/main | cut -f1)
@@ -54,7 +58,8 @@ jobs:
             exit 0
           fi
           cp ../offline/Real-US-Wages.html public/real-us-wages.html
-          git add -- public/real-us-wages.html
+          cp ../dist/social-card.png public/real-us-wages.png
+          git add -- public/real-us-wages.html public/real-us-wages.png
           if git diff --cached --quiet; then
             echo "Website already up to date."
             git push --dry-run origin HEAD:main
@@ -74,11 +79,13 @@ jobs:
               exit 0
             fi
             if curl -fsSL --max-time 10 https://jameshubert.xyz/real-us-wages -o "$RUNNER_TEMP/live.html" &&
-               cmp -s offline/Real-US-Wages.html "$RUNNER_TEMP/live.html"; then
+               cmp -s offline/Real-US-Wages.html "$RUNNER_TEMP/live.html" &&
+               curl -fsSL --max-time 10 https://jameshubert.xyz/real-us-wages.png -o "$RUNNER_TEMP/live.png" &&
+               cmp -s dist/social-card.png "$RUNNER_TEMP/live.png"; then
               echo "Verified https://jameshubert.xyz/real-us-wages"
               exit 0
             fi
             sleep 10
           done
-          echo "::error::The live page does not match the tested bundle."
+          echo "::error::The live page or its link preview image does not match the tested build."
           exit 1

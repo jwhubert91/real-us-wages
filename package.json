@@ -7,6 +7,7 @@
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
     "build": "node scripts/bundle.cjs",
+    "card": "node scripts/social-card.mjs",
     "data": "python3 data/income/build_income.py && node scripts/build.mjs",
     "test": "node scripts/test.mjs"
   },

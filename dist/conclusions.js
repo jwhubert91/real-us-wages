@@ -188,9 +188,10 @@ export function benchmark(ui,stats){
  const zero=scale(0)
  const bar=(label,value,selected)=>{
   const color=ui.change?changeColor(k,value):selected?ui.color(d):'#93a8c0'
+  const fill=!ui.change&&selected?ui.mark(d):color
   const left=Math.min(zero,scale(value))
   return `<div class="measure-row"><div>${label}<b style="color:${color}">${ui.format(value,k)}</b></div>
-   <div class="measure-track" aria-hidden="true" style="--zero:${zero}%"><span style="background:${color};left:${left}%;width:${Math.abs(scale(value)-zero)}%"></span></div></div>`
+   <div class="measure-track" aria-hidden="true" style="--zero:${zero}%"><span style="background:${fill};left:${left}%;width:${Math.abs(scale(value)-zero)}%"></span></div></div>`
  }
  let note
  if(k==='overall'){

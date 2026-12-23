@@ -27,17 +27,21 @@ const info={
  prime:{short:'Employed · Ages 25–54'},broad:{short:'Broad unemployment · estimated'},discouragedPer100:{short:'Discouraged per 100 · estimated'},
  unemployment:{short:'Unemployment'},longTerm:{short:'Long-term · estimated'},underemployment:{short:'Underemployment · estimated'},
  share:{label:'Income / price',short:'Income / price'},
- ratio:{label:'Price-to-income ratio',short:'Price-to-income',breaks:[7,9,11,15],icon:'ratio',ends:['Lower ratio','Higher ratio']},
+ ratio:{label:'Price-to-income ratio',short:'Price-to-income',breaks:[7,9,11,15,20],icon:'ratio',ends:['Lower ratio','Higher ratio']},
  income:{label:'Median individual income',short:'Median income',breaks:[36000,41000,46000,55000],icon:'wallet',ends:['Higher income','Lower income']},
- price:{label:'Median home price',short:'Median home price',breaks:[250000,350000,500000,750000],icon:'house',ends:['Lower price','Higher price']}
+ price:{label:'Median home price',short:'Median home price',breaks:[250000,350000,500000,750000,1000000],icon:'house',ends:['Lower price','Higher price']}
 }
 const palette=['#37d59c','#4bcedb','#ffd16a','#ff985a','#ff667b']
+// A sixth, deeper red marks the extremes: a price-to-income ratio of 20× or more, a median home price of
+// $1 million or more, and the ten lowest labor health ranks. Dots and bars use it. It is too dark to read
+// as text on these backgrounds, so text in that band keeps the last palette red.
+const crimson='#dc143c',marks=[...palette,crimson],inks=[...palette,palette[4]],laborTail=10
 const places=cities.map(d=>({
  ...d,full:d.city+', '+d.state,stateName:d.censusName.split(', ').pop(),
  period:d.end==='2026-09-30'?'July–September 2026':'September–November 2026',
  tax:estimateTaxes(d),pre:measures(d,false),post:measures(d,true)
 }))
-const ui={city:places.find(d=>d.city==='Seattle'),info,metric:'ratio',post:$('#tax-mode [aria-pressed=true]').dataset.tax==='post',time:'latest',rankChart:false,format,color,rank,rankNumber,isScore,
+const ui={city:places.find(d=>d.city==='Seattle'),info,metric:'ratio',post:$('#tax-mode [aria-pressed=true]').dataset.tax==='post',time:'latest',rankChart:false,format,color,mark,rank,rankNumber,isScore,
  get overall(){return this.metric==='overall'},
  get snapshot(){return this.overall||this.labor},
  get labor(){return this.metric==='laborScore'},
@@ -54,20 +58,33 @@ function isScore(k){return scoreKeys.includes(k)}
 const stats=Object.fromEntries(scoreKeys.map(k=>[k,distribution(places,k)]))
 // Convert the existing rounded percentile bands into rank ranges, best first.
 const rankEnds=[80,60,40,20,0].map(min=>places.filter((_,i)=>Math.round(100*(1-i/(places.length-1)))>=min).length)
-const rankColor=n=>palette[rankEnds.findIndex(end=>n<=end)]
+const rankBand=n=>rankEnds.findIndex(end=>n<=end)
+const rankColor=n=>palette[rankBand(n)]
+// The labor health legend splits the last band so the ten lowest ranks stand apart.
+const laborEnds=[...rankEnds.slice(0,-1),places.length-laborTail,places.length]
 function format(v,k=ui.metric){
  if(isScore(k))return 'Score '+Math.round(v)+'/100'
  if(k==='fullTime'||k==='anyWork')return laborRate(100*v)
  if(k==='discouragedPer100')return v.toFixed(1)
  if(['broad','prime','unemployment','longTerm','underemployment'].includes(k))return laborRate(v)
  return ui.change?percent(v):amount(v,k)}
-function color(d,k=ui.metric){
- if(d[k]==null)return '#91a6bf'
- if(isScore(k))return rankColor(stats[k].rankOf(d))
- if(ui.change)return changeColor(k,d[k])
+// Band 0 is the best and 4 the worst. Band 5 is the extreme band, which only some views have.
+function band(d,k){
+ if(isScore(k)){
+  const n=stats[k].rankOf(d)
+  return k==='laborScore'&&n>places.length-laborTail?5:rankBand(n)
+ }
  const idx=info[k].breaks.filter(x=>+d[k].toFixed(1)>=x).length
- return palette[k==='income'?4-idx:idx]
+ return k==='income'?4-idx:idx
 }
+function tone(d,k,tones){
+ if(d[k]==null)return '#91a6bf'
+ if(ui.change&&!isScore(k))return changeColor(k,d[k])
+ return tones[band(d,k)]
+}
+// color() is safe for text. mark() is for dots and bars, where the extreme band shows as crimson.
+function color(d,k=ui.metric){return tone(d,k,inks)}
+function mark(d,k=ui.metric){return tone(d,k,marks)}
 function updateMeasures(){
  info.ratio.label=ui.post?'Price / post-tax income':'Price-to-income ratio'
  info.ratio.short=ui.post?'Price / post-tax income':'Price-to-income'
@@ -144,7 +161,8 @@ function legend(){
  if(ui.snapshot){
   $('#legend-name').textContent=info[ui.metric].label+' · #1 is best'
   $('#scale').className='bins ranks'
-  $('#scale').innerHTML=rankEnds.map((end,i)=>`<div><span class="dot" style="--color:${palette[i]}"></span>${i?rankEnds[i-1]+1:1}–${end}</div>`).join('')
+  const ends=ui.labor?laborEnds:rankEnds
+  $('#scale').innerHTML=ends.map((end,i)=>`<div><span class="dot" style="--color:${marks[i]}"></span>${i?ends[i-1]+1:1}–${end}</div>`).join('')
   $('#ratio-guide').hidden=false
   $('#ratio-guide').textContent=ui.overall?'50% housing affordability · 50% labor health':'Based on four city employment measures'
   return
@@ -160,10 +178,10 @@ function legend(){
   ranges=[up?'Income up':k==='price'?'Price down':'Ratio down','0%',bad+'&lt;'+a+'%',bad+a+'–'+b+'%',bad+b+'–'+c+'%',bad+c+'%+']
   $('#ratio-guide').textContent=up?'Rising income helps buyers · Deeper red = bigger drop':k==='ratio'?'Falling ratio = more affordable · Rising ratio = less affordable':'Falling prices help buyers · Deeper red = bigger rise'
  }else{
-  colors=k==='income'?[...palette].reverse():palette
+  colors=k==='income'?[...palette].reverse():marks
   const v=desc.breaks.map(x=>k==='ratio'?x:cash(x))
   const suf=k==='ratio'?'×':''
-  ranges=['&lt;'+v[0]+suf,...v.slice(1).map((x,i)=>v[i]+'–'+String(x).replace('$','')+suf),v[3]+suf+'+']
+  ranges=['&lt;'+v[0]+suf,...v.slice(1).map((x,i)=>v[i]+'–'+String(x).replace('$','')+suf),v.at(-1)+suf+'+']
   $('#ratio-guide').textContent='Lower ratio = more affordable relative to income'
  }
  $('#scale').className='bins '+k+(ui.change?' growth':'')
@@ -241,7 +259,7 @@ function trendChart(d,k){
 function rankChart(d,k){
  const chart=stats[k].ranked
  const low=Math.min(0,...chart.map(d=>d[k])),high=Math.max(...chart.map(d=>d[k]))
- const graph=chart.map((x,i)=>`<button class="${x===d?'active':''}" data-i="${i}" tabindex="-1" aria-label="${x.full}, ${rank(x,k)}, ${format(x[k])}" style="--h:${3+92*(x[k]-low)/(high-low||1)}%;--color:${color(x)}">${x===d?'<i></i>':''}</button>`).join('')
+ const graph=chart.map((x,i)=>`<button class="${x===d?'active':''}" data-i="${i}" tabindex="-1" aria-label="${x.full}, ${rank(x,k)}, ${format(x[k])}" style="--h:${3+92*(x[k]-low)/(high-low||1)}%;--color:${mark(x)}">${x===d?'<i></i>':''}</button>`).join('')
  const ends=ui.change?(k==='income'?['More growth','Less growth']:['Lower change','Higher change']):info[k].ends
  return `<div class="chart" role="group" aria-label="Cities ordered by ${info[k].label.toLowerCase()}">${graph}<div class="bubble" hidden></div></div>
  <div class="ends"><span>${ends[0]}</span><span>${ends[1]}</span></div>`
@@ -499,7 +517,7 @@ function suggest(){
  input.setAttribute('aria-expanded','true')
  list.hidden=false;active=0
  $('.erase').hidden=!input.value;$('kbd').hidden=!!input.value
- list.innerHTML=matches.length?matches.map((d,i)=>`<div class="result" role="option" id="option-${i}" data-i="${i}" aria-selected="${i===0}"><span class="dot" style="--color:${color(d)}"></span><div>${d.city}<span>, ${d.state}</span></div><b>${ui.snapshot?rank(d,ui.metric):ui.change?delta(d,ui.metric):format(d[ui.metric])}</b></div>`).join(''):'<p>No matching cities.</p>'
+ list.innerHTML=matches.length?matches.map((d,i)=>`<div class="result" role="option" id="option-${i}" data-i="${i}" aria-selected="${i===0}"><span class="dot" style="--color:${mark(d)}"></span><div>${d.city}<span>, ${d.state}</span></div><b>${ui.snapshot?rank(d,ui.metric):ui.change?delta(d,ui.metric):format(d[ui.metric])}</b></div>`).join(''):'<p>No matching cities.</p>'
  list.scrollTop=0
  if(matches.length)input.setAttribute('aria-activedescendant','option-0')
  else input.removeAttribute('aria-activedescendant')
@@ -582,7 +600,7 @@ function renderRows(){
   <td>${d.discouragedPer100.toFixed(1)}<small class="ratio-note">≈ ${int(Math.round(d.discouragedPer100*d.laborForce/10000)*100)} people</small></td>
   <td>${laborRate(d.longTerm)}</td><td>${laborRate(d.underemployment)}</td>`:''}`:`<td class="col-population">${int(d.population)}</td>
   <td>${cell(d,'income')}</td><td>${cell(d,'price')}${ui.change&&d.historyNote?'<sup title="Approximate historical price">*</sup>':''}</td>
-  <td>${ui.change?delta(d,'ratio'):`<span class="table-ratio" style="--color:${color(d,'ratio')};--len:${Math.min(100,d.ratio/25*100).toFixed(2)}%">${format(d.ratio,'ratio')}</span>`}${ui.change?`<small class="ratio-note" style="color:${changeColor('ratio',d.values.change.ratio)}">${affordability(d)}</small>`:''}</td>
+  <td>${ui.change?delta(d,'ratio'):`<span class="table-ratio" style="--color:${color(d,'ratio')};--bar:${mark(d,'ratio')};--len:${Math.min(100,d.ratio/25*100).toFixed(2)}%">${format(d.ratio,'ratio')}</span>`}${ui.change?`<small class="ratio-note" style="color:${changeColor('ratio',d.values.change.ratio)}">${affordability(d)}</small>`:''}</td>
   <td class="col-share">${cell(d,'share')}</td>`}
  </tr>`:'').join('')||`<tr><td colspan="${columns.length+Number(!ui.snapshot)}" class="no-results">No matching cities.</td></tr>`
 }

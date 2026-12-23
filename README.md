@@ -24,7 +24,7 @@ The server, tests and offline build use Node’s standard library. No package in
 
 ## Using the map, conclusions and rankings
 
-- The headline states the question the ranking answers: where an ordinary worker can find steady work and buy a home. The three highest-ranked cities sit beside it. Selecting one opens that city in the Overall view.
+- The headline states the question the ranking answers: where an ordinary American can find steady work and buy a home. The three highest-ranked cities sit beside it. Selecting one opens that city in the Overall view.
 - **Post-tax** is the default. It deducts estimated federal, state and applicable local income and employment taxes. Select the tax amount in the city panel for a breakdown. **Pre-tax** uses the published median.
 - **Latest** shows a home price as a multiple of annual income. The panel also shows the share of the price covered by a year’s income. For example, an 8× ratio corresponds to 12.5%.
 - **10-year change** shows the percentage change in the chosen metric. Rising price-to-income ratios indicate falling affordability. The city panel shows the trend and a link to annual figures with total dollar and percentage changes. Select the rank to explore the city distribution.
@@ -57,6 +57,7 @@ The files in `dist/` are the editable site. Refresh the browser after edits. The
 | `metrics.js`, `taxes.js` | History, tax estimates, ratios, sorting and CSV |
 | `cities.js`, `atlas.js` | Generated data and projected geography |
 | `skyline.js`, `landmarks.js`, `icons.js`, `fonts/` | Illustrations, icons, fonts and licenses |
+| `social-card.png` | Image shown when the site’s link is shared |
 
 To regenerate city data, install the D3 development dependency with `npm install` and use Python 3.9 or newer. The following commands read the bundled sources, verify the data, taxes, rankings and HTTP handling, and refresh both the offline HTML and CSV.
 
@@ -65,6 +66,8 @@ npm run data
 npm test
 npm run build
 ```
+
+The link preview image shows the top three cities, so redraw it whenever the rankings change. `npm run card` draws `dist/social-card.png` and a larger image for posts in `launch/` from the current data. It needs Google Chrome, or another Chromium-based browser named in the `CHROME` environment variable.
 
 The offline bundler supports one-line imports of named exports without aliases. Add new modules to its ordered source list before their callers.
 
