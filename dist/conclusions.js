@@ -1,4 +1,4 @@
-import {changeColor,distribution} from './metrics.js'
+import {changeColor,distribution,recommendations} from './metrics.js'
 
 // The map and table already share the active values. Use the complete roster
 // here, independent of the table's search filter, sort and supplementary columns.
@@ -22,6 +22,7 @@ function overallFindings(rows){
  const both=rows.filter(d=>d.affordabilityScore>=75&&d.laborScore>=75)
  const improving=both.filter(d=>d.post.change.ratio<-.05)
  const leader=rows[0]
+ const {cutoff,picks}=recommendations(rows)
  const laborRank=rows.filter(d=>d.laborScore>leader.laborScore).length+1
  const trend=!improving.length?' None of them became more affordable over the past decade.'
   :improving.length===1
@@ -30,8 +31,8 @@ function overallFindings(rows){
  return [
   finding(`${count(both.length)} rank${both.length===1?'s':''} in the top quarter for both labor health and affordability`,
    both.length?(both.length>6?'The highest-ranked are ':both.length===1?'It is ':'They are ')+list(both.slice(0,6))+'.'+trend:'No city ranks in the top quarter on both measures.'),
-  finding('What puts '+leader.city+' first overall?',
-   `${city(leader)} has a median home price of ${dollars(leader.price)} and estimated median post-tax earnings of ${dollars(leader.workerNet)} for people working full time all year. Among residents aged 25–54, ${rate(100*leader.fullTime)} ${steadyWork}. Adjusting for this share gives the lowest ratio, ${leader.adjustedRatio.toFixed(2)}×. Its separate labor health rank is ${laborRank===rows.length?'last among '+rows.length+' cities':'#'+laborRank+' of '+rows.length}.`)
+  finding(leader.fullTime<cutoff?'Why isn’t '+leader.city+' a recommended destination?':'What puts '+leader.city+' first overall?',
+   `${city(leader)} has a median home price of ${dollars(leader.price)} and estimated median post-tax earnings of ${dollars(leader.workerNet)} for people working full time all year. Among residents aged 25–54, ${rate(100*leader.fullTime)} ${steadyWork}. Adjusting for this share gives the lowest ratio, ${leader.adjustedRatio.toFixed(2)}×. Its separate labor health rank is ${laborRank===rows.length?'last among '+rows.length+' cities':'#'+laborRank+' of '+rows.length}. ${leader.fullTime<cutoff?'It falls below the '+(100*cutoff).toFixed(2)+'% full-time work cutoff. ':''}The highest-ranked recommended destinations are ${list(picks.slice(0,3))}.`)
  ]
 }
 

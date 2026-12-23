@@ -15,7 +15,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A map of US cities colored by overall rank, next to the three top-ranked cities.">
+<meta property="og:image:alt" content="A map of US cities colored by overall rank, next to the three highest-ranked recommended destinations.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
    <h1>Where can an ordinary American find steady work and buy a home?</h1>
    <div class="top-cities">
     <span id="leaders-label"></span>
-    <div id="leaders" role="group" aria-label="Top-ranked cities overall"></div>
+    <div id="leaders" role="group" aria-label="Top recommended destinations by overall rank"></div>
    </div>
   </div>
   <div id="atlas">
@@ -137,6 +137,10 @@
    <div class="searchbox"><i data-icon="search"></i><input id="filter" type="search" placeholder="Filter by city or state" aria-label="Filter by city or state"></div>
   </div>
   <p id="table-summary"></p>
+  <div id="recommendation-filter" hidden>
+   <span id="recommendation-rule"></span>
+   <label><input type="checkbox" id="recommended-only" aria-controls="rows"> Show recommended only</label>
+  </div>
   <button id="labor-columns" class="outline" aria-controls="columns rows" hidden></button>
   <div class="scroll"><table aria-labelledby="rankings-title" aria-describedby="table-summary">
    <thead><tr id="columns"></tr></thead><tbody id="rows"></tbody>
@@ -157,6 +161,7 @@
    <p>We apply our single-filer income tax estimate to median annual earnings for employed civilians aged 16 and older who usually worked at least 35 hours a week for 50 or more weeks. The individual income views cover a broader population.</p>
    <p>We use the same hours and weeks threshold for the work share. The denominator includes everyone aged 25–54, including discouraged job seekers, caregivers and people who choose shorter hours. The measure describes the past year and cannot predict whether a newcomer will find or keep a job.</p>
    <p>A 10% relative increase in the work share has the same effect as a 10% increase in earnings. That proportional adjustment is a modeling choice. It avoids assigning weights to separate city rankings.</p>
+   <p><b>Recommended destinations</b> meet or exceed the median full-time work share across all cities in this comparison. Each city counts once. We compare the unrounded shares. The cutoff is a screening rule for people looking for steady work, not a guarantee of employment. It does not change Overall ranks.</p>
    <p>We rank unrounded multiples, sharing ranks for ties. The Overall score is the percentage of other cities beaten, counting ties as half. The separate Labor health and individual affordability ranks do not enter this calculation.</p>
   </section>
   <h3>What the ratio means</h3>

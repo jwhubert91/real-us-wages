@@ -8,6 +8,8 @@ Map colors in Overall and Labor health show rank ranges. Rank #1 is best. The ma
 
 Overall ranks the lowest **median home sale price ÷ (estimated post-tax full-time earnings × share of residents aged 25–54 working full time all year)** first. The score reports the percentage of other cities with a higher multiple, counting ties as half. Labor health and individual affordability remain separate comparisons. No percentile weights enter the multiple.
 
+**Recommended destinations** meet or exceed the median share of residents aged 25–54 who usually worked 35 or more hours a week for 50 or more weeks in the past year. The median uses all 116 city shares, unrounded and equally weighted. Currently 58 cities qualify at a cutoff of 65.92%. Ties at the median qualify. This screen preserves every Overall rank and score. The map marks qualifying cities with a dark center. The Overall table highlights them and offers an optional filter. Searching and sorting never change the cutoff. This comparison describes residents, not a newcomer’s odds of getting a job.
+
 Worker pay comes from [ACS B24022](https://data.census.gov/table/ACSDT1Y2025.B24022), field 001, for civilian employed people aged 16+ usually working at least 35 hours per week for 50 or more weeks. We apply the existing single-filer income tax model to the median. The CSV includes gross earnings, the Census margin of error, estimated net earnings and the resident counts used for the employment share. The other income and historical views retain B06011.
 
 The employment adjustment uses the observed share of **all** residents aged 25–54 who usually worked at least 35 hours a week for 50 or more weeks in the past 12 months. The denominator includes discouraged job seekers and people outside the labor force by choice. It does not distinguish voluntary from involuntary part-time work or measure a newcomer’s hiring probability. A 10% relative improvement in either earnings or the work share reduces the multiple by 1 − 1/1.10, about 9.1%. This proportional relationship is a modeling assumption, not an empirically estimated effect.
@@ -30,7 +32,7 @@ The server, tests and offline build use Node’s standard library. No package in
 
 ## Using the map, conclusions and rankings
 
-- The headline states the question the ranking answers: where an ordinary American can find steady work and buy a home. The three highest-ranked cities sit beside it. Selecting one opens that city in the Overall view.
+- The headline states the question the ranking answers: where an ordinary American can find steady work and buy a home. The three highest-ranked recommended destinations sit beside it, labeled with their original Overall ranks. Selecting one opens that city in the Overall view.
 - **Post-tax** is the default. It deducts estimated federal, state and applicable local income and employment taxes. Select the tax amount in the city panel for a breakdown. **Pre-tax** uses the published median.
 - **Latest** shows a home price as a multiple of annual income. The panel also shows the share of the price covered by a year’s income. For example, an 8× ratio corresponds to 12.5%.
 - **10-year change** shows the percentage change in the chosen metric. Rising price-to-income ratios indicate falling affordability. The city panel shows the trend and a link to annual figures with total dollar and percentage changes. Select the rank to explore the city distribution.
@@ -73,7 +75,7 @@ npm test
 npm run build
 ```
 
-The link preview image shows the top three cities, so redraw it whenever the rankings change. `npm run card` draws `dist/social-card.png` and a larger image for posts in `launch/` from the current data. It needs Google Chrome, or another Chromium-based browser named in the `CHROME` environment variable.
+The link preview image shows the top three recommended destinations, so redraw it whenever the rankings change. `npm run card` draws `dist/social-card.png` and a larger image for posts in `launch/` from the current data. It needs Google Chrome, or another Chromium-based browser named in the `CHROME` environment variable.
 
 The offline bundler supports one-line imports of named exports without aliases. Add new modules to its ordered source list before their callers.
 

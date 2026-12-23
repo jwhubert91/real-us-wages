@@ -4,7 +4,7 @@ import { cities } from '../dist/cities.js'
 import { conclusions, cityOutlook, benchmark } from '../dist/conclusions.js'
 import { atlas } from '../dist/atlas.js'
 import { skyline } from '../dist/skyline.js'
-import { changeColor, changeScale, changePct, distribution, exportCSV, measures, ordered } from '../dist/metrics.js'
+import { changeColor, changeScale, changePct, distribution, exportCSV, measures, ordered, recommendations } from '../dist/metrics.js'
 import { estimateTaxes } from '../dist/taxes.js'
 import './test-taxes.mjs'
 import { readFile } from 'node:fs/promises'
@@ -87,6 +87,14 @@ assert.equal(distribution(sample.slice(1),'price').median,7)
 const tied=[99,71.4,71.4,71.3,0].map(overall=>({overall}))
 assert.deepEqual(tied.map(distribution(tied,'overall').rankOf),[1,2,2,4,5])
 assert.deepEqual(ordered(sample,'price',-1).map(c=>c.price),[11,7,3,1,null])
+const {cutoff,picks}=recommendations(cities)
+const shares=cities.map(d=>d.fullTimeWorkers/d.workPopulation).sort((a,b)=>a-b)
+assert.equal(cutoff,(shares[57]+shares[58])/2)
+assert.equal(picks.length,58)
+assert.deepEqual(picks.slice(0,3).map(d=>[d.city,d.overallRank]),[['Des Moines',9],['Pittsburgh',10],['Indianapolis',12]])
+assert.ok(picks.some(d=>d.city==='Fort Worth'))
+assert.ok(!picks.some(d=>d.city==='Winston-Salem'))
+assert.deepEqual(recommendations([.3,.6,.6,.9].map((fullTime,i)=>({fullTime,overallRank:i+1}))).picks.map(d=>d.overallRank),[2,3,4])
 const csv=exportCSV(cities)
 assert.equal(csv.split('\n').length,cities.length+1)
 assert.doesNotMatch(csv,/NaN|undefined|Infinity/)
@@ -101,6 +109,8 @@ records.forEach((data,i)=>{
   assert.equal(field('City'),city.city)
   assert.equal(field('State'),city.state)
   assert.equal(+field('Overall rank'),city.overallRank)
+  assert.equal(field('Recommended destination'),city.fullTime>=cutoff?'Yes':'No')
+  assert.equal(field('Full-time work share cutoff %'),(100*cutoff).toFixed(6))
   assert.equal(+field('Estimated post-tax worker earnings'),city.workerNet)
   assert.equal(field('Employment-adjusted price-to-earnings ratio'),city.adjustedRatio.toFixed(6))
   assert.equal(field('% of residents aged 25–54 who usually worked 35+ hours a week for 50+ weeks in the past 12 months'),(100*city.fullTime).toFixed(6))

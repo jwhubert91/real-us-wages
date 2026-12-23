@@ -4,7 +4,7 @@ import {icon} from './icons.js'
 import {skyline} from './skyline.js'
 import {createMap} from './map.js'
 import {estimateTaxes,taxSources} from './taxes.js'
-import {changeColor,changeScale,changePct,metrics,measures,distribution,ordered,censusURL,exportCSV} from './metrics.js'
+import {changeColor,changeScale,changePct,metrics,measures,distribution,ordered,censusURL,exportCSV,recommendations} from './metrics.js'
 
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 all('i[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon))
@@ -55,6 +55,12 @@ const usualPeriod=(()=>{
  for(const d of places)counts[d.laborPeriod]=(counts[d.laborPeriod]||0)+1
  return Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]
 })()
+const {cutoff,picks}=recommendations(places)
+const shareText=value=>(100*value).toFixed(2)+'%'
+const cutoffText=shareText(cutoff)
+for(const d of places)d.recommended=d.fullTime>=cutoff
+const recommendationLabel=d=>d.recommended?'Recommended destination':'Below the full-time work cutoff'
+const recommendationNote=d=>`<div class="work-cutoff${d.recommended?' qualifies':''}">${recommendationLabel(d)} · ${shareText(d.fullTime)} ${d.recommended?'≥':'&lt;'} ${cutoffText} median</div>`
 const scoreKeys=['overall','laborScore','affordabilityScore']
 function isScore(k){return scoreKeys.includes(k)}
 const stats=Object.fromEntries(scoreKeys.map(k=>[k,distribution(places,k)]))
@@ -67,6 +73,7 @@ const laborEnds=[...rankEnds.slice(0,-1),places.length-laborTail,places.length]
 function format(v,k=ui.metric){
  if(k==='adjustedRatio')return v.toFixed(2)+'×'
  if(isScore(k))return 'Score '+Math.round(v)+'/100'
+ if(k==='fullTime'&&ui.overall)return shareText(v)
  if(k==='fullTime'||k==='anyWork')return laborRate(100*v)
  if(k==='discouragedPer100')return v.toFixed(1)
  if(['broad','prime','unemployment','longTerm','underemployment'].includes(k))return laborRate(v)
@@ -167,7 +174,7 @@ function legend(){
   const ends=ui.labor?laborEnds:rankEnds
   $('#scale').innerHTML=ends.map((end,i)=>`<div><span class="dot" style="--color:${marks[i]}"></span>${i?ends[i-1]+1:1}–${end}</div>`).join('')
   $('#ratio-guide').hidden=false
-  $('#ratio-guide').textContent=ui.overall?'Lower employment-adjusted price-to-earnings ratios rank higher':'Based on four city employment measures'
+  $('#ratio-guide').innerHTML=ui.overall?`<span class="rec-symbol" aria-hidden="true"></span> Recommended · Full-time work share ≥ ${cutoffText}`:'Based on four city employment measures'
   return
  }
  const k=ui.metric,desc=info[k]
@@ -346,6 +353,7 @@ function overallReadout(d){
   <span class="component-rank"><b style="color:${color(d,key)}">${rank(d,key)}</b></span>${icon('right')}</button>`
  return `<div class="lead">
   ${rankHeading(d)}
+  ${recommendationNote(d)}
   <div class="basis">${format(d.adjustedRatio,'adjustedRatio')} employment-adjusted earnings · Lower is better</div>
  </div>
  <div class="other-values">
@@ -363,6 +371,7 @@ function overallDialog(){
  const d=ui.city
  showDialog('Overall rank · '+d.full,`<div class="prose">
   <p><b>Overall rank ${rankNumber(d,'overall')} of ${places.length}</b></p>
+  ${recommendationNote(d)}
   <p>The ${d.laborPeriod} survey puts median full-time, year-round earnings at ${cash(d.workerGross)} (±${cash(d.workerMargin)}). Estimated income taxes of ${cash(d.workerGross-d.workerNet)} leave ${cash(d.workerNet)}.</p>
   <p>Of ${d.workPopulation.toLocaleString('en-US')} residents aged 25–54, ${d.fullTimeWorkers.toLocaleString('en-US')} usually worked at least 35 hours a week for 50 or more weeks in the past year (${d.laborPeriod}). That’s ${format(d.fullTime,'fullTime')} of all residents in this age group.</p>
   <p><b>${cash(d.price)} ÷ (${cash(d.workerNet)} × ${format(d.fullTime,'fullTime')}) ≈ ${d.adjustedRatio.toFixed(2)}×</b></p>
@@ -470,6 +479,7 @@ function renderCityConclusions(outlook){
  findingCity.value=String(d.rank)
  $('#city-outlook').innerHTML=`
   <h3>Moving to ${d.full}${ui.change?' today':''}</h3>
+  ${ui.overall?recommendationNote(d):''}
   <p class="moving-advice">${advice}</p>
   <h4>Full-time work <span style="color:${color(d,'laborScore')}">Labor health rank #${laborRank} of ${total}</span></h4>
   <p>${work}</p>
@@ -522,7 +532,7 @@ function suggest(){
  input.setAttribute('aria-expanded','true')
  list.hidden=false;active=0
  $('.erase').hidden=!input.value;$('kbd').hidden=!!input.value
- list.innerHTML=matches.length?matches.map((d,i)=>`<div class="result" role="option" id="option-${i}" data-i="${i}" aria-selected="${i===0}"><span class="dot" style="--color:${mark(d)}"></span><div>${d.city}<span>, ${d.state}</span></div><b>${ui.snapshot?rank(d,ui.metric):ui.change?delta(d,ui.metric):format(d[ui.metric])}</b></div>`).join(''):'<p>No matching cities.</p>'
+ list.innerHTML=matches.length?matches.map((d,i)=>`<div class="result" role="option" id="option-${i}" data-i="${i}" aria-selected="${i===0}"${ui.overall&&d.recommended?' aria-description="Recommended destination"':''}><span class="dot${ui.overall&&d.recommended?' rec-symbol':''}" style="--color:${mark(d)}"></span><div>${d.city}<span>, ${d.state}</span></div><b>${ui.snapshot?rank(d,ui.metric):ui.change?delta(d,ui.metric):format(d[ui.metric])}</b></div>`).join(''):'<p>No matching cities.</p>'
  list.scrollTop=0
  if(matches.length)input.setAttribute('aria-activedescendant','option-0')
  else input.removeAttribute('aria-activedescendant')
@@ -576,7 +586,7 @@ function renderRows(){
  $('#labor-columns').textContent=(showEstimates?'Hide':'Show')+' supplementary estimates from state data'
  $('#rankings-title').textContent=ui.overall?'Where to work and buy a home':ui.labor?'Labor health rankings':'City rankings'
  $('#table-summary').textContent=ui.overall?
-  `Rank #1 is best among ${places.length} cities. Lower is better. Adjusted ratio = home price ÷ (post-tax earnings × full-time work share). Earnings are the median for people working 35+ hours a week for 50+ weeks. The share uses all residents aged 25–54, including those outside the labor force. Labor health is shown separately.`:ui.labor?
+  `Overall ranks cover all ${places.length} cities. Lower employment-adjusted ratios rank higher. The full-time work share counts residents aged 25–54 who usually worked at least 35 hours a week for 50 or more weeks in the past year.`:ui.labor?
   `Rank #1 is best among ${places.length} cities. The rank combines four measures: working 35+ hours a week for 50+ weeks counts for ${laborWeights.fullTime}%, working at any point in the past 12 months for ${laborWeights.anyWork}%, being employed at the time of the survey for ${laborWeights.prime}% and low unemployment for ${laborWeights.unemployment}%. The first three cover residents aged 25–54. Unemployment covers people aged 16 and older who are working or looking for work. Figures are from ${usualPeriod} unless a cell shows another period.${showEstimates?' The estimates from state data do not affect ranks.':''}`:ui.change?
   `Ten-year changes in ${basis} income, home price and the price-to-income ratio. Population is current. A falling ratio means homes became more affordable.`:
   `${places.length} cities across 50 states and DC. The price-to-income ratio divides the median home price by one person’s ${basis} annual income.`
@@ -586,15 +596,17 @@ function renderRows(){
   const ascending=isScore(k)?dir<0:dir>0
   return `<th class="col-${k}" scope="col" aria-sort="${by===k?(ascending?'ascending':'descending'):'none'}"><button data-sort="${k}" aria-label="Sort by ${title}"><span class="action-long">${title}</span><span class="action-short">${short[k]}</span>${icon(by===k?(ascending?'up':'down'):'sort')}</button></th>`
  }).join('')
- const subset=new Set(filtered($('#filter').value))
+ $('#recommendation-filter').hidden=!ui.overall
+ const onlyRecommended=ui.overall&&$('#recommended-only').checked
+ const subset=new Set(filtered($('#filter').value).filter(d=>!onlyRecommended||d.recommended))
  const sorted=ordered(places,by,dir)
  const cell=(d,k)=>ui.change?delta(d,k):format(d[k],k)
  const rankCell=(d,k)=>`<td class="rank-cell"><b style="color:${color(d,k)}">${rankNumber(d,k)}</b><small>${format(d[k],k)}</small></td>`
  const period=p=>p===usualPeriod?'':`<small class="ratio-note">${p}</small>`
  $('#rows').innerHTML=sorted.map((d,i)=>subset.has(d)?`
- <tr data-num="${d.rank}">
+ <tr data-num="${d.rank}" class="${ui.overall&&d.recommended?'recommended':''}">
   ${ui.snapshot?rankCell(d,ui.metric):`<td class="order-cell">${d[by]==null?'—':by==='city'?i+1:'#'+(i+1)}</td>`}
-  <td><button class="row-city">${d.city}<span>, ${d.state}</span></button>${ui.labor?`<small class="ratio-note">${laborLabel(d)}</small>`:''}</td>
+  <td><button class="row-city">${d.city}<span>, ${d.state}</span></button>${ui.overall&&d.recommended?'<small class="rec-tag">Recommended</small>':''}${ui.labor?`<small class="ratio-note">${laborLabel(d)}</small>`:''}</td>
   ${ui.overall?`<td>${cash(d.price)}</td><td>${cash(d.workerNet)}${period(d.laborPeriod)}</td>
   <td>${format(d.fullTime,'fullTime')}${period(d.laborPeriod)}</td><td>${d.adjustedRatio.toFixed(2)}×</td>${rankCell(d,'laborScore')}`:ui.labor?`
   <td>${format(d.fullTime,'fullTime')}${period(d.laborPeriod)}</td>
@@ -616,8 +628,10 @@ $('#columns').onclick=e=>{
  $('[data-sort="'+col+'"]').focus({preventScroll:true})
 }
 $('#filter').oninput=renderRows
-$('#leaders-label').textContent='Top 3 of '+places.length+' cities'
-$('#leaders').innerHTML=stats.overall.ranked.slice(0,3).map(d=>`<button data-num="${d.rank}" aria-pressed="false" aria-label="${d.full}, overall rank ${rankNumber(d,'overall')}"><b>${rankNumber(d,'overall')}</b><span>${d.city}<span class="state">, ${d.state}</span></span></button>`).join('')
+$('#recommended-only').onchange=renderRows
+$('#recommendation-rule').innerHTML=`<b>${picks.length} recommended destinations</b> · Full-time work share at or above the ${cutoffText} median`
+$('#leaders-label').textContent='Top recommendations · Overall rank'
+$('#leaders').innerHTML=picks.slice(0,3).map(d=>`<button data-num="${d.rank}" aria-pressed="false" aria-label="${d.full}, overall rank ${rankNumber(d,'overall')}"><b>${rankNumber(d,'overall')}</b><span>${d.city}<span class="state">, ${d.state}</span></span></button>`).join('')
 $('#leaders').onclick=e=>{
  const btn=e.target.closest('[data-num]');if(!btn)return
  const d=places[btn.dataset.num-1]
@@ -711,6 +725,7 @@ function compare(){
    `<b class="compare-rank" style="color:${color(d,k)}">${rank(d,k)}</b>`)
   const comparisonKeys=ui.labor?['laborScore','overall','affordabilityScore']:['overall','affordabilityScore','laborScore']
   $('#comparison').innerHTML=comparisonKeys.map(rankRow).join('')+
+   (ui.overall?row('Recommended destination',d=>d.recommended?'Yes':'Below cutoff'):'')+
    row('Median post-tax earnings · 35+ hours for 50+ weeks',d=>cash(d.workerNet))+
    row('Employment-adjusted ratio',d=>d.adjustedRatio.toFixed(2)+'×')+
    row('Share of '+workDefinition,d=>format(d.fullTime,'fullTime')+' <small>'+d.laborPeriod+'</small>')+
@@ -742,5 +757,5 @@ $('#download').onclick=()=>{
  a.href=URL.createObjectURL(new Blob([exportCSV(cities)],{type:'text/csv;charset=utf-8;'}));a.download='real-us-wages.csv'
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-ui.city=stats.overall.ranked[0]
+ui.city=picks[0]
 setMetric('overall')
