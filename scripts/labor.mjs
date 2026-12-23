@@ -1,5 +1,5 @@
 import {estimateTaxes} from '../dist/taxes.js'
-// ACS B23027, B23025 and B23001/C23001 city counts and 2025 BLS state estimates. See README for sources.
+// ACS B23027, B23025, B23001/C23001 and B24022 city counts and 2025 BLS state estimates. See README for sources.
 export function addLabor(cities,inputs){
  const affordability=new Map()
  for(const city of cities){
@@ -17,11 +17,11 @@ export function addLabor(cities,inputs){
   const {workerGross,workerMargin}=inputs.cities[city.geoid]
   if(!(workerGross>0 && workerMargin>=0))throw Error('Invalid worker inputs for '+city.city)
   const workerNet=estimateTaxes(city,workerGross).net
+  const workerRatio=city.price/workerNet
+  if(!Number.isFinite(workerRatio)||workerRatio<=0)throw Error('Invalid ratio for '+city.city)
   // B23027 counts all residents aged 25–54, including those outside the labor force.
   const fullTime=fullTimeWorkers/workPopulation
-  const adjustedRatio=city.price/(workerNet*fullTime)
-  if(!Number.isFinite(adjustedRatio)||adjustedRatio<=0)throw Error('Invalid ratio for '+city.city)
-  Object.assign(city,{workerGross,workerMargin,workerNet,adjustedRatio})
+  Object.assign(city,{workerGross,workerMargin,workerNet,workerRatio})
   const anyWork=workedPastYear/workPopulation
   affordability.set(city,-city.price/net)
   Object.assign(city,{workedPastYear,anyWork,workPopulation,fullTimeWorkers,fullTime})
@@ -44,8 +44,14 @@ export function addLabor(cities,inputs){
  const strength=d=>45*d.fullTime+25*d.anyWork+0.20*d.prime+0.10*(100-d.unemployment)
  assignPercentiles(cities,strength,'laborScore')
  assignPercentiles(cities,d=>affordability.get(d),'affordabilityScore')
- // Only the display score is percentile-based. Rank the underlying multiples.
- assignPercentiles(cities,d=>-d.adjustedRatio,'overall')
+ assignPercentiles(cities,d=>-d.workerRatio,'workerAffordability')
+ // Combine labor health and full-time affordability using the geometric mean of mid-percentiles
+ // so strength on one axis cannot hide weakness on the other and no city collapses to zero.
+ const n=cities.length
+ const mid=score=>n===1?50:((n-1)*score+50)/n
+ for(const city of cities){
+  city.overall=Math.sqrt(mid(city.laborScore)*mid(city.workerAffordability))
+ }
  const overallOrder=[...cities].sort((a,b)=>b.overall-a.overall)
  overallOrder.forEach((city,i)=>{
   city.overallRank=i && overallOrder[i-1].overall===city.overall?overallOrder[i-1].overallRank:i+1

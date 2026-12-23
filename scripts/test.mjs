@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import { serve } from './serve.mjs'
 import { cities } from '../dist/cities.js'
-import { conclusions, cityOutlook, benchmark } from '../dist/conclusions.js'
+import { conclusions, cityOutlook, benchmark, quadrantPlot } from '../dist/conclusions.js'
 import { atlas } from '../dist/atlas.js'
 import { skyline } from '../dist/skyline.js'
-import { changeColor, changeScale, changePct, distribution, exportCSV, measures, ordered, recommendations } from '../dist/metrics.js'
+import { changeColor, changeScale, changePct, distribution, exportCSV, measures, ordered } from '../dist/metrics.js'
 import { estimateTaxes } from '../dist/taxes.js'
 import './test-taxes.mjs'
 import { readFile } from 'node:fs/promises'
@@ -87,14 +87,6 @@ assert.equal(distribution(sample.slice(1),'price').median,7)
 const tied=[99,71.4,71.4,71.3,0].map(overall=>({overall}))
 assert.deepEqual(tied.map(distribution(tied,'overall').rankOf),[1,2,2,4,5])
 assert.deepEqual(ordered(sample,'price',-1).map(c=>c.price),[11,7,3,1,null])
-const {cutoff,picks}=recommendations(cities)
-const shares=cities.map(d=>d.fullTimeWorkers/d.workPopulation).sort((a,b)=>a-b)
-assert.equal(cutoff,(shares[57]+shares[58])/2)
-assert.equal(picks.length,58)
-assert.deepEqual(picks.slice(0,3).map(d=>[d.city,d.overallRank]),[['Des Moines',9],['Pittsburgh',10],['Indianapolis',12]])
-assert.ok(picks.some(d=>d.city==='Fort Worth'))
-assert.ok(!picks.some(d=>d.city==='Winston-Salem'))
-assert.deepEqual(recommendations([.3,.6,.6,.9].map((fullTime,i)=>({fullTime,overallRank:i+1}))).picks.map(d=>d.overallRank),[2,3,4])
 const csv=exportCSV(cities)
 assert.equal(csv.split('\n').length,cities.length+1)
 assert.doesNotMatch(csv,/NaN|undefined|Infinity/)
@@ -109,10 +101,10 @@ records.forEach((data,i)=>{
   assert.equal(field('City'),city.city)
   assert.equal(field('State'),city.state)
   assert.equal(+field('Overall rank'),city.overallRank)
-  assert.equal(field('Recommended destination'),city.fullTime>=cutoff?'Yes':'No')
-  assert.equal(field('Full-time work share cutoff %'),(100*cutoff).toFixed(6))
   assert.equal(+field('Estimated post-tax worker earnings'),city.workerNet)
-  assert.equal(field('Employment-adjusted price-to-earnings ratio'),city.adjustedRatio.toFixed(6))
+  assert.equal(field('Home price / post-tax full-time worker earnings'),city.workerRatio.toFixed(6))
+  assert.equal(field('Full-time affordability score out of 100'),city.workerAffordability.toFixed(6))
+  assert.equal(field('Overall score out of 100 (higher is better)'),city.overall.toFixed(6))
   assert.equal(field('% of residents aged 25–54 who usually worked 35+ hours a week for 50+ weeks in the past 12 months'),(100*city.fullTime).toFixed(6))
   assert.equal(+field('Median individual income in US dollars'),gross.current.income)
   assert.equal(+field('Estimated post-tax income in US dollars'),net.current.income)
@@ -222,6 +214,8 @@ assert.match(csv,/Modeled broad unemployment/)
 console.log('Verified all four severity bands, improvements and neutral changes.')
 
 const netRatios=cities.map(d=>d.price/estimateTaxes(d).net)
+const workerRatios=cities.map(d=>d.price/d.workerNet)
+const midPct=score=>((cities.length-1)*score+50)/cities.length
 const overallOrder=distribution(cities,'overall').ranked
 assert.equal(overallOrder.length,cities.length)
 for(const [i,d] of overallOrder.entries()){
@@ -234,21 +228,21 @@ for(const [i,d] of overallOrder.entries()){
  closeEnough(d.affordabilityScore,100*(beat+ties/2)/(cities.length-1))
  const raw=laborInputs.cities[d.geoid]
  assert.equal(d.workerNet,estimateTaxes(d,raw.workerGross).net)
- const residentShare=raw.fullTimeWorkers/raw.workPopulation
- assert.ok(residentShare>0 && residentShare<=1)
- closeEnough(d.adjustedRatio,d.price/(d.workerNet*residentShare))
- const higher=cities.filter(c=>c.adjustedRatio>d.adjustedRatio).length
- const equal=cities.filter(c=>c.adjustedRatio===d.adjustedRatio).length-1
- closeEnough(d.overall,100*(higher+equal/2)/(cities.length-1))
- assert.equal(d.overallRank,1+cities.filter(c=>c.adjustedRatio<d.adjustedRatio).length)
- assert.ok(d.overall>=0 && d.overall<=100)
+ closeEnough(d.workerRatio,d.price/d.workerNet)
+ const wBeat=workerRatios.filter(v=>v>d.workerRatio).length
+ const wTies=workerRatios.filter(v=>v===d.workerRatio).length-1
+ closeEnough(d.workerAffordability,100*(wBeat+wTies/2)/(cities.length-1))
+ closeEnough(d.overall,Math.sqrt(midPct(d.laborScore)*midPct(d.workerAffordability)))
+ assert.equal(d.overallRank,1+cities.filter(c=>c.overall>d.overall).length)
+ assert.ok(d.overall>0 && d.overall<100)
  assert.equal(d.overallRank,overallOrder.findIndex(x=>x.overall===d.overall)+1)
  if(i)assert.ok(overallOrder[i-1].overall>=d.overall)
 }
 assert.match(csv,/Overall rank/)
+assert.match(csv,/Full-time affordability rank/)
 assert.match(csv,/Labor health rank/)
 assert.match(csv,/35\+ hours a week for 50\+ weeks/)
-console.log('Verified overall scores, full-time shares and ranks for all cities.')
+console.log('Verified overall scores, full-time affordability and ranks for all cities.')
 
 const {addLabor}=await import('./labor.mjs')
 const alternative=structuredClone(laborInputs)
@@ -261,30 +255,21 @@ console.log('Verified that changing state estimates leaves all labor scores unch
 
 assert.deepEqual(rerated.map(d=>d.overall),cities.map(d=>d.overall))
 assert.match(csv,/Post-tax affordability score/)
-assert.equal(overallOrder.at(-1).overall,0)
+assert.ok(overallOrder.at(-1).overall>0)
 
 const tieSample=Array.from({length:3},()=>structuredClone(cities[0]))
 tieSample[2].price*=2
 addLabor(tieSample,laborInputs)
 assert.deepEqual(tieSample.map(d=>d.overallRank),[1,1,3])
-assert.deepEqual(tieSample.map(d=>d.overall),[75,75,0])
-const lessWork=structuredClone(laborInputs)
-lessWork.cities[tieSample[0].geoid].fullTimeWorkers=Math.floor(tieSample[0].fullTimeWorkers/2)
-const reduced=structuredClone(tieSample[0])
-addLabor([reduced],lessWork)
-assert.ok(reduced.adjustedRatio>tieSample[0].adjustedRatio)
-// Changing the share who worked at all affects Labor Health, not Overall.
-const differentWorkHistory=structuredClone(laborInputs)
-const inputs=differentWorkHistory.cities[tieSample[0].geoid]
-inputs.workedPastYear=inputs.fullTimeWorkers
-const unchanged=structuredClone(tieSample[0])
-addLabor([unchanged],differentWorkHistory)
-assert.notEqual(unchanged.anyWork,tieSample[0].anyWork)
-assert.equal(unchanged.adjustedRatio,tieSample[0].adjustedRatio)
-inputs.workPopulation*=2
-addLabor([unchanged],differentWorkHistory)
-closeEnough(unchanged.adjustedRatio,2*tieSample[0].adjustedRatio)
-for(const [name,gross,rank] of [['Seattle',103060,90],['San Antonio',49443,36]]){
+closeEnough(tieSample[0].overall,Math.sqrt(50*(200/3)))
+closeEnough(tieSample[1].overall,tieSample[0].overall)
+closeEnough(tieSample[2].overall,Math.sqrt(50*(50/3)))
+// Non-compensatory check: a balanced city must outrank an extreme one-sided city.
+const detroit=cities.find(d=>d.city==='Detroit')
+const desMoines=cities.find(d=>d.city==='Des Moines')
+assert.equal(desMoines.overallRank,1)
+assert.ok(detroit.overallRank>100)
+for(const [name,gross,rank] of [['Des Moines',55001,1],['Pittsburgh',63821,2],['Omaha',58515,3],['Seattle',103060,68],['San Antonio',49443,76],['Detroit',46600,113]]){
  const d=cities.find(d=>d.city===name)
  assert.equal(d.workerGross,gross)
  assert.equal(d.overallRank,rank)
@@ -299,7 +284,7 @@ for(const post of [true,false])for(const change of [false,true]){
  })
  const keys=['income','price','ratio']
  if(post&&!change)keys.push('overall','laborScore')
- const stats=Object.fromEntries([...new Set([...keys,'share','laborScore'])].map(k=>[k,distribution(rows,k)]))
+ const stats=Object.fromEntries([...new Set([...keys,'share','laborScore','workerAffordability'])].map(k=>[k,distribution(rows,k)]))
  for(const metric of keys){
   const state={metric,change,post}
   const findings=conclusions(state,stats)
@@ -311,10 +296,13 @@ for(const post of [true,false])for(const change of [false,true]){
    assert.equal(rows[id-1].full,name)
   }
   if(metric==='overall'){
-   assert.match(html,/6 cities rank in the top quarter/)
-   assert.match(html,/Fargo.*7\.8%/)
-   assert.match(html,/Detroit.*lowest ratio.*last/)
-   assert.ok(html.includes(overallOrder[0].adjustedRatio.toFixed(2)+'×'))
+   assert.match(html,/4 cities rank in the top quarter/)
+   assert.match(html,/Des Moines.*first overall/)
+   assert.match(html,/Detroit.*last among 116 cities/)
+   assert.ok(html.includes(overallOrder[0].workerRatio.toFixed(2)+'×'))
+   const q=quadrantPlot({...state,city:rows[0],mark:()=>'#37d59c'},stats)
+   assert.doesNotMatch(q,/NaN|undefined|Infinity/)
+   assert.equal((q.match(/class="q-dot/g)||[]).length,cities.length)
   }
   if(metric==='laborScore')assert.match(html,/78\.6%.*18 of the 50 cities/)
   if(metric==='ratio'){
@@ -333,14 +321,23 @@ for(const post of [true,false])for(const change of [false,true]){
    const outlook=cityOutlook({...state,city},stats)
    const current=post?city.post.current:city.pre.current
    assert.equal(outlook.laborRank,1+cities.filter(c=>c.laborScore>city.laborScore).length)
-   assert.equal(outlook.housingRank,1+rows.filter(c=>(post?c.post:c.pre).current.ratio<current.ratio).length)
+   const expectedHousingRank=metric==='overall'
+    ?1+rows.filter(c=>c.workerAffordability>city.workerAffordability).length
+    :1+rows.filter(c=>(post?c.post:c.pre).current.ratio<current.ratio).length
+   assert.equal(outlook.housingRank,expectedHousingRank)
    assert.ok(outlook.work.includes((100*city.fullTime).toFixed(1)+'%'))
-   assert.ok(outlook.housing.includes(current.ratio.toFixed(1)+'×'))
-   assert.ok(outlook.housing.includes('$'+current.income.toLocaleString('en-US')))
+   if(metric==='overall'){
+    assert.ok(outlook.housing.includes(city.workerRatio.toFixed(2)+'×'))
+    assert.ok(outlook.housing.includes('$'+city.workerNet.toLocaleString('en-US')))
+    assert.ok(outlook.advice.includes('score '+Math.round(city.overall)+'/100'))
+   }else{
+    assert.ok(outlook.housing.includes(current.ratio.toFixed(1)+'×'))
+    assert.ok(outlook.housing.includes('$'+current.income.toLocaleString('en-US')))
+   }
    assert.ok(outlook.headline&&outlook.advice)
    if(city.city==='San Antonio'){
     assert.equal(outlook.laborRank,98)
-    assert.equal(outlook.housingRank,post?24:29)
+    assert.equal(outlook.housingRank,metric==='overall'?25:post?24:29)
     assert.match(outlook.advice,/full-time offer before moving/)
     assert.match(outlook.work,/62\.2%.*65\.9%/)
     assert.match(outlook.housing,/\$252,467/)
@@ -348,6 +345,8 @@ for(const post of [true,false])for(const change of [false,true]){
    }
    if(metric==='overall'&&city.city==='Seattle')assert.match(outlook.headline,/Housing is the harder part/)
    if(metric==='overall'&&city.city==='Fargo')assert.match(outlook.headline,/Jobs and housing look favorable/)
+   if(metric==='overall'&&city.city==='Des Moines')assert.match(outlook.headline,/Jobs and housing look favorable/)
+   if(metric==='overall'&&city.city==='Detroit')assert.match(outlook.headline,/Line up a job first/)
   }
  }
 }

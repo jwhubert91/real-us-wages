@@ -15,7 +15,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A map of US cities colored by overall rank, next to the three highest-ranked recommended destinations.">
+<meta property="og:image:alt" content="A map of US cities colored by overall rank, next to the three top-ranked cities.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZD0iTTIgMzBWMTlsOC01djE2eiIgZmlsbD0iIzMwYTk5YiIvPjxwYXRoIGQ9Ik0xNCAzMFYxMmw4LTV2MjN6IiBmaWxsPSIjNDhkNWI0Ii8+PHBhdGggZD0iTTI2IDMwVjVsOC01djMweiIgZmlsbD0iIzc1ZjBjOCIvPjwvc3ZnPgo=">
 
@@ -888,7 +888,7 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
 .score-part b{font:650 1.19rem Inter;letter-spacing:-.03em}
 .score-part .icon{width:15px}
 .score-part:hover{color:var(--accent)}
-#ranking.overall table{min-width:830px}
+#ranking.overall table{min-width:950px}
 .big.rank-heading{justify-content:flex-start;align-items:baseline;gap:8px;white-space:nowrap}
 .rank-heading span{color:#c8d6e6;font-size:1.05rem;font-weight:550}
 #ranking .rank-cell{font-variant-numeric:tabular-nums;padding-block:12px}
@@ -896,7 +896,7 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
 .rank-cell:first-child b{font-size:1.1rem}
 #ranking .order-cell{font-size:.875rem;font-weight:550;color:#b7cbe0}
 .rank-cell small{display:block;color:var(--muted);font-size:.79rem;font-weight:450;margin-top:2px;white-space:nowrap}
-#ranking :is(.col-overall,.col-laborScore,.col-affordabilityScore){min-width:110px}
+#ranking :is(.col-overall,.col-laborScore,.col-workerAffordability,.col-affordabilityScore){min-width:110px}
 #ranking :is(.col-overall,.col-laborScore):first-child[aria-sort=none]{color:#d8e5f3}
 #ranking.labor td:nth-child(2) .ratio-note{margin-left:0;max-width:none}
 .compare-rank{font:650 1.35rem Inter;letter-spacing:-.035em}
@@ -904,8 +904,8 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
 .benchmark-rank span{color:#c0cfe1;font-size:.93rem;white-space:nowrap}
 .benchmark-rank b{font:650 1.45rem Inter;letter-spacing:-.04em}
 @media(max-width:635px){
- #ranking.overall table{min-width:690px;table-layout:fixed}
- #ranking.overall :is(.col-overall,.col-laborScore,.col-affordabilityScore){min-width:0;width:96px}
+ #ranking.overall table{min-width:790px;table-layout:fixed}
+ #ranking.overall :is(.col-overall,.col-laborScore,.col-workerAffordability,.col-affordabilityScore){min-width:0;width:96px}
  #ranking.overall .col-city{width:115px}
  #ranking .rank-cell b{font-size:.91rem}
  #ranking .order-cell{font-size:.77rem;line-height:1.1}
@@ -979,7 +979,7 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
  .benchmark-head a{font-size:.8rem}
 }
 
-/* Headline strip: the question the page answers, with the three top recommended cities. */
+/* Headline strip: the question the page answers, with the three top-ranked cities. */
 #intro{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 28px;padding:11px var(--gap);background:#0c1624;border-bottom:1px solid #1e2c40}
 #intro h1{flex:1 1 380px;font-size:clamp(1.14rem,1.52vw,1.4rem);font-weight:680;letter-spacing:-.035em;line-height:1.2;text-wrap:balance}
 .top-cities{display:flex;align-items:center;gap:12px;min-width:0}
@@ -1008,8 +1008,7 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
  .skip{top:112px}
 }
 @media(max-width:580px){
- #leaders .state{display:none}
- .top-cities{flex-direction:column;align-items:flex-start;gap:5px}
+ #leaders-label,#leaders .state{display:none}
  #leaders{width:100%}
  #leaders button{flex:1 1 auto;min-width:0;padding:0 6px;gap:5px;font-size:.84rem}
  #leaders button>span{overflow:hidden;text-overflow:ellipsis}
@@ -1056,24 +1055,40 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
 @media(max-width:1090px){#table-summary{font-size:.93rem}}
 @media(max-width:820px){#table-summary{margin-bottom:16px}}
 
-/* Keep the rank color visible around a dark center on recommended cities. */
-.point.recommended::after,.rec-symbol::after{content:"";position:absolute;inset:24%;background:#081625;border-radius:50%;pointer-events:none}
-#ratio-guide .rec-symbol{display:inline-block;position:relative;width:13px;height:13px;margin-right:3px;vertical-align:-2px;border-radius:50%;background:var(--accent)}
-.work-cutoff{color:var(--muted);font-size:.84rem;line-height:1.45;margin-top:6px}
-.work-cutoff.qualifies,.rec-tag,#recommendation-rule b{color:var(--accent)}
-#recommendation-filter:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;font-size:.91rem;color:#c3d3e7;margin-bottom:16px}
-#recommendation-filter label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600;min-height:36px}
-#recommended-only{accent-color:var(--accent);width:17px;height:17px;margin:0}
-#recommended-only:focus-visible{outline:2px solid white;outline-offset:3px}
-#rows tr.recommended{background:rgba(55,213,156,.055)}
-#rows tr.recommended:hover{background:#173542}
-#rows tr.recommended td:first-child{box-shadow:inset 3px 0 var(--accent)}
-.rec-tag{display:block;font-size:.78rem;font-weight:600;margin-top:3px;line-height:1.25}
-.rec-tag::before{content:"✓ ";font-weight:700}
-@media(max-width:635px){#rows .rec-tag{font-size:.68rem}#rows .rec-tag::before{content:""}}
-@media(min-width:581px) and (max-width:1150px){.top-cities{flex-direction:column;gap:4px;align-items:flex-start}}
+#ranking.overall .scroll{overflow-x:auto}
+.score-part .component-rank small{display:block;font-size:.76rem;color:var(--muted);font-weight:450;margin-top:1px}
 
-.result .rec-symbol{position:relative}
+/* 2D Quadrant scatter plot in Overall Conclusions */
+#quadrant{margin:0 0 28px}
+.quadrant-card{padding:20px 24px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.quadrant-head h3{font-size:clamp(1.08rem,1.45vw,1.25rem);letter-spacing:-.025em;font-weight:650}
+.quadrant-head p{margin-top:4px;font-size:.89rem;color:#9cb2cc;max-width:74ch;line-height:1.45}
+.quadrant-stage{position:relative;margin-top:14px}
+.quadrant-stage svg{display:block;width:100%;max-width:760px;height:auto;margin:auto;overflow:visible}
+.q-bg{fill:#0c1726;stroke:#24364c;stroke-width:1}
+.q-sweet{fill:#37d59c12;stroke:#37d59c38;stroke-width:1;stroke-dasharray:4 4}
+.q-mid{stroke:#2c4055;stroke-width:1;stroke-dasharray:4 4}
+.q-curve{fill:none;stroke:#476380;stroke-width:1;stroke-opacity:.55;stroke-dasharray:2 4}
+.q-curve-label{font:500 10.5px 'Inter',sans-serif;fill:#6c88a6}
+.q-corner{font:550 11px 'DM Sans',sans-serif;fill:#7b95b2;pointer-events:none}
+.q-corner.sweet{fill:#63e4c2}
+.q-tick{font:500 11px 'Inter',sans-serif;fill:#829ab5}
+.q-axis{font:550 11.5px 'DM Sans',sans-serif;fill:#a7bcd3}
+.q-dot{stroke:#0c1726;stroke-width:1.2;cursor:pointer;transition:r .12s,stroke-width .12s}
+.q-dot:hover,.q-dot:focus-visible{stroke:#fff;stroke-width:2;outline:none}
+.q-dot.selected{stroke:#fff;stroke-width:2.2}
+.q-halo{fill-opacity:.22;pointer-events:none}
+.q-city{font:560 11.5px 'DM Sans',sans-serif;fill:#c5d6e9;pointer-events:none;paint-order:stroke;stroke:#0c1726;stroke-width:3.5px;stroke-linejoin:round}
+.q-city.selected{fill:#fff;font-weight:700}
+.quadrant-tip{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:3;padding:9px 12px;background:#101c2df5;border:1px solid #41536c;border-radius:8px;box-shadow:0 5px 22px #0508159c;font-size:.82rem;white-space:nowrap;display:grid;gap:4px}
+.quadrant-tip strong{font-size:.9rem;margin-bottom:2px}
+.quadrant-tip div{display:flex;justify-content:space-between;gap:18px}
+.quadrant-tip span{color:#a7b9cf}
+@media(max-width:640px){
+ .quadrant-card{padding:14px 12px}
+ .q-corner{font-size:9.5px}
+ .q-city{font-size:10.5px}
+}
 </style>
 
 </head>
@@ -1097,7 +1112,7 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
    <h1>Where can an ordinary American find steady work and buy a home?</h1>
    <div class="top-cities">
     <span id="leaders-label"></span>
-    <div id="leaders" role="group" aria-label="Top recommended destinations by overall rank"></div>
+    <div id="leaders" role="group" aria-label="Top-ranked cities overall"></div>
    </div>
   </div>
   <div id="atlas">
@@ -1177,7 +1192,8 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
     <div id="benchmark" aria-live="polite" aria-atomic="true"></div>
    </aside>
   </div>
-  <p class="outlook-note">These figures describe each city’s residents as a whole, including people who aren’t looking for work. They can’t predict your own chances of finding or keeping a job. Income figures include part-time workers. The price-to-income ratio doesn’t tell you whether you would qualify for a mortgage.</p>
+  <p class="outlook-note">These figures describe each city’s residents as a whole, including people who aren’t looking for work. They can’t predict your own chances of finding or keeping a job. Income figures in the individual views include part-time workers. The price-to-income ratio doesn’t tell you whether you would qualify for a mortgage.</p>
+  <div id="quadrant" hidden></div>
   <h3 id="all-findings"></h3>
   <div id="findings" aria-live="polite" aria-atomic="true"></div>
   <div class="findings-footer">
@@ -1192,10 +1208,6 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
    <div class="searchbox"><i data-icon="search"></i><input id="filter" type="search" placeholder="Filter by city or state" aria-label="Filter by city or state"></div>
   </div>
   <p id="table-summary"></p>
-  <div id="recommendation-filter" hidden>
-   <span id="recommendation-rule"></span>
-   <label><input type="checkbox" id="recommended-only" aria-controls="rows"> Show recommended only</label>
-  </div>
   <button id="labor-columns" class="outline" aria-controls="columns rows" hidden></button>
   <div class="scroll"><table aria-labelledby="rankings-title" aria-describedby="table-summary">
    <thead><tr id="columns"></tr></thead><tbody id="rows"></tbody>
@@ -1212,12 +1224,11 @@ select{appearance:none;background:#192b44;border:1px solid #324862;border-radius
   <p>Explore the 100 most populous US cities plus the largest city in each of the 16 states that would otherwise be missing. The sample includes Washington, DC.</p>
   <section class="overall-method">
    <h3>Overall rank · Work and homeownership</h3>
-   <p>We divide the median home sale price by the product of median post-tax worker earnings and the share of residents aged 25–54 who worked full time all year. A smaller multiple ranks higher. A lower share raises the multiple, even if pay and home prices stay the same.</p>
-   <p>We apply our single-filer income tax estimate to median annual earnings for employed civilians aged 16 and older who usually worked at least 35 hours a week for 50 or more weeks. The individual income views cover a broader population.</p>
-   <p>We use the same hours and weeks threshold for the work share. The denominator includes everyone aged 25–54, including discouraged job seekers, caregivers and people who choose shorter hours. The measure describes the past year and cannot predict whether a newcomer will find or keep a job.</p>
-   <p>A 10% relative increase in the work share has the same effect as a 10% increase in earnings. That proportional adjustment is a modeling choice. It avoids assigning weights to separate city rankings.</p>
-   <p><b>Recommended destinations</b> meet or exceed the median full-time work share across all cities in this comparison. Each city counts once. We compare the unrounded shares. The cutoff is a screening rule for people looking for steady work, not a guarantee of employment. It does not change Overall ranks.</p>
-   <p>We rank unrounded multiples, sharing ranks for ties. The Overall score is the percentage of other cities beaten, counting ties as half. The separate Labor health and individual affordability ranks do not enter this calculation.</p>
+   <p><b>Overall rank</b> balances two equally weighted pillars: how strong the local job market is (<b>Labor health</b>) and how affordable a home is on full-time pay (<b>Full-time affordability</b>).</p>
+   <p>For full-time affordability, we apply our single-filer income tax estimate to median annual earnings for employed civilians aged 16 and older who usually worked at least 35 hours a week for 50 or more weeks (Census table B24022), then divide the median home sale price by that post-tax amount. Using full-time earnings avoids double-counting low employment rates, which labor health already measures.</p>
+   <p>Both pillars are converted to mid-percentiles across all 116 cities (from about 0.4 to 99.6, averaging ties) so no single-axis extreme collapses a city’s score to zero. A city’s Overall score is the <b>geometric mean</b> of those two mid-percentiles: √(labor × full-time affordability).</p>
+   <p>Because it multiplies the two scores rather than adding them, strength on one side cannot hide weakness on the other—a city with cheap homes and a weak job market, or strong jobs and unaffordable homes, ranks behind cities that perform well on both. Higher scores rank higher, and ties share a rank.</p>
+   <p>The separate Price-to-income, Income and 10-year change views continue to use Census table B06011, which covers all individuals aged 15 and older with income.</p>
   </section>
   <h3>What the ratio means</h3>
   <p>We divide the median home sale price by one person’s annual median income. At 8×, the home costs eight years of income, so one year of income covers 12.5% of the price. A rising multiple means homes have become more expensive relative to income. In the rankings table, the “income / price” column shows the same comparison the other way round: the share of the home price that one year of income covers.</p>
@@ -1312,7 +1323,7 @@ const cities=[
   "workerGross": 74029,
   "workerMargin": 1394,
   "workerNet": 60600,
-  "adjustedRatio": 23.330505994135297,
+  "workerRatio": 14.428481848184818,
   "workedPastYear": 3132125,
   "anyWork": 0.8372308545214409,
   "workPopulation": 3741053,
@@ -1336,8 +1347,9 @@ const cities=[
   "partTimeShare": 0.02748414376321353,
   "laborScore": 16.52173913043478,
   "affordabilityScore": 5.217391304347826,
-  "overall": 6.956521739130435,
-  "overallRank": 108
+  "workerAffordability": 6.956521739130435,
+  "overall": 11.098614818606666,
+  "overallRank": 107
  },
  {
   "rank": 2,
@@ -1387,7 +1399,7 @@ const cities=[
   "workerGross": 63759,
   "workerMargin": 1505,
   "workerNet": 56361,
-  "adjustedRatio": 29.960672274530058,
+  "workerRatio": 17.72990188250741,
   "workedPastYear": 1495430,
   "anyWork": 0.8525612812449402,
   "workPopulation": 1754044,
@@ -1411,8 +1423,9 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 12.173913043478262,
   "affordabilityScore": 0.8695652173913043,
-  "overall": 0,
-  "overallRank": 116
+  "workerAffordability": 2.608695652173913,
+  "overall": 6.141296055506468,
+  "overallRank": 114
  },
  {
   "rank": 3,
@@ -1462,7 +1475,7 @@ const cities=[
   "workerGross": 72385,
   "workerMargin": 1661,
   "workerNet": 61569,
-  "adjustedRatio": 10.096388301682916,
+  "workerRatio": 6.492065812340626,
   "workedPastYear": 1111867,
   "anyWork": 0.8624325368322912,
   "workPopulation": 1289222,
@@ -1486,8 +1499,9 @@ const cities=[
   "partTimeShare": 0.03075291622481442,
   "laborScore": 36.52173913043478,
   "affordabilityScore": 50.43478260869565,
-  "overall": 53.04347826086956,
-  "overallRank": 55
+  "workerAffordability": 62.608695652173914,
+  "overall": 47.85259334304853,
+  "overallRank": 56
  },
  {
   "rank": 4,
@@ -1537,7 +1551,7 @@ const cities=[
   "workerGross": 56325,
   "workerMargin": 1214,
   "workerNet": 51694,
-  "adjustedRatio": 9.884147655211128,
+  "workerRatio": 6.340426355089566,
   "workedPastYear": 903089,
   "anyWork": 0.8510129637115963,
   "workPopulation": 1061193,
@@ -1561,8 +1575,9 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 26.956521739130434,
   "affordabilityScore": 61.73913043478261,
-  "overall": 57.391304347826086,
-  "overallRank": 50
+  "workerAffordability": 64.34782608695652,
+  "overall": 41.76143602229778,
+  "overallRank": 63
  },
  {
   "rank": 5,
@@ -1612,7 +1627,7 @@ const cities=[
   "workerGross": 58157,
   "workerMargin": 2490,
   "workerNet": 52247,
-  "adjustedRatio": 12.987776260055748,
+  "workerRatio": 8.635385763775911,
   "workedPastYear": 617437,
   "anyWork": 0.8611430731230396,
   "workPopulation": 716997,
@@ -1636,8 +1651,9 @@ const cities=[
   "partTimeShare": 0.032769556025369975,
   "laborScore": 50.43478260869565,
   "affordabilityScore": 32.17391304347826,
-  "overall": 32.17391304347826,
-  "overallRank": 79
+  "workerAffordability": 26.956521739130434,
+  "overall": 37.00626212393323,
+  "overallRank": 72
  },
  {
   "rank": 6,
@@ -1687,7 +1703,7 @@ const cities=[
   "workerGross": 63178,
   "workerMargin": 2923,
   "workerNet": 53419,
-  "adjustedRatio": 7.873485071968085,
+  "workerRatio": 5.1161946124038264,
   "workedPastYear": 584898,
   "anyWork": 0.848284353893434,
   "workPopulation": 689507,
@@ -1711,8 +1727,9 @@ const cities=[
   "partTimeShare": 0.0221752903907075,
   "laborScore": 31.304347826086957,
   "affordabilityScore": 73.91304347826087,
-  "overall": 86.95652173913044,
-  "overallRank": 16
+  "workerAffordability": 86.95652173913044,
+  "overall": 52.21213759963241,
+  "overallRank": 49
  },
  {
   "rank": 7,
@@ -1762,7 +1779,7 @@ const cities=[
   "workerGross": 49443,
   "workerMargin": 2109,
   "workerNet": 45638,
-  "adjustedRatio": 8.898804911821141,
+  "workerRatio": 5.531947061659143,
   "workedPastYear": 521932,
   "anyWork": 0.8291597230055078,
   "workPopulation": 629471,
@@ -1786,8 +1803,9 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 15.652173913043478,
   "affordabilityScore": 80,
-  "overall": 69.56521739130434,
-  "overallRank": 36
+  "workerAffordability": 79.1304347826087,
+  "overall": 35.46814065029432,
+  "overallRank": 76
  },
  {
   "rank": 8,
@@ -1837,7 +1855,7 @@ const cities=[
   "workerGross": 84590,
   "workerMargin": 4799,
   "workerNet": 70909,
-  "adjustedRatio": 20.585105425414433,
+  "workerRatio": 13.387736394533839,
   "workedPastYear": 541818,
   "anyWork": 0.8718230924072814,
   "workPopulation": 621477,
@@ -1861,8 +1879,9 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 48.69565217391305,
   "affordabilityScore": 9.565217391304348,
-  "overall": 8.695652173913043,
-  "overallRank": 106
+  "workerAffordability": 8.695652173913043,
+  "overall": 20.99717579106655,
+  "overallRank": 98
  },
  {
   "rank": 9,
@@ -1912,7 +1931,7 @@ const cities=[
   "workerGross": 59305,
   "workerMargin": 2564,
   "workerNet": 54317,
-  "adjustedRatio": 13.213854857552436,
+  "workerRatio": 8.646629968518143,
   "workedPastYear": 502384,
   "anyWork": 0.8432983010959534,
   "workPopulation": 595737,
@@ -1936,8 +1955,9 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 32.17391304347826,
   "affordabilityScore": 26.08695652173913,
-  "overall": 29.565217391304348,
-  "overallRank": 82
+  "workerAffordability": 26.08695652173913,
+  "overall": 29.154632022561813,
+  "overallRank": 84
  },
  {
   "rank": 10,
@@ -1987,7 +2007,7 @@ const cities=[
   "workerGross": 56940,
   "workerMargin": 2773,
   "workerNet": 52236,
-  "adjustedRatio": 9.431445709401082,
+  "workerRatio": 6.217244812007045,
   "workedPastYear": 382547,
   "anyWork": 0.8586161929707613,
   "workPopulation": 445539,
@@ -2011,8 +2031,9 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 47.82608695652174,
   "affordabilityScore": 68.69565217391305,
-  "overall": 64.34782608695652,
-  "overallRank": 42
+  "workerAffordability": 65.21739130434783,
+  "overall": 55.803569305248814,
+  "overallRank": 43
  },
  {
   "rank": 11,
@@ -2062,7 +2083,7 @@ const cities=[
   "workerGross": 56378,
   "workerMargin": 1923,
   "workerNet": 51741,
-  "adjustedRatio": 8.857138021198272,
+  "workerRatio": 5.829632206567326,
   "workedPastYear": 353527,
   "anyWork": 0.8522049571157898,
   "workPopulation": 414838,
@@ -2086,8 +2107,9 @@ const cities=[
   "partTimeShare": 0.03052631578947369,
   "laborScore": 42.608695652173914,
   "affordabilityScore": 76.52173913043478,
-  "overall": 70.43478260869566,
-  "overallRank": 35
+  "workerAffordability": 71.30434782608695,
+  "overall": 55.08984932105377,
+  "overallRank": 44
  },
  {
   "rank": 12,
@@ -2137,7 +2159,7 @@ const cities=[
   "workerGross": 75722,
   "workerMargin": 2722,
   "workerNet": 67614,
-  "adjustedRatio": 10.90065292952766,
+  "workerRatio": 7.694101813233946,
   "workedPastYear": 469218,
   "anyWork": 0.8876600687475052,
   "workPopulation": 528601,
@@ -2161,8 +2183,9 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 81.73913043478261,
   "affordabilityScore": 47.82608695652174,
-  "overall": 41.73913043478261,
-  "overallRank": 68
+  "workerAffordability": 38.26086956521739,
+  "overall": 55.90336117556195,
+  "overallRank": 41
  },
  {
   "rank": 13,
@@ -2212,7 +2235,7 @@ const cities=[
   "workerGross": 91821,
   "workerMargin": 3917,
   "workerNet": 75877,
-  "adjustedRatio": 26.85030980852001,
+  "workerRatio": 17.647363496184614,
   "workedPastYear": 376536,
   "anyWork": 0.8612462517068886,
   "workPopulation": 437199,
@@ -2236,8 +2259,9 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 46.08695652173913,
   "affordabilityScore": 1.7391304347826086,
-  "overall": 4.3478260869565215,
-  "overallRank": 111
+  "workerAffordability": 3.4782608695652173,
+  "overall": 13.375966076881811,
+  "overallRank": 102
  },
  {
   "rank": 14,
@@ -2287,7 +2311,7 @@ const cities=[
   "workerGross": 63559,
   "workerMargin": 3514,
   "workerNet": 55901,
-  "adjustedRatio": 10.357096289938351,
+  "workerRatio": 7.329081769556895,
   "workedPastYear": 397919,
   "anyWork": 0.887154596975926,
   "workPopulation": 448534,
@@ -2311,8 +2335,9 @@ const cities=[
   "partTimeShare": 0.020920502092050212,
   "laborScore": 85.21739130434783,
   "affordabilityScore": 55.65217391304348,
-  "overall": 49.56521739130435,
-  "overallRank": 59
+  "workerAffordability": 42.608695652173914,
+  "overall": 60.19531971883128,
+  "overallRank": 33
  },
  {
   "rank": 15,
@@ -2362,7 +2387,7 @@ const cities=[
   "workerGross": 57711,
   "workerMargin": 1992,
   "workerNet": 50317,
-  "adjustedRatio": 8.755223798498966,
+  "workerRatio": 5.658882683784804,
   "workedPastYear": 374188,
   "anyWork": 0.8771566274097967,
   "workPopulation": 426592,
@@ -2386,8 +2411,9 @@ const cities=[
   "partTimeShare": 0.025450689289501584,
   "laborScore": 49.56521739130435,
   "affordabilityScore": 75.65217391304348,
-  "overall": 73.91304347826087,
-  "overallRank": 31
+  "workerAffordability": 77.3913043478261,
+  "overall": 61.84255881556102,
+  "overallRank": 32
  },
  {
   "rank": 16,
@@ -2437,7 +2463,7 @@ const cities=[
   "workerGross": 56403,
   "workerMargin": 1542,
   "workerNet": 48982,
-  "adjustedRatio": 7.3213444862221095,
+  "workerRatio": 4.998203421665101,
   "workedPastYear": 336546,
   "anyWork": 0.8894838527226643,
   "workPopulation": 378361,
@@ -2461,8 +2487,9 @@ const cities=[
   "partTimeShare": 0.02722513089005235,
   "laborScore": 69.56521739130434,
   "affordabilityScore": 92.17391304347827,
-  "overall": 90.43478260869566,
-  "overallRank": 12
+  "workerAffordability": 88.69565217391305,
+  "overall": 78.3072339533032,
+  "overallRank": 7
  },
  {
   "rank": 17,
@@ -2512,7 +2539,7 @@ const cities=[
   "workerGross": 118604,
   "workerMargin": 6427,
   "workerNet": 94277,
-  "adjustedRatio": 26.954095293795188,
+  "workerRatio": 18.018901746979644,
   "workedPastYear": 365067,
   "anyWork": 0.8900382768120535,
   "workPopulation": 410170,
@@ -2536,8 +2563,9 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 64.34782608695652,
   "affordabilityScore": 0,
-  "overall": 3.4782608695652173,
-  "overallRank": 112
+  "workerAffordability": 1.7391304347826086,
+  "overall": 11.76495177927257,
+  "overallRank": 104
  },
  {
   "rank": 18,
@@ -2587,7 +2615,7 @@ const cities=[
   "workerGross": 103060,
   "workerMargin": 3348,
   "workerNet": 88938,
-  "adjustedRatio": 13.928184382122803,
+  "workerRatio": 9.550293462861768,
   "workedPastYear": 381906,
   "anyWork": 0.9039516195841273,
   "workPopulation": 422485,
@@ -2611,8 +2639,9 @@ const cities=[
   "partTimeShare": 0.03609341825902335,
   "laborScore": 78.26086956521739,
   "affordabilityScore": 20,
-  "overall": 22.608695652173914,
-  "overallRank": 90
+  "workerAffordability": 19.130434782608695,
+  "overall": 38.90071281851205,
+  "overallRank": 68
  },
  {
   "rank": 19,
@@ -2662,7 +2691,7 @@ const cities=[
   "workerGross": 77378,
   "workerMargin": 2953,
   "workerNet": 66125,
-  "adjustedRatio": 12.92766471390126,
+  "workerRatio": 8.900914933837429,
   "workedPastYear": 348419,
   "anyWork": 0.8945265865812925,
   "workPopulation": 389501,
@@ -2686,8 +2715,9 @@ const cities=[
   "partTimeShare": 0.03466386554621848,
   "laborScore": 76.52173913043478,
   "affordabilityScore": 33.91304347826087,
-  "overall": 33.04347826086956,
-  "overallRank": 78
+  "workerAffordability": 23.47826086956522,
+  "overall": 42.528492931895244,
+  "overallRank": 60
  },
  {
   "rank": 20,
@@ -2737,7 +2767,7 @@ const cities=[
   "workerGross": 65102,
   "workerMargin": 2322,
   "workerNet": 59331,
-  "adjustedRatio": 10.468181410964906,
+  "workerRatio": 7.594191906423286,
   "workedPastYear": 312968,
   "anyWork": 0.9170202292491971,
   "workPopulation": 341288,
@@ -2761,8 +2791,9 @@ const cities=[
   "partTimeShare": 0.023060796645702306,
   "laborScore": 98.26086956521739,
   "affordabilityScore": 48.69565217391305,
-  "overall": 48.69565217391305,
-  "overallRank": 60
+  "workerAffordability": 40.869565217391305,
+  "overall": 63.29752753209698,
+  "overallRank": 26
  },
  {
   "rank": 21,
@@ -2812,7 +2843,7 @@ const cities=[
   "workerGross": 53478,
   "workerMargin": 3021,
   "workerNet": 47186,
-  "adjustedRatio": 8.41233103197477,
+  "workerRatio": 5.612003560378079,
   "workedPastYear": 257957,
   "anyWork": 0.8613755589021975,
   "workPopulation": 299471,
@@ -2836,8 +2867,9 @@ const cities=[
   "partTimeShare": 0.026232948583420776,
   "laborScore": 55.65217391304348,
   "affordabilityScore": 86.95652173913044,
-  "overall": 78.26086956521739,
-  "overallRank": 26
+  "workerAffordability": 78.26086956521739,
+  "overall": 65.86370507085013,
+  "overallRank": 21
  },
  {
   "rank": 22,
@@ -2887,7 +2919,7 @@ const cities=[
   "workerGross": 101919,
   "workerMargin": 2108,
   "workerNet": 82260,
-  "adjustedRatio": 12.121270919292161,
+  "workerRatio": 8.518623875516655,
   "workedPastYear": 301369,
   "anyWork": 0.8750424645402941,
   "workPopulation": 344405,
@@ -2911,8 +2943,9 @@ const cities=[
   "partTimeShare": 0.03225806451612903,
   "laborScore": 70.43478260869566,
   "affordabilityScore": 31.304347826086957,
-  "overall": 34.78260869565217,
-  "overallRank": 76
+  "workerAffordability": 30.434782608695652,
+  "overall": 46.36977533058872,
+  "overallRank": 57
  },
  {
   "rank": 23,
@@ -2962,7 +2995,7 @@ const cities=[
   "workerGross": 47307,
   "workerMargin": 2647,
   "workerNet": 43759,
-  "adjustedRatio": 9.577576445600629,
+  "workerRatio": 5.913914851801915,
   "workedPastYear": 215125,
   "anyWork": 0.8068266630661851,
   "workPopulation": 266631,
@@ -2986,8 +3019,9 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 8.695652173913043,
   "affordabilityScore": 65.21739130434783,
-  "overall": 60.869565217391305,
-  "overallRank": 46
+  "workerAffordability": 70.43478260869566,
+  "overall": 25.21828013156909,
+  "overallRank": 92
  },
  {
   "rank": 24,
@@ -3037,7 +3071,7 @@ const cities=[
   "workerGross": 55901,
   "workerMargin": 2446,
   "workerNet": 51321,
-  "adjustedRatio": 13.625860821264766,
+  "workerRatio": 8.761988269909004,
   "workedPastYear": 237925,
   "anyWork": 0.8485986575074722,
   "workPopulation": 280374,
@@ -3061,8 +3095,9 @@ const cities=[
   "partTimeShare": 0.04449152542372882,
   "laborScore": 27.82608695652174,
   "affordabilityScore": 27.82608695652174,
-  "overall": 26.08695652173913,
-  "overallRank": 86
+  "workerAffordability": 24.347826086956523,
+  "overall": 26.23651343712621,
+  "overallRank": 90
  },
  {
   "rank": 25,
@@ -3112,7 +3147,7 @@ const cities=[
   "workerGross": 86849,
   "workerMargin": 2912,
   "workerNet": 72271,
-  "adjustedRatio": 18.13369657273281,
+  "workerRatio": 12.029292523972272,
   "workedPastYear": 279315,
   "anyWork": 0.8980496681928083,
   "workPopulation": 311024,
@@ -3136,8 +3171,9 @@ const cities=[
   "partTimeShare": 0.024287222808870114,
   "laborScore": 63.47826086956522,
   "affordabilityScore": 8.695652173913043,
-  "overall": 13.043478260869565,
-  "overallRank": 101
+  "workerAffordability": 11.304347826086957,
+  "overall": 27.155172413793103,
+  "overallRank": 87
  },
  {
   "rank": 26,
@@ -3187,7 +3223,7 @@ const cities=[
   "workerGross": 46600,
   "workerMargin": 1474,
   "workerNet": 40298,
-  "adjustedRatio": 5.025559580519262,
+  "workerRatio": 2.4177130378678844,
   "workedPastYear": 190941,
   "anyWork": 0.742057338727542,
   "workPopulation": 257313,
@@ -3211,8 +3247,9 @@ const cities=[
   "partTimeShare": 0.030949839914621125,
   "laborScore": 0,
   "affordabilityScore": 100,
-  "overall": 100,
-  "overallRank": 1
+  "workerAffordability": 100,
+  "overall": 6.551156962745975,
+  "overallRank": 113
  },
  {
   "rank": 27,
@@ -3262,7 +3299,7 @@ const cities=[
   "workerGross": 57133,
   "workerMargin": 2170,
   "workerNet": 48994,
-  "adjustedRatio": 8.772266920698213,
+  "workerRatio": 5.710842143935992,
   "workedPastYear": 222510,
   "anyWork": 0.8538798942387763,
   "workPopulation": 260587,
@@ -3286,8 +3323,9 @@ const cities=[
   "partTimeShare": 0.02757158006362673,
   "laborScore": 39.130434782608695,
   "affordabilityScore": 72.17391304347827,
-  "overall": 72.17391304347827,
-  "overallRank": 33
+  "workerAffordability": 74.78260869565217,
+  "overall": 54.08237595393559,
+  "overallRank": 45
  },
  {
   "rank": 28,
@@ -3337,7 +3375,7 @@ const cities=[
   "workerGross": 76359,
   "workerMargin": 2253,
   "workerNet": 62930,
-  "adjustedRatio": 13.14805046250204,
+  "workerRatio": 8.09836326076593,
   "workedPastYear": 275186,
   "anyWork": 0.8750314003440524,
   "workPopulation": 314487,
@@ -3361,7 +3399,8 @@ const cities=[
   "partTimeShare": 0.03315508021390374,
   "laborScore": 29.565217391304348,
   "affordabilityScore": 26.956521739130434,
-  "overall": 30.434782608695652,
+  "workerAffordability": 34.78260869565217,
+  "overall": 32.22397188200978,
   "overallRank": 81
  },
  {
@@ -3412,7 +3451,7 @@ const cities=[
   "workerGross": 50594,
   "workerMargin": 1383,
   "workerNet": 46651,
-  "adjustedRatio": 6.1800386663193345,
+  "workerRatio": 3.83421577243789,
   "workedPastYear": 198065,
   "anyWork": 0.8248755804510339,
   "workPopulation": 240115,
@@ -3436,8 +3475,9 @@ const cities=[
   "partTimeShare": 0.023060796645702306,
   "laborScore": 14.782608695652174,
   "affordabilityScore": 96.52173913043478,
-  "overall": 94.78260869565217,
-  "overallRank": 7
+  "workerAffordability": 94.78260869565217,
+  "overall": 37.73706281139791,
+  "overallRank": 70
  },
  {
   "rank": 30,
@@ -3487,7 +3527,7 @@ const cities=[
   "workerGross": 65536,
   "workerMargin": 3906,
   "workerNet": 55032,
-  "adjustedRatio": 6.237942641462091,
+  "workerRatio": 4.085568396569268,
   "workedPastYear": 211547,
   "anyWork": 0.855454280769293,
   "workPopulation": 247292,
@@ -3511,8 +3551,9 @@ const cities=[
   "partTimeShare": 0.025423728813559324,
   "laborScore": 37.391304347826086,
   "affordabilityScore": 93.04347826086956,
-  "overall": 93.91304347826087,
-  "overallRank": 8
+  "workerAffordability": 93.91304347826087,
+  "overall": 59.224514379167985,
+  "overallRank": 37
  },
  {
   "rank": 31,
@@ -3562,7 +3603,7 @@ const cities=[
   "workerGross": 55640,
   "workerMargin": 1740,
   "workerNet": 49212,
-  "adjustedRatio": 7.948306419837914,
+  "workerRatio": 4.670263350402341,
   "workedPastYear": 190459,
   "anyWork": 0.8390301278860259,
   "workPopulation": 226999,
@@ -3586,8 +3627,9 @@ const cities=[
   "partTimeShare": 0.02502606882168926,
   "laborScore": 9.565217391304348,
   "affordabilityScore": 90.43478260869566,
-  "overall": 86.08695652173913,
-  "overallRank": 17
+  "workerAffordability": 89.56521739130434,
+  "overall": 29.741379310344826,
+  "overallRank": 83
  },
  {
   "rank": 32,
@@ -3637,7 +3679,7 @@ const cities=[
   "workerGross": 61265,
   "workerMargin": 1002,
   "workerNet": 54312,
-  "adjustedRatio": 9.829196261369534,
+  "workerRatio": 6.618040212107822,
   "workedPastYear": 195673,
   "anyWork": 0.8827419755035752,
   "workPopulation": 221665,
@@ -3661,8 +3703,9 @@ const cities=[
   "partTimeShare": 0.0327349524815206,
   "laborScore": 66.95652173913044,
   "affordabilityScore": 52.17391304347826,
-  "overall": 58.26086956521739,
-  "overallRank": 49
+  "workerAffordability": 60.869565217391305,
+  "overall": 63.72170981715261,
+  "overallRank": 24
  },
  {
   "rank": 33,
@@ -3712,7 +3755,7 @@ const cities=[
   "workerGross": 52682,
   "workerMargin": 1980,
   "workerNet": 47289,
-  "adjustedRatio": 14.745641134277374,
+  "workerRatio": 8.399670113557065,
   "workedPastYear": 183340,
   "anyWork": 0.8056882451429752,
   "workPopulation": 227557,
@@ -3736,8 +3779,9 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 3.4782608695652173,
   "affordabilityScore": 25.217391304347824,
-  "overall": 20,
-  "overallRank": 93
+  "workerAffordability": 32.17391304347826,
+  "overall": 11.198604359281534,
+  "overallRank": 106
  },
  {
   "rank": 34,
@@ -3787,7 +3831,7 @@ const cities=[
   "workerGross": 50579,
   "workerMargin": 1485,
   "workerNet": 45767,
-  "adjustedRatio": 10.770787570181438,
+  "workerRatio": 6.659361548714139,
   "workedPastYear": 172409,
   "anyWork": 0.8342034595379219,
   "workPopulation": 206675,
@@ -3811,8 +3855,9 @@ const cities=[
   "partTimeShare": 0.032769556025369975,
   "laborScore": 13.043478260869565,
   "affordabilityScore": 53.04347826086956,
-  "overall": 42.608695652173914,
-  "overallRank": 67
+  "workerAffordability": 59.130434782608695,
+  "overall": 28.090090965743304,
+  "overallRank": 85
  },
  {
   "rank": 35,
@@ -3862,7 +3907,7 @@ const cities=[
   "workerGross": 67069,
   "workerMargin": 2880,
   "workerNet": 58725,
-  "adjustedRatio": 13.707463446537401,
+  "workerRatio": 8.580400170285229,
   "workedPastYear": 201563,
   "anyWork": 0.8434374712316615,
   "workPopulation": 238978,
@@ -3886,8 +3931,9 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 22.608695652173914,
   "affordabilityScore": 24.347826086956523,
-  "overall": 25.217391304347824,
-  "overallRank": 87
+  "workerAffordability": 28.695652173913043,
+  "overall": 25.685460199033763,
+  "overallRank": 91
  },
  {
   "rank": 36,
@@ -3937,7 +3983,7 @@ const cities=[
   "workerGross": 85565,
   "workerMargin": 4208,
   "workerNet": 71474,
-  "adjustedRatio": 8.004866678072744,
+  "workerRatio": 5.788118756470885,
   "workedPastYear": 235912,
   "anyWork": 0.9061897408713422,
   "workPopulation": 260334,
@@ -3961,8 +4007,9 @@ const cities=[
   "partTimeShare": 0.022988505747126436,
   "laborScore": 93.91304347826087,
   "affordabilityScore": 66.95652173913044,
-  "overall": 85.21739130434783,
-  "overallRank": 18
+  "workerAffordability": 73.04347826086956,
+  "overall": 82.54394750626338,
+  "overallRank": 4
  },
  {
   "rank": 37,
@@ -4012,7 +4059,7 @@ const cities=[
   "workerGross": 61104,
   "workerMargin": 1396,
   "workerNet": 53370,
-  "adjustedRatio": 8.142134585610851,
+  "workerRatio": 5.710680157391793,
   "workedPastYear": 194732,
   "anyWork": 0.8739940845664633,
   "workPopulation": 222807,
@@ -4036,8 +4083,9 @@ const cities=[
   "partTimeShare": 0.019895287958115185,
   "laborScore": 75.65217391304348,
   "affordabilityScore": 80.8695652173913,
-  "overall": 81.73913043478261,
-  "overallRank": 22
+  "workerAffordability": 75.65217391304348,
+  "overall": 75.43103448275862,
+  "overallRank": 10
  },
  {
   "rank": 38,
@@ -4087,7 +4135,7 @@ const cities=[
   "workerGross": 61608,
   "workerMargin": 1192,
   "workerNet": 55198,
-  "adjustedRatio": 13.046693128367187,
+  "workerRatio": 8.418112975107794,
   "workedPastYear": 174741,
   "anyWork": 0.8629185185185185,
   "workPopulation": 202500,
@@ -4111,8 +4159,9 @@ const cities=[
   "partTimeShare": 0.032769556025369975,
   "laborScore": 44.34782608695652,
   "affordabilityScore": 30.434782608695652,
-  "overall": 31.304347826086957,
-  "overallRank": 80
+  "workerAffordability": 31.304347826086957,
+  "overall": 37.37593428576268,
+  "overallRank": 71
  },
  {
   "rank": 39,
@@ -4162,7 +4211,7 @@ const cities=[
   "workerGross": 67423,
   "workerMargin": 3303,
   "workerNet": 58817,
-  "adjustedRatio": 10.030120659136454,
+  "workerRatio": 7.2205654827685875,
   "workedPastYear": 212102,
   "anyWork": 0.9177058003997889,
   "workPopulation": 231122,
@@ -4186,8 +4235,9 @@ const cities=[
   "partTimeShare": 0.020920502092050212,
   "laborScore": 97.3913043478261,
   "affordabilityScore": 51.30434782608695,
-  "overall": 54.78260869565217,
-  "overallRank": 53
+  "workerAffordability": 45.21739130434783,
+  "overall": 66.2518368488767,
+  "overallRank": 19
  },
  {
   "rank": 40,
@@ -4237,7 +4287,7 @@ const cities=[
   "workerGross": 66046,
   "workerMargin": 1981,
   "workerNet": 57854,
-  "adjustedRatio": 11.589642592629204,
+  "workerRatio": 7.686192830227815,
   "workedPastYear": 184623,
   "anyWork": 0.8960193741264172,
   "workPopulation": 206048,
@@ -4261,8 +4311,9 @@ const cities=[
   "partTimeShare": 0.03466386554621848,
   "laborScore": 61.73913043478261,
   "affordabilityScore": 46.95652173913044,
-  "overall": 35.65217391304348,
-  "overallRank": 75
+  "workerAffordability": 39.130434782608695,
+  "overall": 49.17005906728345,
+  "overallRank": 54
  },
  {
   "rank": 41,
@@ -4312,7 +4363,7 @@ const cities=[
   "workerGross": 56706,
   "workerMargin": 6657,
   "workerNet": 52030,
-  "adjustedRatio": 18.36847725922872,
+  "workerRatio": 13.059907745531424,
   "workedPastYear": 202664,
   "anyWork": 0.8737211959216227,
   "workPopulation": 231955,
@@ -4336,8 +4387,9 @@ const cities=[
   "partTimeShare": 0.03052631578947369,
   "laborScore": 79.1304347826087,
   "affordabilityScore": 10.434782608695652,
-  "overall": 12.173913043478262,
-  "overallRank": 102
+  "workerAffordability": 9.565217391304348,
+  "overall": 27.964140660876886,
+  "overallRank": 86
  },
  {
   "rank": 42,
@@ -4387,7 +4439,7 @@ const cities=[
   "workerGross": 58515,
   "workerMargin": 2254,
   "workerNet": 51675,
-  "adjustedRatio": 7.641823181783461,
+  "workerRatio": 5.4048766328011615,
   "workedPastYear": 173517,
   "anyWork": 0.892398130004783,
   "workPopulation": 194439,
@@ -4411,8 +4463,9 @@ const cities=[
   "partTimeShare": 0.02395833333333333,
   "laborScore": 88.69565217391305,
   "affordabilityScore": 83.47826086956522,
-  "overall": 88.69565217391305,
-  "overallRank": 14
+  "workerAffordability": 82.6086956521739,
+  "overall": 85.29147583538673,
+  "overallRank": 3
  },
  {
   "rank": 43,
@@ -4462,7 +4515,7 @@ const cities=[
   "workerGross": 66929,
   "workerMargin": 3030,
   "workerNet": 57722,
-  "adjustedRatio": 9.967939988479614,
+  "workerRatio": 7.18441841932019,
   "workedPastYear": 166704,
   "anyWork": 0.9096385542168675,
   "workPopulation": 183264,
@@ -4486,8 +4539,9 @@ const cities=[
   "partTimeShare": 0.030623020063357966,
   "laborScore": 95.65217391304348,
   "affordabilityScore": 57.391304347826086,
-  "overall": 55.65217391304348,
-  "overallRank": 52
+  "workerAffordability": 46.95652173913044,
+  "overall": 66.89927340712978,
+  "overallRank": 18
  },
  {
   "rank": 44,
@@ -4537,7 +4591,7 @@ const cities=[
   "workerGross": 65374,
   "workerMargin": 3697,
   "workerNet": 57539,
-  "adjustedRatio": 24.18064344022827,
+  "workerRatio": 15.456559898503624,
   "workedPastYear": 172696,
   "anyWork": 0.8442975594493116,
   "workPopulation": 204544,
@@ -4561,8 +4615,9 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 26.08695652173913,
   "affordabilityScore": 6.086956521739131,
-  "overall": 6.086956521739131,
-  "overallRank": 109
+  "workerAffordability": 5.217391304347826,
+  "overall": 12.138041241662693,
+  "overallRank": 103
  },
  {
   "rank": 45,
@@ -4612,7 +4667,7 @@ const cities=[
   "workerGross": 81363,
   "workerMargin": 2923,
   "workerNet": 68692,
-  "adjustedRatio": 19.535826777760086,
+  "workerRatio": 12.205089384498923,
   "workedPastYear": 180781,
   "anyWork": 0.8608250122613793,
   "workPopulation": 210009,
@@ -4636,8 +4691,9 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 24.347826086956523,
   "affordabilityScore": 12.173913043478262,
-  "overall": 10.434782608695652,
-  "overallRank": 104
+  "workerAffordability": 10.434782608695652,
+  "overall": 16.271194903600755,
+  "overallRank": 100
  },
  {
   "rank": 46,
@@ -4687,7 +4743,7 @@ const cities=[
   "workerGross": 72234,
   "workerMargin": 3712,
   "workerNet": 61471,
-  "adjustedRatio": 8.947584581909762,
+  "workerRatio": 5.795285581819069,
   "workedPastYear": 184029,
   "anyWork": 0.8933359870292521,
   "workPopulation": 206002,
@@ -4711,8 +4767,9 @@ const cities=[
   "partTimeShare": 0.02848101265822785,
   "laborScore": 53.91304347826087,
   "affordabilityScore": 70.43478260869566,
-  "overall": 68.69565217391305,
-  "overallRank": 37
+  "workerAffordability": 72.17391304347827,
+  "overall": 62.27665205517194,
+  "overallRank": 28
  },
  {
   "rank": 47,
@@ -4762,7 +4819,7 @@ const cities=[
   "workerGross": 56786,
   "workerMargin": 3540,
   "workerNet": 50653,
-  "adjustedRatio": 13.296496091879504,
+  "workerRatio": 8.246244052672102,
   "workedPastYear": 132661,
   "anyWork": 0.8262342661044711,
   "workPopulation": 160561,
@@ -4786,8 +4843,9 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 13.91304347826087,
   "affordabilityScore": 28.695652173913043,
-  "overall": 27.82608695652174,
-  "overallRank": 84
+  "workerAffordability": 33.04347826086956,
+  "overall": 21.727729588152688,
+  "overallRank": 97
  },
  {
   "rank": 48,
@@ -4837,7 +4895,7 @@ const cities=[
   "workerGross": 51154,
   "workerMargin": 920,
   "workerNet": 45252,
-  "adjustedRatio": 8.762451911292551,
+  "workerRatio": 5.4654158932201895,
   "workedPastYear": 138849,
   "anyWork": 0.8353377171081525,
   "workPopulation": 166219,
@@ -4861,8 +4919,9 @@ const cities=[
   "partTimeShare": 0.026232948583420776,
   "laborScore": 19.130434782608695,
   "affordabilityScore": 82.6086956521739,
-  "overall": 73.04347826086956,
-  "overallRank": 32
+  "workerAffordability": 80.8695652173913,
+  "overall": 39.54021944332928,
+  "overallRank": 67
  },
  {
   "rank": 49,
@@ -4912,7 +4971,7 @@ const cities=[
   "workerGross": 66920,
   "workerMargin": 4922,
   "workerNet": 60749,
-  "adjustedRatio": 10.683139508874678,
+  "workerRatio": 7.566659533490263,
   "workedPastYear": 158165,
   "anyWork": 0.8911256472232082,
   "workPopulation": 177489,
@@ -4936,8 +4995,9 @@ const cities=[
   "partTimeShare": 0.03052631578947369,
   "laborScore": 86.08695652173913,
   "affordabilityScore": 34.78260869565217,
-  "overall": 45.21739130434783,
-  "overallRank": 64
+  "workerAffordability": 41.73913043478261,
+  "overall": 59.885877892763,
+  "overallRank": 35
  },
  {
   "rank": 50,
@@ -4987,7 +5047,7 @@ const cities=[
   "workerGross": 66181,
   "workerMargin": 2980,
   "workerNet": 57953,
-  "adjustedRatio": 11.484918534748083,
+  "workerRatio": 7.742049591910686,
   "workedPastYear": 161135,
   "anyWork": 0.8994719331934087,
   "workPopulation": 179144,
@@ -5011,8 +5071,9 @@ const cities=[
   "partTimeShare": 0.03466386554621848,
   "laborScore": 73.91304347826087,
   "affordabilityScore": 43.47826086956522,
-  "overall": 36.52173913043478,
-  "overallRank": 74
+  "workerAffordability": 37.391304347826086,
+  "overall": 52.57383969893825,
+  "overallRank": 46
  },
  {
   "rank": 51,
@@ -5062,7 +5123,7 @@ const cities=[
   "workerGross": 55264,
   "workerMargin": 4387,
   "workerNet": 50761,
-  "adjustedRatio": 9.33255995483444,
+  "workerRatio": 6.397903902602391,
   "workedPastYear": 144263,
   "anyWork": 0.8706434033205188,
   "workPopulation": 165697,
@@ -5086,8 +5147,9 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 68.69565217391305,
   "affordabilityScore": 63.47826086956522,
-  "overall": 66.08695652173913,
-  "overallRank": 40
+  "workerAffordability": 63.47826086956522,
+  "overall": 65.8975464115909,
+  "overallRank": 20
  },
  {
   "rank": 52,
@@ -5137,7 +5199,7 @@ const cities=[
   "workerGross": 51406,
   "workerMargin": 1195,
   "workerNet": 45297,
-  "adjustedRatio": 8.13816797315887,
+  "workerRatio": 5.316577256771971,
   "workedPastYear": 132241,
   "anyWork": 0.8548885498551924,
   "workPopulation": 154688,
@@ -5161,8 +5223,9 @@ const cities=[
   "partTimeShare": 0.026096033402922755,
   "laborScore": 43.47826086956522,
   "affordabilityScore": 87.82608695652173,
-  "overall": 82.6086956521739,
-  "overallRank": 21
+  "workerAffordability": 83.47826086956522,
+  "overall": 60.1798854169651,
+  "overallRank": 34
  },
  {
   "rank": 53,
@@ -5212,7 +5275,7 @@ const cities=[
   "workerGross": 51691,
   "workerMargin": 2876,
   "workerNet": 45337,
-  "adjustedRatio": 5.203623844588667,
+  "workerRatio": 3.1959547389549376,
   "workedPastYear": 122297,
   "anyWork": 0.8117255065941871,
   "workPopulation": 150663,
@@ -5236,8 +5299,9 @@ const cities=[
   "partTimeShare": 0.025450689289501584,
   "laborScore": 6.956521739130435,
   "affordabilityScore": 97.3913043478261,
-  "overall": 99.1304347826087,
-  "overallRank": 2
+  "workerAffordability": 99.1304347826087,
+  "overall": 26.893926706562926,
+  "overallRank": 88
  },
  {
   "rank": 54,
@@ -5288,7 +5352,7 @@ const cities=[
   "workerGross": 60007,
   "workerMargin": 5138,
   "workerNet": 53510,
-  "adjustedRatio": 9.502496175385625,
+  "workerRatio": 6.10809194543076,
   "workedPastYear": 129316,
   "anyWork": 0.8614117944857814,
   "workPopulation": 150121,
@@ -5312,8 +5376,9 @@ const cities=[
   "partTimeShare": 0.026343519494204423,
   "laborScore": 38.26086956521739,
   "affordabilityScore": 58.26086956521739,
-  "overall": 62.608695652173914,
-  "overallRank": 44
+  "workerAffordability": 67.82608695652173,
+  "overall": 50.951484816382475,
+  "overallRank": 51
  },
  {
   "rank": 55,
@@ -5363,7 +5428,7 @@ const cities=[
   "workerGross": 67497,
   "workerMargin": 5726,
   "workerNet": 61199,
-  "adjustedRatio": 12.358251362949133,
+  "workerRatio": 8.147812872759358,
   "workedPastYear": 123374,
   "anyWork": 0.8737287895527039,
   "workPopulation": 141204,
@@ -5387,8 +5452,9 @@ const cities=[
   "partTimeShare": 0.04449152542372882,
   "laborScore": 53.04347826086956,
   "affordabilityScore": 35.65217391304348,
-  "overall": 33.91304347826087,
-  "overallRank": 77
+  "workerAffordability": 33.91304347826087,
+  "overall": 42.48915718159608,
+  "overallRank": 61
  },
  {
   "rank": 56,
@@ -5438,7 +5504,7 @@ const cities=[
   "workerGross": 65986,
   "workerMargin": 4204,
   "workerNet": 56535,
-  "adjustedRatio": 15.189550536351579,
+  "workerRatio": 10.410772088087025,
   "workedPastYear": 117860,
   "anyWork": 0.8824762646380544,
   "workPopulation": 133556,
@@ -5462,8 +5528,9 @@ const cities=[
   "partTimeShare": 0.020768431983385256,
   "laborScore": 71.30434782608695,
   "affordabilityScore": 17.391304347826086,
-  "overall": 19.130434782608695,
-  "overallRank": 94
+  "workerAffordability": 16.52173913043478,
+  "overall": 34.576918854623116,
+  "overallRank": 78
  },
  {
   "rank": 57,
@@ -5513,7 +5580,7 @@ const cities=[
   "workerGross": 56681,
   "workerMargin": 4004,
   "workerNet": 50568,
-  "adjustedRatio": 27.58686143508317,
+  "workerRatio": 18.357993197278912,
   "workedPastYear": 124614,
   "anyWork": 0.8437366699843595,
   "workPopulation": 147693,
@@ -5537,8 +5604,9 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 46.95652173913044,
   "affordabilityScore": 3.4782608695652173,
-  "overall": 2.608695652173913,
-  "overallRank": 113
+  "workerAffordability": 0.8695652173913043,
+  "overall": 7.794457465528072,
+  "overallRank": 110
  },
  {
   "rank": 58,
@@ -5588,7 +5656,7 @@ const cities=[
   "workerGross": 54292,
   "workerMargin": 5049,
   "workerNet": 49905,
-  "adjustedRatio": 11.190366775917273,
+  "workerRatio": 8.009417893998597,
   "workedPastYear": 147851,
   "anyWork": 0.8946081842329777,
   "workPopulation": 165269,
@@ -5612,8 +5680,9 @@ const cities=[
   "partTimeShare": 0.03052631578947369,
   "laborScore": 93.04347826086956,
   "affordabilityScore": 45.21739130434783,
-  "overall": 38.26086956521739,
-  "overallRank": 72
+  "workerAffordability": 35.65217391304348,
+  "overall": 57.579818456297396,
+  "overallRank": 39
  },
  {
   "rank": 59,
@@ -5663,7 +5732,7 @@ const cities=[
   "workerGross": 62147,
   "workerMargin": 2636,
   "workerNet": 52754,
-  "adjustedRatio": 10.190583010723376,
+  "workerRatio": 6.926128824354551,
   "workedPastYear": 116168,
   "anyWork": 0.8959501461526003,
   "workPopulation": 129659,
@@ -5687,8 +5756,9 @@ const cities=[
   "partTimeShare": 0.02757158006362673,
   "laborScore": 72.17391304347827,
   "affordabilityScore": 44.34782608695652,
-  "overall": 51.30434782608695,
-  "overallRank": 57
+  "workerAffordability": 53.91304347826087,
+  "overall": 62.27665205517194,
+  "overallRank": 28
  },
  {
   "rank": 60,
@@ -5738,7 +5808,7 @@ const cities=[
   "workerGross": 53278,
   "workerMargin": 2572,
   "workerNet": 47777,
-  "adjustedRatio": 15.614018839389049,
+  "workerRatio": 8.993616175147038,
   "workedPastYear": 102208,
   "anyWork": 0.8001878963438503,
   "workPopulation": 127730,
@@ -5762,8 +5832,9 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 2.608695652173913,
   "affordabilityScore": 21.73913043478261,
-  "overall": 17.391304347826086,
-  "overallRank": 96
+  "workerAffordability": 21.73913043478261,
+  "overall": 8.144156736073786,
+  "overallRank": 109
  },
  {
   "rank": 61,
@@ -5813,7 +5884,7 @@ const cities=[
   "workerGross": 47605,
   "workerMargin": 2840,
   "workerNet": 42939,
-  "adjustedRatio": 25.89916150722266,
+  "workerRatio": 13.73045483127227,
   "workedPastYear": 108291,
   "anyWork": 0.7812019823836215,
   "workPopulation": 138621,
@@ -5837,8 +5908,9 @@ const cities=[
   "partTimeShare": 0.02975557917109457,
   "laborScore": 0.8695652173913043,
   "affordabilityScore": 7.826086956521739,
-  "overall": 5.217391304347826,
-  "overallRank": 110
+  "workerAffordability": 7.826086956521739,
+  "overall": 3.254238980720151,
+  "overallRank": 116
  },
  {
   "rank": 62,
@@ -5888,7 +5960,7 @@ const cities=[
   "workerGross": 59534,
   "workerMargin": 4732,
   "workerNet": 52906,
-  "adjustedRatio": 19.62311407737889,
+  "workerRatio": 11.899274184402525,
   "workedPastYear": 107124,
   "anyWork": 0.8115208630041514,
   "workPopulation": 132004,
@@ -5912,8 +5984,9 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 7.826086956521739,
   "affordabilityScore": 13.043478260869565,
-  "overall": 9.565217391304348,
-  "overallRank": 105
+  "workerAffordability": 13.043478260869565,
+  "overall": 10.460914740958273,
+  "overallRank": 108
  },
  {
   "rank": 63,
@@ -5963,7 +6036,7 @@ const cities=[
   "workerGross": 106379,
   "workerMargin": 10876,
   "workerNet": 85879,
-  "adjustedRatio": 27.74074513349043,
+  "workerRatio": 16.87198267329615,
   "workedPastYear": 116349,
   "anyWork": 0.8405140652767543,
   "workPopulation": 138426,
@@ -5987,8 +6060,9 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 11.304347826086957,
   "affordabilityScore": 4.3478260869565215,
-  "overall": 1.7391304347826086,
-  "overallRank": 114
+  "workerAffordability": 4.3478260869565215,
+  "overall": 7.4283137670750365,
+  "overallRank": 112
  },
  {
   "rank": 64,
@@ -6038,7 +6112,7 @@ const cities=[
   "workerGross": 50946,
   "workerMargin": 1715,
   "workerNet": 46961,
-  "adjustedRatio": 8.52936214816521,
+  "workerRatio": 5.669683354272695,
   "workedPastYear": 103560,
   "anyWork": 0.8365105008077545,
   "workPopulation": 123800,
@@ -6062,8 +6136,9 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 40.869565217391305,
   "affordabilityScore": 74.78260869565217,
-  "overall": 75.65217391304348,
-  "overallRank": 29
+  "workerAffordability": 76.52173913043478,
+  "overall": 55.89339000609432,
+  "overallRank": 42
  },
  {
   "rank": 65,
@@ -6113,7 +6188,7 @@ const cities=[
   "workerGross": 49789,
   "workerMargin": 3078,
   "workerNet": 44916,
-  "adjustedRatio": 29.546982406295264,
+  "workerRatio": 19.066234749309825,
   "workedPastYear": 109492,
   "anyWork": 0.8438364610226966,
   "workPopulation": 129755,
@@ -6137,7 +6212,8 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 33.04347826086956,
   "affordabilityScore": 2.608695652173913,
-  "overall": 0.8695652173913043,
+  "workerAffordability": 0,
+  "overall": 3.7823122359448798,
   "overallRank": 115
  },
  {
@@ -6188,7 +6264,7 @@ const cities=[
   "workerGross": 61341,
   "workerMargin": 3294,
   "workerNet": 53752,
-  "adjustedRatio": 7.641363683540977,
+  "workerRatio": 5.019422533115047,
   "workedPastYear": 116562,
   "anyWork": 0.8783807205672903,
   "workPopulation": 132701,
@@ -6212,8 +6288,9 @@ const cities=[
   "partTimeShare": 0.025450689289501584,
   "laborScore": 54.78260869565217,
   "affordabilityScore": 71.30434782608695,
-  "overall": 89.56521739130434,
-  "overallRank": 13
+  "workerAffordability": 87.82608695652173,
+  "overall": 69.20889169503563,
+  "overallRank": 15
  },
  {
   "rank": 67,
@@ -6263,7 +6340,7 @@ const cities=[
   "workerGross": 53986,
   "workerMargin": 6140,
   "workerNet": 47883,
-  "adjustedRatio": 8.463155008677688,
+  "workerRatio": 5.759873023828916,
   "workedPastYear": 101722,
   "anyWork": 0.8648800312887922,
   "workPopulation": 117614,
@@ -6287,8 +6364,9 @@ const cities=[
   "partTimeShare": 0.020920502092050212,
   "laborScore": 58.26086956521739,
   "affordabilityScore": 79.1304347826087,
-  "overall": 76.52173913043478,
-  "overallRank": 28
+  "workerAffordability": 73.91304347826087,
+  "overall": 65.49029618327897,
+  "overallRank": 22
  },
  {
   "rank": 68,
@@ -6338,7 +6416,7 @@ const cities=[
   "workerGross": 63821,
   "workerMargin": 3656,
   "workerNet": 54365,
-  "adjustedRatio": 6.57232025031853,
+  "workerRatio": 4.5400717373310036,
   "workedPastYear": 125128,
   "anyWork": 0.9092481306815292,
   "workPopulation": 137617,
@@ -6362,8 +6440,9 @@ const cities=[
   "partTimeShare": 0.0221752903907075,
   "laborScore": 83.47826086956522,
   "affordabilityScore": 88.69565217391305,
-  "overall": 92.17391304347827,
-  "overallRank": 10
+  "workerAffordability": 92.17391304347827,
+  "overall": 87.39376938585096,
+  "overallRank": 2
  },
  {
   "rank": 69,
@@ -6413,7 +6492,7 @@ const cities=[
   "workerGross": 65554,
   "workerMargin": 2180,
   "workerNet": 56714,
-  "adjustedRatio": 7.854721386697949,
+  "workerRatio": 5.268240646048595,
   "workedPastYear": 117159,
   "anyWork": 0.8887801547564861,
   "workPopulation": 131820,
@@ -6437,8 +6516,9 @@ const cities=[
   "partTimeShare": 0.02848101265822785,
   "laborScore": 67.82608695652173,
   "affordabilityScore": 85.21739130434783,
-  "overall": 87.82608695652173,
-  "overallRank": 15
+  "workerAffordability": 85.21739130434783,
+  "overall": 75.80449421794545,
+  "overallRank": 9
  },
  {
   "rank": 70,
@@ -6488,7 +6568,7 @@ const cities=[
   "workerGross": 68561,
   "workerMargin": 3918,
   "workerNet": 59657,
-  "adjustedRatio": 9.911600044627967,
+  "workerRatio": 7.0351509462426876,
   "workedPastYear": 127315,
   "anyWork": 0.9150333843621754,
   "workPopulation": 139137,
@@ -6512,8 +6592,9 @@ const cities=[
   "partTimeShare": 0.020920502092050212,
   "laborScore": 94.78260869565217,
   "affordabilityScore": 53.91304347826087,
-  "overall": 56.52173913043478,
-  "overallRank": 51
+  "workerAffordability": 51.30434782608695,
+  "overall": 69.58370565546744,
+  "overallRank": 14
  },
  {
   "rank": 71,
@@ -6563,7 +6644,7 @@ const cities=[
   "workerGross": 90708,
   "workerMargin": 3490,
   "workerNet": 75715,
-  "adjustedRatio": 14.311438971445012,
+  "workerRatio": 9.898382090734993,
   "workedPastYear": 136240,
   "anyWork": 0.8590109772321738,
   "workPopulation": 158601,
@@ -6587,8 +6668,9 @@ const cities=[
   "partTimeShare": 0.02975557917109457,
   "laborScore": 62.608695652173914,
   "affordabilityScore": 19.130434782608695,
-  "overall": 20.869565217391305,
-  "overallRank": 92
+  "workerAffordability": 18.26086956521739,
+  "overall": 34.03535180387876,
+  "overallRank": 80
  },
  {
   "rank": 72,
@@ -6638,7 +6720,7 @@ const cities=[
   "workerGross": 60350,
   "workerMargin": 1427,
   "workerNet": 53194,
-  "adjustedRatio": 8.34522463252952,
+  "workerRatio": 5.917434297101177,
   "workedPastYear": 100554,
   "anyWork": 0.9035719099609112,
   "workPopulation": 111285,
@@ -6662,8 +6744,9 @@ const cities=[
   "partTimeShare": 0.02395833333333333,
   "laborScore": 91.30434782608695,
   "affordabilityScore": 67.82608695652173,
-  "overall": 79.1304347826087,
-  "overallRank": 25
+  "workerAffordability": 69.56521739130434,
+  "overall": 79.44492891357658,
+  "overallRank": 6
  },
  {
   "rank": 73,
@@ -6713,7 +6796,7 @@ const cities=[
   "workerGross": 51413,
   "workerMargin": 2235,
   "workerNet": 47372,
-  "adjustedRatio": 13.540219045866875,
+  "workerRatio": 8.75409524613696,
   "workedPastYear": 98702,
   "anyWork": 0.8196751262290726,
   "workPopulation": 120416,
@@ -6737,8 +6820,9 @@ const cities=[
   "partTimeShare": 0.04449152542372882,
   "laborScore": 21.73913043478261,
   "affordabilityScore": 29.565217391304348,
-  "overall": 26.956521739130434,
-  "overallRank": 85
+  "workerAffordability": 25.217391304347824,
+  "overall": 23.644117503280132,
+  "overallRank": 94
  },
  {
   "rank": 74,
@@ -6788,7 +6872,7 @@ const cities=[
   "workerGross": 82639,
   "workerMargin": 4903,
   "workerNet": 73009,
-  "adjustedRatio": 10.700307294313703,
+  "workerRatio": 6.843512443671329,
   "workedPastYear": 102492,
   "anyWork": 0.8370793858216269,
   "workPopulation": 122440,
@@ -6812,8 +6896,9 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 23.47826086956522,
   "affordabilityScore": 54.78260869565217,
-  "overall": 44.34782608695652,
-  "overallRank": 65
+  "workerAffordability": 54.78260869565217,
+  "overall": 36.02427260069295,
+  "overallRank": 74
  },
  {
   "rank": 75,
@@ -6863,7 +6948,7 @@ const cities=[
   "workerGross": 84382,
   "workerMargin": 4510,
   "workerNet": 72653,
-  "adjustedRatio": 11.46916371396884,
+  "workerRatio": 7.977371891043728,
   "workedPastYear": 106030,
   "anyWork": 0.8841654088941887,
   "workPopulation": 119921,
@@ -6887,8 +6972,9 @@ const cities=[
   "partTimeShare": 0.032769556025369975,
   "laborScore": 74.78260869565217,
   "affordabilityScore": 38.26086956521739,
-  "overall": 37.391304347826086,
-  "overallRank": 73
+  "workerAffordability": 36.52173913043478,
+  "overall": 52.26904070224948,
+  "overallRank": 48
  },
  {
   "rank": 76,
@@ -6938,7 +7024,7 @@ const cities=[
   "workerGross": 71191,
   "workerMargin": 5641,
   "workerNet": 64080,
-  "adjustedRatio": 11.17655681183353,
+  "workerRatio": 6.830243445692884,
   "workedPastYear": 106169,
   "anyWork": 0.8933626159102,
   "workPopulation": 118842,
@@ -6962,8 +7048,9 @@ const cities=[
   "partTimeShare": 0.027777777777777776,
   "laborScore": 35.65217391304348,
   "affordabilityScore": 40.869565217391305,
-  "overall": 39.130434782608695,
-  "overallRank": 71
+  "workerAffordability": 55.65217391304348,
+  "overall": 44.60113559177726,
+  "overallRank": 59
  },
  {
   "rank": 77,
@@ -7013,7 +7100,7 @@ const cities=[
   "workerGross": 73822,
   "workerMargin": 2734,
   "workerNet": 63217,
-  "adjustedRatio": 9.684761071465806,
+  "workerRatio": 7.113181580903871,
   "workedPastYear": 112170,
   "anyWork": 0.9292211342512053,
   "workPopulation": 120714,
@@ -7037,8 +7124,9 @@ const cities=[
   "partTimeShare": 0.02502606882168926,
   "laborScore": 99.1304347826087,
   "affordabilityScore": 37.391304347826086,
-  "overall": 60,
-  "overallRank": 47
+  "workerAffordability": 49.56521739130435,
+  "overall": 69.94854359803588,
+  "overallRank": 13
  },
  {
   "rank": 78,
@@ -7088,7 +7176,7 @@ const cities=[
   "workerGross": 61341,
   "workerMargin": 1654,
   "workerNet": 56109,
-  "adjustedRatio": 15.475400826352715,
+  "workerRatio": 10.418578124721524,
   "workedPastYear": 104281,
   "anyWork": 0.8788662834796973,
   "workPopulation": 118654,
@@ -7112,8 +7200,9 @@ const cities=[
   "partTimeShare": 0.04449152542372882,
   "laborScore": 60,
   "affordabilityScore": 18.26086956521739,
-  "overall": 18.26086956521739,
-  "overallRank": 95
+  "workerAffordability": 15.652173913043478,
+  "overall": 30.91151404180517,
+  "overallRank": 82
  },
  {
   "rank": 79,
@@ -7163,7 +7252,7 @@ const cities=[
   "workerGross": 80616,
   "workerMargin": 3930,
   "workerNet": 69809,
-  "adjustedRatio": 11.071863425513428,
+  "workerRatio": 7.3003480926528095,
   "workedPastYear": 105834,
   "anyWork": 0.8793632065673477,
   "workPopulation": 120353,
@@ -7187,8 +7276,9 @@ const cities=[
   "partTimeShare": 0.032769556025369975,
   "laborScore": 59.130434782608695,
   "affordabilityScore": 46.08695652173913,
-  "overall": 40,
-  "overallRank": 70
+  "workerAffordability": 43.47826086956522,
+  "overall": 50.70292167468837,
+  "overallRank": 52
  },
  {
   "rank": 80,
@@ -7238,7 +7328,7 @@ const cities=[
   "workerGross": 62118,
   "workerMargin": 2289,
   "workerNet": 54205,
-  "adjustedRatio": 7.041986001052493,
+  "workerRatio": 4.608781477723457,
   "workedPastYear": 111046,
   "anyWork": 0.8714206119390101,
   "workPopulation": 127431,
@@ -7262,8 +7352,9 @@ const cities=[
   "partTimeShare": 0.019895287958115185,
   "laborScore": 52.17391304347826,
   "affordabilityScore": 91.30434782608695,
-  "overall": 91.30434782608695,
-  "overallRank": 11
+  "workerAffordability": 90.43478260869566,
+  "overall": 68.5453255356942,
+  "overallRank": 16
  },
  {
   "rank": 81,
@@ -7313,7 +7404,7 @@ const cities=[
   "workerGross": 65176,
   "workerMargin": 3858,
   "workerNet": 57399,
-  "adjustedRatio": 22.96604102252168,
+  "workerRatio": 14.580271433300231,
   "workedPastYear": 91094,
   "anyWork": 0.8158816311542216,
   "workPopulation": 111651,
@@ -7337,8 +7428,9 @@ const cities=[
   "partTimeShare": 0.04162219850586979,
   "laborScore": 20,
   "affordabilityScore": 6.956521739130435,
-  "overall": 7.826086956521739,
-  "overallRank": 107
+  "workerAffordability": 6.086956521739131,
+  "overall": 11.444756937372201,
+  "overallRank": 105
  },
  {
   "rank": 82,
@@ -7388,7 +7480,7 @@ const cities=[
   "workerGross": 51049,
   "workerMargin": 1162,
   "workerNet": 44755,
-  "adjustedRatio": 8.339970803711514,
+  "workerRatio": 5.269333035415038,
   "workedPastYear": 87989,
   "anyWork": 0.8548680132521107,
   "workPopulation": 102927,
@@ -7412,8 +7504,9 @@ const cities=[
   "partTimeShare": 0.02722513089005235,
   "laborScore": 25.217391304347824,
   "affordabilityScore": 89.56521739130434,
-  "overall": 80,
-  "overallRank": 24
+  "workerAffordability": 84.34782608695652,
+  "overall": 46.23334613552257,
+  "overallRank": 58
  },
  {
   "rank": 83,
@@ -7463,7 +7556,7 @@ const cities=[
   "workerGross": 56678,
   "workerMargin": 5084,
   "workerNet": 49493,
-  "adjustedRatio": 8.078197891554614,
+  "workerRatio": 4.542804032893541,
   "workedPastYear": 94022,
   "anyWork": 0.8277021673679947,
   "workPopulation": 113594,
@@ -7487,8 +7580,9 @@ const cities=[
   "partTimeShare": 0.02748414376321353,
   "laborScore": 4.3478260869565215,
   "affordabilityScore": 84.34782608695652,
-  "overall": 83.47826086956522,
-  "overallRank": 20
+  "workerAffordability": 91.30434782608695,
+  "overall": 20.765843914561906,
+  "overallRank": 99
  },
  {
   "rank": 84,
@@ -7538,7 +7632,7 @@ const cities=[
   "workerGross": 49762,
   "workerMargin": 3052,
   "workerNet": 45919,
-  "adjustedRatio": 8.055978592007248,
+  "workerRatio": 5.222805374681505,
   "workedPastYear": 88122,
   "anyWork": 0.8702719785103399,
   "workPopulation": 101258,
@@ -7562,8 +7656,9 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 45.21739130434783,
   "affordabilityScore": 86.08695652173913,
-  "overall": 84.34782608695652,
-  "overallRank": 19
+  "workerAffordability": 86.08695652173913,
+  "overall": 62.306478039666885,
+  "overallRank": 27
  },
  {
   "rank": 85,
@@ -7613,7 +7708,7 @@ const cities=[
   "workerGross": 46005,
   "workerMargin": 4066,
   "workerNet": 42613,
-  "adjustedRatio": 8.212982917153063,
+  "workerRatio": 5.510759627343768,
   "workedPastYear": 83911,
   "anyWork": 0.8172963601476589,
   "workPopulation": 102669,
@@ -7637,8 +7732,9 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 30.434782608695652,
   "affordabilityScore": 73.04347826086956,
-  "overall": 80.8695652173913,
-  "overallRank": 23
+  "workerAffordability": 80,
+  "overall": 49.40001191467504,
+  "overallRank": 53
  },
  {
   "rank": 86,
@@ -7688,7 +7784,7 @@ const cities=[
   "workerGross": 61569,
   "workerMargin": 3083,
   "workerNet": 56309,
-  "adjustedRatio": 10.18221358567358,
+  "workerRatio": 7.187234722690866,
   "workedPastYear": 88746,
   "anyWork": 0.8896931297556868,
   "workPopulation": 99749,
@@ -7712,8 +7808,9 @@ const cities=[
   "partTimeShare": 0.03052631578947369,
   "laborScore": 87.82608695652173,
   "affordabilityScore": 41.73913043478261,
-  "overall": 52.17391304347826,
-  "overallRank": 56
+  "workerAffordability": 46.08695652173913,
+  "overall": 63.52606035972627,
+  "overallRank": 25
  },
  {
   "rank": 87,
@@ -7763,7 +7860,7 @@ const cities=[
   "workerGross": 67151,
   "workerMargin": 4314,
   "workerNet": 60929,
-  "adjustedRatio": 10.050812836281708,
+  "workerRatio": 6.757061497808925,
   "workedPastYear": 99775,
   "anyWork": 0.8840442310077794,
   "workPopulation": 112862,
@@ -7787,8 +7884,9 @@ const cities=[
   "partTimeShare": 0.03052631578947369,
   "laborScore": 66.08695652173913,
   "affordabilityScore": 49.56521739130435,
-  "overall": 53.91304347826087,
-  "overallRank": 54
+  "workerAffordability": 58.26086956521739,
+  "overall": 61.94761845001801,
+  "overallRank": 31
  },
  {
   "rank": 88,
@@ -7838,7 +7936,7 @@ const cities=[
   "workerGross": 48335,
   "workerMargin": 2219,
   "workerNet": 42559,
-  "adjustedRatio": 5.636361888988445,
+  "workerRatio": 3.2871778002302685,
   "workedPastYear": 85354,
   "anyWork": 0.8206405214933323,
   "workPopulation": 104009,
@@ -7862,8 +7960,9 @@ const cities=[
   "partTimeShare": 0.025450689289501584,
   "laborScore": 6.086956521739131,
   "affordabilityScore": 98.26086956521739,
-  "overall": 97.3913043478261,
-  "overallRank": 4
+  "workerAffordability": 98.26086956521739,
+  "overall": 25.151887001543376,
+  "overallRank": 93
  },
  {
   "rank": 89,
@@ -7913,7 +8012,7 @@ const cities=[
   "workerGross": 51811,
   "workerMargin": 2440,
   "workerNet": 46820,
-  "adjustedRatio": 13.795268093050888,
+  "workerRatio": 8.96403246475865,
   "workedPastYear": 90430,
   "anyWork": 0.8755724673463657,
   "workPopulation": 103281,
@@ -7937,8 +8036,9 @@ const cities=[
   "partTimeShare": 0.032769556025369975,
   "laborScore": 51.30434782608695,
   "affordabilityScore": 33.04347826086956,
-  "overall": 24.347826086956523,
-  "overallRank": 88
+  "workerAffordability": 22.608695652173914,
+  "overall": 34.23130299356623,
+  "overallRank": 79
  },
  {
   "rank": 90,
@@ -7988,7 +8088,7 @@ const cities=[
   "workerGross": 51682,
   "workerMargin": 2298,
   "workerNet": 45954,
-  "adjustedRatio": 9.402428693880255,
+  "workerRatio": 6.19734952343648,
   "workedPastYear": 83104,
   "anyWork": 0.847645372854214,
   "workPopulation": 98041,
@@ -8012,8 +8112,9 @@ const cities=[
   "partTimeShare": 0.020920502092050212,
   "laborScore": 40,
   "affordabilityScore": 69.56521739130434,
-  "overall": 65.21739130434783,
-  "overallRank": 41
+  "workerAffordability": 66.08695652173913,
+  "overall": 51.416108669149246,
+  "overallRank": 50
  },
  {
   "rank": 91,
@@ -8063,7 +8164,7 @@ const cities=[
   "workerGross": 61238,
   "workerMargin": 3708,
   "workerNet": 56018,
-  "adjustedRatio": 9.823747056141789,
+  "workerRatio": 6.778624727766076,
   "workedPastYear": 101363,
   "anyWork": 0.8425641920816604,
   "workPopulation": 120303,
@@ -8087,8 +8188,9 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 60.869565217391305,
   "affordabilityScore": 60,
-  "overall": 59.130434782608695,
-  "overallRank": 48
+  "workerAffordability": 57.391304347826086,
+  "overall": 59.02654887469769,
+  "overallRank": 38
  },
  {
   "rank": 92,
@@ -8138,7 +8240,7 @@ const cities=[
   "workerGross": 66956,
   "workerMargin": 3742,
   "workerNet": 57741,
-  "adjustedRatio": 10.935955139621308,
+  "workerRatio": 7.182054346131864,
   "workedPastYear": 89304,
   "anyWork": 0.8855131383242439,
   "workPopulation": 100850,
@@ -8162,8 +8264,9 @@ const cities=[
   "partTimeShare": 0.030623020063357966,
   "laborScore": 56.52173913043478,
   "affordabilityScore": 42.608695652173914,
-  "overall": 40.869565217391305,
-  "overallRank": 69
+  "workerAffordability": 48.69565217391305,
+  "overall": 52.442922372951884,
+  "overallRank": 47
  },
  {
   "rank": 93,
@@ -8213,7 +8316,7 @@ const cities=[
   "workerGross": 45803,
   "workerMargin": 3244,
   "workerNet": 42435,
-  "adjustedRatio": 10.594236768689177,
+  "workerRatio": 7.040956757393661,
   "workedPastYear": 74927,
   "anyWork": 0.8139903746917403,
   "workPopulation": 92049,
@@ -8237,8 +8340,9 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 28.695652173913043,
   "affordabilityScore": 66.08695652173913,
-  "overall": 46.95652173913044,
-  "overallRank": 62
+  "workerAffordability": 50.43478260869565,
+  "overall": 38.16298593975959,
+  "overallRank": 69
  },
  {
   "rank": 94,
@@ -8288,7 +8392,7 @@ const cities=[
   "workerGross": 90063,
   "workerMargin": 6172,
   "workerNet": 76942,
-  "adjustedRatio": 17.876670287758202,
+  "workerRatio": 12.008135998544358,
   "workedPastYear": 71227,
   "anyWork": 0.857846561483801,
   "workPopulation": 83030,
@@ -8312,8 +8416,9 @@ const cities=[
   "partTimeShare": 0.032769556025369975,
   "laborScore": 57.391304347826086,
   "affordabilityScore": 13.91304347826087,
-  "overall": 13.91304347826087,
-  "overallRank": 100
+  "workerAffordability": 12.173913043478262,
+  "overall": 26.769288888317654,
+  "overallRank": 89
  },
  {
   "rank": 95,
@@ -8363,7 +8468,7 @@ const cities=[
   "workerGross": 67445,
   "workerMargin": 5550,
   "workerNet": 58828,
-  "adjustedRatio": 13.287141791494632,
+  "workerRatio": 9.002787788128103,
   "workedPastYear": 89348,
   "anyWork": 0.9036917163952665,
   "workPopulation": 98870,
@@ -8387,8 +8492,9 @@ const cities=[
   "partTimeShare": 0.024008350730688934,
   "laborScore": 77.3913043478261,
   "affordabilityScore": 23.47826086956522,
-  "overall": 28.695652173913043,
-  "overallRank": 83
+  "workerAffordability": 20.869565217391305,
+  "overall": 40.367938414576535,
+  "overallRank": 66
  },
  {
   "rank": 96,
@@ -8438,7 +8544,7 @@ const cities=[
   "workerGross": 65021,
   "workerMargin": 4326,
   "workerNet": 56342,
-  "adjustedRatio": 10.705832110380719,
+  "workerRatio": 7.18302509673068,
   "workedPastYear": 103822,
   "anyWork": 0.9266842800528402,
   "workPopulation": 112036,
@@ -8462,8 +8568,9 @@ const cities=[
   "partTimeShare": 0.030623020063357966,
   "laborScore": 86.95652173913044,
   "affordabilityScore": 39.130434782608695,
-  "overall": 43.47826086956522,
-  "overallRank": 66
+  "workerAffordability": 47.82608695652174,
+  "overall": 64.38304802329966,
+  "overallRank": 23
  },
  {
   "rank": 97,
@@ -8513,7 +8620,7 @@ const cities=[
   "workerGross": 106288,
   "workerMargin": 10225,
   "workerNet": 91456,
-  "adjustedRatio": 9.479459040667509,
+  "workerRatio": 6.828934132260322,
   "workedPastYear": 95405,
   "anyWork": 0.8872160174086094,
   "workPopulation": 107533,
@@ -8537,8 +8644,9 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 90.43478260869566,
   "affordabilityScore": 64.34782608695652,
-  "overall": 63.47826086956522,
-  "overallRank": 43
+  "workerAffordability": 56.52173913043478,
+  "overall": 71.32155542840962,
+  "overallRank": 11
  },
  {
   "rank": 98,
@@ -8588,7 +8696,7 @@ const cities=[
   "workerGross": 57174,
   "workerMargin": 4211,
   "workerNet": 52442,
-  "adjustedRatio": 10.300193123543938,
+  "workerRatio": 6.955016971130011,
   "workedPastYear": 78021,
   "anyWork": 0.8993982570203347,
   "workPopulation": 86748,
@@ -8612,8 +8720,9 @@ const cities=[
   "partTimeShare": 0.03052631578947369,
   "laborScore": 73.04347826086956,
   "affordabilityScore": 62.608695652173914,
-  "overall": 50.43478260869565,
-  "overallRank": 58
+  "workerAffordability": 53.04347826086956,
+  "overall": 62.14524766522518,
+  "overallRank": 30
  },
  {
   "rank": 99,
@@ -8663,7 +8772,7 @@ const cities=[
   "workerGross": 80485,
   "workerMargin": 5985,
   "workerNet": 71329,
-  "adjustedRatio": 9.556872568604224,
+  "workerRatio": 7.004696546986499,
   "workedPastYear": 91059,
   "anyWork": 0.8714363641583647,
   "workPopulation": 104493,
@@ -8687,8 +8796,9 @@ const cities=[
   "partTimeShare": 0.03259726603575184,
   "laborScore": 89.56521739130434,
   "affordabilityScore": 60.869565217391305,
-  "overall": 61.73913043478261,
-  "overallRank": 45
+  "workerAffordability": 52.17391304347826,
+  "overall": 68.21656908160334,
+  "overallRank": 17
  },
  {
   "rank": 100,
@@ -8738,7 +8848,7 @@ const cities=[
   "workerGross": 61897,
   "workerMargin": 2488,
   "workerNet": 54008,
-  "adjustedRatio": 9.185807357339659,
+  "workerRatio": 6.013257295215523,
   "workedPastYear": 78418,
   "anyWork": 0.8576740930319039,
   "workPopulation": 91431,
@@ -8762,8 +8872,9 @@ const cities=[
   "partTimeShare": 0.01865284974093264,
   "laborScore": 33.91304347826087,
   "affordabilityScore": 59.130434782608695,
-  "overall": 66.95652173913044,
-  "overallRank": 39
+  "workerAffordability": 68.69565217391305,
+  "overall": 48.30856343167681,
+  "overallRank": 55
  },
  {
   "rank": 101,
@@ -8813,7 +8924,7 @@ const cities=[
   "workerGross": 63170,
   "workerMargin": 3834,
   "workerNet": 55236,
-  "adjustedRatio": 18.40211057834226,
+  "workerRatio": 11.668694329784923,
   "workedPastYear": 90324,
   "anyWork": 0.8608106433874334,
   "workPopulation": 104929,
@@ -8837,8 +8948,9 @@ const cities=[
   "partTimeShare": 0.02821316614420063,
   "laborScore": 34.78260869565217,
   "affordabilityScore": 15.652173913043478,
-  "overall": 11.304347826086957,
-  "overallRank": 103
+  "workerAffordability": 13.91304347826087,
+  "overall": 22.28494130122511,
+  "overallRank": 96
  },
  {
   "rank": 102,
@@ -8888,7 +9000,7 @@ const cities=[
   "workerGross": 58474,
   "workerMargin": 4259,
   "workerNet": 53586,
-  "adjustedRatio": 8.599444421531544,
+  "workerRatio": 6.195816071361923,
   "workedPastYear": 82555,
   "anyWork": 0.9165445421440626,
   "workPopulation": 90072,
@@ -8912,8 +9024,9 @@ const cities=[
   "partTimeShare": 0.020618556701030927,
   "laborScore": 96.52173913043478,
   "affordabilityScore": 78.26086956521739,
-  "overall": 74.78260869565217,
-  "overallRank": 30
+  "workerAffordability": 66.95652173913044,
+  "overall": 80.13648620277449,
+  "overallRank": 5
  },
  {
   "rank": 103,
@@ -8963,7 +9076,7 @@ const cities=[
   "workerGross": 55001,
   "workerMargin": 2745,
   "workerNet": 49077,
-  "adjustedRatio": 6.430521273494933,
+  "workerRatio": 4.47839109970047,
   "workedPastYear": 83941,
   "anyWork": 0.9313325196937756,
   "workPopulation": 90130,
@@ -8987,8 +9100,9 @@ const cities=[
   "partTimeShare": 0.02722513089005235,
   "laborScore": 92.17391304347827,
   "affordabilityScore": 93.91304347826087,
-  "overall": 93.04347826086956,
-  "overallRank": 9
+  "workerAffordability": 93.04347826086956,
+  "overall": 92.24037221493408,
+  "overallRank": 1
  },
  {
   "rank": 104,
@@ -9038,7 +9152,7 @@ const cities=[
   "workerGross": 55560,
   "workerMargin": 2710,
   "workerNet": 49399,
-  "adjustedRatio": 8.829454543113469,
+  "workerRatio": 5.461729994534302,
   "workedPastYear": 67643,
   "anyWork": 0.8280754587633283,
   "workPopulation": 81687,
@@ -9062,8 +9176,9 @@ const cities=[
   "partTimeShare": 0.0253968253968254,
   "laborScore": 20.869565217391305,
   "affordabilityScore": 81.73913043478261,
-  "overall": 71.30434782608695,
-  "overallRank": 34
+  "workerAffordability": 81.73913043478261,
+  "overall": 41.480211031927865,
+  "overallRank": 64
  },
  {
   "rank": 105,
@@ -9113,7 +9228,7 @@ const cities=[
   "workerGross": 60581,
   "workerMargin": 5932,
   "workerNet": 53768,
-  "adjustedRatio": 16.84777520318549,
+  "workerRatio": 10.174323017408124,
   "workedPastYear": 69197,
   "anyWork": 0.8374826021180031,
   "workPopulation": 82625,
@@ -9137,8 +9252,9 @@ const cities=[
   "partTimeShare": 0.03075291622481442,
   "laborScore": 10.434782608695652,
   "affordabilityScore": 14.782608695652174,
-  "overall": 14.782608695652174,
-  "overallRank": 99
+  "workerAffordability": 17.391304347826086,
+  "overall": 13.799836718605277,
+  "overallRank": 101
  },
  {
   "rank": 106,
@@ -9188,7 +9304,7 @@ const cities=[
   "workerGross": 72494,
   "workerMargin": 5599,
   "workerNet": 62288,
-  "adjustedRatio": 16.035203472817447,
+  "workerRatio": 10.984362959157462,
   "workedPastYear": 65338,
   "anyWork": 0.904357214040527,
   "workPopulation": 72248,
@@ -9212,8 +9328,9 @@ const cities=[
   "partTimeShare": 0.024261603375527425,
   "laborScore": 84.34782608695652,
   "affordabilityScore": 16.52173913043478,
-  "overall": 15.652173913043478,
-  "overallRank": 98
+  "workerAffordability": 14.782608695652174,
+  "overall": 35.60929233159118,
+  "overallRank": 75
  },
  {
   "rank": 107,
@@ -9263,7 +9380,7 @@ const cities=[
   "workerGross": 56148,
   "workerMargin": 5086,
   "workerNet": 49435,
-  "adjustedRatio": 15.865264563140506,
+  "workerRatio": 8.590917366238495,
   "workedPastYear": 47006,
   "anyWork": 0.7999931924163518,
   "workPopulation": 58758,
@@ -9287,8 +9404,9 @@ const cities=[
   "partTimeShare": 0.0295983086680761,
   "laborScore": 1.7391304347826086,
   "affordabilityScore": 20.869565217391305,
-  "overall": 16.52173913043478,
-  "overallRank": 97
+  "workerAffordability": 27.82608695652174,
+  "overall": 7.7705846453965295,
+  "overallRank": 111
  },
  {
   "rank": 108,
@@ -9338,7 +9456,7 @@ const cities=[
   "workerGross": 43604,
   "workerMargin": 2557,
   "workerNet": 39387,
-  "adjustedRatio": 5.231738951640038,
+  "workerRatio": 3.2981948358595474,
   "workedPastYear": 46312,
   "anyWork": 0.8295033225269116,
   "workPopulation": 55831,
@@ -9362,8 +9480,9 @@ const cities=[
   "partTimeShare": 0.023133543638275494,
   "laborScore": 18.26086956521739,
   "affordabilityScore": 99.1304347826087,
-  "overall": 98.26086956521739,
-  "overallRank": 3
+  "workerAffordability": 97.3913043478261,
+  "overall": 42.397231838159485,
+  "overallRank": 62
  },
  {
   "rank": 109,
@@ -9413,7 +9532,7 @@ const cities=[
   "workerGross": 55926,
   "workerMargin": 2426,
   "workerNet": 51343,
-  "adjustedRatio": 8.433619650912044,
+  "workerRatio": 6.625109557291159,
   "workedPastYear": 49699,
   "anyWork": 0.9450635125884232,
   "workPopulation": 52588,
@@ -9437,8 +9556,9 @@ const cities=[
   "partTimeShare": 0.022750775594622547,
   "laborScore": 100,
   "affordabilityScore": 77.3913043478261,
-  "overall": 77.3913043478261,
-  "overallRank": 27
+  "workerAffordability": 60,
+  "overall": 77.23700149231829,
+  "overallRank": 8
  },
  {
   "rank": 110,
@@ -9488,7 +9608,7 @@ const cities=[
   "workerGross": 62015,
   "workerMargin": 4659,
   "workerNet": 54226,
-  "adjustedRatio": 10.676663481177355,
+  "workerRatio": 7.279054328182053,
   "workedPastYear": 42456,
   "anyWork": 0.9101159724752942,
   "workPopulation": 46649,
@@ -9512,8 +9632,9 @@ const cities=[
   "partTimeShare": 0.028154327424400417,
   "laborScore": 80.8695652173913,
   "affordabilityScore": 40,
-  "overall": 46.08695652173913,
-  "overallRank": 63
+  "workerAffordability": 44.34782608695652,
+  "overall": 59.82069174226579,
+  "overallRank": 36
  },
  {
   "rank": 111,
@@ -9563,7 +9684,7 @@ const cities=[
   "workerGross": 66315,
   "workerMargin": 5209,
   "workerNet": 60277,
-  "adjustedRatio": 10.531898366949871,
+  "workerRatio": 7.6259103804104384,
   "workedPastYear": 41574,
   "anyWork": 0.8677158123225914,
   "workPopulation": 47912,
@@ -9587,8 +9708,9 @@ const cities=[
   "partTimeShare": 0.01979166666666667,
   "laborScore": 80,
   "affordabilityScore": 36.52173913043478,
-  "overall": 47.82608695652174,
-  "overallRank": 61
+  "workerAffordability": 40,
+  "overall": 56.53785837163353,
+  "overallRank": 40
  },
  {
   "rank": 112,
@@ -9638,7 +9760,7 @@ const cities=[
   "workerGross": 75395,
   "workerMargin": 11527,
   "workerNet": 62782,
-  "adjustedRatio": 5.859467118354081,
+  "workerRatio": 3.660810423369756,
   "workedPastYear": 26459,
   "anyWork": 0.8167366341523645,
   "workPopulation": 32396,
@@ -9662,8 +9784,9 @@ const cities=[
   "partTimeShare": 0.027777777777777776,
   "laborScore": 17.391304347826086,
   "affordabilityScore": 94.78260869565217,
-  "overall": 96.52173913043478,
-  "overallRank": 5
+  "workerAffordability": 95.65217391304348,
+  "overall": 41.029864272111254,
+  "overallRank": 65
  },
  {
   "rank": 113,
@@ -9713,7 +9836,7 @@ const cities=[
   "workerGross": 76368,
   "workerMargin": 9202,
   "workerNet": 64578,
-  "adjustedRatio": 13.933073443308944,
+  "workerRatio": 9.284353804701292,
   "workedPastYear": 29437,
   "anyWork": 0.8918141056713524,
   "workPopulation": 33008,
@@ -9737,8 +9860,9 @@ const cities=[
   "partTimeShare": 0.032426778242677826,
   "laborScore": 65.21739130434783,
   "affordabilityScore": 22.608695652173914,
-  "overall": 21.73913043478261,
-  "overallRank": 91
+  "workerAffordability": 20,
+  "overall": 36.31193712328853,
+  "overallRank": 73
  },
  {
   "rank": 114,
@@ -9789,7 +9913,7 @@ const cities=[
   "workerGross": 64764,
   "workerMargin": 6011,
   "workerNet": 59067,
-  "adjustedRatio": 9.180942414996412,
+  "workerRatio": 6.513298457683647,
   "workedPastYear": 24249,
   "anyWork": 0.9135053682426069,
   "workPopulation": 26545,
@@ -9813,8 +9937,9 @@ const cities=[
   "partTimeShare": 0.02601456815816858,
   "laborScore": 82.6086956521739,
   "affordabilityScore": 56.52173913043478,
-  "overall": 67.82608695652173,
-  "overallRank": 38
+  "workerAffordability": 61.73913043478261,
+  "overall": 71.23553945086766,
+  "overallRank": 12
  },
  {
   "rank": 115,
@@ -9865,7 +9990,7 @@ const cities=[
   "workerGross": 61145,
   "workerMargin": 3238,
   "workerNet": 53764,
-  "adjustedRatio": 6.037340271450375,
+  "workerRatio": 3.601108548471096,
   "workedPastYear": 14167,
   "anyWork": 0.788194058083899,
   "workPopulation": 17974,
@@ -9889,8 +10014,9 @@ const cities=[
   "partTimeShare": 0.02518363064008394,
   "laborScore": 5.217391304347826,
   "affordabilityScore": 95.65217391304348,
-  "overall": 95.65217391304348,
-  "overallRank": 6
+  "workerAffordability": 96.52173913043478,
+  "overall": 23.20791487236518,
+  "overallRank": 95
  },
  {
   "rank": 116,
@@ -9941,7 +10067,7 @@ const cities=[
   "workerGross": 65185,
   "workerMargin": 2900,
   "workerNet": 57553,
-  "adjustedRatio": 13.883806793026181,
+  "workerRatio": 8.551126787482842,
   "workedPastYear": 13309,
   "anyWork": 0.8940014777994223,
   "workPopulation": 14887,
@@ -9965,8 +10091,9 @@ const cities=[
   "partTimeShare": 0.02383419689119171,
   "laborScore": 41.73913043478261,
   "affordabilityScore": 11.304347826086957,
-  "overall": 23.47826086956522,
-  "overallRank": 89
+  "workerAffordability": 29.565217391304348,
+  "overall": 35.263257430554475,
+  "overallRank": 77
  }
 ];
 
@@ -10524,7 +10651,7 @@ function taxSources(city) {
 
 return {estimateTaxes,taxSources}
 })();
-const {metrics,changePct,censusURL,decade,measures,ordered,distribution,recommendations,exportCSV,changeScale,changeColor}=(()=>{
+const {metrics,changePct,censusURL,decade,measures,ordered,distribution,exportCSV,changeScale,changeColor}=(()=>{
 
 
 const metrics = ['income','price','ratio']
@@ -10561,7 +10688,7 @@ function ordered(cities,key,direction){
  })
 }
 function distribution(cities,key){
- const ranked=ordered(cities,key,['income','laborScore','overall','affordabilityScore'].includes(key)?-1:1).filter(d=>d[key]!=null)
+ const ranked=ordered(cities,key,['income','laborScore','overall','affordabilityScore','workerAffordability'].includes(key)?-1:1).filter(d=>d[key]!=null)
  const m=Math.floor(ranked.length/2)
  const median=ranked.length?(ranked[m][key]+ranked[Math.floor((ranked.length-1)/2)][key])/2:null
  // Compute ranks before filtering or rounding. Equal values share the first position.
@@ -10570,19 +10697,12 @@ function distribution(cities,key){
  return {ranked,median,rankOf:d=>positions.get(d[key])}
 }
 
-// Always pass the complete city sample. Filtering must not move the cutoff or ranks.
-function recommendations(cities){
- const cutoff=distribution(cities,'fullTime').median
- const picks=cities.filter(d=>d.fullTime>=cutoff).sort((a,b)=>a.overallRank-b.overallRank)
- return {cutoff,picks}
-}
-
 function exportCSV(cities){
- const {cutoff}=recommendations(cities)
  const rows=cities.map(d=>({d,tax:estimateTaxes(d),before:measures(d,false),after:measures(d,true)}))
  const ranks=which=>new Map([...rows].sort((a,b)=>a[which].current.ratio-b[which].current.ratio).map(({d},i)=>[d.geoid,i+1]))
  const preRank=ranks('before'),postRank=ranks('after')
  const labor=distribution(cities,'laborScore')
+ const workerAff=distribution(cities,'workerAffordability')
  const decimal=v=>v==null?'':v.toFixed(6)
  const years=Array.from({length:11},(_,i)=>10-i)
  const head=['City','State','Population rank in sample','Population July 2025','Census place','Census geographic identifier','American Community Survey end year','American Community Survey duration in years','Median individual income in US dollars','90% gross income margin of error in US dollars',
@@ -10592,18 +10712,18 @@ function exportCSV(cities){
   'Gross income / price 10-year change %','Post-tax income / price 10-year change %','American Community Survey source','Redfin source','Historical price source','Coverage notes',
   'City employment survey period','Civilian labor force','Unemployed','City unemployment %','Modeled long-term unemployment (27+ weeks) % of labor force','Modeled underemployment (involuntary part-time) % of labor force','State long-term share of unemployed 2025 %','State involuntary part-time share of employed 2025 %','Labor health rank','Relative labor health score out of 100',
   'Prime-age survey period','Census age table','Civilian population 25–54','Employed civilians 25–54','Prime-age employment %','Estimated discouraged workers per 100 labor force participants','Estimated discouraged workers (nearest 100)','Estimated marginally attached per 100 labor force participants','Modeled broad unemployment U-6 %',
-  'Overall rank','Recommended destination','Full-time work share cutoff %','Overall score out of 100 (higher is better)','Post-tax affordability score out of 100','% of residents aged 25–54 who usually worked 35+ hours a week for 50+ weeks in the past 12 months','Residents ages 25–54','Residents aged 25–54 who usually worked 35+ hours a week for 50+ weeks in the past 12 months','Full-time survey period',
+  'Overall rank','Overall score out of 100 (higher is better)','Post-tax affordability score out of 100','% of residents aged 25–54 who usually worked 35+ hours a week for 50+ weeks in the past 12 months','Residents ages 25–54','Residents aged 25–54 who usually worked 35+ hours a week for 50+ weeks in the past 12 months','Full-time survey period',
   'Residents aged 25–54 who worked in the past 12 months','% of residents aged 25–54 who worked in the past 12 months',
-  'Worker earnings survey period','Median annual earnings for full-time year-round civilian workers 16+ (B24022)','Earnings margin of error','Estimated post-tax worker earnings','Employment-adjusted price-to-earnings ratio',
+  'Worker earnings survey period','Median annual earnings for full-time year-round civilian workers 16+ (B24022)','Earnings margin of error','Estimated post-tax worker earnings','Home price / post-tax full-time worker earnings','Full-time affordability rank','Full-time affordability score out of 100',
   ...years.flatMap(n=>['Income year','Gross income in US dollars','Post-tax income in US dollars (2025 rules)','Sale year','Home price in US dollars','Price / gross income','Price / post-tax income'].map(k=>k+' ('+(n===0?'latest':n===1?'1 year earlier':n+' years earlier')+')'))]
  const data=rows.map(({d,tax,before,after})=>[d.city,d.state,d.rank,d.population,d.censusName,d.geoid,d.incomeYear,d.incomePeriod,d.income,d.moe,
   tax.federal,tax.state,tax.local,tax.total,tax.net,d.price,d.end,decimal(before.current.ratio),decimal(after.current.ratio),decimal(before.current.share),decimal(after.current.share),preRank.get(d.geoid),postRank.get(d.geoid),
   ...[before.change.income,after.change.income,before.change.price,before.change.ratio,after.change.ratio,before.change.share,after.change.share].map(decimal),censusURL(d),d.link,d.historySource,d.historyNote,
   d.laborPeriod,d.laborForce,d.unemployed,...[d.unemployment,d.longTerm,d.underemployment,100*d.durationShare,100*d.partTimeShare].map(decimal),labor.rankOf(d),decimal(d.laborScore),
   d.primePeriod,d.primeTable,d.primePopulation,d.primeEmployed,decimal(d.prime),decimal(d.discouragedPer100),Math.round(d.discouragedPer100*d.laborForce/10000)*100,decimal(d.marginalPer100),decimal(d.broad),
-  d.overallRank,d.fullTime>=cutoff?'Yes':'No',decimal(100*cutoff),decimal(d.overall),decimal(d.affordabilityScore),decimal(100*d.fullTime),d.workPopulation,d.fullTimeWorkers,d.laborPeriod,
+  d.overallRank,decimal(d.overall),decimal(d.affordabilityScore),decimal(100*d.fullTime),d.workPopulation,d.fullTimeWorkers,d.laborPeriod,
   d.workedPastYear,decimal(100*d.anyWork),
-  d.laborPeriod,d.workerGross,d.workerMargin,d.workerNet,decimal(d.adjustedRatio),
+  d.laborPeriod,d.workerGross,d.workerMargin,d.workerNet,decimal(d.workerRatio),workerAff.rankOf(d),decimal(d.workerAffordability),
   ...before.series.flatMap((p,i)=>[p.incomeYear,p.gross,after.series[i].income,p.priceYear,p.price,decimal(p.ratio),decimal(after.series[i].ratio)])])
  return '\uFEFF'+[head,...data].map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n')
 }
@@ -10623,9 +10743,9 @@ function changeColor(key,value){
  return changeScale.worse[changeScale.thresholds[key].filter(t=>adverse>=t).length]
 }
 
-return {metrics,changePct,censusURL,decade,measures,ordered,distribution,recommendations,exportCSV,changeScale,changeColor}
+return {metrics,changePct,censusURL,decade,measures,ordered,distribution,exportCSV,changeScale,changeColor}
 })();
-const {conclusions,cityOutlook,benchmark}=(()=>{
+const {conclusions,cityOutlook,quadrantPlot,benchmark}=(()=>{
 
 
 // The map and table already share the active values. Use the complete roster
@@ -10647,20 +10767,22 @@ const change=(key,n,signed=true)=>{
 }
 
 function overallFindings(rows){
- const both=rows.filter(d=>d.affordabilityScore>=75&&d.laborScore>=75)
+ const both=rows.filter(d=>d.workerAffordability>=75&&d.laborScore>=75)
  const improving=both.filter(d=>d.post.change.ratio<-.05)
  const leader=rows[0]
- const {cutoff,picks}=recommendations(rows)
  const laborRank=rows.filter(d=>d.laborScore>leader.laborScore).length+1
+ const affRank=rows.filter(d=>d.workerAffordability>leader.workerAffordability).length+1
+ const cheapest=[...rows].sort((a,b)=>a.workerRatio-b.workerRatio)[0]
+ const cheapestLaborRank=rows.filter(d=>d.laborScore>cheapest.laborScore).length+1
  const trend=!improving.length?' None of them became more affordable over the past decade.'
   :improving.length===1
   ?` Of these, only ${city(improving[0])} became more affordable over the past decade. Its price-to-income ratio fell by ${change('ratio',improving[0].post.change.ratio,false)}.`
   :` Of these, ${count(improving.length)} became more affordable over the past decade.`
  return [
-  finding(`${count(both.length)} rank${both.length===1?'s':''} in the top quarter for both labor health and affordability`,
+  finding(`${count(both.length)} rank${both.length===1?'s':''} in the top quarter for both steady work and full-time affordability`,
    both.length?(both.length>6?'The highest-ranked are ':both.length===1?'It is ':'They are ')+list(both.slice(0,6))+'.'+trend:'No city ranks in the top quarter on both measures.'),
-  finding(leader.fullTime<cutoff?'Why isn’t '+leader.city+' a recommended destination?':'What puts '+leader.city+' first overall?',
-   `${city(leader)} has a median home price of ${dollars(leader.price)} and estimated median post-tax earnings of ${dollars(leader.workerNet)} for people working full time all year. Among residents aged 25–54, ${rate(100*leader.fullTime)} ${steadyWork}. Adjusting for this share gives the lowest ratio, ${leader.adjustedRatio.toFixed(2)}×. Its separate labor health rank is ${laborRank===rows.length?'last among '+rows.length+' cities':'#'+laborRank+' of '+rows.length}. ${leader.fullTime<cutoff?'It falls below the '+(100*cutoff).toFixed(2)+'% full-time work cutoff. ':''}The highest-ranked recommended destinations are ${list(picks.slice(0,3))}.`)
+  finding('What puts '+leader.city+' first overall?',
+   `${city(leader)} pairs a #${laborRank} labor health rank (${rate(100*leader.fullTime)} of residents aged 25–54 ${steadyWork}) with a #${affRank} full-time affordability rank (${leader.workerRatio.toFixed(2)}× post-tax full-time pay of ${dollars(leader.workerNet)} on a ${dollars(leader.price)} home). By contrast, ${city(cheapest)} has the lowest full-time price multiple (${cheapest.workerRatio.toFixed(2)}×), but ranks ${cheapestLaborRank===rows.length?'last among '+rows.length+' cities':'#'+cheapestLaborRank+' of '+rows.length} in labor health, placing it #${cheapest.overallRank} overall.`)
  ]
 }
 
@@ -10789,22 +10911,95 @@ function cityOutlook(ui,stats){
  const d=ui.city,rows=stats[ui.metric].ranked
  // Use current levels even when the active chart shows historical changes.
  // Overall and labor health have no adjustable income basis.
- const post=ui.post||ui.metric==='overall'||ui.metric==='laborScore'
+ const overall=ui.metric==='overall'
+ const post=ui.post||overall||ui.metric==='laborScore'
  const latest=p=>post?p.post.current:p.pre.current
  const home=latest(d)
  const homes=distribution(rows.map(latest),'ratio')
- const housingRank=homes.rankOf(home)
+ const workerAff=stats.workerAffordability||distribution(rows,'workerAffordability')
+ const housingRank=overall?workerAff.rankOf(d):homes.rankOf(home)
  const laborRank=stats.laborScore.rankOf(d)
  const tied=homes.ranked.filter(p=>p.ratio===home.ratio).length-1
- const housingScore=post?d.affordabilityScore:100*(rows.length-housingRank-tied/2)/(rows.length-1)
+ const housingScore=overall?d.workerAffordability:post?d.affordabilityScore:100*(rows.length-housingRank-tied/2)/(rows.length-1)
  const [headline,advice]=outlooks[band(d.laborScore)][band(housingScore)]
  const workMedian=distribution(rows,'fullTime').median
+ const ftMedian=distribution(rows,'workerRatio').median
  const basis=post?'estimated median post-tax':'median pre-tax'
  const work=`In the ${d.laborPeriod} Census survey, <b>${rate(100*d.fullTime)}</b> of residents aged 25–54 ${steadyWork}. The median across all ${rows.length} cities was ${rate(100*workMedian)}.`
- const housing=`${ui.metric==='overall'?'For comparison, this separate affordability rank includes people outside full-time work. ':''}The median home sells for <b>${dollars(home.price)}</b>. That’s <b>${ratio(home.ratio)}</b> the ${basis} income of ${dollars(home.income)} a year for one person. The median across all ${rows.length} cities is ${ratio(homes.median)}.`
- const overallNote=ui.metric==='overall'
-  ?`Overall rank #${d.overallRank} reflects an adjusted ratio of ${d.adjustedRatio.toFixed(2)}×. The median home costs ${ratio(d.price/d.workerNet)} the estimated post-tax earnings of someone working 35+ hours a week for 50+ weeks (${dollars(d.workerNet)}). Among residents aged 25–54, ${rate(100*d.fullTime)} met that threshold. `:''
+ const housing=overall
+  ?`The median home sells for <b>${dollars(d.price)}</b>. That’s <b>${d.workerRatio.toFixed(2)}×</b> the estimated median post-tax full-time pay of ${dollars(d.workerNet)} a year for one worker. The median across all ${rows.length} cities is ${ftMedian.toFixed(2)}×.`
+  :`The median home sells for <b>${dollars(home.price)}</b>. That’s <b>${ratio(home.ratio)}</b> the ${basis} income of ${dollars(home.income)} a year for one person. The median across all ${rows.length} cities is ${ratio(homes.median)}.`
+ const overallNote=overall
+  ?`Overall rank #${d.overallRank} (score ${Math.round(d.overall)}/100) combines labor health (#${laborRank}) and full-time affordability (#${housingRank}) using the geometric mean of their mid-percentiles. `:''
  return {headline,advice:overallNote+advice,work,housing,laborRank,housingRank,housingScore,total:rows.length}
+}
+
+// 2D quadrant view of the two Overall pillars (Labor health vs. Full-time affordability).
+function quadrantPlot(ui,stats){
+ const rows=stats.overall.ranked,selected=ui.city
+ const L=56,R=22,T=22,B=48,W=680-L-R,H=390-T-B
+ const sx=v=>L+v/100*W,sy=v=>T+(1-v/100)*H
+ const curve=c=>{
+  const pts=[]
+  const start=c*c/100
+  for(let i=0;i<=48;i++){
+   const x=start+(100-start)*i/48,y=c*c/x
+   pts.push((i?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1))
+  }
+  return pts.join('')
+ }
+ const contours=[25,50,75].map(c=>`<path class="q-curve" d="${curve(c)}"/><text class="q-curve-label" x="${(sx(100)-4).toFixed(1)}" y="${(sy(c*c/100)-4).toFixed(1)}" text-anchor="end">${c}</text>`).join('')
+ const ticks=[0,25,50,75,100].map(v=>
+  `<text class="q-tick" x="${sx(v).toFixed(1)}" y="${T+H+18}" text-anchor="middle">${v}</text>`+
+  `<text class="q-tick" x="${L-10}" y="${(sy(v)+4).toFixed(1)}" text-anchor="end">${v}</text>`
+ ).join('')
+ const cheapest=[...rows].sort((a,b)=>a.workerRatio-b.workerRatio)[0]
+ const bestLabor=[...rows].sort((a,b)=>b.laborScore-a.laborScore)[0]
+ const lowest=rows.at(-1)
+ const landmarks=[selected,rows[0],bestLabor,cheapest,lowest].filter((d,i,a)=>d&&a.indexOf(d)===i)
+ const placed=[]
+ const labels=landmarks.map(d=>{
+  const cx=sx(d.laborScore),cy=sy(d.workerAffordability),isSel=d===selected
+  if(!isSel&&placed.some(([px,py])=>Math.abs(px-cx)<74&&Math.abs(py-cy)<22))return ''
+  placed.push([cx,cy])
+  const right=cx>L+W-120
+  const tx=cx+(right?-11:11),ty=cy+(cy<T+24?15:-9)
+  return `<text class="q-city${isSel?' selected':''}" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${right?'end':'start'}">${d.city}${isSel?' · #'+d.overallRank:''}</text>`
+ }).join('')
+ const orderedDots=[...rows.filter(d=>d!==selected),selected]
+ const dots=orderedDots.map(d=>{
+  const cx=sx(d.laborScore).toFixed(1),cy=sy(d.workerAffordability).toFixed(1),isSel=d===selected
+  const tone=ui.mark(d,'overall')
+  const halo=isSel?`<circle class="q-halo" cx="${cx}" cy="${cy}" r="11" fill="${tone}"/>`:''
+  return `${halo}<circle class="q-dot${isSel?' selected':''}" data-num="${d.rank}" tabindex="0" role="button" aria-label="${d.full}, overall rank #${d.overallRank}, labor health ${Math.round(d.laborScore)}, full-time affordability ${Math.round(d.workerAffordability)}" cx="${cx}" cy="${cy}" r="${isSel?6.5:4.5}" fill="${tone}"/>`
+ }).join('')
+ return `<div class="quadrant-card">
+  <div class="quadrant-head">
+   <div>
+    <h3>Steady work vs. full-time affordability</h3>
+    <p>Each dot is one of the ${rows.length} cities, colored by overall rank. Curved lines trace equal geometric-mean scores; select any city to inspect it.</p>
+   </div>
+  </div>
+  <div class="quadrant-stage">
+   <svg viewBox="0 0 680 390" role="img" aria-label="Scatter plot of labor health score versus full-time affordability score for all ${rows.length} cities">
+    <rect x="${L}" y="${T}" width="${W}" height="${H}" rx="6" class="q-bg"/>
+    <rect x="${sx(60).toFixed(1)}" y="${T}" width="${(sx(100)-sx(60)).toFixed(1)}" height="${(sy(60)-T).toFixed(1)}" class="q-sweet"/>
+    <line x1="${sx(50).toFixed(1)}" y1="${T}" x2="${sx(50).toFixed(1)}" y2="${T+H}" class="q-mid"/>
+    <line x1="${L}" y1="${sy(50).toFixed(1)}" x2="${L+W}" y2="${sy(50).toFixed(1)}" class="q-mid"/>
+    ${contours}
+    <text class="q-corner sweet" x="${L+W-10}" y="${T+16}" text-anchor="end">Strong jobs · Affordable</text>
+    <text class="q-corner" x="${L+10}" y="${T+16}" text-anchor="start">Weaker jobs · Affordable</text>
+    <text class="q-corner" x="${L+W-10}" y="${T+H-10}" text-anchor="end">Strong jobs · Pricier</text>
+    <text class="q-corner" x="${L+10}" y="${T+H-10}" text-anchor="start">Weaker jobs · Pricier</text>
+    ${ticks}
+    <text class="q-axis" x="${L+W/2}" y="382" text-anchor="middle">Labor health score →</text>
+    <text class="q-axis" x="15" y="${T+H/2}" text-anchor="middle" transform="rotate(-90 15 ${T+H/2})">Full-time affordability score →</text>
+    ${dots}
+    ${labels}
+   </svg>
+   <div class="quadrant-tip" hidden></div>
+  </div>
+ </div>`
 }
 
 // Context for the selected city. The two bars always start at the same zero,
@@ -10847,7 +11042,7 @@ function benchmark(ui,stats){
  return `${heading}${bar(d.full,d[k],true)}${bar('Median of '+stats[k].ranked.length+' cities',median,false)}<p>${note}</p>`
 }
 
-return {conclusions,cityOutlook,benchmark}
+return {conclusions,cityOutlook,quadrantPlot,benchmark}
 })();
 const {createMap}=(()=>{
 
@@ -10893,9 +11088,8 @@ function createMap(cities,ui,select){
  function showTip(i){
   const d=cities[i],p=positions[i]
   if(!p||d===ui.city)return
-  const keys=ui.overall?['overall','price','workerNet','fullTime','adjustedRatio']:ui.labor?['laborScore','fullTime','anyWork','prime','unemployment']:['income','price','ratio','share']
+  const keys=ui.overall?['overall','laborScore','workerAffordability','workerRatio','price','workerNet']:ui.labor?['laborScore','fullTime','anyWork','prime','unemployment']:['income','price','ratio','share']
   tip.innerHTML=`<strong>${d.full}${ui.periodLabel?' · '+ui.periodLabel:''}</strong>`+keys.map(k=>`<div><span>${ui.info[k].short}</span><b style="color:${ui.isScore(k)||k===ui.metric||ui.change?ui.color(d,k):'white'}">${mapValue(d,k)}</b></div>`).join('')
-  if(ui.overall&&d.recommended)tip.innerHTML+='<span class="rec-tag">Recommended destination</span>'
   tip.hidden=false
   const a=tip.offsetWidth/2,b=tip.offsetHeight/2
   tip.style.left=clip(p.x,a+7,w-a-7)+'px'
@@ -10954,8 +11148,7 @@ function createMap(cities,ui,select){
    }
    el.style.cssText=locationStyle(p.x,p.y)+'--hit:'+hit+'px;--size:'+p.r*2+'px;--color:'+ui.mark(d)+';'
    el.setAttribute('aria-pressed',d===ui.city)
-   el.classList.toggle('recommended',ui.overall&&d.recommended)
-   el.setAttribute('aria-label',d.full+', '+ui.info[ui.metric].label+(ui.periodLabel?' '+ui.periodLabel:'')+' '+mapValue(d)+(ui.snapshot?' of '+cities.length:'')+(ui.overall&&d.recommended?', recommended destination':''))
+   el.setAttribute('aria-label',d.full+', '+ui.info[ui.metric].label+(ui.periodLabel?' '+ui.periodLabel:'')+' '+mapValue(d)+(ui.snapshot?' of '+cities.length:''))
    el.hidden=p.x<0||p.y<0||p.x>w||p.y>h
    if(!el.hidden)occupied.push([p.x-r,p.y-r,p.x+r,p.y+r])
   }
@@ -11099,7 +11292,8 @@ const laborWeights={fullTime:45,anyWork:25,prime:20,unemployment:10}
 const workDefinition='residents aged 25–54 who usually worked at least 35 hours a week for 50 to 52 weeks in the past 12 months'
 const info={
  workerNet:{short:'Post-tax full-time pay'},
- adjustedRatio:{short:'Adjusted ratio'},
+ workerRatio:{short:'Price / full-time pay'},
+ workerAffordability:{short:'Full-time affordability'},
  overall:{label:'Overall rank',short:'Overall rank'},
  affordabilityScore:{short:'Affordability rank'},
  anyWork:{short:'Worked in past 12 months · Ages 25–54'},
@@ -11134,13 +11328,7 @@ const usualPeriod=(()=>{
  for(const d of places)counts[d.laborPeriod]=(counts[d.laborPeriod]||0)+1
  return Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]
 })()
-const {cutoff,picks}=recommendations(places)
-const shareText=value=>(100*value).toFixed(2)+'%'
-const cutoffText=shareText(cutoff)
-for(const d of places)d.recommended=d.fullTime>=cutoff
-const recommendationLabel=d=>d.recommended?'Recommended destination':'Below the full-time work cutoff'
-const recommendationNote=d=>`<div class="work-cutoff${d.recommended?' qualifies':''}">${recommendationLabel(d)} · ${shareText(d.fullTime)} ${d.recommended?'≥':'&lt;'} ${cutoffText} median</div>`
-const scoreKeys=['overall','laborScore','affordabilityScore']
+const scoreKeys=['overall','laborScore','workerAffordability','affordabilityScore']
 function isScore(k){return scoreKeys.includes(k)}
 const stats=Object.fromEntries(scoreKeys.map(k=>[k,distribution(places,k)]))
 // Convert the existing rounded percentile bands into rank ranges, best first.
@@ -11150,9 +11338,8 @@ const rankColor=n=>palette[rankBand(n)]
 // The labor health legend splits the last band so the ten lowest ranks stand apart.
 const laborEnds=[...rankEnds.slice(0,-1),places.length-laborTail,places.length]
 function format(v,k=ui.metric){
- if(k==='adjustedRatio')return v.toFixed(2)+'×'
+ if(k==='workerRatio')return v.toFixed(2)+'×'
  if(isScore(k))return 'Score '+Math.round(v)+'/100'
- if(k==='fullTime'&&ui.overall)return shareText(v)
  if(k==='fullTime'||k==='anyWork')return laborRate(100*v)
  if(k==='discouragedPer100')return v.toFixed(1)
  if(['broad','prime','unemployment','longTerm','underemployment'].includes(k))return laborRate(v)
@@ -11253,7 +11440,7 @@ function legend(){
   const ends=ui.labor?laborEnds:rankEnds
   $('#scale').innerHTML=ends.map((end,i)=>`<div><span class="dot" style="--color:${marks[i]}"></span>${i?ends[i-1]+1:1}–${end}</div>`).join('')
   $('#ratio-guide').hidden=false
-  $('#ratio-guide').innerHTML=ui.overall?`<span class="rec-symbol" aria-hidden="true"></span> Recommended · Full-time work share ≥ ${cutoffText}`:'Based on four city employment measures'
+  $('#ratio-guide').textContent=ui.overall?'Balances labor health and full-time housing affordability':'Based on four city employment measures'
   return
  }
  const k=ui.metric,desc=info[k]
@@ -11429,33 +11616,33 @@ const workSource=d=>'https://data.census.gov/table/ACSDT'+(d.laborPeriod==='2025
 function overallReadout(d){
  const component=(key,label,note)=>`<button class="score-part ${key==='laborScore'?'labor-link':'affordability-link'}" data-part="${key}">
   <span>${label}<small>${note}</small></span>
-  <span class="component-rank"><b style="color:${color(d,key)}">${rank(d,key)}</b></span>${icon('right')}</button>`
+  <span class="component-rank"><b style="color:${color(d,key)}">${rank(d,key)}</b><small>${format(d[key],key)}</small></span>${icon('right')}</button>`
  return `<div class="lead">
   ${rankHeading(d)}
-  ${recommendationNote(d)}
-  <div class="basis">${format(d.adjustedRatio,'adjustedRatio')} employment-adjusted earnings · Lower is better</div>
+  <div class="basis"><b>Score ${Math.round(d.overall)}/100</b> · Balances steady work and home affordability</div>
+ </div>
+ <div class="other-values">
+  ${component('laborScore','Labor health',laborLabel(d)+' · '+format(d.fullTime,'fullTime')+' full time')}
+  ${component('workerAffordability','Full-time affordability',format(d.workerRatio,'workerRatio')+' full-time pay')}
  </div>
  <div class="other-values">
   <div class="other"><div>Median home price<small>${link(d.link,d.period)}</small></div><b class="numbers">${cash(d.price)}</b></div>
-  <div class="other"><div>Median post-tax earnings<small>35+ hours a week for 50+ weeks · ${d.laborPeriod}</small></div><b class="numbers">${cash(d.workerNet)}</b></div>
-  <div class="other"><div>Full-time work share<small>All residents aged 25–54 · 35+ hours a week for 50+ weeks</small></div><b class="numbers">${format(d.fullTime,'fullTime')}</b></div>
+  <div class="other"><div>Post-tax full-time pay<small>35+ hours a week for 50+ weeks · ${d.laborPeriod}</small></div><b class="numbers">${cash(d.workerNet)}</b></div>
+  <div class="other"><div>Full-time work share<small>Residents aged 25–54 · ${d.laborPeriod}</small></div><b class="numbers">${format(d.fullTime,'fullTime')}</b></div>
  </div>
- <div class="other-values">
-  ${component('affordabilityScore','Housing affordability','Broader income measure · Separate rank')}
-  ${component('laborScore','Labor health',laborLabel(d))}
- </div>
- <button class="assumptions overall-help">How we rank cities ${icon('right')}</button>`
+ <button class="assumptions overall-help">How we calculate overall rank ${icon('right')}</button>`
 }
 function overallDialog(){
- const d=ui.city
+ const d=ui.city,n=places.length
+ const mid=score=>((n-1)*score+50)/n
+ const labMid=mid(d.laborScore),affMid=mid(d.workerAffordability)
  showDialog('Overall rank · '+d.full,`<div class="prose">
-  <p><b>Overall rank ${rankNumber(d,'overall')} of ${places.length}</b></p>
-  ${recommendationNote(d)}
-  <p>The ${d.laborPeriod} survey puts median full-time, year-round earnings at ${cash(d.workerGross)} (±${cash(d.workerMargin)}). Estimated income taxes of ${cash(d.workerGross-d.workerNet)} leave ${cash(d.workerNet)}.</p>
-  <p>Of ${d.workPopulation.toLocaleString('en-US')} residents aged 25–54, ${d.fullTimeWorkers.toLocaleString('en-US')} usually worked at least 35 hours a week for 50 or more weeks in the past year (${d.laborPeriod}). That’s ${format(d.fullTime,'fullTime')} of all residents in this age group.</p>
-  <p><b>${cash(d.price)} ÷ (${cash(d.workerNet)} × ${format(d.fullTime,'fullTime')}) ≈ ${d.adjustedRatio.toFixed(2)}×</b></p>
+  <p><b>Overall rank ${rankNumber(d,'overall')} of ${n}</b> · Score ${Math.round(d.overall)}/100</p>
+  <p><b>Labor health:</b> Rank ${rankNumber(d,'laborScore')} of ${n} (score ${d.laborScore.toFixed(1)}/100, mid-percentile ${labMid.toFixed(1)}). In ${d.laborPeriod}, ${format(d.fullTime,'fullTime')} of residents aged 25–54 usually worked 35+ hours a week for 50+ weeks.</p>
+  <p><b>Full-time affordability:</b> Rank ${rankNumber(d,'workerAffordability')} of ${n} (score ${d.workerAffordability.toFixed(1)}/100, mid-percentile ${affMid.toFixed(1)}). The ${d.laborPeriod} survey puts median full-time, year-round earnings at ${cash(d.workerGross)} (±${cash(d.workerMargin)}); estimated income taxes of ${cash(d.workerGross-d.workerNet)} leave ${cash(d.workerNet)}. At ${cash(d.price)}, a median home costs ${d.workerRatio.toFixed(2)}× that pay.</p>
+  <p><b>Overall score (geometric mean)</b><br>√(${labMid.toFixed(1)} × ${affMid.toFixed(1)}) ≈ ${d.overall.toFixed(1)} / 100</p>
   ${$('#about').content.querySelector('.overall-method').innerHTML}
-  <p>${link('https://data.census.gov/table/ACSDT'+(d.laborPeriod==='2025'?'1Y2025':'5Y2024')+'.B24022?g=160XX00US'+d.geoid,'Worker earnings · '+d.laborPeriod)} · ${link(d.link,'Home sales · '+d.period)}</p></div>`)
+  <p>${link('https://data.census.gov/table/ACSDT'+(d.laborPeriod==='2025'?'1Y2025':'5Y2024')+'.B24022?g=160XX00US'+d.geoid,'Worker earnings · '+d.laborPeriod)} · ${link(workSource(d),'Work history · '+d.laborPeriod)} · ${link(d.link,'Home sales · '+d.period)}</p></div>`)
 }
 function details(){
  const d=ui.city,k=ui.metric,meta=info[k],{current}=d.values
@@ -11507,7 +11694,7 @@ function details(){
  if(ui.labor){$('.labor-help').onclick=laborDialog;return}
  if(ui.overall){
   $('.overall-help').onclick=overallDialog
-  $('[data-part=affordabilityScore]').onclick=()=>{
+  $('[data-part=workerAffordability]').onclick=()=>{
    previousPost=true
    ui.time='latest'
    setMetric('ratio')
@@ -11552,28 +11739,52 @@ const findingCity=$('#finding-city')
 findingCity.innerHTML=ordered(places,'city',1).map(d=>`<option value="${d.rank}">${d.full}</option>`).join('')
 findingCity.onchange=()=>keepPosition(findingCity,()=>choose(places[+findingCity.value-1],true))
 $('#finding-metric').onchange=e=>keepPosition($('#conclusions'),()=>setMetric(e.target.value))
+function renderQuadrant(){
+ const host=$('#quadrant')
+ host.hidden=!ui.overall
+ if(!ui.overall)return
+ host.innerHTML=quadrantPlot(ui,stats)
+ const svg=host.querySelector('svg'),tip=host.querySelector('.quadrant-tip'),stage=host.querySelector('.quadrant-stage')
+ const show=el=>{
+  const d=places[+el.dataset.num-1]
+  tip.innerHTML=`<strong>${d.full}</strong><div><span>Overall</span><b style="color:${color(d,'overall')}">#${d.overallRank} · ${Math.round(d.overall)}/100</b></div><div><span>Labor health</span><b style="color:${color(d,'laborScore')}">#${stats.laborScore.rankOf(d)} · ${Math.round(d.laborScore)}/100</b></div><div><span>Full-time affordability</span><b style="color:${color(d,'workerAffordability')}">#${stats.workerAffordability.rankOf(d)} · ${d.workerRatio.toFixed(2)}×</b></div>`
+  tip.hidden=false
+  const sr=stage.getBoundingClientRect(),cr=el.getBoundingClientRect()
+  const cx=cr.left+cr.width/2-sr.left,cy=cr.top+cr.height/2-sr.top
+  const half=tip.offsetWidth/2,h=tip.offsetHeight
+  tip.style.left=Math.max(half+6,Math.min(sr.width-half-6,cx))+'px'
+  tip.style.top=(cy>h+18?cy-h/2-14:cy+h/2+14)+'px'
+ }
+ const hide=()=>{tip.hidden=true}
+ svg.onpointermove=e=>{const c=e.target.closest('circle[data-num]');if(c)show(c);else hide()}
+ svg.onpointerleave=hide
+ svg.onfocusin=e=>{const c=e.target.closest('circle[data-num]');if(c&&c.matches(':focus-visible'))show(c)}
+ svg.onfocusout=hide
+ svg.onclick=e=>{const c=e.target.closest('circle[data-num]');if(c)keepPosition(host,()=>choose(places[+c.dataset.num-1],true))}
+ svg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('circle[data-num]');if(c){e.preventDefault();keepPosition(host,()=>choose(places[+c.dataset.num-1],true))}}}
+}
 function renderCityConclusions(outlook){
  const d=ui.city
  const {advice,work,housing,laborRank,housingRank,total}=outlook
  findingCity.value=String(d.rank)
  $('#city-outlook').innerHTML=`
   <h3>Moving to ${d.full}${ui.change?' today':''}</h3>
-  ${ui.overall?recommendationNote(d):''}
   <p class="moving-advice">${advice}</p>
   <h4>Full-time work <span style="color:${color(d,'laborScore')}">Labor health rank #${laborRank} of ${total}</span></h4>
   <p>${work}</p>
-  <h4>${ui.overall?'Housing across all work schedules':'Buying a home'} <span style="color:${rankColor(housingRank)}">Affordability rank #${housingRank} of ${total}</span></h4>
+  <h4>${ui.overall?'Buying a home on full-time pay':'Buying a home'} <span style="color:${rankColor(housingRank)}">${ui.overall?'Full-time affordability':'Affordability'} rank #${housingRank} of ${total}</span></h4>
   <p>${housing}</p>`
  $('#benchmark').innerHTML=benchmark(ui,stats)
+ renderQuadrant()
 }
 function renderConclusions(){
  $('#finding-metric').value=ui.metric
  const basis=ui.post?'Estimated post-tax income':'Pre-tax income'
  const time=ui.change?'Change over the past 10 years':'Latest figures'
- $('#finding-scope').textContent=ui.overall?'Home prices and employment-adjusted earnings':ui.labor?'Census surveys of city residents · Latest figures':basis+' · '+time
+ $('#finding-scope').textContent=ui.overall?'Labor health and full-time housing affordability':ui.labor?'Census surveys of city residents · Latest figures':basis+' · '+time
  $('#all-findings').textContent='Across all '+places.length+' cities'
  $('#findings').innerHTML=conclusions(ui,stats).map(f=>`<article><h4>${f.title}</h4><p>${f.body}</p></article>`).join('')
- $('#finding-note').textContent=ui.overall?'The full-time work share includes everyone aged 25–54 in the denominator, even people who chose not to work. It cannot predict your hiring chances. Labor health and individual affordability ranks provide separate context.':ui.labor?`Employment figures are from ${usualPeriod} surveys, or 2020–2024 for a few smaller cities. Labor health ranks compare cities with each other and leave out the estimates based on state data.`:
+ $('#finding-note').textContent=ui.overall?'Overall ranks the geometric mean of each city’s labor health and full-time affordability mid-percentiles, so strength in one cannot hide weakness in the other. Close ranks can fall within survey margins of error.':ui.labor?`Employment figures are from ${usualPeriod} surveys, or 2020–2024 for a few smaller cities. Labor health ranks compare cities with each other and leave out the estimates based on state data.`:
   ui.change?'Dollar changes are not adjusted for inflation. Changes under 0.05% count as nearly unchanged. New Orleans uses approximate price history.':
   'Each city counts equally, whatever its size. Income is for one person, not a household. Counts use unrounded figures.'
 }
@@ -11611,7 +11822,7 @@ function suggest(){
  input.setAttribute('aria-expanded','true')
  list.hidden=false;active=0
  $('.erase').hidden=!input.value;$('kbd').hidden=!!input.value
- list.innerHTML=matches.length?matches.map((d,i)=>`<div class="result" role="option" id="option-${i}" data-i="${i}" aria-selected="${i===0}"${ui.overall&&d.recommended?' aria-description="Recommended destination"':''}><span class="dot${ui.overall&&d.recommended?' rec-symbol':''}" style="--color:${mark(d)}"></span><div>${d.city}<span>, ${d.state}</span></div><b>${ui.snapshot?rank(d,ui.metric):ui.change?delta(d,ui.metric):format(d[ui.metric])}</b></div>`).join(''):'<p>No matching cities.</p>'
+ list.innerHTML=matches.length?matches.map((d,i)=>`<div class="result" role="option" id="option-${i}" data-i="${i}" aria-selected="${i===0}"><span class="dot" style="--color:${mark(d)}"></span><div>${d.city}<span>, ${d.state}</span></div><b>${ui.snapshot?rank(d,ui.metric):ui.change?delta(d,ui.metric):format(d[ui.metric])}</b></div>`).join(''):'<p>No matching cities.</p>'
  list.scrollTop=0
  if(matches.length)input.setAttribute('aria-activedescendant','option-0')
  else input.removeAttribute('aria-activedescendant')
@@ -11651,8 +11862,8 @@ $('#labor-columns').onclick=()=>{
  renderRows()
 }
 function renderRows(){
- const short={workerNet:'Post-tax pay',adjustedRatio:'Adjusted ratio',affordabilityScore:'Affordability rank',anyWork:'Worked in past year',overall:'Overall rank',fullTime:workLabel,prime:'Employed 25–54',broad:'Broad',discouragedPer100:'Discouraged per 100',laborScore:'Labor rank',unemployment:'Jobless',longTerm:'Long-term',underemployment:'Underemployed',city:'City',population:'Population',income:ui.post?'Post-tax':'Income',price:'Price',ratio:'Ratio',share:'Share'}
- const columns=ui.overall?[['overall','Overall rank'],['city','City'],['price','Home price'],['workerNet','Post-tax full-time earnings'],['fullTime','Full-time work share, ages 25–54'],['adjustedRatio','Adjusted ratio'],['laborScore','Labor health rank']]:ui.labor?
+ const short={workerNet:'Post-tax pay',workerRatio:'Price / pay',workerAffordability:'Affordability',affordabilityScore:'Affordability rank',anyWork:'Worked in past year',overall:'Overall rank',fullTime:workLabel,prime:'Employed 25–54',broad:'Broad',discouragedPer100:'Discouraged per 100',laborScore:'Labor rank',unemployment:'Jobless',longTerm:'Long-term',underemployment:'Underemployed',city:'City',population:'Population',income:ui.post?'Post-tax':'Income',price:'Price',ratio:'Ratio',share:'Share'}
+ const columns=ui.overall?[['overall','Overall rank'],['city','City'],['laborScore','Labor health rank'],['workerAffordability','Full-time affordability'],['price','Home price'],['workerNet','Post-tax full-time pay'],['workerRatio','Price / full-time pay']]:ui.labor?
   [['laborScore','Labor health rank'],['city','City'],['fullTime',workLabel],['anyWork','Worked in past 12 months'],['prime','Employed at survey'],['unemployment','Unemployment'],
    ...(showEstimates?[['broad','Estimated broad unemployment'],['discouragedPer100','Estimated discouraged per 100'],['longTerm','Estimated long-term unemployment'],['underemployment','Estimated underemployment']]:[])]:[['city','City'],['population','Population'],['income',info.income.short],['price','Home price'],['ratio',info.ratio.short],['share',info.share.short]]
  const basis=ui.post?'estimated post-tax':'pre-tax'
@@ -11665,7 +11876,7 @@ function renderRows(){
  $('#labor-columns').textContent=(showEstimates?'Hide':'Show')+' supplementary estimates from state data'
  $('#rankings-title').textContent=ui.overall?'Where to work and buy a home':ui.labor?'Labor health rankings':'City rankings'
  $('#table-summary').textContent=ui.overall?
-  `Overall ranks cover all ${places.length} cities. Lower employment-adjusted ratios rank higher. The full-time work share counts residents aged 25–54 who usually worked at least 35 hours a week for 50 or more weeks in the past year.`:ui.labor?
+  `Rank #1 is best among ${places.length} cities. Overall combines each city’s labor health and full-time housing affordability (median home price ÷ post-tax full-time worker earnings) using the geometric mean of their mid-percentiles, so strength in one cannot hide weakness in the other.`:ui.labor?
   `Rank #1 is best among ${places.length} cities. The rank combines four measures: working 35+ hours a week for 50+ weeks counts for ${laborWeights.fullTime}%, working at any point in the past 12 months for ${laborWeights.anyWork}%, being employed at the time of the survey for ${laborWeights.prime}% and low unemployment for ${laborWeights.unemployment}%. The first three cover residents aged 25–54. Unemployment covers people aged 16 and older who are working or looking for work. Figures are from ${usualPeriod} unless a cell shows another period.${showEstimates?' The estimates from state data do not affect ranks.':''}`:ui.change?
   `Ten-year changes in ${basis} income, home price and the price-to-income ratio. Population is current. A falling ratio means homes became more affordable.`:
   `${places.length} cities across 50 states and DC. The price-to-income ratio divides the median home price by one person’s ${basis} annual income.`
@@ -11675,19 +11886,16 @@ function renderRows(){
   const ascending=isScore(k)?dir<0:dir>0
   return `<th class="col-${k}" scope="col" aria-sort="${by===k?(ascending?'ascending':'descending'):'none'}"><button data-sort="${k}" aria-label="Sort by ${title}"><span class="action-long">${title}</span><span class="action-short">${short[k]}</span>${icon(by===k?(ascending?'up':'down'):'sort')}</button></th>`
  }).join('')
- $('#recommendation-filter').hidden=!ui.overall
- const onlyRecommended=ui.overall&&$('#recommended-only').checked
- const subset=new Set(filtered($('#filter').value).filter(d=>!onlyRecommended||d.recommended))
+ const subset=new Set(filtered($('#filter').value))
  const sorted=ordered(places,by,dir)
  const cell=(d,k)=>ui.change?delta(d,k):format(d[k],k)
  const rankCell=(d,k)=>`<td class="rank-cell"><b style="color:${color(d,k)}">${rankNumber(d,k)}</b><small>${format(d[k],k)}</small></td>`
  const period=p=>p===usualPeriod?'':`<small class="ratio-note">${p}</small>`
  $('#rows').innerHTML=sorted.map((d,i)=>subset.has(d)?`
- <tr data-num="${d.rank}" class="${ui.overall&&d.recommended?'recommended':''}">
+ <tr data-num="${d.rank}">
   ${ui.snapshot?rankCell(d,ui.metric):`<td class="order-cell">${d[by]==null?'—':by==='city'?i+1:'#'+(i+1)}</td>`}
-  <td><button class="row-city">${d.city}<span>, ${d.state}</span></button>${ui.overall&&d.recommended?'<small class="rec-tag">Recommended</small>':''}${ui.labor?`<small class="ratio-note">${laborLabel(d)}</small>`:''}</td>
-  ${ui.overall?`<td>${cash(d.price)}</td><td>${cash(d.workerNet)}${period(d.laborPeriod)}</td>
-  <td>${format(d.fullTime,'fullTime')}${period(d.laborPeriod)}</td><td>${d.adjustedRatio.toFixed(2)}×</td>${rankCell(d,'laborScore')}`:ui.labor?`
+  <td><button class="row-city">${d.city}<span>, ${d.state}</span></button>${ui.labor?`<small class="ratio-note">${laborLabel(d)}</small>`:''}</td>
+  ${ui.overall?`${rankCell(d,'laborScore')}${rankCell(d,'workerAffordability')}<td>${cash(d.price)}</td><td>${cash(d.workerNet)}${period(d.laborPeriod)}</td><td><b>${d.workerRatio.toFixed(2)}×</b></td>`:ui.labor?`
   <td>${format(d.fullTime,'fullTime')}${period(d.laborPeriod)}</td>
   <td>${format(d.anyWork,'anyWork')}${period(d.laborPeriod)}</td>
   <td>${laborRate(d.prime)}${period(d.primePeriod)}</td>
@@ -11703,14 +11911,12 @@ function renderRows(){
 $('#columns').onclick=e=>{
  const btn=e.target.closest('button');if(!btn)return
  const col=btn.dataset.sort
- dir=by===col?-dir:['workerNet','income','population','share','overall','affordabilityScore','laborScore','prime','fullTime','anyWork'].includes(col)?-1:1;by=col;renderRows()
+ dir=by===col?-dir:['workerNet','income','population','share','overall','workerAffordability','affordabilityScore','laborScore','prime','fullTime','anyWork'].includes(col)?-1:1;by=col;renderRows()
  $('[data-sort="'+col+'"]').focus({preventScroll:true})
 }
 $('#filter').oninput=renderRows
-$('#recommended-only').onchange=renderRows
-$('#recommendation-rule').innerHTML=`<b>${picks.length} recommended destinations</b> · Full-time work share at or above the ${cutoffText} median`
-$('#leaders-label').textContent='Top recommendations · Overall rank'
-$('#leaders').innerHTML=picks.slice(0,3).map(d=>`<button data-num="${d.rank}" aria-pressed="false" aria-label="${d.full}, overall rank ${rankNumber(d,'overall')}"><b>${rankNumber(d,'overall')}</b><span>${d.city}<span class="state">, ${d.state}</span></span></button>`).join('')
+$('#leaders-label').textContent='Top 3 of '+places.length+' cities'
+$('#leaders').innerHTML=stats.overall.ranked.slice(0,3).map(d=>`<button data-num="${d.rank}" aria-pressed="false" aria-label="${d.full}, overall rank ${rankNumber(d,'overall')}"><b>${rankNumber(d,'overall')}</b><span>${d.city}<span class="state">, ${d.state}</span></span></button>`).join('')
 $('#leaders').onclick=e=>{
  const btn=e.target.closest('[data-num]');if(!btn)return
  const d=places[btn.dataset.num-1]
@@ -11800,13 +12006,12 @@ function compare(){
    'The price-to-income ratio is '+gap+' lower in '+low.full+' than in '+high.full+'.'
   const row=(label,render)=>`<div class="compare-row"><span>${label}</span><div>${pair.map(d=>`<strong>${render(d)}</strong>`).join('')}</div></div>`
   const dates=pair.map(d=>d.full+' · Income '+incomePeriod(d)+' · Sales '+d.period).join('<br>')
-  const rankRow=k=>row(info[k].short+(k==='laborScore'?' · Latest surveys':k==='overall'?' · Adjusted earnings':' · Latest post-tax income'),d=>
+  const rankRow=k=>row(info[k].short+(k==='laborScore'?' · Latest surveys':k==='overall'?' · Balanced jobs & housing':k==='workerAffordability'?' · Post-tax full-time pay':' · Latest post-tax income'),d=>
    `<b class="compare-rank" style="color:${color(d,k)}">${rank(d,k)}</b>`)
-  const comparisonKeys=ui.labor?['laborScore','overall','affordabilityScore']:['overall','affordabilityScore','laborScore']
+  const comparisonKeys=ui.labor?['laborScore','overall','workerAffordability']:['overall','laborScore','workerAffordability']
   $('#comparison').innerHTML=comparisonKeys.map(rankRow).join('')+
-   (ui.overall?row('Recommended destination',d=>d.recommended?'Yes':'Below cutoff'):'')+
    row('Median post-tax earnings · 35+ hours for 50+ weeks',d=>cash(d.workerNet))+
-   row('Employment-adjusted ratio',d=>d.adjustedRatio.toFixed(2)+'×')+
+   row('Home price ÷ post-tax full-time pay',d=>d.workerRatio.toFixed(2)+'×')+
    row('Share of '+workDefinition,d=>format(d.fullTime,'fullTime')+' <small>'+d.laborPeriod+'</small>')+
    ['ratio','income','price'].map(k=>row(info[k].label+' · Latest and 10-year change',d=>`${amount(d.values.current[k],k)} <small>${delta(d,k)}</small>`)).join('')+
    row((ui.post?'Post-tax income':'Income')+' as a share of price',d=>amount(d.values.current.share,'share'))+
@@ -11836,7 +12041,7 @@ $('#download').onclick=()=>{
  a.href=URL.createObjectURL(new Blob([exportCSV(cities)],{type:'text/csv;charset=utf-8;'}));a.download='real-us-wages.csv'
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-ui.city=picks[0]
+ui.city=stats.overall.ranked[0]
 setMetric('overall')
 
 return {}

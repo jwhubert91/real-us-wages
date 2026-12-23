@@ -11,7 +11,7 @@ import {join,dirname} from 'node:path'
 import {fileURLToPath,pathToFileURL} from 'node:url'
 import {atlas} from '../dist/atlas.js'
 import {cities} from '../dist/cities.js'
-import {measures,recommendations} from '../dist/metrics.js'
+import {measures} from '../dist/metrics.js'
 
 const root=join(dirname(fileURLToPath(import.meta.url)),'..'),dist=join(root,'dist')
 const W=1600
@@ -21,9 +21,9 @@ const site='jameshubert.xyz/real-us-wages'
 const variants=[
  // Link preview. Sites crop it to between 1.91:1 and 2:1, so nothing sits within 40px of the top or bottom.
  {out:join(dist,'social-card.png'),H:840,density:.75,map:{scale:.8,x:656,y:278},
-  brand:42,h1:96,intro:250,list:350,stat:0,foot:44,row:{badge:76,name:40,note:27,gap:30},nudge:{Houston:21}},
+  brand:42,h1:96,intro:250,list:350,stat:0,foot:44,row:{badge:76,name:46,note:27,gap:30},nudge:{Houston:21}},
  {out:join(root,'launch','real-us-wages-twitter.png'),H:900,density:2,map:{scale:.87,x:577.5,y:292.3},
-  brand:46,h1:106,intro:262,list:356,stat:682,foot:34,row:{badge:62,name:34,note:22.5,gap:22},nudge:{Houston:23}}
+  brand:46,h1:106,intro:262,list:356,stat:682,foot:34,row:{badge:62,name:37,note:22.5,gap:22},nudge:{Houston:23}}
 ]
 
 // Same five rank bands and colors as the map legend on the site.
@@ -32,10 +32,9 @@ const n=cities.length
 const ends=[80,60,40,20,0].map(min=>cities.filter((_,i)=>Math.round(100*(1-i/(n-1)))>=min).length)
 const band=rank=>ends.findIndex(end=>rank<=end)
 const rows=cities.map(d=>({...d,ratio:measures(d,true).current.ratio}))
-const {picks,cutoff}=recommendations(rows)
-const top=picks.slice(0,3)
+const top=[...rows].sort((a,b)=>a.overallRank-b.overallRank).slice(0,3)
 const costly=rows.filter(d=>d.ratio>=10).length
-const lead=d=>top.includes(d)
+const lead=d=>d.overallRank<=3
 const land=atlas.us.map(d=>d.path).join('')
 const font=readFileSync(join(dist,'fonts','dm-sans.woff2')).toString('base64')
 const mark=readFileSync(join(dist,'mark.svg'),'utf8').replace('<svg ','<svg width="40" height="40" ')
@@ -62,10 +61,9 @@ function page(v){
  // The three leaders carry numbered badges that match the list on the left.
  const circles=[...dots].sort((a,b)=>b.d.overallRank-a.d.overallRank).map(p=>{
   const x=p.x.toFixed(1),y=p.y.toFixed(1)
-  if(!lead(p.d))return `<circle cx="${x}" cy="${y}" r="${p.r.toFixed(1)}" fill="${palette[band(p.d.overallRank)]}" stroke="#0d1c30" stroke-width="1.6"/>`+
-   (p.d.fullTime>=cutoff?`<circle cx="${x}" cy="${y}" r="${(p.r*.43).toFixed(1)}" fill="#081625"/>`:'')
+  if(!lead(p.d))return `<circle cx="${x}" cy="${y}" r="${p.r.toFixed(1)}" fill="${palette[band(p.d.overallRank)]}" stroke="#0d1c30" stroke-width="1.6"/>`
   return `<circle cx="${x}" cy="${y}" r="${p.r+11}" fill="#63e4c2" fill-opacity=".2"/><circle cx="${x}" cy="${y}" r="${p.r}" fill="#63e4c2" stroke="#fff" stroke-width="3"/>`+
-   `<text x="${x}" y="${y}" dy=".36em" text-anchor="middle" font-family="DM Sans" font-size="19" font-weight="740" fill="#0b2a26">${p.d.overallRank}</text>`
+   `<text x="${x}" y="${y}" dy=".36em" text-anchor="middle" font-family="DM Sans" font-size="22" font-weight="740" fill="#0b2a26">${p.d.overallRank}</text>`
  }).join('')
  const r=v.row
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Real US Wages share image</title><style>
@@ -117,8 +115,8 @@ ${labels}
 <div class="brand">${mark}Real US Wages</div>
 <div class="url">${site}</div>
 <h1>Where can an ordinary American find steady work and buy a home?</h1>
-<p class="intro">${n} cities ranked · ${picks.length} meet or exceed the ${(100*cutoff).toFixed(2)}% median for working full time all year among residents aged 25–54.</p>
-<div class="top"><h2>Top recommendations · Overall rank</h2>${top.map(d=>`<div class="row"><b>${d.overallRank}</b><div><strong>${d.city}, ${d.state}</strong><small>${d.adjustedRatio.toFixed(2)}× adjusted earnings</small></div></div>`).join('')}</div>
+<p class="intro">${n} US cities ranked by labor health and full-time housing affordability.</p>
+<div class="top"><h2>Top 3 of ${n} cities</h2>${top.map(d=>`<div class="row"><b>${d.overallRank}</b><div><strong>${d.city}, ${d.state}</strong><small>Score ${Math.round(d.overall)}/100 · ${d.workerRatio.toFixed(2)}× pay</small></div></div>`).join('')}</div>
 ${v.stat?`<p class="stat">In <b>${costly} of the ${n} cities</b>, a home costs 10 or more years of one person’s post-tax income.</p>`:''}
 <div class="legend"><em>Overall rank</em>${legend}<small>#1 is best</small></div>
 <p class="source">Sources: Census Bureau, 2025 · Redfin sale prices, Sep–Nov 2026</p>
