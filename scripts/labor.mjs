@@ -23,8 +23,9 @@ export function addLabor(cities,inputs){
   const fullTime=fullTimeWorkers/workPopulation
   Object.assign(city,{workerGross,workerMargin,workerNet,workerRatio})
   const anyWork=workedPastYear/workPopulation
+  const steadyShare=fullTimeWorkers/workedPastYear
   affordability.set(city,-city.price/net)
-  Object.assign(city,{workedPastYear,anyWork,workPopulation,fullTimeWorkers,fullTime})
+  Object.assign(city,{workedPastYear,anyWork,workPopulation,fullTimeWorkers,fullTime,steadyShare})
   const durationShare=longTermThousands/unemployedThousands
   // U-5 and U-6 share a denominator. Its complement after U-5 is employment.
   const partTimeShare=(u6-u5)/(100-u5)
@@ -40,22 +41,33 @@ export function addLabor(cities,inputs){
    discouragedPer100,marginalPer100,broad,laborPeriod:period,laborForce,unemployed,unemployment,longTerm,underemployment,
    durationShare,partTimeShare})
  }
- // Rank city survey rates only. Higher unemployment lowers the weighted total.
- const strength=d=>45*d.fullTime+25*d.anyWork+0.20*d.prime+0.10*(100-d.unemployment)
+ // Score labor health from labor-force participants only (avoiding penalties for
+ // stay-at-home caregivers, students or military families): equal standardized weight
+ // on low unemployment (16+ labor force) and full-time year-round share among 25–54 workers.
+ const zSteady=standardize(cities,d=>d.steadyShare)
+ const zEmployed=standardize(cities,d=>100-d.unemployment)
+ const strength=d=>0.5*zSteady.get(d)+0.5*zEmployed.get(d)
  assignPercentiles(cities,strength,'laborScore')
  assignPercentiles(cities,d=>affordability.get(d),'affordabilityScore')
  assignPercentiles(cities,d=>-d.workerRatio,'workerAffordability')
- // Combine labor health and full-time affordability using the geometric mean of mid-percentiles
- // so strength on one axis cannot hide weakness on the other and no city collapses to zero.
+ // Full-time housing affordability is primary; cities with below-median labor health
+ // receive a smooth downside penalty (sqrt(lab / 50)) with no extra bonus above the median.
  const n=cities.length
  const mid=score=>n===1?50:((n-1)*score+50)/n
  for(const city of cities){
-  city.overall=Math.sqrt(mid(city.laborScore)*mid(city.workerAffordability))
+  city.overall=mid(city.workerAffordability)*Math.sqrt(Math.min(1,mid(city.laborScore)/50))
  }
  const overallOrder=[...cities].sort((a,b)=>b.overall-a.overall)
  overallOrder.forEach((city,i)=>{
   city.overallRank=i && overallOrder[i-1].overall===city.overall?overallOrder[i-1].overallRank:i+1
  })
+}
+
+function standardize(cities,fn){
+ const vals=cities.map(fn)
+ const mean=vals.reduce((a,b)=>a+b,0)/vals.length
+ const sd=Math.sqrt(vals.reduce((a,b)=>a+(b-mean)**2,0)/vals.length)
+ return new Map(cities.map((c,i)=>[c,sd?(vals[i]-mean)/sd:0]))
 }
 
 // The best city scores 100, the worst scores 0, and ties share their midrank.

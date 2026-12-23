@@ -106,6 +106,7 @@ records.forEach((data,i)=>{
   assert.equal(field('Full-time affordability score out of 100'),city.workerAffordability.toFixed(6))
   assert.equal(field('Overall score out of 100 (higher is better)'),city.overall.toFixed(6))
   assert.equal(field('% of residents aged 25–54 who usually worked 35+ hours a week for 50+ weeks in the past 12 months'),(100*city.fullTime).toFixed(6))
+  assert.equal(field('% of workers aged 25–54 who usually worked 35+ hours a week for 50+ weeks in the past 12 months'),(100*city.steadyShare).toFixed(6))
   assert.equal(+field('Median individual income in US dollars'),gross.current.income)
   assert.equal(+field('Estimated post-tax income in US dollars'),net.current.income)
   assert.equal(+field('Median home sale price in US dollars including condos'),city.price)
@@ -166,11 +167,15 @@ const laborInputs=JSON.parse(await readFile(join(base,'../data/labor/inputs.json
 assert.equal(Object.keys(laborInputs.states).length,51)
 assert.equal(Object.keys(laborInputs.cities).length,cities.length)
 const laborOrder=distribution(cities,'laborScore').ranked
-const burden=d=>{
- const c=laborInputs.cities[d.geoid]
- return 45*(1-c.fullTimeWorkers/c.workPopulation)+25*(1-c.workedPastYear/c.workPopulation)
-  +20*(1-c.primeEmployed/c.primePopulation)+10*c.unemployed/c.laborForce
+const zMap=fn=>{
+ const vals=cities.map(fn)
+ const mean=vals.reduce((a,b)=>a+b,0)/vals.length
+ const sd=Math.sqrt(vals.reduce((a,b)=>a+(b-mean)**2,0)/vals.length)
+ return new Map(cities.map((c,i)=>[c.geoid,sd?(vals[i]-mean)/sd:0]))
 }
+const zSteady=zMap(d=>{const c=laborInputs.cities[d.geoid];return c.fullTimeWorkers/c.workedPastYear})
+const zEmp=zMap(d=>{const c=laborInputs.cities[d.geoid];return 100*(1-c.unemployed/c.laborForce)})
+const laborStrength=d=>0.5*zSteady.get(d.geoid)+0.5*zEmp.get(d.geoid)
 const closeEnough=(a,b)=>assert.ok(Math.abs(a-b)<1e-9)
 for(const [i,d] of laborOrder.entries()){
  const c=laborInputs.cities[d.geoid],s=laborInputs.states[d.state]
@@ -178,7 +183,8 @@ for(const [i,d] of laborOrder.entries()){
  assert.equal(c.employed+c.unemployed,c.laborForce)
  assert.equal(d.workedPastYear,c.workedPastYear)
  closeEnough(d.anyWork,c.workedPastYear/c.workPopulation)
- assert.ok(d.fullTime<=d.anyWork && d.anyWork<=1)
+ closeEnough(d.steadyShare,c.fullTimeWorkers/c.workedPastYear)
+ assert.ok(d.fullTime<=d.anyWork && d.anyWork<=1 && d.steadyShare>0 && d.steadyShare<=1)
  closeEnough(d.unemployment,100*c.unemployed/c.laborForce)
  closeEnough(d.longTerm,d.unemployment*s.longTermThousands/s.unemployedThousands)
  closeEnough(d.underemployment,(100-d.unemployment)*(s.u6-s.u5)/(100-s.u5))
@@ -189,8 +195,8 @@ for(const [i,d] of laborOrder.entries()){
  closeEnough(100*(s.u3+d.discouragedPer100)/(100+d.discouragedPer100),s.u4)
  closeEnough(100*(s.u3+d.marginalPer100)/(100+d.marginalPer100),s.u5)
  closeEnough(100*(d.unemployment+d.underemployment+d.marginalPer100)/(100+d.marginalPer100),d.broad)
- if(i)assert.ok(burden(laborOrder[i-1])<=burden(d))
- const points=cities.reduce((sum,p)=>sum+(p===d?0:burden(p)>burden(d)?1:burden(p)===burden(d)?0.5:0),0)
+ if(i)assert.ok(laborStrength(laborOrder[i-1])>=laborStrength(d))
+ const points=cities.reduce((sum,p)=>sum+(p===d?0:laborStrength(p)<laborStrength(d)?1:laborStrength(p)===laborStrength(d)?0.5:0),0)
  closeEnough(d.laborScore,100*points/(cities.length-1))
 }
 assert.match(csv,/Modeled long-term unemployment/)
@@ -232,7 +238,7 @@ for(const [i,d] of overallOrder.entries()){
  const wBeat=workerRatios.filter(v=>v>d.workerRatio).length
  const wTies=workerRatios.filter(v=>v===d.workerRatio).length-1
  closeEnough(d.workerAffordability,100*(wBeat+wTies/2)/(cities.length-1))
- closeEnough(d.overall,Math.sqrt(midPct(d.laborScore)*midPct(d.workerAffordability)))
+ closeEnough(d.overall,midPct(d.workerAffordability)*Math.sqrt(Math.min(1,midPct(d.laborScore)/50)))
  assert.equal(d.overallRank,1+cities.filter(c=>c.overall>d.overall).length)
  assert.ok(d.overall>0 && d.overall<100)
  assert.equal(d.overallRank,overallOrder.findIndex(x=>x.overall===d.overall)+1)
@@ -261,15 +267,22 @@ const tieSample=Array.from({length:3},()=>structuredClone(cities[0]))
 tieSample[2].price*=2
 addLabor(tieSample,laborInputs)
 assert.deepEqual(tieSample.map(d=>d.overallRank),[1,1,3])
-closeEnough(tieSample[0].overall,Math.sqrt(50*(200/3)))
+closeEnough(tieSample[0].overall,200/3)
 closeEnough(tieSample[1].overall,tieSample[0].overall)
-closeEnough(tieSample[2].overall,Math.sqrt(50*(50/3)))
-// Non-compensatory check: a balanced city must outrank an extreme one-sided city.
+closeEnough(tieSample[2].overall,50/3)
+// Changing population outside the workforce must not affect labor health.
+const moreStayAtHome=structuredClone(laborInputs)
+moreStayAtHome.cities[cities[0].geoid].workPopulation*=2
+const demogRerated=cities.map(d=>({...d}))
+addLabor(demogRerated,moreStayAtHome)
+assert.deepEqual(demogRerated.map(d=>d.laborScore),cities.map(d=>d.laborScore))
+// Verify asymmetric affordability-first + downside-penalty behavior.
 const detroit=cities.find(d=>d.city==='Detroit')
-const desMoines=cities.find(d=>d.city==='Des Moines')
-assert.equal(desMoines.overallRank,1)
+const sanAntonio=cities.find(d=>d.city==='San Antonio')
+const seattle=cities.find(d=>d.city==='Seattle')
+assert.ok(sanAntonio.overallRank<seattle.overallRank)
 assert.ok(detroit.overallRank>100)
-for(const [name,gross,rank] of [['Des Moines',55001,1],['Pittsburgh',63821,2],['Omaha',58515,3],['Seattle',103060,68],['San Antonio',49443,76],['Detroit',46600,113]]){
+for(const [name,gross,rank] of [['Wilmington',75395,1],['Pittsburgh',63821,2],['St. Louis',62118,3],['San Antonio',49443,40],['Seattle',103060,86],['Detroit',46600,101]]){
  const d=cities.find(d=>d.city===name)
  assert.equal(d.workerGross,gross)
  assert.equal(d.overallRank,rank)
@@ -296,15 +309,15 @@ for(const post of [true,false])for(const change of [false,true]){
    assert.equal(rows[id-1].full,name)
   }
   if(metric==='overall'){
-   assert.match(html,/4 cities rank in the top quarter/)
-   assert.match(html,/Des Moines.*first overall/)
+   assert.match(html,/5 cities rank in the top quarter/)
+   assert.match(html,/Wilmington.*first overall/)
    assert.match(html,/Detroit.*last among 116 cities/)
    assert.ok(html.includes(overallOrder[0].workerRatio.toFixed(2)+'×'))
    const q=quadrantPlot({...state,city:rows[0],mark:()=>'#37d59c'},stats)
    assert.doesNotMatch(q,/NaN|undefined|Infinity/)
    assert.equal((q.match(/class="q-dot/g)||[]).length,cities.length)
   }
-  if(metric==='laborScore')assert.match(html,/78\.6%.*18 of the 50 cities/)
+  if(metric==='laborScore')assert.match(html,/83\.1%.*12 of the 50 cities/)
   if(metric==='ratio'){
    const expected=rows.filter(d=>change?d.ratio>=0.05:d.ratio>=10).length
    assert.ok(findings[0].title.endsWith(expected+' cities'))
@@ -325,7 +338,7 @@ for(const post of [true,false])for(const change of [false,true]){
     ?1+rows.filter(c=>c.workerAffordability>city.workerAffordability).length
     :1+rows.filter(c=>(post?c.post:c.pre).current.ratio<current.ratio).length
    assert.equal(outlook.housingRank,expectedHousingRank)
-   assert.ok(outlook.work.includes((100*city.fullTime).toFixed(1)+'%'))
+   assert.ok(outlook.work.includes((100*city.steadyShare).toFixed(1)+'%'))
    if(metric==='overall'){
     assert.ok(outlook.housing.includes(city.workerRatio.toFixed(2)+'×'))
     assert.ok(outlook.housing.includes('$'+city.workerNet.toLocaleString('en-US')))
@@ -336,16 +349,16 @@ for(const post of [true,false])for(const change of [false,true]){
    }
    assert.ok(outlook.headline&&outlook.advice)
    if(city.city==='San Antonio'){
-    assert.equal(outlook.laborRank,98)
+    assert.equal(outlook.laborRank,87)
     assert.equal(outlook.housingRank,metric==='overall'?25:post?24:29)
     assert.match(outlook.advice,/full-time offer before moving/)
-    assert.match(outlook.work,/62\.2%.*65\.9%/)
+    assert.match(outlook.work,/6\.1%.*75\.0%.*75\.9%/)
     assert.match(outlook.housing,/\$252,467/)
     if(metric==='overall')assert.match(chart,/3\.0%.*less affordable/)
    }
-   if(metric==='overall'&&city.city==='Seattle')assert.match(outlook.headline,/Housing is the harder part/)
+   if(metric==='overall'&&city.city==='Seattle')assert.match(outlook.headline,/Check housing costs first/)
    if(metric==='overall'&&city.city==='Fargo')assert.match(outlook.headline,/Jobs and housing look favorable/)
-   if(metric==='overall'&&city.city==='Des Moines')assert.match(outlook.headline,/Jobs and housing look favorable/)
+   if(metric==='overall'&&city.city==='Wilmington')assert.match(outlook.headline,/Jobs and housing look favorable/)
    if(metric==='overall'&&city.city==='Detroit')assert.match(outlook.headline,/Line up a job first/)
   }
  }

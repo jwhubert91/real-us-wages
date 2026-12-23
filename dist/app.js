@@ -15,17 +15,18 @@ const amount=(v,k)=>v==null?'—':k==='ratio'?v.toFixed(1)+'×':k==='share'?v.to
 const laborLabel=d=>['Weak','Below average','Typical','Above average','Strong'][Math.min(4,Math.floor(Math.round(d.laborScore)/20))]
 const laborRate=v=>v.toFixed(1)+'%'
 const workLabel='Worked 35+ hours a week for 50+ weeks'
-// Share of the labor health rank that each measure carries, in percent.
-const laborWeights={fullTime:45,anyWork:25,prime:20,unemployment:10}
-const workDefinition='residents aged 25–54 who usually worked at least 35 hours a week for 50 to 52 weeks in the past 12 months'
+// Standardized share of the labor health rank that each measure carries, in percent.
+const laborWeights={steadyShare:50,unemployment:50}
+const workDefinition='workers aged 25–54 who usually worked at least 35 hours a week for 50 to 52 weeks in the past 12 months'
 const info={
  workerNet:{short:'Post-tax full-time pay'},
  workerRatio:{short:'Price / full-time pay'},
  workerAffordability:{short:'Full-time affordability'},
  overall:{label:'Overall rank',short:'Overall rank'},
  affordabilityScore:{short:'Affordability rank'},
+ steadyShare:{short:'Full-time share of workers · Ages 25–54'},
  anyWork:{short:'Worked in past 12 months · Ages 25–54'},
- fullTime:{short:workLabel+' · Ages 25–54'},
+ fullTime:{short:workLabel+' · All ages 25–54'},
  laborScore:{label:'Labor health rank',short:'Labor health rank'},
  prime:{short:'Employed · Ages 25–54'},broad:{short:'Broad unemployment · estimated'},discouragedPer100:{short:'Discouraged per 100 · estimated'},
  unemployment:{short:'Unemployment'},longTerm:{short:'Long-term · estimated'},underemployment:{short:'Underemployment · estimated'},
@@ -68,7 +69,7 @@ const laborEnds=[...rankEnds.slice(0,-1),places.length-laborTail,places.length]
 function format(v,k=ui.metric){
  if(k==='workerRatio')return v.toFixed(2)+'×'
  if(isScore(k))return 'Score '+Math.round(v)+'/100'
- if(k==='fullTime'||k==='anyWork')return laborRate(100*v)
+ if(k==='steadyShare'||k==='fullTime'||k==='anyWork')return laborRate(100*v)
  if(k==='discouragedPer100')return v.toFixed(1)
  if(['broad','prime','unemployment','longTerm','underemployment'].includes(k))return laborRate(v)
  return ui.change?percent(v):amount(v,k)}
@@ -168,7 +169,7 @@ function legend(){
   const ends=ui.labor?laborEnds:rankEnds
   $('#scale').innerHTML=ends.map((end,i)=>`<div><span class="dot" style="--color:${marks[i]}"></span>${i?ends[i-1]+1:1}–${end}</div>`).join('')
   $('#ratio-guide').hidden=false
-  $('#ratio-guide').textContent=ui.overall?'Balances labor health and full-time housing affordability':'Based on four city employment measures'
+  $('#ratio-guide').textContent=ui.overall?'Full-time affordability, discounted where labor health is below typical':'Based on unemployment and steady full-time work among active workers'
   return
  }
  const k=ui.metric,desc=info[k]
@@ -306,20 +307,22 @@ function laborReadout(d){
   <div class="numbers"><b>${format(d[key],key)}</b><small>≈ ${int(Math.round(d[key]*base/10000)*100)} people</small></div></div>`
  const factor=(key,title,weight,group,period)=>`<div class="other"><div>${title}<small>${group} · ${period}</small></div>
   <div class="numbers"><b>${format(d[key],key)}</b><small>${weight}% weight</small></div></div>`
+ const context=(key,title,group,period)=>`<div class="other"><div>${title}<small>${group} · ${period}</small></div>
+  <div class="numbers"><b>${format(d[key],key)}</b></div></div>`
  return `<div class="lead">
    ${rankHeading(d)}
-   <div class="basis"><b style="color:${color(d)}">${laborLabel(d)}</b> · Based on four employment measures</div>
+   <div class="basis"><b style="color:${color(d)}">${laborLabel(d)}</b> · Based on unemployment and worker steadiness</div>
   </div>
   <div class="other-values">
-   ${factor('fullTime',workLabel,laborWeights.fullTime,'Ages 25–54',d.laborPeriod)}
-   ${factor('anyWork','Worked at any point in the past 12 months',laborWeights.anyWork,'Ages 25–54',d.laborPeriod)}
-   ${factor('prime','Employed at the time of the survey',laborWeights.prime,'Civilians aged 25–54',d.primePeriod)}
+   ${factor('steadyShare','Full-time all year among workers',laborWeights.steadyShare,'Workers aged 25–54',d.laborPeriod)}
    ${factor('unemployment','Unemployment',laborWeights.unemployment,'Civilian labor force, ages 16+',d.laborPeriod)}
   </div>
   <details class="supplement">
-   <summary>Estimates using state data</summary>
-   <p class="labor-note">These estimates do not affect the labor health rank. They apply 2025 statewide shares to city counts. Actual local figures can differ.</p>
+   <summary>Population context &amp; state estimates</summary>
+   <p class="labor-note">These figures do not affect the labor health rank. Population-wide rates include stay-at-home caregivers, students and military families; state-based rates apply 2025 statewide shares to city counts.</p>
    <div class="other-values">
+    ${context('fullTime',workLabel,'All residents aged 25–54',d.laborPeriod)}
+    ${context('prime','Employed at the time of the survey','Civilians aged 25–54',d.primePeriod)}
     ${estimate('broad','Broad unemployment','Estimated · The BLS “U-6” rate',d.laborForce*(1+d.marginalPer100/100))}
     ${estimate('discouragedPer100','Discouraged workers','Estimated per 100 in the labor force')}
     ${estimate('longTerm','Long-term unemployment','Estimated · Out of work 27+ weeks')}
@@ -331,9 +334,9 @@ function laborReadout(d){
 function laborDialog(){
  const d=ui.city
  showDialog('Labor health · '+d.full,`<div class="prose"><p><b>Labor health rank ${rankNumber(d,'laborScore')} of ${places.length}</b> · ${laborLabel(d)}</p>
- <p>Of ${int(d.workPopulation)} residents aged 25–54, ${int(d.workedPastYear)} worked at some point in the past year and ${int(d.fullTimeWorkers)} usually worked 35+ hours per week for 50+ weeks (${link(workSource(d),'Census '+d.laborPeriod)}).</p>
- <p>The ${link('https://data.census.gov/table/ACSDT'+(d.laborPeriod==='2025'?'1Y2025':'5Y2024')+'.B23025?g=160XX00US'+d.geoid,'city survey')} for ${d.laborPeriod} estimates ${int(d.unemployed)} unemployed people in a civilian labor force of ${int(d.laborForce)}.</p>
- <p>Of ${int(d.primePopulation)} civilians aged 25–54, ${int(d.primeEmployed)} were employed (${link('https://data.census.gov/table/ACSDT'+(d.primePeriod==='2025'?'1Y2025':'5Y2024')+'.'+d.primeTable+'?g=160XX00US'+d.geoid,'Census '+d.primePeriod)}).</p>
+ <p>Among ${int(d.workedPastYear)} residents aged 25–54 who worked in the past year, ${int(d.fullTimeWorkers)} (${format(d.steadyShare,'steadyShare')}) usually worked 35+ hours per week for 50+ weeks (${link(workSource(d),'Census '+d.laborPeriod)}).</p>
+ <p>The ${link('https://data.census.gov/table/ACSDT'+(d.laborPeriod==='2025'?'1Y2025':'5Y2024')+'.B23025?g=160XX00US'+d.geoid,'city survey')} for ${d.laborPeriod} estimates ${int(d.unemployed)} unemployed people (${laborRate(d.unemployment)}) in a civilian labor force of ${int(d.laborForce)}.</p>
+ <p>For broader population context (not scored): ${format(d.fullTime,'fullTime')} of all ${int(d.workPopulation)} residents aged 25–54 worked full time all year, and ${int(d.primeEmployed)} of ${int(d.primePopulation)} civilians aged 25–54 (${laborRate(d.prime)}) were employed at survey time (${link('https://data.census.gov/table/ACSDT'+(d.primePeriod==='2025'?'1Y2025':'5Y2024')+'.'+d.primeTable+'?g=160XX00US'+d.geoid,'Census '+d.primePeriod)}).</p>
  ${$('#about').content.querySelector('.labor-method').innerHTML}
  <h3>How statewide shares apply to ${d.city}</h3>
  <p>We estimate that about ${int(Math.round(d.marginalPer100*d.laborForce/10000)*100)} residents of working age want a job and looked for one in the past year, but not in the last four weeks. About ${int(Math.round(d.discouragedPer100*d.laborForce/10000)*100)} of them are discouraged workers, who stopped looking because they saw poor prospects.</p>
@@ -342,21 +345,24 @@ function laborDialog(){
 }
 const workSource=d=>'https://data.census.gov/table/ACSDT'+(d.laborPeriod==='2025'?'1Y2025':'5Y2024')+'.B23027?g=160XX00US'+d.geoid
 function overallReadout(d){
+ const n=places.length,labMid=((n-1)*d.laborScore+50)/n
+ const penalty=labMid<50?Math.round((1-Math.sqrt(labMid/50))*100):0
+ const laborNote=penalty?`${laborLabel(d)} · −${penalty}% labor discount`:`${laborLabel(d)} · No labor discount`
  const component=(key,label,note)=>`<button class="score-part ${key==='laborScore'?'labor-link':'affordability-link'}" data-part="${key}">
   <span>${label}<small>${note}</small></span>
   <span class="component-rank"><b style="color:${color(d,key)}">${rank(d,key)}</b><small>${format(d[key],key)}</small></span>${icon('right')}</button>`
  return `<div class="lead">
   ${rankHeading(d)}
-  <div class="basis"><b>Score ${Math.round(d.overall)}/100</b> · Balances steady work and home affordability</div>
+  <div class="basis"><b>Score ${Math.round(d.overall)}/100</b> · Full-time affordability with weak-labor penalty</div>
  </div>
  <div class="other-values">
-  ${component('laborScore','Labor health',laborLabel(d)+' · '+format(d.fullTime,'fullTime')+' full time')}
   ${component('workerAffordability','Full-time affordability',format(d.workerRatio,'workerRatio')+' full-time pay')}
+  ${component('laborScore','Labor health',laborNote)}
  </div>
  <div class="other-values">
   <div class="other"><div>Median home price<small>${link(d.link,d.period)}</small></div><b class="numbers">${cash(d.price)}</b></div>
   <div class="other"><div>Post-tax full-time pay<small>35+ hours a week for 50+ weeks · ${d.laborPeriod}</small></div><b class="numbers">${cash(d.workerNet)}</b></div>
-  <div class="other"><div>Full-time work share<small>Residents aged 25–54 · ${d.laborPeriod}</small></div><b class="numbers">${format(d.fullTime,'fullTime')}</b></div>
+  <div class="other"><div>Unemployment · Worker steadiness<small>${d.laborPeriod} labor force &amp; 25–54 workers</small></div><b class="numbers">${laborRate(d.unemployment)} · ${format(d.steadyShare,'steadyShare')}</b></div>
  </div>
  <button class="assumptions overall-help">How we calculate overall rank ${icon('right')}</button>`
 }
@@ -364,11 +370,15 @@ function overallDialog(){
  const d=ui.city,n=places.length
  const mid=score=>((n-1)*score+50)/n
  const labMid=mid(d.laborScore),affMid=mid(d.workerAffordability)
+ const factor=Math.sqrt(Math.min(1,labMid/50))
+ const formula=labMid>=50
+  ?`Labor health (${labMid.toFixed(1)}) is at or above the 116-city median (50), so no downside discount applies:<br>Overall score ≈ ${d.overall.toFixed(1)} / 100`
+  :`Labor health (${labMid.toFixed(1)}) is below the 116-city median (50), applying a smooth downside factor √(${labMid.toFixed(1)} ÷ 50) ≈ ${factor.toFixed(2)}:<br>${affMid.toFixed(1)} × ${factor.toFixed(2)} ≈ ${d.overall.toFixed(1)} / 100`
  showDialog('Overall rank · '+d.full,`<div class="prose">
   <p><b>Overall rank ${rankNumber(d,'overall')} of ${n}</b> · Score ${Math.round(d.overall)}/100</p>
-  <p><b>Labor health:</b> Rank ${rankNumber(d,'laborScore')} of ${n} (score ${d.laborScore.toFixed(1)}/100, mid-percentile ${labMid.toFixed(1)}). In ${d.laborPeriod}, ${format(d.fullTime,'fullTime')} of residents aged 25–54 usually worked 35+ hours a week for 50+ weeks.</p>
   <p><b>Full-time affordability:</b> Rank ${rankNumber(d,'workerAffordability')} of ${n} (score ${d.workerAffordability.toFixed(1)}/100, mid-percentile ${affMid.toFixed(1)}). The ${d.laborPeriod} survey puts median full-time, year-round earnings at ${cash(d.workerGross)} (±${cash(d.workerMargin)}); estimated income taxes of ${cash(d.workerGross-d.workerNet)} leave ${cash(d.workerNet)}. At ${cash(d.price)}, a median home costs ${d.workerRatio.toFixed(2)}× that pay.</p>
-  <p><b>Overall score (geometric mean)</b><br>√(${labMid.toFixed(1)} × ${affMid.toFixed(1)}) ≈ ${d.overall.toFixed(1)} / 100</p>
+  <p><b>Labor health:</b> Rank ${rankNumber(d,'laborScore')} of ${n} (score ${d.laborScore.toFixed(1)}/100, mid-percentile ${labMid.toFixed(1)}). In ${d.laborPeriod}, unemployment was ${laborRate(d.unemployment)} and ${format(d.steadyShare,'steadyShare')} of workers aged 25–54 worked full time all year.</p>
+  <p><b>Overall score</b><br>${formula}</p>
   ${$('#about').content.querySelector('.overall-method').innerHTML}
   <p>${link('https://data.census.gov/table/ACSDT'+(d.laborPeriod==='2025'?'1Y2025':'5Y2024')+'.B24022?g=160XX00US'+d.geoid,'Worker earnings · '+d.laborPeriod)} · ${link(workSource(d),'Work history · '+d.laborPeriod)} · ${link(d.link,'Home sales · '+d.period)}</p></div>`)
 }
@@ -509,10 +519,10 @@ function renderConclusions(){
  $('#finding-metric').value=ui.metric
  const basis=ui.post?'Estimated post-tax income':'Pre-tax income'
  const time=ui.change?'Change over the past 10 years':'Latest figures'
- $('#finding-scope').textContent=ui.overall?'Labor health and full-time housing affordability':ui.labor?'Census surveys of city residents · Latest figures':basis+' · '+time
+ $('#finding-scope').textContent=ui.overall?'Full-time affordability with a smooth weak-labor penalty':ui.labor?'Census surveys of active workers & job seekers · Latest figures':basis+' · '+time
  $('#all-findings').textContent='Across all '+places.length+' cities'
  $('#findings').innerHTML=conclusions(ui,stats).map(f=>`<article><h4>${f.title}</h4><p>${f.body}</p></article>`).join('')
- $('#finding-note').textContent=ui.overall?'Overall ranks the geometric mean of each city’s labor health and full-time affordability mid-percentiles, so strength in one cannot hide weakness in the other. Close ranks can fall within survey margins of error.':ui.labor?`Employment figures are from ${usualPeriod} surveys, or 2020–2024 for a few smaller cities. Labor health ranks compare cities with each other and leave out the estimates based on state data.`:
+ $('#finding-note').textContent=ui.overall?'Overall starts with full-time housing affordability and applies a smooth downside discount √(labor ÷ 50) only where labor health falls below the median. Labor health scores active workers and job seekers, not stay-at-home caregivers or military families. Close ranks can fall within survey margins of error.':ui.labor?`Employment figures are from ${usualPeriod} surveys, or 2020–2024 for a few smaller cities. Labor health scores active participants only and leaves out population-wide rates and state-based estimates.`:
   ui.change?'Dollar changes are not adjusted for inflation. Changes under 0.05% count as nearly unchanged. New Orleans uses approximate price history.':
   'Each city counts equally, whatever its size. Income is for one person, not a household. Counts use unrounded figures.'
 }
@@ -590,9 +600,9 @@ $('#labor-columns').onclick=()=>{
  renderRows()
 }
 function renderRows(){
- const short={workerNet:'Post-tax pay',workerRatio:'Price / pay',workerAffordability:'Affordability',affordabilityScore:'Affordability rank',anyWork:'Worked in past year',overall:'Overall rank',fullTime:workLabel,prime:'Employed 25–54',broad:'Broad',discouragedPer100:'Discouraged per 100',laborScore:'Labor rank',unemployment:'Jobless',longTerm:'Long-term',underemployment:'Underemployed',city:'City',population:'Population',income:ui.post?'Post-tax':'Income',price:'Price',ratio:'Ratio',share:'Share'}
- const columns=ui.overall?[['overall','Overall rank'],['city','City'],['laborScore','Labor health rank'],['workerAffordability','Full-time affordability'],['price','Home price'],['workerNet','Post-tax full-time pay'],['workerRatio','Price / full-time pay']]:ui.labor?
-  [['laborScore','Labor health rank'],['city','City'],['fullTime',workLabel],['anyWork','Worked in past 12 months'],['prime','Employed at survey'],['unemployment','Unemployment'],
+ const short={workerNet:'Post-tax pay',workerRatio:'Price / pay',workerAffordability:'Affordability',affordabilityScore:'Affordability rank',steadyShare:'Full-time / workers',anyWork:'Worked in past year',overall:'Overall rank',fullTime:'Full-time (all 25–54)',prime:'Employed 25–54',broad:'Broad',discouragedPer100:'Discouraged per 100',laborScore:'Labor rank',unemployment:'Jobless',longTerm:'Long-term',underemployment:'Underemployed',city:'City',population:'Population',income:ui.post?'Post-tax':'Income',price:'Price',ratio:'Ratio',share:'Share'}
+ const columns=ui.overall?[['overall','Overall rank'],['city','City'],['workerAffordability','Full-time affordability'],['laborScore','Labor health rank'],['price','Home price'],['workerNet','Post-tax full-time pay'],['workerRatio','Price / full-time pay']]:ui.labor?
+  [['laborScore','Labor health rank'],['city','City'],['steadyShare','Full-time share of workers'],['unemployment','Unemployment'],['fullTime',workLabel+' (all 25–54)'],['prime','Employed at survey (25–54)'],
    ...(showEstimates?[['broad','Estimated broad unemployment'],['discouragedPer100','Estimated discouraged per 100'],['longTerm','Estimated long-term unemployment'],['underemployment','Estimated underemployment']]:[])]:[['city','City'],['population','Population'],['income',info.income.short],['price','Home price'],['ratio',info.ratio.short],['share',info.share.short]]
  const basis=ui.post?'estimated post-tax':'pre-tax'
  $('.footnote span').hidden=ui.snapshot
@@ -604,8 +614,8 @@ function renderRows(){
  $('#labor-columns').textContent=(showEstimates?'Hide':'Show')+' supplementary estimates from state data'
  $('#rankings-title').textContent=ui.overall?'Where to work and buy a home':ui.labor?'Labor health rankings':'City rankings'
  $('#table-summary').textContent=ui.overall?
-  `Rank #1 is best among ${places.length} cities. Overall combines each city’s labor health and full-time housing affordability (median home price ÷ post-tax full-time worker earnings) using the geometric mean of their mid-percentiles, so strength in one cannot hide weakness in the other.`:ui.labor?
-  `Rank #1 is best among ${places.length} cities. The rank combines four measures: working 35+ hours a week for 50+ weeks counts for ${laborWeights.fullTime}%, working at any point in the past 12 months for ${laborWeights.anyWork}%, being employed at the time of the survey for ${laborWeights.prime}% and low unemployment for ${laborWeights.unemployment}%. The first three cover residents aged 25–54. Unemployment covers people aged 16 and older who are working or looking for work. Figures are from ${usualPeriod} unless a cell shows another period.${showEstimates?' The estimates from state data do not affect ranks.':''}`:ui.change?
+  `Rank #1 is best among ${places.length} cities. Overall starts with full-time housing affordability (median home price ÷ post-tax full-time worker earnings) and applies a smooth downside discount √(labor ÷ 50) only when labor health falls below the median.`:ui.labor?
+  `Rank #1 is best among ${places.length} cities. The rank equally weights two standardized measures of active participants: the share of workers aged 25–54 working 35+ hours a week for 50+ weeks (${laborWeights.steadyShare}%) and low unemployment in the 16+ labor force (${laborWeights.unemployment}%). Population-wide shares appear for context and do not affect ranks. Figures are from ${usualPeriod} unless a cell shows another period.${showEstimates?' State-based estimates do not affect ranks.':''}`:ui.change?
   `Ten-year changes in ${basis} income, home price and the price-to-income ratio. Population is current. A falling ratio means homes became more affordable.`:
   `${places.length} cities across 50 states and DC. The price-to-income ratio divides the median home price by one person’s ${basis} annual income.`
  const indexColumn=ui.snapshot?'':'<th scope="col">'+(by==='city'?'Row':'Rank')+'</th>'
@@ -623,11 +633,11 @@ function renderRows(){
  <tr data-num="${d.rank}">
   ${ui.snapshot?rankCell(d,ui.metric):`<td class="order-cell">${d[by]==null?'—':by==='city'?i+1:'#'+(i+1)}</td>`}
   <td><button class="row-city">${d.city}<span>, ${d.state}</span></button>${ui.labor?`<small class="ratio-note">${laborLabel(d)}</small>`:''}</td>
-  ${ui.overall?`${rankCell(d,'laborScore')}${rankCell(d,'workerAffordability')}<td>${cash(d.price)}</td><td>${cash(d.workerNet)}${period(d.laborPeriod)}</td><td><b>${d.workerRatio.toFixed(2)}×</b></td>`:ui.labor?`
-  <td>${format(d.fullTime,'fullTime')}${period(d.laborPeriod)}</td>
-  <td>${format(d.anyWork,'anyWork')}${period(d.laborPeriod)}</td>
-  <td>${laborRate(d.prime)}${period(d.primePeriod)}</td>
+  ${ui.overall?`${rankCell(d,'workerAffordability')}${rankCell(d,'laborScore')}<td>${cash(d.price)}</td><td>${cash(d.workerNet)}${period(d.laborPeriod)}</td><td><b>${d.workerRatio.toFixed(2)}×</b></td>`:ui.labor?`
+  <td>${format(d.steadyShare,'steadyShare')}${period(d.laborPeriod)}</td>
   <td>${laborRate(d.unemployment)}${period(d.laborPeriod)}</td>
+  <td>${format(d.fullTime,'fullTime')}${period(d.laborPeriod)}</td>
+  <td>${laborRate(d.prime)}${period(d.primePeriod)}</td>
   ${showEstimates?`<td class="estimate-start">${laborRate(d.broad)}</td>
   <td>${d.discouragedPer100.toFixed(1)}<small class="ratio-note">≈ ${int(Math.round(d.discouragedPer100*d.laborForce/10000)*100)} people</small></td>
   <td>${laborRate(d.longTerm)}</td><td>${laborRate(d.underemployment)}</td>`:''}`:`<td class="col-population">${int(d.population)}</td>
@@ -639,7 +649,7 @@ function renderRows(){
 $('#columns').onclick=e=>{
  const btn=e.target.closest('button');if(!btn)return
  const col=btn.dataset.sort
- dir=by===col?-dir:['workerNet','income','population','share','overall','workerAffordability','affordabilityScore','laborScore','prime','fullTime','anyWork'].includes(col)?-1:1;by=col;renderRows()
+ dir=by===col?-dir:['workerNet','income','population','share','overall','workerAffordability','affordabilityScore','laborScore','steadyShare','prime','fullTime','anyWork'].includes(col)?-1:1;by=col;renderRows()
  $('[data-sort="'+col+'"]').focus({preventScroll:true})
 }
 $('#filter').oninput=renderRows
@@ -734,13 +744,13 @@ function compare(){
    'The price-to-income ratio is '+gap+' lower in '+low.full+' than in '+high.full+'.'
   const row=(label,render)=>`<div class="compare-row"><span>${label}</span><div>${pair.map(d=>`<strong>${render(d)}</strong>`).join('')}</div></div>`
   const dates=pair.map(d=>d.full+' · Income '+incomePeriod(d)+' · Sales '+d.period).join('<br>')
-  const rankRow=k=>row(info[k].short+(k==='laborScore'?' · Latest surveys':k==='overall'?' · Balanced jobs & housing':k==='workerAffordability'?' · Post-tax full-time pay':' · Latest post-tax income'),d=>
+  const rankRow=k=>row(info[k].short+(k==='laborScore'?' · Active workers & job seekers':k==='overall'?' · Affordability & labor floor':k==='workerAffordability'?' · Post-tax full-time pay':' · Latest post-tax income'),d=>
    `<b class="compare-rank" style="color:${color(d,k)}">${rank(d,k)}</b>`)
-  const comparisonKeys=ui.labor?['laborScore','overall','workerAffordability']:['overall','laborScore','workerAffordability']
+  const comparisonKeys=ui.labor?['laborScore','overall','workerAffordability']:['overall','workerAffordability','laborScore']
   $('#comparison').innerHTML=comparisonKeys.map(rankRow).join('')+
    row('Median post-tax earnings · 35+ hours for 50+ weeks',d=>cash(d.workerNet))+
    row('Home price ÷ post-tax full-time pay',d=>d.workerRatio.toFixed(2)+'×')+
-   row('Share of '+workDefinition,d=>format(d.fullTime,'fullTime')+' <small>'+d.laborPeriod+'</small>')+
+   row('Share of '+workDefinition,d=>format(d.steadyShare,'steadyShare')+' <small>'+d.laborPeriod+'</small>')+
    ['ratio','income','price'].map(k=>row(info[k].label+' · Latest and 10-year change',d=>`${amount(d.values.current[k],k)} <small>${delta(d,k)}</small>`)).join('')+
    row((ui.post?'Post-tax income':'Income')+' as a share of price',d=>amount(d.values.current.share,'share'))+
    (ui.post?row('Estimated income taxes',d=>cash(d.tax.total)):'')+

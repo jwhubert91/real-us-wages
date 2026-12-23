@@ -115,7 +115,7 @@ ${labels}
 <div class="brand">${mark}Real US Wages</div>
 <div class="url">${site}</div>
 <h1>Where can an ordinary American find steady work and buy a home?</h1>
-<p class="intro">${n} US cities ranked by labor health and full-time housing affordability.</p>
+<p class="intro">${n} US cities ranked by full-time housing affordability, discounted where labor health is weak.</p>
 <div class="top"><h2>Top 3 of ${n} cities</h2>${top.map(d=>`<div class="row"><b>${d.overallRank}</b><div><strong>${d.city}, ${d.state}</strong><small>Score ${Math.round(d.overall)}/100 · ${d.workerRatio.toFixed(2)}× pay</small></div></div>`).join('')}</div>
 ${v.stat?`<p class="stat">In <b>${costly} of the ${n} cities</b>, a home costs 10 or more years of one person’s post-tax income.</p>`:''}
 <div class="legend"><em>Overall rank</em>${legend}<small>#1 is best</small></div>

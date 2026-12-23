@@ -34,22 +34,22 @@ function overallFindings(rows){
   finding(`${count(both.length)} rank${both.length===1?'s':''} in the top quarter for both steady work and full-time affordability`,
    both.length?(both.length>6?'The highest-ranked are ':both.length===1?'It is ':'They are ')+list(both.slice(0,6))+'.'+trend:'No city ranks in the top quarter on both measures.'),
   finding('What puts '+leader.city+' first overall?',
-   `${city(leader)} pairs a #${laborRank} labor health rank (${rate(100*leader.fullTime)} of residents aged 25–54 ${steadyWork}) with a #${affRank} full-time affordability rank (${leader.workerRatio.toFixed(2)}× post-tax full-time pay of ${dollars(leader.workerNet)} on a ${dollars(leader.price)} home). By contrast, ${city(cheapest)} has the lowest full-time price multiple (${cheapest.workerRatio.toFixed(2)}×), but ranks ${cheapestLaborRank===rows.length?'last among '+rows.length+' cities':'#'+cheapestLaborRank+' of '+rows.length} in labor health, placing it #${cheapest.overallRank} overall.`)
+   `${city(leader)} combines a #${affRank} full-time affordability rank (${leader.workerRatio.toFixed(2)}× post-tax full-time pay of ${dollars(leader.workerNet)} on a ${dollars(leader.price)} home) with above-median labor health (#${laborRank}, ${rate(leader.unemployment)} unemployment and ${rate(100*leader.steadyShare)} of workers aged 25–54 working full time all year), so no downside discount applies. By contrast, ${city(cheapest)} has the lowest full-time multiple (${cheapest.workerRatio.toFixed(2)}×), but ranks ${cheapestLaborRank===rows.length?'last among '+rows.length+' cities':'#'+cheapestLaborRank+' of '+rows.length} in labor health, dropping it to #${cheapest.overallRank} overall.`)
  ]
 }
 
 function laborFindings(rows){
  const leader=rows[0]
  const low=rows.filter(d=>d.unemployment<5)
- const gap=low.filter(d=>d.fullTime<2/3)
- const example=distribution(gap,'fullTime').ranked[0]
+ const gap=low.filter(d=>d.steadyShare<0.75)
+ const example=distribution(gap,'steadyShare').ranked[0]
  return [
   finding(`${leader.city} ranks first for labor health`,
-   `In ${city(leader)}, ${rate(leader.fullTime*100)} of residents aged 25–54 ${steadyWork}. The median across all ${rows.length} cities was ${rate(distribution(rows,'fullTime').median*100)}.`),
-  finding('Low unemployment can hide gaps in steady work',
-   `In ${gap.length} of the ${low.length} cities with unemployment below 5%, fewer than two in three residents aged 25–54 ${steadyWork}.`+
-   (example?` In ${city(example)}, only ${rate(example.fullTime*100)} did.`:'')+
-   ' The unemployment rate counts only people looking for work, so it misses part-time and part-year workers and people who aren’t looking.')
+   `In ${city(leader)}, unemployment was ${rate(leader.unemployment)} and ${rate(leader.steadyShare*100)} of workers aged 25–54 ${steadyWork}. The median across all ${rows.length} cities was ${rate(distribution(rows,'steadyShare').median*100)}.`),
+  finding('Low unemployment can still hide part-year work',
+   `In ${gap.length} of the ${low.length} cities with unemployment below 5%, fewer than three in four workers aged 25–54 ${steadyWork}.`+
+   (example?` In ${city(example)}, only ${rate(example.steadyShare*100)} did.`:'')+
+   ' Looking at active workers avoids penalizing stay-at-home caregivers or military families while still catching seasonal and part-time churn.')
  ]
 }
 
@@ -174,15 +174,20 @@ export function cityOutlook(ui,stats){
  const tied=homes.ranked.filter(p=>p.ratio===home.ratio).length-1
  const housingScore=overall?d.workerAffordability:post?d.affordabilityScore:100*(rows.length-housingRank-tied/2)/(rows.length-1)
  const [headline,advice]=outlooks[band(d.laborScore)][band(housingScore)]
- const workMedian=distribution(rows,'fullTime').median
+ const steadyMedian=distribution(rows,'steadyShare').median
  const ftMedian=distribution(rows,'workerRatio').median
  const basis=post?'estimated median post-tax':'median pre-tax'
- const work=`In the ${d.laborPeriod} Census survey, <b>${rate(100*d.fullTime)}</b> of residents aged 25–54 ${steadyWork}. The median across all ${rows.length} cities was ${rate(100*workMedian)}.`
+ const work=`In the ${d.laborPeriod} Census survey, unemployment was <b>${rate(d.unemployment)}</b> and <b>${rate(100*d.steadyShare)}</b> of workers aged 25–54 ${steadyWork}. The median across all ${rows.length} cities was ${rate(100*steadyMedian)}.`
  const housing=overall
   ?`The median home sells for <b>${dollars(d.price)}</b>. That’s <b>${d.workerRatio.toFixed(2)}×</b> the estimated median post-tax full-time pay of ${dollars(d.workerNet)} a year for one worker. The median across all ${rows.length} cities is ${ftMedian.toFixed(2)}×.`
   :`The median home sells for <b>${dollars(home.price)}</b>. That’s <b>${ratio(home.ratio)}</b> the ${basis} income of ${dollars(home.income)} a year for one person. The median across all ${rows.length} cities is ${ratio(homes.median)}.`
+ const n=rows.length,labMid=n===1?50:((n-1)*d.laborScore+50)/n
+ const penalty=labMid<50?Math.round((1-Math.sqrt(labMid/50))*100):0
  const overallNote=overall
-  ?`Overall rank #${d.overallRank} (score ${Math.round(d.overall)}/100) combines labor health (#${laborRank}) and full-time affordability (#${housingRank}) using the geometric mean of their mid-percentiles. `:''
+  ?(penalty
+   ?`Overall rank #${d.overallRank} (score ${Math.round(d.overall)}/100) starts from ${d.city}’s #${housingRank} full-time affordability rank and applies a ${penalty}% downside discount for below-median labor health (#${laborRank}). `
+   :`Overall rank #${d.overallRank} (score ${Math.round(d.overall)}/100) reflects ${d.city}’s #${housingRank} full-time affordability rank with no downside discount for labor health (#${laborRank}, at or above median). `)
+  :''
  return {headline,advice:overallNote+advice,work,housing,laborRank,housingRank,housingScore,total:rows.length}
 }
 
@@ -191,16 +196,19 @@ export function quadrantPlot(ui,stats){
  const rows=stats.overall.ranked,selected=ui.city
  const L=56,R=22,T=22,B=48,W=680-L-R,H=390-T-B
  const sx=v=>L+v/100*W,sy=v=>T+(1-v/100)*H
+ // Iso-score contours for overall = aff * sqrt(min(1, lab / 50)):
+ // curved upward below median labor (50), flat horizontal above 50.
  const curve=c=>{
   const pts=[]
-  const start=c*c/100
-  for(let i=0;i<=48;i++){
-   const x=start+(100-start)*i/48,y=c*c/x
+  const start=50*(c/100)*(c/100)
+  for(let i=0;i<=32;i++){
+   const x=start+(50-start)*i/32,y=c*Math.sqrt(50/x)
    pts.push((i?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1))
   }
+  pts.push('L'+sx(100).toFixed(1)+' '+sy(c).toFixed(1))
   return pts.join('')
  }
- const contours=[25,50,75].map(c=>`<path class="q-curve" d="${curve(c)}"/><text class="q-curve-label" x="${(sx(100)-4).toFixed(1)}" y="${(sy(c*c/100)-4).toFixed(1)}" text-anchor="end">${c}</text>`).join('')
+ const contours=[25,50,75].map(c=>`<path class="q-curve" d="${curve(c)}"/><text class="q-curve-label" x="${(sx(100)-4).toFixed(1)}" y="${(sy(c)-4).toFixed(1)}" text-anchor="end">${c}</text>`).join('')
  const ticks=[0,25,50,75,100].map(v=>
   `<text class="q-tick" x="${sx(v).toFixed(1)}" y="${T+H+18}" text-anchor="middle">${v}</text>`+
   `<text class="q-tick" x="${L-10}" y="${(sy(v)+4).toFixed(1)}" text-anchor="end">${v}</text>`
@@ -215,7 +223,7 @@ export function quadrantPlot(ui,stats){
   if(!isSel&&placed.some(([px,py])=>Math.abs(px-cx)<74&&Math.abs(py-cy)<22))return ''
   placed.push([cx,cy])
   const right=cx>L+W-120
-  const tx=cx+(right?-11:11),ty=cy+(cy<T+24?15:-9)
+  const tx=cx+(right?-11:11),ty=cy+(cy<T+26?14:-9)
   return `<text class="q-city${isSel?' selected':''}" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${right?'end':'start'}">${d.city}${isSel?' · #'+d.overallRank:''}</text>`
  }).join('')
  const orderedDots=[...rows.filter(d=>d!==selected),selected]
@@ -229,7 +237,7 @@ export function quadrantPlot(ui,stats){
   <div class="quadrant-head">
    <div>
     <h3>Steady work vs. full-time affordability</h3>
-    <p>Each dot is one of the ${rows.length} cities, colored by overall rank. Curved lines trace equal geometric-mean scores; select any city to inspect it.</p>
+    <p>Each dot is one of the ${rows.length} cities, colored by overall rank. Contours trace equal overall scores—flat above median labor health, curving up where weaker job markets apply a smooth discount.</p>
    </div>
   </div>
   <div class="quadrant-stage">
@@ -239,10 +247,10 @@ export function quadrantPlot(ui,stats){
     <line x1="${sx(50).toFixed(1)}" y1="${T}" x2="${sx(50).toFixed(1)}" y2="${T+H}" class="q-mid"/>
     <line x1="${L}" y1="${sy(50).toFixed(1)}" x2="${L+W}" y2="${sy(50).toFixed(1)}" class="q-mid"/>
     ${contours}
-    <text class="q-corner sweet" x="${L+W-10}" y="${T+16}" text-anchor="end">Strong jobs · Affordable</text>
-    <text class="q-corner" x="${L+10}" y="${T+16}" text-anchor="start">Weaker jobs · Affordable</text>
-    <text class="q-corner" x="${L+W-10}" y="${T+H-10}" text-anchor="end">Strong jobs · Pricier</text>
-    <text class="q-corner" x="${L+10}" y="${T+H-10}" text-anchor="start">Weaker jobs · Pricier</text>
+    <text class="q-corner sweet" x="${(sx(80)).toFixed(1)}" y="${T+16}" text-anchor="middle">Strong jobs · Affordable</text>
+    <text class="q-corner" x="${(sx(25)).toFixed(1)}" y="${T+16}" text-anchor="middle">Weaker jobs · Affordable</text>
+    <text class="q-corner" x="${(sx(75)).toFixed(1)}" y="${T+H-10}" text-anchor="middle">Strong jobs · Pricier</text>
+    <text class="q-corner" x="${(sx(25)).toFixed(1)}" y="${T+H-10}" text-anchor="middle">Weaker jobs · Pricier</text>
     ${ticks}
     <text class="q-axis" x="${L+W/2}" y="382" text-anchor="middle">Labor health score →</text>
     <text class="q-axis" x="15" y="${T+H/2}" text-anchor="middle" transform="rotate(-90 15 ${T+H/2})">Full-time affordability score →</text>

@@ -53,6 +53,7 @@ export const cities=[
   "workPopulation": 3741053,
   "fullTimeWorkers": 2313611,
   "fullTime": 0.6184384450046551,
+  "steadyShare": 0.7386713493235423,
   "prime": 79.30238647545335,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -69,11 +70,11 @@ export const cities=[
   "underemployment": 2.5572051827896476,
   "durationShare": 0.31990521327014215,
   "partTimeShare": 0.02748414376321353,
-  "laborScore": 16.52173913043478,
+  "laborScore": 12.173913043478262,
   "affordabilityScore": 5.217391304347826,
   "workerAffordability": 6.956521739130435,
-  "overall": 11.098614818606666,
-  "overallRank": 107
+  "overall": 3.663793103448276,
+  "overallRank": 109
  },
  {
   "rank": 2,
@@ -129,6 +130,7 @@ export const cities=[
   "workPopulation": 1754044,
   "fullTimeWorkers": 1037995,
   "fullTime": 0.5917724982953677,
+  "steadyShare": 0.6941113927097892,
   "prime": 80.63285608849354,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -145,11 +147,11 @@ export const cities=[
   "underemployment": 3.8873523067069424,
   "durationShare": 0.2967557251908397,
   "partTimeShare": 0.04162219850586979,
-  "laborScore": 12.173913043478262,
+  "laborScore": 5.217391304347826,
   "affordabilityScore": 0.8695652173913043,
   "workerAffordability": 2.608695652173913,
-  "overall": 6.141296055506468,
-  "overallRank": 114
+  "overall": 1.0100729404922204,
+  "overallRank": 115
  },
  {
   "rank": 3,
@@ -205,6 +207,7 @@ export const cities=[
   "workPopulation": 1289222,
   "fullTimeWorkers": 828981,
   "fullTime": 0.6430087292956528,
+  "steadyShare": 0.7455756848615887,
   "prime": 81.60894217051967,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -221,11 +224,11 @@ export const cities=[
   "underemployment": 2.8483388969701204,
   "durationShare": 0.2956810631229236,
   "partTimeShare": 0.03075291622481442,
-  "laborScore": 36.52173913043478,
+  "laborScore": 11.304347826086957,
   "affordabilityScore": 50.43478260869565,
   "workerAffordability": 62.608695652173914,
-  "overall": 47.85259334304853,
-  "overallRank": 56
+  "overall": 30.153165042312978,
+  "overallRank": 74
  },
  {
   "rank": 4,
@@ -281,6 +284,7 @@ export const cities=[
   "workPopulation": 1061193,
   "fullTimeWorkers": 680728,
   "fullTime": 0.6414742652844487,
+  "steadyShare": 0.7537773131994743,
   "prime": 79.93464582833865,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -297,11 +301,11 @@ export const cities=[
   "underemployment": 3.0586342272474973,
   "durationShare": 0.22103658536585366,
   "partTimeShare": 0.03259726603575184,
-  "laborScore": 26.956521739130434,
+  "laborScore": 28.695652173913043,
   "affordabilityScore": 61.73913043478261,
   "workerAffordability": 64.34782608695652,
-  "overall": 41.76143602229778,
-  "overallRank": 63
+  "overall": 48.80976202793689,
+  "overallRank": 48
  },
  {
   "rank": 5,
@@ -357,6 +361,7 @@ export const cities=[
   "workPopulation": 716997,
   "fullTimeWorkers": 476721,
   "fullTime": 0.6648856271365152,
+  "steadyShare": 0.7720965863723749,
   "prime": 81.81856233954683,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -373,11 +378,11 @@ export const cities=[
   "underemployment": 3.094134488678623,
   "durationShare": 0.16363636363636364,
   "partTimeShare": 0.032769556025369975,
-  "laborScore": 50.43478260869565,
+  "laborScore": 53.91304347826087,
   "affordabilityScore": 32.17391304347826,
   "workerAffordability": 26.956521739130434,
-  "overall": 37.00626212393323,
-  "overallRank": 72
+  "overall": 27.155172413793103,
+  "overallRank": 77
  },
  {
   "rank": 6,
@@ -433,6 +438,7 @@ export const cities=[
   "workPopulation": 689507,
   "fullTimeWorkers": 448042,
   "fullTime": 0.6498005096394961,
+  "steadyShare": 0.7660173226784841,
   "prime": 79.89511580358736,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -449,11 +455,11 @@ export const cities=[
   "underemployment": 2.0675520505419454,
   "durationShare": 0.21403508771929824,
   "partTimeShare": 0.0221752903907075,
-  "laborScore": 31.304347826086957,
+  "laborScore": 29.565217391304348,
   "affordabilityScore": 73.91304347826087,
   "workerAffordability": 86.95652173913044,
-  "overall": 52.21213759963241,
-  "overallRank": 49
+  "overall": 66.81956180908671,
+  "overallRank": 24
  },
  {
   "rank": 7,
@@ -509,6 +515,7 @@ export const cities=[
   "workPopulation": 629471,
   "fullTimeWorkers": 391311,
   "fullTime": 0.6216505605500492,
+  "steadyShare": 0.7497355977407019,
   "prime": 78.73478943171001,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -525,11 +532,11 @@ export const cities=[
   "underemployment": 3.0613382699539917,
   "durationShare": 0.22103658536585366,
   "partTimeShare": 0.03259726603575184,
-  "laborScore": 15.652173913043478,
+  "laborScore": 25.217391304347824,
   "affordabilityScore": 80,
   "workerAffordability": 79.1304347826087,
-  "overall": 35.46814065029432,
-  "overallRank": 76
+  "overall": 56.25486878760698,
+  "overallRank": 40
  },
  {
   "rank": 8,
@@ -585,6 +592,7 @@ export const cities=[
   "workPopulation": 621477,
   "fullTimeWorkers": 404184,
   "fullTime": 0.6503603512278009,
+  "steadyShare": 0.7459774315360509,
   "prime": 83.02486160307829,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -601,11 +609,11 @@ export const cities=[
   "underemployment": 3.9009446659609344,
   "durationShare": 0.2967557251908397,
   "partTimeShare": 0.04162219850586979,
-  "laborScore": 48.69565217391305,
+  "laborScore": 21.73913043478261,
   "affordabilityScore": 9.565217391304348,
   "workerAffordability": 8.695652173913043,
-  "overall": 20.99717579106655,
-  "overallRank": 98
+  "overall": 6.001881316641165,
+  "overallRank": 105
  },
  {
   "rank": 9,
@@ -661,6 +669,7 @@ export const cities=[
   "workPopulation": 595737,
   "fullTimeWorkers": 389827,
   "fullTime": 0.654360900867329,
+  "steadyShare": 0.7759542501353547,
   "prime": 79.53924622254478,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -677,11 +686,11 @@ export const cities=[
   "underemployment": 3.0817645480969142,
   "durationShare": 0.22103658536585366,
   "partTimeShare": 0.03259726603575184,
-  "laborScore": 32.17391304347826,
+  "laborScore": 59.130434782608695,
   "affordabilityScore": 26.08695652173913,
   "workerAffordability": 26.08695652173913,
-  "overall": 29.154632022561813,
-  "overallRank": 84
+  "overall": 26.29310344827586,
+  "overallRank": 78
  },
  {
   "rank": 10,
@@ -737,6 +746,7 @@ export const cities=[
   "workPopulation": 445539,
   "fullTimeWorkers": 293701,
   "fullTime": 0.659203795851766,
+  "steadyShare": 0.7677514135517989,
   "prime": 81.50156982505084,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -753,11 +763,11 @@ export const cities=[
   "underemployment": 3.092785199859319,
   "durationShare": 0.22103658536585366,
   "partTimeShare": 0.03259726603575184,
-  "laborScore": 47.82608695652174,
+  "laborScore": 58.26086956521739,
   "affordabilityScore": 68.69565217391305,
   "workerAffordability": 65.21739130434783,
-  "overall": 55.803569305248814,
-  "overallRank": 43
+  "overall": 65.08620689655173,
+  "overallRank": 28
  },
  {
   "rank": 11,
@@ -813,6 +823,7 @@ export const cities=[
   "workPopulation": 414838,
   "fullTimeWorkers": 273040,
   "fullTime": 0.6581846407513294,
+  "steadyShare": 0.772331391944604,
   "prime": 80.25539141937843,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -829,11 +840,11 @@ export const cities=[
   "underemployment": 2.90173160568029,
   "durationShare": 0.24121779859484777,
   "partTimeShare": 0.03052631578947369,
-  "laborScore": 42.608695652173914,
+  "laborScore": 65.21739130434783,
   "affordabilityScore": 76.52173913043478,
   "workerAffordability": 71.30434782608695,
-  "overall": 55.08984932105377,
-  "overallRank": 44
+  "overall": 71.12068965517241,
+  "overallRank": 19
  },
  {
   "rank": 12,
@@ -889,6 +900,7 @@ export const cities=[
   "workPopulation": 528601,
   "fullTimeWorkers": 373107,
   "fullTime": 0.7058386192988663,
+  "steadyShare": 0.7951677045637635,
   "prime": 84.9690899279554,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -905,11 +917,11 @@ export const cities=[
   "underemployment": 3.1115894805791315,
   "durationShare": 0.22103658536585366,
   "partTimeShare": 0.03259726603575184,
-  "laborScore": 81.73913043478261,
+  "laborScore": 80.8695652173913,
   "affordabilityScore": 47.82608695652174,
   "workerAffordability": 38.26086956521739,
-  "overall": 55.90336117556195,
-  "overallRank": 41
+  "overall": 38.36206896551724,
+  "overallRank": 62
  },
  {
   "rank": 13,
@@ -965,6 +977,7 @@ export const cities=[
   "workPopulation": 437199,
   "fullTimeWorkers": 287349,
   "fullTime": 0.6572499022184406,
+  "steadyShare": 0.7631381859901842,
   "prime": 81.5993546849506,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -981,11 +994,11 @@ export const cities=[
   "underemployment": 3.912844749600346,
   "durationShare": 0.2967557251908397,
   "partTimeShare": 0.04162219850586979,
-  "laborScore": 46.08695652173913,
+  "laborScore": 42.608695652173914,
   "affordabilityScore": 1.7391304347826086,
   "workerAffordability": 3.4782608695652173,
-  "overall": 13.375966076881811,
-  "overallRank": 102
+  "overall": 3.583794736075188,
+  "overallRank": 110
  },
  {
   "rank": 14,
@@ -1041,6 +1054,7 @@ export const cities=[
   "workPopulation": 448534,
   "fullTimeWorkers": 317400,
   "fullTime": 0.7076386628438424,
+  "steadyShare": 0.7976497729437398,
   "prime": 85.57333922896721,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -1057,11 +1071,11 @@ export const cities=[
   "underemployment": 2.004528848519478,
   "durationShare": 0.2393617021276596,
   "partTimeShare": 0.020920502092050212,
-  "laborScore": 85.21739130434783,
+  "laborScore": 88.69565217391305,
   "affordabilityScore": 55.65217391304348,
   "workerAffordability": 42.608695652173914,
-  "overall": 60.19531971883128,
-  "overallRank": 33
+  "overall": 42.672413793103445,
+  "overallRank": 56
  },
  {
   "rank": 15,
@@ -1117,6 +1131,7 @@ export const cities=[
   "workPopulation": 426592,
   "fullTimeWorkers": 275725,
   "fullTime": 0.6463435788763033,
+  "steadyShare": 0.7368622189915229,
   "prime": 82.99605991931767,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -1133,11 +1148,11 @@ export const cities=[
   "underemployment": 2.41779124268546,
   "durationShare": 0.18815331010452963,
   "partTimeShare": 0.025450689289501584,
-  "laborScore": 49.56521739130435,
+  "laborScore": 36.52173913043478,
   "affordabilityScore": 75.65217391304348,
   "workerAffordability": 77.3913043478261,
-  "overall": 61.84255881556102,
-  "overallRank": 32
+  "overall": 66.04584703114885,
+  "overallRank": 26
  },
  {
   "rank": 16,
@@ -1193,6 +1208,7 @@ export const cities=[
   "workPopulation": 378361,
   "fullTimeWorkers": 258303,
   "fullTime": 0.6826892835149501,
+  "steadyShare": 0.767511722023141,
   "prime": 83.90816151089128,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -1209,11 +1225,11 @@ export const cities=[
   "underemployment": 2.572684517193722,
   "durationShare": 0.1721311475409836,
   "partTimeShare": 0.02722513089005235,
-  "laborScore": 69.56521739130434,
+  "laborScore": 52.17391304347826,
   "affordabilityScore": 92.17391304347827,
   "workerAffordability": 88.69565217391305,
-  "overall": 78.3072339533032,
-  "overallRank": 7
+  "overall": 88.36206896551724,
+  "overallRank": 4
  },
  {
   "rank": 17,
@@ -1269,6 +1285,7 @@ export const cities=[
   "workPopulation": 410170,
   "fullTimeWorkers": 274200,
   "fullTime": 0.6685033035083014,
+  "steadyShare": 0.75109500447863,
   "prime": 84.52778102930274,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -1285,11 +1302,11 @@ export const cities=[
   "underemployment": 3.9161874327147372,
   "durationShare": 0.2967557251908397,
   "partTimeShare": 0.04162219850586979,
-  "laborScore": 64.34782608695652,
+  "laborScore": 32.17391304347826,
   "affordabilityScore": 0,
   "workerAffordability": 1.7391304347826086,
-  "overall": 11.76495177927257,
-  "overallRank": 104
+  "overall": 1.73294051967316,
+  "overallRank": 112
  },
  {
   "rank": 18,
@@ -1345,6 +1362,7 @@ export const cities=[
   "workPopulation": 422485,
   "fullTimeWorkers": 289690,
   "fullTime": 0.68568114844314,
+  "steadyShare": 0.7585374411504402,
   "prime": 86.0180916142667,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -1361,11 +1379,11 @@ export const cities=[
   "underemployment": 3.421825835474705,
   "durationShare": 0.22,
   "partTimeShare": 0.03609341825902335,
-  "laborScore": 78.26086956521739,
+  "laborScore": 50.43478260869565,
   "affordabilityScore": 20,
   "workerAffordability": 19.130434782608695,
-  "overall": 38.90071281851205,
-  "overallRank": 68
+  "overall": 19.396551724137932,
+  "overallRank": 86
  },
  {
   "rank": 19,
@@ -1421,6 +1439,7 @@ export const cities=[
   "workPopulation": 389501,
   "fullTimeWorkers": 268178,
   "fullTime": 0.6885168459131042,
+  "steadyShare": 0.7696997006477833,
   "prime": 85.3229250101087,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -1437,11 +1456,11 @@ export const cities=[
   "underemployment": 3.3274462128211257,
   "durationShare": 0.22900763358778625,
   "partTimeShare": 0.03466386554621848,
-  "laborScore": 76.52173913043478,
+  "laborScore": 74.78260869565217,
   "affordabilityScore": 33.91304347826087,
   "workerAffordability": 23.47826086956522,
-  "overall": 42.528492931895244,
-  "overallRank": 60
+  "overall": 23.70689655172414,
+  "overallRank": 80
  },
  {
   "rank": 20,
@@ -1497,6 +1516,7 @@ export const cities=[
   "workPopulation": 341288,
   "fullTimeWorkers": 247589,
   "fullTime": 0.725454747896205,
+  "steadyShare": 0.7911000485672657,
   "prime": 88.52845690443262,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -1513,11 +1533,11 @@ export const cities=[
   "underemployment": 2.22184220931597,
   "durationShare": 0.176,
   "partTimeShare": 0.023060796645702306,
-  "laborScore": 98.26086956521739,
+  "laborScore": 89.56521739130434,
   "affordabilityScore": 48.69565217391305,
   "workerAffordability": 40.869565217391305,
-  "overall": 63.29752753209698,
-  "overallRank": 26
+  "overall": 40.94827586206897,
+  "overallRank": 59
  },
  {
   "rank": 21,
@@ -1573,6 +1593,7 @@ export const cities=[
   "workPopulation": 299471,
   "fullTimeWorkers": 199782,
   "fullTime": 0.667116348494512,
+  "steadyShare": 0.7744779168621126,
   "prime": 82.71348536577953,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -1589,11 +1610,11 @@ export const cities=[
   "underemployment": 2.5159053946910066,
   "durationShare": 0.22077922077922077,
   "partTimeShare": 0.026232948583420776,
-  "laborScore": 55.65217391304348,
+  "laborScore": 75.65217391304348,
   "affordabilityScore": 86.95652173913044,
   "workerAffordability": 78.26086956521739,
-  "overall": 65.86370507085013,
-  "overallRank": 21
+  "overall": 78.01724137931035,
+  "overallRank": 13
  },
  {
   "rank": 22,
@@ -1649,6 +1670,7 @@ export const cities=[
   "workPopulation": 344405,
   "fullTimeWorkers": 242042,
   "fullTime": 0.7027830606408153,
+  "steadyShare": 0.8031416635420365,
   "prime": 82.8535423263793,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -1665,11 +1687,11 @@ export const cities=[
   "underemployment": 2.9923600363963323,
   "durationShare": 0.28,
   "partTimeShare": 0.03225806451612903,
-  "laborScore": 70.43478260869566,
+  "laborScore": 51.30434782608695,
   "affordabilityScore": 31.304347826086957,
   "workerAffordability": 30.434782608695652,
-  "overall": 46.36977533058872,
-  "overallRank": 57
+  "overall": 30.603448275862068,
+  "overallRank": 72
  },
  {
   "rank": 23,
@@ -1725,6 +1747,7 @@ export const cities=[
   "workPopulation": 266631,
   "fullTimeWorkers": 164638,
   "fullTime": 0.6174750872929254,
+  "steadyShare": 0.7653131900058106,
   "prime": 75.40421059139952,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -1741,11 +1764,11 @@ export const cities=[
   "underemployment": 3.0790610678554966,
   "durationShare": 0.22103658536585366,
   "partTimeShare": 0.03259726603575184,
-  "laborScore": 8.695652173913043,
+  "laborScore": 49.56521739130435,
   "affordabilityScore": 65.21739130434783,
   "workerAffordability": 70.43478260869566,
-  "overall": 25.21828013156909,
-  "overallRank": 92
+  "overall": 69.95512630888491,
+  "overallRank": 20
  },
  {
   "rank": 24,
@@ -1801,6 +1824,7 @@ export const cities=[
   "workPopulation": 280374,
   "fullTimeWorkers": 180292,
   "fullTime": 0.6430410808420182,
+  "steadyShare": 0.7577682042660502,
   "prime": 80.13074972835929,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -1817,11 +1841,11 @@ export const cities=[
   "underemployment": 4.176815950971193,
   "durationShare": 0.2345679012345679,
   "partTimeShare": 0.04449152542372882,
-  "laborScore": 27.82608695652174,
+  "laborScore": 33.91304347826087,
   "affordabilityScore": 27.82608695652174,
   "workerAffordability": 24.347826086956523,
-  "overall": 26.23651343712621,
-  "overallRank": 90
+  "overall": 20.27549294872581,
+  "overallRank": 85
  },
  {
   "rank": 25,
@@ -1877,6 +1901,7 @@ export const cities=[
   "workPopulation": 311024,
   "fullTimeWorkers": 206323,
   "fullTime": 0.6633668141365296,
+  "steadyShare": 0.7386749727010723,
   "prime": 83.95589892161597,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -1893,11 +1918,11 @@ export const cities=[
   "underemployment": 2.3091246239016945,
   "durationShare": 0.26256983240223464,
   "partTimeShare": 0.024287222808870114,
-  "laborScore": 63.47826086956522,
+  "laborScore": 40.869565217391305,
   "affordabilityScore": 8.695652173913043,
   "workerAffordability": 11.304347826086957,
-  "overall": 27.155172413793103,
-  "overallRank": 87
+  "overall": 10.531945117249975,
+  "overallRank": 98
  },
  {
   "rank": 26,
@@ -1953,6 +1978,7 @@ export const cities=[
   "workPopulation": 257313,
   "fullTimeWorkers": 123789,
   "fullTime": 0.4810833498501825,
+  "steadyShare": 0.6483102110075887,
   "prime": 65.87657833067121,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -1972,8 +1998,8 @@ export const cities=[
   "laborScore": 0,
   "affordabilityScore": 100,
   "workerAffordability": 100,
-  "overall": 6.551156962745975,
-  "overallRank": 113
+  "overall": 9.244746361831677,
+  "overallRank": 101
  },
  {
   "rank": 27,
@@ -2029,6 +2055,7 @@ export const cities=[
   "workPopulation": 260587,
   "fullTimeWorkers": 169645,
   "fullTime": 0.6510109867337972,
+  "steadyShare": 0.7624151723518044,
   "prime": 81.60769801285821,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -2045,11 +2072,11 @@ export const cities=[
   "underemployment": 2.585162379630507,
   "durationShare": 0.15463917525773196,
   "partTimeShare": 0.02757158006362673,
-  "laborScore": 39.130434782608695,
+  "laborScore": 37.391304347826086,
   "affordabilityScore": 72.17391304347827,
   "workerAffordability": 74.78260869565217,
-  "overall": 54.08237595393559,
-  "overallRank": 45
+  "overall": 64.57861847185684,
+  "overallRank": 29
  },
  {
   "rank": 28,
@@ -2105,6 +2132,7 @@ export const cities=[
   "workPopulation": 314487,
   "fullTimeWorkers": 193704,
   "fullTime": 0.6159364298047296,
+  "steadyShare": 0.7039020880422696,
   "prime": 82.95402858224313,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -2121,11 +2149,11 @@ export const cities=[
   "underemployment": 3.135925120832839,
   "durationShare": 0.2605042016806723,
   "partTimeShare": 0.03315508021390374,
-  "laborScore": 29.565217391304348,
+  "laborScore": 10.434782608695652,
   "affordabilityScore": 26.956521739130434,
   "workerAffordability": 34.78260869565217,
-  "overall": 32.22397188200978,
-  "overallRank": 81
+  "overall": 16.208321543471122,
+  "overallRank": 91
  },
  {
   "rank": 29,
@@ -2181,6 +2209,7 @@ export const cities=[
   "workPopulation": 240115,
   "fullTimeWorkers": 148972,
   "fullTime": 0.6204193823792766,
+  "steadyShare": 0.7521369247469265,
   "prime": 78.69440429227815,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -2197,11 +2226,11 @@ export const cities=[
   "underemployment": 2.1737787579225807,
   "durationShare": 0.176,
   "partTimeShare": 0.023060796645702306,
-  "laborScore": 14.782608695652174,
+  "laborScore": 38.26086956521739,
   "affordabilityScore": 96.52173913043478,
   "workerAffordability": 94.78260869565217,
-  "overall": 37.73706281139791,
-  "overallRank": 70
+  "overall": 82.68412572229006,
+  "overallRank": 8
  },
  {
   "rank": 30,
@@ -2257,6 +2286,7 @@ export const cities=[
   "workPopulation": 247292,
   "fullTimeWorkers": 161965,
   "fullTime": 0.6549544667842065,
+  "steadyShare": 0.7656218239918317,
   "prime": 79.91951038877541,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -2273,11 +2303,11 @@ export const cities=[
   "underemployment": 2.358942521662743,
   "durationShare": 0.1619718309859155,
   "partTimeShare": 0.025423728813559324,
-  "laborScore": 37.391304347826086,
+  "laborScore": 22.608695652173914,
   "affordabilityScore": 93.04347826086956,
   "workerAffordability": 93.91304347826087,
-  "overall": 59.224514379167985,
-  "overallRank": 37
+  "overall": 63.22381369068143,
+  "overallRank": 31
  },
  {
   "rank": 31,
@@ -2333,6 +2363,7 @@ export const cities=[
   "workPopulation": 226999,
   "fullTimeWorkers": 133380,
   "fullTime": 0.5875796809677576,
+  "steadyShare": 0.700308202815304,
   "prime": 78.56113903585478,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -2349,11 +2380,11 @@ export const cities=[
   "underemployment": 2.3477148088192963,
   "durationShare": 0.16037735849056603,
   "partTimeShare": 0.02502606882168926,
-  "laborScore": 9.565217391304348,
+  "laborScore": 6.956521739130435,
   "affordabilityScore": 90.43478260869566,
   "workerAffordability": 89.56521739130434,
-  "overall": 29.741379310344826,
-  "overallRank": 83
+  "overall": 34.15685111038291,
+  "overallRank": 67
  },
  {
   "rank": 32,
@@ -2409,6 +2440,7 @@ export const cities=[
   "workPopulation": 221665,
   "fullTimeWorkers": 149248,
   "fullTime": 0.673304310558726,
+  "steadyShare": 0.7627419214710256,
   "prime": 84.27008641711812,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -2425,11 +2457,11 @@ export const cities=[
   "underemployment": 3.12409126344403,
   "durationShare": 0.1951219512195122,
   "partTimeShare": 0.0327349524815206,
-  "laborScore": 66.95652173913044,
+  "laborScore": 64.34782608695652,
   "affordabilityScore": 52.17391304347826,
   "workerAffordability": 60.869565217391305,
-  "overall": 63.72170981715261,
-  "overallRank": 24
+  "overall": 60.775862068965516,
+  "overallRank": 32
  },
  {
   "rank": 33,
@@ -2485,6 +2517,7 @@ export const cities=[
   "workPopulation": 227557,
   "fullTimeWorkers": 129625,
   "fullTime": 0.5696374974182293,
+  "steadyShare": 0.707019744736555,
   "prime": 76.28247160453623,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -2501,11 +2534,11 @@ export const cities=[
   "underemployment": 3.850702651090073,
   "durationShare": 0.2967557251908397,
   "partTimeShare": 0.04162219850586979,
-  "laborScore": 3.4782608695652173,
+  "laborScore": 4.3478260869565215,
   "affordabilityScore": 25.217391304347824,
   "workerAffordability": 32.17391304347826,
-  "overall": 11.198604359281534,
-  "overallRank": 106
+  "overall": 9.954985377986633,
+  "overallRank": 99
  },
  {
   "rank": 34,
@@ -2561,6 +2594,7 @@ export const cities=[
   "workPopulation": 206675,
   "fullTimeWorkers": 127783,
   "fullTime": 0.6182799080682231,
+  "steadyShare": 0.7411620043037196,
   "prime": 77.40630858020045,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -2577,11 +2611,11 @@ export const cities=[
   "underemployment": 3.094418350869033,
   "durationShare": 0.16363636363636364,
   "partTimeShare": 0.032769556025369975,
-  "laborScore": 13.043478260869565,
+  "laborScore": 27.82608695652174,
   "affordabilityScore": 53.04347826086956,
   "workerAffordability": 59.130434782608695,
-  "overall": 28.090090965743304,
-  "overallRank": 85
+  "overall": 44.203867247542505,
+  "overallRank": 54
  },
  {
   "rank": 35,
@@ -2637,6 +2671,7 @@ export const cities=[
   "workPopulation": 238978,
   "fullTimeWorkers": 149592,
   "fullTime": 0.6259655700524734,
+  "steadyShare": 0.7421600194480138,
   "prime": 79.54992849331202,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -2653,11 +2688,11 @@ export const cities=[
   "underemployment": 3.8668503462887824,
   "durationShare": 0.2967557251908397,
   "partTimeShare": 0.04162219850586979,
-  "laborScore": 22.608695652173914,
+  "laborScore": 13.043478260869565,
   "affordabilityScore": 24.347826086956523,
   "workerAffordability": 28.695652173913043,
-  "overall": 25.685460199033763,
-  "overallRank": 91
+  "overall": 14.929273357429425,
+  "overallRank": 93
  },
  {
   "rank": 36,
@@ -2713,6 +2748,7 @@ export const cities=[
   "workPopulation": 260334,
   "fullTimeWorkers": 188241,
   "fullTime": 0.7230749729194035,
+  "steadyShare": 0.7979288887381736,
   "prime": 85.95189956289835,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -2729,11 +2765,11 @@ export const cities=[
   "underemployment": 2.1923528332712334,
   "durationShare": 0.25139664804469275,
   "partTimeShare": 0.022988505747126436,
-  "laborScore": 93.91304347826087,
+  "laborScore": 82.6086956521739,
   "affordabilityScore": 66.95652173913044,
   "workerAffordability": 73.04347826086956,
-  "overall": 82.54394750626338,
-  "overallRank": 4
+  "overall": 72.84482758620689,
+  "overallRank": 18
  },
  {
   "rank": 37,
@@ -2789,6 +2825,7 @@ export const cities=[
   "workPopulation": 222807,
   "fullTimeWorkers": 156271,
   "fullTime": 0.7013738347538453,
+  "steadyShare": 0.8024926565741635,
   "prime": 84.25317820403396,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -2805,11 +2842,11 @@ export const cities=[
   "underemployment": 1.9010121564391005,
   "durationShare": 0.13934426229508196,
   "partTimeShare": 0.019895287958115185,
-  "laborScore": 75.65217391304348,
+  "laborScore": 86.95652173913044,
   "affordabilityScore": 80.8695652173913,
   "workerAffordability": 75.65217391304348,
   "overall": 75.43103448275862,
-  "overallRank": 10
+  "overallRank": 15
  },
  {
   "rank": 38,
@@ -2865,6 +2902,7 @@ export const cities=[
   "workPopulation": 202500,
   "fullTimeWorkers": 130659,
   "fullTime": 0.6452296296296296,
+  "steadyShare": 0.7477294967981184,
   "prime": 83.28345679012345,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -2881,11 +2919,11 @@ export const cities=[
   "underemployment": 3.1134300732111213,
   "durationShare": 0.16363636363636364,
   "partTimeShare": 0.032769556025369975,
-  "laborScore": 44.34782608695652,
+  "laborScore": 46.08695652173913,
   "affordabilityScore": 30.434782608695652,
   "workerAffordability": 31.304347826086957,
-  "overall": 37.37593428576268,
-  "overallRank": 71
+  "overall": 30.220230286444657,
+  "overallRank": 73
  },
  {
   "rank": 39,
@@ -2941,6 +2979,7 @@ export const cities=[
   "workPopulation": 231122,
   "fullTimeWorkers": 166382,
   "fullTime": 0.7198881975753065,
+  "steadyShare": 0.7844433338676674,
   "prime": 88.32131947629391,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -2957,11 +2996,11 @@ export const cities=[
   "underemployment": 1.9914685195827024,
   "durationShare": 0.2393617021276596,
   "partTimeShare": 0.020920502092050212,
-  "laborScore": 97.3913043478261,
+  "laborScore": 73.91304347826087,
   "affordabilityScore": 51.30434782608695,
   "workerAffordability": 45.21739130434783,
-  "overall": 66.2518368488767,
-  "overallRank": 19
+  "overall": 45.258620689655174,
+  "overallRank": 52
  },
  {
   "rank": 40,
@@ -3017,6 +3056,7 @@ export const cities=[
   "workPopulation": 206048,
   "fullTimeWorkers": 136650,
   "fullTime": 0.66319498369312,
+  "steadyShare": 0.7401569685250483,
   "prime": 83.37511926754502,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -3033,11 +3073,11 @@ export const cities=[
   "underemployment": 3.2747966207759696,
   "durationShare": 0.22900763358778625,
   "partTimeShare": 0.03466386554621848,
-  "laborScore": 61.73913043478261,
+  "laborScore": 26.956521739130434,
   "affordabilityScore": 46.95652173913044,
   "workerAffordability": 39.130434782608695,
-  "overall": 49.17005906728345,
-  "overallRank": 54
+  "overall": 28.90644522678045,
+  "overallRank": 76
  },
  {
   "rank": 41,
@@ -3093,6 +3133,7 @@ export const cities=[
   "workPopulation": 231955,
   "fullTimeWorkers": 164919,
   "fullTime": 0.7109956672630467,
+  "steadyShare": 0.8137557731022776,
   "prime": 84.52760233666012,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -3109,11 +3150,11 @@ export const cities=[
   "underemployment": 2.934215127557463,
   "durationShare": 0.24121779859484777,
   "partTimeShare": 0.03052631578947369,
-  "laborScore": 79.1304347826087,
+  "laborScore": 96.52173913043478,
   "affordabilityScore": 10.434782608695652,
   "workerAffordability": 9.565217391304348,
-  "overall": 27.964140660876886,
-  "overallRank": 86
+  "overall": 9.913793103448276,
+  "overallRank": 100
  },
  {
   "rank": 42,
@@ -3169,6 +3210,7 @@ export const cities=[
   "workPopulation": 194439,
   "fullTimeWorkers": 137522,
   "fullTime": 0.7072758037225042,
+  "steadyShare": 0.7925563489456364,
   "prime": 85.51757107151579,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -3185,11 +3227,11 @@ export const cities=[
   "underemployment": 2.297521844125864,
   "durationShare": 0.19444444444444445,
   "partTimeShare": 0.02395833333333333,
-  "laborScore": 88.69565217391305,
+  "laborScore": 85.21739130434783,
   "affordabilityScore": 83.47826086956522,
   "workerAffordability": 82.6086956521739,
-  "overall": 85.29147583538673,
-  "overallRank": 3
+  "overall": 82.32758620689656,
+  "overallRank": 9
  },
  {
   "rank": 43,
@@ -3245,6 +3287,7 @@ export const cities=[
   "workPopulation": 183264,
   "fullTimeWorkers": 132088,
   "fullTime": 0.7207525755194691,
+  "steadyShare": 0.7923505134849793,
   "prime": 86.30528156864611,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -3261,11 +3304,11 @@ export const cities=[
   "underemployment": 2.9650309566862285,
   "durationShare": 0.225130890052356,
   "partTimeShare": 0.030623020063357966,
-  "laborScore": 95.65217391304348,
+  "laborScore": 93.91304347826087,
   "affordabilityScore": 57.391304347826086,
   "workerAffordability": 46.95652173913044,
-  "overall": 66.89927340712978,
-  "overallRank": 18
+  "overall": 46.98275862068966,
+  "overallRank": 50
  },
  {
   "rank": 44,
@@ -3321,6 +3364,7 @@ export const cities=[
   "workPopulation": 204544,
   "fullTimeWorkers": 130747,
   "fullTime": 0.6392121010638298,
+  "steadyShare": 0.7570933895400009,
   "prime": 80.98151408450704,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -3337,11 +3381,11 @@ export const cities=[
   "underemployment": 3.904805245587648,
   "durationShare": 0.2967557251908397,
   "partTimeShare": 0.04162219850586979,
-  "laborScore": 26.08695652173913,
+  "laborScore": 33.04347826086956,
   "affordabilityScore": 6.086956521739131,
   "workerAffordability": 5.217391304347826,
-  "overall": 12.138041241662693,
-  "overallRank": 103
+  "overall": 4.565325373342407,
+  "overallRank": 108
  },
  {
   "rank": 45,
@@ -3397,6 +3441,7 @@ export const cities=[
   "workPopulation": 210009,
   "fullTimeWorkers": 131204,
   "fullTime": 0.6247541772019295,
+  "steadyShare": 0.7257621099562453,
   "prime": 81.14956324598253,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -3413,11 +3458,11 @@ export const cities=[
   "underemployment": 3.9095123247481394,
   "durationShare": 0.2967557251908397,
   "partTimeShare": 0.04162219850586979,
-  "laborScore": 24.347826086956523,
+  "laborScore": 16.52173913043478,
   "affordabilityScore": 12.173913043478262,
   "workerAffordability": 10.434782608695652,
-  "overall": 16.271194903600755,
-  "overallRank": 100
+  "overall": 6.24820590101079,
+  "overallRank": 103
  },
  {
   "rank": 46,
@@ -3473,6 +3518,7 @@ export const cities=[
   "workPopulation": 206002,
   "fullTimeWorkers": 133426,
   "fullTime": 0.6476927408471762,
+  "steadyShare": 0.725027033782719,
   "prime": 83.31618139629713,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -3489,11 +3535,11 @@ export const cities=[
   "underemployment": 2.650951090629634,
   "durationShare": 0.15441176470588236,
   "partTimeShare": 0.02848101265822785,
-  "laborScore": 53.91304347826087,
+  "laborScore": 9.565217391304348,
   "affordabilityScore": 70.43478260869566,
   "workerAffordability": 72.17391304347827,
-  "overall": 62.27665205517194,
-  "overallRank": 28
+  "overall": 32.05261076418264,
+  "overallRank": 71
  },
  {
   "rank": 47,
@@ -3549,6 +3595,7 @@ export const cities=[
   "workPopulation": 160561,
   "fullTimeWorkers": 99577,
   "fullTime": 0.6201817377819022,
+  "steadyShare": 0.7506124633464244,
   "prime": 78.95058723680434,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -3565,11 +3612,11 @@ export const cities=[
   "underemployment": 3.8736965363103346,
   "durationShare": 0.2967557251908397,
   "partTimeShare": 0.04162219850586979,
-  "laborScore": 13.91304347826087,
+  "laborScore": 20.869565217391305,
   "affordabilityScore": 28.695652173913043,
   "workerAffordability": 33.04347826086956,
-  "overall": 21.727729588152688,
-  "overallRank": 97
+  "overall": 21.57107484427391,
+  "overallRank": 82
  },
  {
   "rank": 48,
@@ -3625,6 +3672,7 @@ export const cities=[
   "workPopulation": 166219,
   "fullTimeWorkers": 103676,
   "fullTime": 0.6237313423856479,
+  "steadyShare": 0.7466816469690095,
   "prime": 77.91561929218584,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -3641,11 +3689,11 @@ export const cities=[
   "underemployment": 2.4961636259336077,
   "durationShare": 0.22077922077922077,
   "partTimeShare": 0.026232948583420776,
-  "laborScore": 19.130434782608695,
+  "laborScore": 47.82608695652174,
   "affordabilityScore": 82.6086956521739,
   "workerAffordability": 80.8695652173913,
-  "overall": 39.54021944332928,
-  "overallRank": 67
+  "overall": 78.84717113906957,
+  "overallRank": 12
  },
  {
   "rank": 49,
@@ -3701,6 +3749,7 @@ export const cities=[
   "workPopulation": 177489,
   "fullTimeWorkers": 125712,
   "fullTime": 0.7082805131585619,
+  "steadyShare": 0.794815540732779,
   "prime": 85.50067089672739,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -3717,11 +3766,11 @@ export const cities=[
   "underemployment": 2.8904569576052173,
   "durationShare": 0.24121779859484777,
   "partTimeShare": 0.03052631578947369,
-  "laborScore": 86.08695652173913,
+  "laborScore": 73.04347826086956,
   "affordabilityScore": 34.78260869565217,
   "workerAffordability": 41.73913043478261,
-  "overall": 59.885877892763,
-  "overallRank": 35
+  "overall": 41.810344827586206,
+  "overallRank": 58
  },
  {
   "rank": 50,
@@ -3777,6 +3826,7 @@ export const cities=[
   "workPopulation": 179144,
   "fullTimeWorkers": 120762,
   "fullTime": 0.6741057473317554,
+  "steadyShare": 0.7494461166102957,
   "prime": 85.81437970994695,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -3793,11 +3843,11 @@ export const cities=[
   "underemployment": 3.2812996070319125,
   "durationShare": 0.22900763358778625,
   "partTimeShare": 0.03466386554621848,
-  "laborScore": 73.91304347826087,
+  "laborScore": 41.73913043478261,
   "affordabilityScore": 43.47826086956522,
   "workerAffordability": 37.391304347826086,
-  "overall": 52.57383969893825,
-  "overallRank": 46
+  "overall": 34.29163087804169,
+  "overallRank": 66
  },
  {
   "rank": 51,
@@ -3853,6 +3903,7 @@ export const cities=[
   "workPopulation": 165697,
   "fullTimeWorkers": 113593,
   "fullTime": 0.6855465095928109,
+  "steadyShare": 0.7874021751939166,
   "prime": 84.18556314838648,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -3869,11 +3920,11 @@ export const cities=[
   "underemployment": 3.082238246320589,
   "durationShare": 0.22103658536585366,
   "partTimeShare": 0.03259726603575184,
-  "laborScore": 68.69565217391305,
+  "laborScore": 66.95652173913044,
   "affordabilityScore": 63.47826086956522,
   "workerAffordability": 63.47826086956522,
-  "overall": 65.8975464115909,
-  "overallRank": 20
+  "overall": 63.36206896551724,
+  "overallRank": 30
  },
  {
   "rank": 52,
@@ -3929,6 +3980,7 @@ export const cities=[
   "workPopulation": 154688,
   "fullTimeWorkers": 101056,
   "fullTime": 0.6532892014894497,
+  "steadyShare": 0.7641805491489024,
   "prime": 81.74215936961853,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -3945,11 +3997,11 @@ export const cities=[
   "underemployment": 2.5088877543965666,
   "durationShare": 0.17857142857142858,
   "partTimeShare": 0.026096033402922755,
-  "laborScore": 43.47826086956522,
+  "laborScore": 71.30434782608695,
   "affordabilityScore": 87.82608695652173,
   "workerAffordability": 83.47826086956522,
-  "overall": 60.1798854169651,
-  "overallRank": 34
+  "overall": 83.1896551724138,
+  "overallRank": 7
  },
  {
   "rank": 53,
@@ -4005,6 +4057,7 @@ export const cities=[
   "workPopulation": 150663,
   "fullTimeWorkers": 92534,
   "fullTime": 0.6141786636400444,
+  "steadyShare": 0.7566334415398579,
   "prime": 74.21662916575403,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -4021,11 +4074,11 @@ export const cities=[
   "underemployment": 2.322224251073623,
   "durationShare": 0.18815331010452963,
   "partTimeShare": 0.025450689289501584,
-  "laborScore": 6.956521739130435,
+  "laborScore": 8.695652173913043,
   "affordabilityScore": 97.3913043478261,
   "workerAffordability": 99.1304347826087,
-  "overall": 26.893926706562926,
-  "overallRank": 88
+  "overall": 41.997955611607495,
+  "overallRank": 57
  },
  {
   "rank": 54,
@@ -4082,6 +4135,7 @@ export const cities=[
   "workPopulation": 150121,
   "fullTimeWorkers": 96496,
   "fullTime": 0.6427881508916141,
+  "steadyShare": 0.7462030993844536,
   "prime": 81.34816141579672,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -4098,11 +4152,11 @@ export const cities=[
   "underemployment": 2.4889689180351433,
   "durationShare": 0.25555555555555554,
   "partTimeShare": 0.026343519494204423,
-  "laborScore": 38.26086956521739,
+  "laborScore": 35.65217391304348,
   "affordabilityScore": 58.26086956521739,
   "workerAffordability": 67.82608695652173,
-  "overall": 50.951484816382475,
-  "overallRank": 51
+  "overall": 57.2429120633075,
+  "overallRank": 38
  },
  {
   "rank": 55,
@@ -4158,6 +4212,7 @@ export const cities=[
   "workPopulation": 141204,
   "fullTimeWorkers": 93096,
   "fullTime": 0.6593014362199371,
+  "steadyShare": 0.7545836237781056,
   "prime": 82.2062462667463,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -4174,11 +4229,11 @@ export const cities=[
   "underemployment": 4.217373816988473,
   "durationShare": 0.2345679012345679,
   "partTimeShare": 0.04449152542372882,
-  "laborScore": 53.04347826086956,
+  "laborScore": 48.69565217391305,
   "affordabilityScore": 35.65217391304348,
   "workerAffordability": 33.91304347826087,
-  "overall": 42.48915718159608,
-  "overallRank": 61
+  "overall": 33.60851577668178,
+  "overallRank": 69
  },
  {
   "rank": 56,
@@ -4234,6 +4289,7 @@ export const cities=[
   "workPopulation": 133556,
   "fullTimeWorkers": 91538,
   "fullTime": 0.6853903980352811,
+  "steadyShare": 0.7766672323095197,
   "prime": 83.75990993473417,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -4250,11 +4306,11 @@ export const cities=[
   "underemployment": 2.0218906799434793,
   "durationShare": 0.17647058823529413,
   "partTimeShare": 0.020768431983385256,
-  "laborScore": 71.30434782608695,
+  "laborScore": 91.30434782608695,
   "affordabilityScore": 17.391304347826086,
   "workerAffordability": 16.52173913043478,
-  "overall": 34.576918854623116,
-  "overallRank": 78
+  "overall": 16.810344827586206,
+  "overallRank": 89
  },
  {
   "rank": 57,
@@ -4310,6 +4366,7 @@ export const cities=[
   "workPopulation": 147693,
   "fullTimeWorkers": 98284,
   "fullTime": 0.6654614639827209,
+  "steadyShare": 0.788707528849086,
   "prime": 81.56458748139742,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -4326,11 +4383,11 @@ export const cities=[
   "underemployment": 3.947747479888203,
   "durationShare": 0.2967557251908397,
   "partTimeShare": 0.04162219850586979,
-  "laborScore": 46.95652173913044,
+  "laborScore": 68.69565217391305,
   "affordabilityScore": 3.4782608695652173,
   "workerAffordability": 0.8695652173913043,
-  "overall": 7.794457465528072,
-  "overallRank": 110
+  "overall": 1.293103448275862,
+  "overallRank": 114
  },
  {
   "rank": 58,
@@ -4386,6 +4443,7 @@ export const cities=[
   "workPopulation": 165269,
   "fullTimeWorkers": 118290,
   "fullTime": 0.7157422142083513,
+  "steadyShare": 0.8000622248074074,
   "prime": 87.01107681133104,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -4402,11 +4460,11 @@ export const cities=[
   "underemployment": 2.96572920152456,
   "durationShare": 0.24121779859484777,
   "partTimeShare": 0.03052631578947369,
-  "laborScore": 93.04347826086956,
+  "laborScore": 99.1304347826087,
   "affordabilityScore": 45.21739130434783,
   "workerAffordability": 35.65217391304348,
-  "overall": 57.579818456297396,
-  "overallRank": 39
+  "overall": 35.775862068965516,
+  "overallRank": 64
  },
  {
   "rank": 59,
@@ -4462,6 +4520,7 @@ export const cities=[
   "workPopulation": 129659,
   "fullTimeWorkers": 88124,
   "fullTime": 0.6796597228113744,
+  "steadyShare": 0.7585910061290545,
   "prime": 84.58101767756796,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -4478,11 +4537,11 @@ export const cities=[
   "underemployment": 2.6243569996678437,
   "durationShare": 0.15463917525773196,
   "partTimeShare": 0.02757158006362673,
-  "laborScore": 72.17391304347827,
+  "laborScore": 55.65217391304348,
   "affordabilityScore": 44.34782608695652,
   "workerAffordability": 53.91304347826087,
-  "overall": 62.27665205517194,
-  "overallRank": 28
+  "overall": 53.87931034482759,
+  "overallRank": 41
  },
  {
   "rank": 60,
@@ -4538,6 +4597,7 @@ export const cities=[
   "workPopulation": 127730,
   "fullTimeWorkers": 73572,
   "fullTime": 0.5759962420731229,
+  "steadyShare": 0.7198262366938009,
   "prime": 75.0162552584782,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -4557,8 +4617,8 @@ export const cities=[
   "laborScore": 2.608695652173913,
   "affordabilityScore": 21.73913043478261,
   "workerAffordability": 21.73913043478261,
-  "overall": 8.144156736073786,
-  "overallRank": 109
+  "overall": 5.400105152255688,
+  "overallRank": 107
  },
  {
   "rank": 61,
@@ -4614,6 +4674,7 @@ export const cities=[
   "workPopulation": 138621,
   "fullTimeWorkers": 73490,
   "fullTime": 0.5301505543893061,
+  "steadyShare": 0.6786344202195935,
   "prime": 71.73876973907272,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -4633,8 +4694,8 @@ export const cities=[
   "laborScore": 0.8695652173913043,
   "affordabilityScore": 7.826086956521739,
   "workerAffordability": 7.826086956521739,
-  "overall": 3.254238980720151,
-  "overallRank": 116
+  "overall": 1.3170347949516015,
+  "overallRank": 113
  },
  {
   "rank": 62,
@@ -4690,6 +4751,7 @@ export const cities=[
   "workPopulation": 132004,
   "fullTimeWorkers": 80046,
   "fullTime": 0.6063907154328657,
+  "steadyShare": 0.7472275120421195,
   "prime": 77.8080883857328,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -4706,11 +4768,11 @@ export const cities=[
   "underemployment": 3.8761520794544397,
   "durationShare": 0.2967557251908397,
   "partTimeShare": 0.04162219850586979,
-  "laborScore": 7.826086956521739,
+  "laborScore": 19.130434782608695,
   "affordabilityScore": 13.043478260869565,
   "workerAffordability": 13.043478260869565,
-  "overall": 10.460914740958273,
-  "overallRank": 108
+  "overall": 8.322445718101097,
+  "overallRank": 102
  },
  {
   "rank": 63,
@@ -4766,6 +4828,7 @@ export const cities=[
   "workPopulation": 138426,
   "fullTimeWorkers": 84191,
   "fullTime": 0.6082022163466401,
+  "steadyShare": 0.7236074224961109,
   "prime": 78.39604233310847,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -4782,11 +4845,11 @@ export const cities=[
   "underemployment": 3.8597473285168435,
   "durationShare": 0.2967557251908397,
   "partTimeShare": 0.04162219850586979,
-  "laborScore": 11.304347826086957,
+  "laborScore": 7.826086956521739,
   "affordabilityScore": 4.3478260869565215,
   "workerAffordability": 4.3478260869565215,
-  "overall": 7.4283137670750365,
-  "overallRank": 112
+  "overall": 1.9189007214233134,
+  "overallRank": 111
  },
  {
   "rank": 64,
@@ -4842,6 +4905,7 @@ export const cities=[
   "workPopulation": 123800,
   "fullTimeWorkers": 82293,
   "fullTime": 0.6647253634894992,
+  "steadyShare": 0.794640787949015,
   "prime": 80.00309259892248,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -4858,11 +4922,11 @@ export const cities=[
   "underemployment": 3.112494495696033,
   "durationShare": 0.22103658536585366,
   "partTimeShare": 0.03259726603575184,
-  "laborScore": 40.869565217391305,
+  "laborScore": 81.73913043478261,
   "affordabilityScore": 74.78260869565217,
   "workerAffordability": 76.52173913043478,
-  "overall": 55.89339000609432,
-  "overallRank": 42
+  "overall": 76.29310344827586,
+  "overallRank": 14
  },
  {
   "rank": 65,
@@ -4918,6 +4982,7 @@ export const cities=[
   "workPopulation": 129755,
   "fullTimeWorkers": 83729,
   "fullTime": 0.6452853454587492,
+  "steadyShare": 0.7647042706316444,
   "prime": 81.70937536125776,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -4934,11 +4999,11 @@ export const cities=[
   "underemployment": 3.9618618834995236,
   "durationShare": 0.2967557251908397,
   "partTimeShare": 0.04162219850586979,
-  "laborScore": 33.04347826086956,
+  "laborScore": 61.73913043478261,
   "affordabilityScore": 2.608695652173913,
   "workerAffordability": 0,
-  "overall": 3.7823122359448798,
-  "overallRank": 115
+  "overall": 0.43103448275862066,
+  "overallRank": 116
  },
  {
   "rank": 66,
@@ -4994,6 +5059,7 @@ export const cities=[
   "workPopulation": 132701,
   "fullTimeWorkers": 87168,
   "fullTime": 0.6568752307819835,
+  "steadyShare": 0.7478251917434499,
   "prime": 82.75597018861953,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -5010,11 +5076,11 @@ export const cities=[
   "underemployment": 2.3967901533033116,
   "durationShare": 0.18815331010452963,
   "partTimeShare": 0.025450689289501584,
-  "laborScore": 54.78260869565217,
+  "laborScore": 30.434782608695652,
   "affordabilityScore": 71.30434782608695,
   "workerAffordability": 87.82608695652173,
-  "overall": 69.20889169503563,
-  "overallRank": 15
+  "overall": 68.45548201014569,
+  "overallRank": 22
  },
  {
   "rank": 67,
@@ -5070,6 +5136,7 @@ export const cities=[
   "workPopulation": 117614,
   "fullTimeWorkers": 80046,
   "fullTime": 0.6805822436104545,
+  "steadyShare": 0.7869094197911957,
   "prime": 81.53079478660874,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -5086,11 +5153,11 @@ export const cities=[
   "underemployment": 1.9879370370923621,
   "durationShare": 0.2393617021276596,
   "partTimeShare": 0.020920502092050212,
-  "laborScore": 58.26086956521739,
+  "laborScore": 70.43478260869566,
   "affordabilityScore": 79.1304347826087,
   "workerAffordability": 73.91304347826087,
-  "overall": 65.49029618327897,
-  "overallRank": 22
+  "overall": 73.70689655172414,
+  "overallRank": 16
  },
  {
   "rank": 68,
@@ -5146,6 +5213,7 @@ export const cities=[
   "workPopulation": 137617,
   "fullTimeWorkers": 95064,
   "fullTime": 0.6907867487301714,
+  "steadyShare": 0.7597340323508727,
   "prime": 86.30111105459355,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -5162,10 +5230,10 @@ export const cities=[
   "underemployment": 2.124388090605559,
   "durationShare": 0.21403508771929824,
   "partTimeShare": 0.0221752903907075,
-  "laborScore": 83.47826086956522,
+  "laborScore": 66.08695652173913,
   "affordabilityScore": 88.69565217391305,
   "workerAffordability": 92.17391304347827,
-  "overall": 87.39376938585096,
+  "overall": 91.8103448275862,
   "overallRank": 2
  },
  {
@@ -5222,6 +5290,7 @@ export const cities=[
   "workPopulation": 131820,
   "fullTimeWorkers": 88413,
   "fullTime": 0.6707100591715977,
+  "steadyShare": 0.7546411287225053,
   "prime": 84.47504172356243,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -5238,11 +5307,11 @@ export const cities=[
   "underemployment": 2.7116192689083607,
   "durationShare": 0.15441176470588236,
   "partTimeShare": 0.02848101265822785,
-  "laborScore": 67.82608695652173,
+  "laborScore": 53.04347826086956,
   "affordabilityScore": 85.21739130434783,
   "workerAffordability": 85.21739130434783,
-  "overall": 75.80449421794545,
-  "overallRank": 9
+  "overall": 84.91379310344827,
+  "overallRank": 6
  },
  {
   "rank": 70,
@@ -5298,6 +5367,7 @@ export const cities=[
   "workPopulation": 139137,
   "fullTimeWorkers": 98758,
   "fullTime": 0.7097896318017494,
+  "steadyShare": 0.7756980717118956,
   "prime": 87.83085536636969,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -5314,11 +5384,11 @@ export const cities=[
   "underemployment": 1.9997876684975116,
   "durationShare": 0.2393617021276596,
   "partTimeShare": 0.020920502092050212,
-  "laborScore": 94.78260869565217,
+  "laborScore": 72.17391304347827,
   "affordabilityScore": 53.91304347826087,
   "workerAffordability": 51.30434782608695,
-  "overall": 69.58370565546744,
-  "overallRank": 14
+  "overall": 51.293103448275865,
+  "overallRank": 45
  },
  {
   "rank": 71,
@@ -5374,6 +5444,7 @@ export const cities=[
   "workPopulation": 158601,
   "fullTimeWorkers": 109695,
   "fullTime": 0.6916412885164659,
+  "steadyShare": 0.8051600117439812,
   "prime": 82.08334121474644,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -5390,11 +5461,11 @@ export const cities=[
   "underemployment": 2.817138158573951,
   "durationShare": 0.22594142259414227,
   "partTimeShare": 0.02975557917109457,
-  "laborScore": 62.608695652173914,
+  "laborScore": 78.26086956521739,
   "affordabilityScore": 19.130434782608695,
   "workerAffordability": 18.26086956521739,
-  "overall": 34.03535180387876,
-  "overallRank": 80
+  "overall": 18.53448275862069,
+  "overallRank": 88
  },
  {
   "rank": 72,
@@ -5450,6 +5521,7 @@ export const cities=[
   "workPopulation": 111285,
   "fullTimeWorkers": 78910,
   "fullTime": 0.7090802893471717,
+  "steadyShare": 0.7847524713089484,
   "prime": 85.66994776112669,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -5466,11 +5538,11 @@ export const cities=[
   "underemployment": 2.3168565457899186,
   "durationShare": 0.19444444444444445,
   "partTimeShare": 0.02395833333333333,
-  "laborScore": 91.30434782608695,
+  "laborScore": 90.43478260869566,
   "affordabilityScore": 67.82608695652173,
   "workerAffordability": 69.56521739130434,
-  "overall": 79.44492891357658,
-  "overallRank": 6
+  "overall": 69.39655172413794,
+  "overallRank": 21
  },
  {
   "rank": 73,
@@ -5526,6 +5598,7 @@ export const cities=[
   "workPopulation": 120416,
   "fullTimeWorkers": 77852,
   "fullTime": 0.6465253786872176,
+  "steadyShare": 0.7887580798768009,
   "prime": 77.34034725687367,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -5542,11 +5615,11 @@ export const cities=[
   "underemployment": 4.11687447269172,
   "durationShare": 0.2345679012345679,
   "partTimeShare": 0.04449152542372882,
-  "laborScore": 21.73913043478261,
+  "laborScore": 39.130434782608695,
   "affordabilityScore": 29.565217391304348,
   "workerAffordability": 25.217391304347824,
-  "overall": 23.644117503280132,
-  "overallRank": 94
+  "overall": 22.524529512587335,
+  "overallRank": 81
  },
  {
   "rank": 74,
@@ -5602,6 +5675,7 @@ export const cities=[
   "workPopulation": 122440,
   "fullTimeWorkers": 78308,
   "fullTime": 0.6395622345638681,
+  "steadyShare": 0.7640401202045037,
   "prime": 80.18866383534792,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -5618,11 +5692,11 @@ export const cities=[
   "underemployment": 3.07418074090661,
   "durationShare": 0.22103658536585366,
   "partTimeShare": 0.03259726603575184,
-  "laborScore": 23.47826086956522,
+  "laborScore": 46.95652173913044,
   "affordabilityScore": 54.78260869565217,
   "workerAffordability": 54.78260869565217,
-  "overall": 36.02427260069295,
-  "overallRank": 74
+  "overall": 53.06400074918448,
+  "overallRank": 42
  },
  {
   "rank": 75,
@@ -5678,6 +5752,7 @@ export const cities=[
   "workPopulation": 119921,
   "fullTimeWorkers": 83411,
   "fullTime": 0.6955495701336714,
+  "steadyShare": 0.7866735829482222,
   "prime": 83.83473089900778,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -5694,11 +5769,11 @@ export const cities=[
   "underemployment": 3.137785677077463,
   "durationShare": 0.16363636363636364,
   "partTimeShare": 0.032769556025369975,
-  "laborScore": 74.78260869565217,
+  "laborScore": 80,
   "affordabilityScore": 38.26086956521739,
   "workerAffordability": 36.52173913043478,
-  "overall": 52.26904070224948,
-  "overallRank": 48
+  "overall": 36.63793103448276,
+  "overallRank": 63
  },
  {
   "rank": 76,
@@ -5754,6 +5829,7 @@ export const cities=[
   "workPopulation": 118842,
   "fullTimeWorkers": 72627,
   "fullTime": 0.6111223304892209,
+  "steadyShare": 0.6840697378707532,
   "prime": 82.98204183775972,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -5770,11 +5846,11 @@ export const cities=[
   "underemployment": 2.6678832200403684,
   "durationShare": 0.21052631578947367,
   "partTimeShare": 0.027777777777777776,
-  "laborScore": 35.65217391304348,
+  "laborScore": 17.391304347826086,
   "affordabilityScore": 40.869565217391305,
   "workerAffordability": 55.65217391304348,
-  "overall": 44.60113559177726,
-  "overallRank": 59
+  "overall": 33.05709296661861,
+  "overallRank": 70
  },
  {
   "rank": 77,
@@ -5830,6 +5906,7 @@ export const cities=[
   "workPopulation": 120714,
   "fullTimeWorkers": 88661,
   "fullTime": 0.734471560879434,
+  "steadyShare": 0.7904163323526789,
   "prime": 88.86549397350664,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -5846,11 +5923,11 @@ export const cities=[
   "underemployment": 2.4374285704273686,
   "durationShare": 0.16037735849056603,
   "partTimeShare": 0.02502606882168926,
-  "laborScore": 99.1304347826087,
+  "laborScore": 97.3913043478261,
   "affordabilityScore": 37.391304347826086,
   "workerAffordability": 49.56521739130435,
-  "overall": 69.94854359803588,
-  "overallRank": 13
+  "overall": 49.56896551724138,
+  "overallRank": 47
  },
  {
   "rank": 78,
@@ -5906,6 +5983,7 @@ export const cities=[
   "workPopulation": 118654,
   "fullTimeWorkers": 79882,
   "fullTime": 0.6732347834881252,
+  "steadyShare": 0.7660264094130282,
   "prime": 82.37984515931215,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -5922,11 +6000,11 @@ export const cities=[
   "underemployment": 4.177163140474285,
   "durationShare": 0.2345679012345679,
   "partTimeShare": 0.04449152542372882,
-  "laborScore": 60,
+  "laborScore": 43.47826086956522,
   "affordabilityScore": 18.26086956521739,
   "workerAffordability": 15.652173913043478,
-  "overall": 30.91151404180517,
-  "overallRank": 82
+  "overall": 14.881456234428892,
+  "overallRank": 94
  },
  {
   "rank": 79,
@@ -5982,6 +6060,7 @@ export const cities=[
   "workPopulation": 120353,
   "fullTimeWorkers": 79356,
   "fullTime": 0.6593603815442906,
+  "steadyShare": 0.7498157491921311,
   "prime": 84.531333155934,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -5998,11 +6077,11 @@ export const cities=[
   "underemployment": 3.135293283216799,
   "durationShare": 0.16363636363636364,
   "partTimeShare": 0.032769556025369975,
-  "laborScore": 59.130434782608695,
+  "laborScore": 56.52173913043478,
   "affordabilityScore": 46.08695652173913,
   "workerAffordability": 43.47826086956522,
-  "overall": 50.70292167468837,
-  "overallRank": 52
+  "overall": 43.53448275862069,
+  "overallRank": 55
  },
  {
   "rank": 80,
@@ -6058,6 +6137,7 @@ export const cities=[
   "workPopulation": 127431,
   "fullTimeWorkers": 83400,
   "fullTime": 0.6544718318148646,
+  "steadyShare": 0.7510401095041694,
   "prime": 82.7403105369207,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -6074,11 +6154,11 @@ export const cities=[
   "underemployment": 1.9058378941811047,
   "durationShare": 0.13934426229508196,
   "partTimeShare": 0.019895287958115185,
-  "laborScore": 52.17391304347826,
+  "laborScore": 60,
   "affordabilityScore": 91.30434782608695,
   "workerAffordability": 90.43478260869566,
-  "overall": 68.5453255356942,
-  "overallRank": 16
+  "overall": 90.08620689655173,
+  "overallRank": 3
  },
  {
   "rank": 81,
@@ -6134,6 +6214,7 @@ export const cities=[
   "workPopulation": 111651,
   "fullTimeWorkers": 70883,
   "fullTime": 0.6348622045481008,
+  "steadyShare": 0.7781302830043691,
   "prime": 78.97938211141252,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -6150,11 +6231,11 @@ export const cities=[
   "underemployment": 3.8903726962829253,
   "durationShare": 0.2967557251908397,
   "partTimeShare": 0.04162219850586979,
-  "laborScore": 20,
+  "laborScore": 44.34782608695652,
   "affordabilityScore": 6.956521739130435,
   "workerAffordability": 6.086956521739131,
-  "overall": 11.444756937372201,
-  "overallRank": 105
+  "overall": 6.092462881364318,
+  "overallRank": 104
  },
  {
   "rank": 82,
@@ -6210,6 +6291,7 @@ export const cities=[
   "workPopulation": 102927,
   "fullTimeWorkers": 65031,
   "fullTime": 0.6318167244746277,
+  "steadyShare": 0.7390810214913228,
   "prime": 80.59836720378777,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -6226,11 +6308,11 @@ export const cities=[
   "underemployment": 2.566788278518107,
   "durationShare": 0.1721311475409836,
   "partTimeShare": 0.02722513089005235,
-  "laborScore": 25.217391304347824,
+  "laborScore": 23.47826086956522,
   "affordabilityScore": 89.56521739130434,
   "workerAffordability": 84.34782608695652,
-  "overall": 46.23334613552257,
-  "overallRank": 58
+  "overall": 57.87606245250583,
+  "overallRank": 35
  },
  {
   "rank": 83,
@@ -6286,6 +6368,7 @@ export const cities=[
   "workPopulation": 113594,
   "fullTimeWorkers": 63880,
   "fullTime": 0.5623536454390197,
+  "steadyShare": 0.6794154559571164,
   "prime": 75.65716499110869,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -6302,11 +6385,11 @@ export const cities=[
   "underemployment": 2.540473812415387,
   "durationShare": 0.31990521327014215,
   "partTimeShare": 0.02748414376321353,
-  "laborScore": 4.3478260869565215,
+  "laborScore": 3.4782608695652173,
   "affordabilityScore": 84.34782608695652,
   "workerAffordability": 91.30434782608695,
-  "overall": 20.765843914561906,
-  "overallRank": 99
+  "overall": 25.33300626424005,
+  "overallRank": 79
  },
  {
   "rank": 84,
@@ -6362,6 +6445,7 @@ export const cities=[
   "workPopulation": 101258,
   "fullTimeWorkers": 65647,
   "fullTime": 0.6483142072725118,
+  "steadyShare": 0.7449558566532761,
   "prime": 81.11777551605222,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -6378,11 +6462,11 @@ export const cities=[
   "underemployment": 3.1371455702335167,
   "durationShare": 0.22103658536585366,
   "partTimeShare": 0.03259726603575184,
-  "laborScore": 45.21739130434783,
+  "laborScore": 62.608695652173914,
   "affordabilityScore": 86.08695652173913,
   "workerAffordability": 86.08695652173913,
-  "overall": 62.306478039666885,
-  "overallRank": 27
+  "overall": 85.77586206896552,
+  "overallRank": 5
  },
  {
   "rank": 85,
@@ -6438,6 +6522,7 @@ export const cities=[
   "workPopulation": 102669,
   "fullTimeWorkers": 68889,
   "fullTime": 0.6709815036671245,
+  "steadyShare": 0.820976987522494,
   "prime": 77.84515927423293,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -6454,11 +6539,11 @@ export const cities=[
   "underemployment": 3.1039459902219995,
   "durationShare": 0.22103658536585366,
   "partTimeShare": 0.03259726603575184,
-  "laborScore": 30.434782608695652,
+  "laborScore": 92.17391304347827,
   "affordabilityScore": 73.04347826086956,
   "workerAffordability": 80,
-  "overall": 49.40001191467504,
-  "overallRank": 53
+  "overall": 79.74137931034483,
+  "overallRank": 11
  },
  {
   "rank": 86,
@@ -6514,6 +6599,7 @@ export const cities=[
   "workPopulation": 99749,
   "fullTimeWorkers": 70409,
   "fullTime": 0.7058617128993775,
+  "steadyShare": 0.7933766028891442,
   "prime": 85.91841854397671,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -6533,8 +6619,8 @@ export const cities=[
   "laborScore": 87.82608695652173,
   "affordabilityScore": 41.73913043478261,
   "workerAffordability": 46.08695652173913,
-  "overall": 63.52606035972627,
-  "overallRank": 25
+  "overall": 46.12068965517241,
+  "overallRank": 51
  },
  {
   "rank": 87,
@@ -6590,6 +6676,7 @@ export const cities=[
   "workPopulation": 112862,
   "fullTimeWorkers": 75876,
   "fullTime": 0.6722900533394766,
+  "steadyShare": 0.7604710598847406,
   "prime": 83.97198625942002,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -6606,11 +6693,11 @@ export const cities=[
   "underemployment": 2.9322709554252624,
   "durationShare": 0.24121779859484777,
   "partTimeShare": 0.03052631578947369,
-  "laborScore": 66.08695652173913,
+  "laborScore": 67.82608695652173,
   "affordabilityScore": 49.56521739130435,
   "workerAffordability": 58.26086956521739,
-  "overall": 61.94761845001801,
-  "overallRank": 31
+  "overall": 58.189655172413794,
+  "overallRank": 34
  },
  {
   "rank": 88,
@@ -6666,6 +6753,7 @@ export const cities=[
   "workPopulation": 104009,
   "fullTimeWorkers": 60659,
   "fullTime": 0.5832091453624205,
+  "steadyShare": 0.7106755395177731,
   "prime": 75.74384577645667,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -6685,8 +6773,8 @@ export const cities=[
   "laborScore": 6.086956521739131,
   "affordabilityScore": 98.26086956521739,
   "workerAffordability": 98.26086956521739,
-  "overall": 25.151887001543376,
-  "overallRank": 93
+  "overall": 35.184753050813214,
+  "overallRank": 65
  },
  {
   "rank": 89,
@@ -6742,6 +6830,7 @@ export const cities=[
   "workPopulation": 103281,
   "fullTimeWorkers": 67111,
   "fullTime": 0.6497903777074195,
+  "steadyShare": 0.7421320358288178,
   "prime": 83.20715425635437,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -6758,11 +6847,11 @@ export const cities=[
   "underemployment": 3.107581106257023,
   "durationShare": 0.16363636363636364,
   "partTimeShare": 0.032769556025369975,
-  "laborScore": 51.30434782608695,
+  "laborScore": 40,
   "affordabilityScore": 33.04347826086956,
   "workerAffordability": 22.608695652173914,
-  "overall": 34.23130299356623,
-  "overallRank": 79
+  "overall": 20.455041472881557,
+  "overallRank": 84
  },
  {
   "rank": 90,
@@ -6818,6 +6907,7 @@ export const cities=[
   "workPopulation": 98041,
   "fullTimeWorkers": 64621,
   "fullTime": 0.6591222039758876,
+  "steadyShare": 0.7775919329996149,
   "prime": 79.8194116852485,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -6834,11 +6924,11 @@ export const cities=[
   "underemployment": 1.996446881544152,
   "durationShare": 0.2393617021276596,
   "partTimeShare": 0.020920502092050212,
-  "laborScore": 40,
+  "laborScore": 69.56521739130434,
   "affordabilityScore": 69.56521739130434,
   "workerAffordability": 66.08695652173913,
-  "overall": 51.416108669149246,
-  "overallRank": 50
+  "overall": 65.94827586206895,
+  "overallRank": 27
  },
  {
   "rank": 91,
@@ -6894,6 +6984,7 @@ export const cities=[
   "workPopulation": 120303,
   "fullTimeWorkers": 83012,
   "fullTime": 0.6900243551698627,
+  "steadyShare": 0.8189576078056096,
   "prime": 82.44100313375394,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -6910,11 +7001,11 @@ export const cities=[
   "underemployment": 3.115054569224487,
   "durationShare": 0.22103658536585366,
   "partTimeShare": 0.03259726603575184,
-  "laborScore": 60.869565217391305,
+  "laborScore": 94.78260869565217,
   "affordabilityScore": 60,
   "workerAffordability": 57.391304347826086,
-  "overall": 59.02654887469769,
-  "overallRank": 38
+  "overall": 57.327586206896555,
+  "overallRank": 36
  },
  {
   "rank": 92,
@@ -6970,6 +7061,7 @@ export const cities=[
   "workPopulation": 100850,
   "fullTimeWorkers": 66232,
   "fullTime": 0.656737729300942,
+  "steadyShare": 0.7416465107945893,
   "prime": 82.29739029167328,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -6986,11 +7078,11 @@ export const cities=[
   "underemployment": 2.952251686297397,
   "durationShare": 0.225130890052356,
   "partTimeShare": 0.030623020063357966,
-  "laborScore": 56.52173913043478,
+  "laborScore": 63.47826086956522,
   "affordabilityScore": 42.608695652173914,
   "workerAffordability": 48.69565217391305,
-  "overall": 52.442922372951884,
-  "overallRank": 47
+  "overall": 48.706896551724135,
+  "overallRank": 49
  },
  {
   "rank": 93,
@@ -7046,6 +7138,7 @@ export const cities=[
   "workPopulation": 92049,
   "fullTimeWorkers": 61176,
   "fullTime": 0.6646025486425708,
+  "steadyShare": 0.8164747020433222,
   "prime": 78.77108931112777,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -7062,11 +7155,11 @@ export const cities=[
   "underemployment": 3.137977809290428,
   "durationShare": 0.22103658536585366,
   "partTimeShare": 0.03259726603575184,
-  "laborScore": 28.695652173913043,
+  "laborScore": 98.26086956521739,
   "affordabilityScore": 66.08695652173913,
   "workerAffordability": 50.43478260869565,
-  "overall": 38.16298593975959,
-  "overallRank": 69
+  "overall": 50.43103448275862,
+  "overallRank": 46
  },
  {
   "rank": 94,
@@ -7122,6 +7215,7 @@ export const cities=[
   "workPopulation": 83030,
   "fullTimeWorkers": 55773,
   "fullTime": 0.6717210646754185,
+  "steadyShare": 0.7830317155011443,
   "prime": 83.14464651330844,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -7138,11 +7232,11 @@ export const cities=[
   "underemployment": 3.151554938915982,
   "durationShare": 0.16363636363636364,
   "partTimeShare": 0.032769556025369975,
-  "laborScore": 57.391304347826086,
+  "laborScore": 84.34782608695652,
   "affordabilityScore": 13.91304347826087,
   "workerAffordability": 12.173913043478262,
-  "overall": 26.769288888317654,
-  "overallRank": 89
+  "overall": 12.5,
+  "overallRank": 96
  },
  {
   "rank": 95,
@@ -7198,6 +7292,7 @@ export const cities=[
   "workPopulation": 98870,
   "fullTimeWorkers": 66990,
   "fullTime": 0.6775563871750784,
+  "steadyShare": 0.7497649639611407,
   "prime": 86.66720659249435,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -7214,11 +7309,11 @@ export const cities=[
   "underemployment": 2.334209611828964,
   "durationShare": 0.14285714285714285,
   "partTimeShare": 0.024008350730688934,
-  "laborScore": 77.3913043478261,
+  "laborScore": 76.52173913043478,
   "affordabilityScore": 23.47826086956522,
   "workerAffordability": 20.869565217391305,
-  "overall": 40.367938414576535,
-  "overallRank": 66
+  "overall": 21.120689655172413,
+  "overallRank": 83
  },
  {
   "rank": 96,
@@ -7274,6 +7369,7 @@ export const cities=[
   "workPopulation": 112036,
   "fullTimeWorkers": 75170,
   "fullTime": 0.6709450533757007,
+  "steadyShare": 0.7240276627304425,
   "prime": 89.85381477240195,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -7290,11 +7386,11 @@ export const cities=[
   "underemployment": 2.886004670568193,
   "durationShare": 0.225130890052356,
   "partTimeShare": 0.030623020063357966,
-  "laborScore": 86.95652173913044,
+  "laborScore": 18.26086956521739,
   "affordabilityScore": 39.130434782608695,
   "workerAffordability": 47.82608695652174,
-  "overall": 64.38304802329966,
-  "overallRank": 23
+  "overall": 29.129982724644215,
+  "overallRank": 75
  },
  {
   "rank": 97,
@@ -7350,6 +7446,7 @@ export const cities=[
   "workPopulation": 107533,
   "fullTimeWorkers": 77466,
   "fullTime": 0.720392809649131,
+  "steadyShare": 0.8119700225355065,
   "prime": 85.78761868449685,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -7366,11 +7463,11 @@ export const cities=[
   "underemployment": 3.078266159540926,
   "durationShare": 0.22103658536585366,
   "partTimeShare": 0.03259726603575184,
-  "laborScore": 90.43478260869566,
+  "laborScore": 79.1304347826087,
   "affordabilityScore": 64.34782608695652,
   "workerAffordability": 56.52173913043478,
-  "overall": 71.32155542840962,
-  "overallRank": 11
+  "overall": 56.46551724137931,
+  "overallRank": 39
  },
  {
   "rank": 98,
@@ -7426,6 +7523,7 @@ export const cities=[
   "workPopulation": 86748,
   "fullTimeWorkers": 58575,
   "fullTime": 0.6752317056301009,
+  "steadyShare": 0.7507594109278272,
   "prime": 85.90515055102135,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -7442,11 +7540,11 @@ export const cities=[
   "underemployment": 2.8655515353161958,
   "durationShare": 0.24121779859484777,
   "partTimeShare": 0.03052631578947369,
-  "laborScore": 73.04347826086956,
+  "laborScore": 26.08695652173913,
   "affordabilityScore": 62.608695652173914,
   "workerAffordability": 53.04347826086956,
-  "overall": 62.14524766522518,
-  "overallRank": 30
+  "overall": 38.44616712116543,
+  "overallRank": 61
  },
  {
   "rank": 99,
@@ -7502,6 +7600,7 @@ export const cities=[
   "workPopulation": 104493,
   "fullTimeWorkers": 76588,
   "fullTime": 0.732948618567751,
+  "steadyShare": 0.8410810573364522,
   "prime": 84.57906782988422,
   "primePeriod": "2025",
   "primeTable": "C23001",
@@ -7518,11 +7617,11 @@ export const cities=[
   "underemployment": 3.051760661800591,
   "durationShare": 0.22103658536585366,
   "partTimeShare": 0.03259726603575184,
-  "laborScore": 89.56521739130434,
+  "laborScore": 86.08695652173913,
   "affordabilityScore": 60.869565217391305,
   "workerAffordability": 52.17391304347826,
-  "overall": 68.21656908160334,
-  "overallRank": 17
+  "overall": 52.1551724137931,
+  "overallRank": 43
  },
  {
   "rank": 100,
@@ -7578,6 +7677,7 @@ export const cities=[
   "workPopulation": 91431,
   "fullTimeWorkers": 59853,
   "fullTime": 0.6546247990287758,
+  "steadyShare": 0.7632558851284144,
   "prime": 78.66150430379193,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -7594,11 +7694,11 @@ export const cities=[
   "underemployment": 1.7463987816816013,
   "durationShare": 0.2,
   "partTimeShare": 0.01865284974093264,
-  "laborScore": 33.91304347826087,
+  "laborScore": 34.78260869565217,
   "affordabilityScore": 59.130434782608695,
   "workerAffordability": 68.69565217391305,
-  "overall": 48.30856343167681,
-  "overallRank": 55
+  "overall": 57.26940278693129,
+  "overallRank": 37
  },
  {
   "rank": 101,
@@ -7654,6 +7754,7 @@ export const cities=[
   "workPopulation": 104929,
   "fullTimeWorkers": 66535,
   "fullTime": 0.6340954359614597,
+  "steadyShare": 0.7366259244497586,
   "prime": 81.68473696266321,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -7670,11 +7771,11 @@ export const cities=[
   "underemployment": 2.7180112754555683,
   "durationShare": 0.17647058823529413,
   "partTimeShare": 0.02821316614420063,
-  "laborScore": 34.78260869565217,
+  "laborScore": 57.391304347826086,
   "affordabilityScore": 15.652173913043478,
   "workerAffordability": 13.91304347826087,
-  "overall": 22.28494130122511,
-  "overallRank": 96
+  "overall": 14.224137931034482,
+  "overallRank": 95
  },
  {
   "rank": 102,
@@ -7730,6 +7831,7 @@ export const cities=[
   "workPopulation": 90072,
   "fullTimeWorkers": 64896,
   "fullTime": 0.720490274447109,
+  "steadyShare": 0.7860941190721338,
   "prime": 86.91862421754055,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -7746,11 +7848,11 @@ export const cities=[
   "underemployment": 1.999137061951011,
   "durationShare": 0.16666666666666666,
   "partTimeShare": 0.020618556701030927,
-  "laborScore": 96.52173913043478,
+  "laborScore": 93.04347826086956,
   "affordabilityScore": 78.26086956521739,
   "workerAffordability": 66.95652173913044,
-  "overall": 80.13648620277449,
-  "overallRank": 5
+  "overall": 66.8103448275862,
+  "overallRank": 25
  },
  {
   "rank": 103,
@@ -7806,6 +7908,7 @@ export const cities=[
   "workPopulation": 90130,
   "fullTimeWorkers": 62769,
   "fullTime": 0.6964273826694775,
+  "steadyShare": 0.7477752230733491,
   "prime": 86.85454343725729,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -7822,11 +7925,11 @@ export const cities=[
   "underemployment": 2.564553670034769,
   "durationShare": 0.17647058823529413,
   "partTimeShare": 0.02722513089005235,
-  "laborScore": 92.17391304347827,
+  "laborScore": 31.304347826086957,
   "affordabilityScore": 93.91304347826087,
   "workerAffordability": 93.04347826086956,
-  "overall": 92.24037221493408,
-  "overallRank": 1
+  "overall": 73.51617628181862,
+  "overallRank": 17
  },
  {
   "rank": 104,
@@ -7882,6 +7985,7 @@ export const cities=[
   "workPopulation": 81687,
   "fullTimeWorkers": 50530,
   "fullTime": 0.6185806799123483,
+  "steadyShare": 0.747010037993584,
   "prime": 80.49324879508468,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -7898,11 +8002,11 @@ export const cities=[
   "underemployment": 2.4308454955434824,
   "durationShare": 0.2153846153846154,
   "partTimeShare": 0.0253968253968254,
-  "laborScore": 20.869565217391305,
+  "laborScore": 54.78260869565217,
   "affordabilityScore": 81.73913043478261,
   "workerAffordability": 81.73913043478261,
-  "overall": 41.480211031927865,
-  "overallRank": 64
+  "overall": 81.46551724137932,
+  "overallRank": 10
  },
  {
   "rank": 105,
@@ -7958,6 +8062,7 @@ export const cities=[
   "workPopulation": 82625,
   "fullTimeWorkers": 49897,
   "fullTime": 0.6038971255673222,
+  "steadyShare": 0.7210861742561093,
   "prime": 78.19884516473385,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -7974,11 +8079,11 @@ export const cities=[
   "underemployment": 2.9059235648496973,
   "durationShare": 0.2857142857142857,
   "partTimeShare": 0.03075291622481442,
-  "laborScore": 10.434782608695652,
+  "laborScore": 20,
   "affordabilityScore": 14.782608695652174,
   "workerAffordability": 17.391304347826086,
-  "overall": 13.799836718605277,
-  "overallRank": 101
+  "overall": 11.24904893907497,
+  "overallRank": 97
  },
  {
   "rank": 106,
@@ -8034,6 +8139,7 @@ export const cities=[
   "workPopulation": 72248,
   "fullTimeWorkers": 49491,
   "fullTime": 0.6850155021592294,
+  "steadyShare": 0.7574612017508954,
   "prime": 87.5857766687461,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -8050,11 +8156,11 @@ export const cities=[
   "underemployment": 2.363290466665358,
   "durationShare": 0.16071428571428573,
   "partTimeShare": 0.024261603375527425,
-  "laborScore": 84.34782608695652,
+  "laborScore": 83.47826086956522,
   "affordabilityScore": 16.52173913043478,
   "workerAffordability": 14.782608695652174,
-  "overall": 35.60929233159118,
-  "overallRank": 75
+  "overall": 15.086206896551724,
+  "overallRank": 92
  },
  {
   "rank": 107,
@@ -8110,6 +8216,7 @@ export const cities=[
   "workPopulation": 58758,
   "fullTimeWorkers": 31817,
   "fullTime": 0.541492222335682,
+  "steadyShare": 0.676871037739863,
   "prime": 70.55039313795568,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -8129,8 +8236,8 @@ export const cities=[
   "laborScore": 1.7391304347826086,
   "affordabilityScore": 20.869565217391305,
   "workerAffordability": 27.82608695652174,
-  "overall": 7.7705846453965295,
-  "overallRank": 111
+  "overall": 5.816763136307218,
+  "overallRank": 106
  },
  {
   "rank": 108,
@@ -8186,6 +8293,7 @@ export const cities=[
   "workPopulation": 55831,
   "fullTimeWorkers": 35197,
   "fullTime": 0.6304203757768981,
+  "steadyShare": 0.7599974088789083,
   "prime": 78.47510844116952,
   "primePeriod": "2025",
   "primeTable": "B23001",
@@ -8202,11 +8310,11 @@ export const cities=[
   "underemployment": 2.130552005633604,
   "durationShare": 0.23529411764705882,
   "partTimeShare": 0.023133543638275494,
-  "laborScore": 18.26086956521739,
+  "laborScore": 13.91304347826087,
   "affordabilityScore": 99.1304347826087,
   "workerAffordability": 97.3913043478261,
-  "overall": 42.397231838159485,
-  "overallRank": 62
+  "overall": 51.72762138983434,
+  "overallRank": 44
  },
  {
   "rank": 109,
@@ -8262,6 +8370,7 @@ export const cities=[
   "workPopulation": 52588,
   "fullTimeWorkers": 41311,
   "fullTime": 0.7855594432189853,
+  "steadyShare": 0.8312239682891004,
   "prime": 90.78578378069021,
   "primePeriod": "2025",
   "primeTable": "C23001",
@@ -8281,8 +8390,8 @@ export const cities=[
   "laborScore": 100,
   "affordabilityScore": 77.3913043478261,
   "workerAffordability": 60,
-  "overall": 77.23700149231829,
-  "overallRank": 8
+  "overall": 59.91379310344828,
+  "overallRank": 33
  },
  {
   "rank": 110,
@@ -8338,6 +8447,7 @@ export const cities=[
   "workPopulation": 46649,
   "fullTimeWorkers": 31804,
   "fullTime": 0.6817723852601342,
+  "steadyShare": 0.7491049557188619,
   "prime": 86.2162104225171,
   "primePeriod": "2025",
   "primeTable": "C23001",
@@ -8354,11 +8464,11 @@ export const cities=[
   "underemployment": 2.7414642716339928,
   "durationShare": 0.10526315789473684,
   "partTimeShare": 0.028154327424400417,
-  "laborScore": 80.8695652173913,
+  "laborScore": 77.3913043478261,
   "affordabilityScore": 40,
   "workerAffordability": 44.34782608695652,
-  "overall": 59.82069174226579,
-  "overallRank": 36
+  "overall": 44.39655172413793,
+  "overallRank": 53
  },
  {
   "rank": 111,
@@ -8414,6 +8524,7 @@ export const cities=[
   "workPopulation": 47912,
   "fullTimeWorkers": 34692,
   "fullTime": 0.7240774753715145,
+  "steadyShare": 0.8344638475970558,
   "prime": 83.15035899148438,
   "primePeriod": "2025",
   "primeTable": "C23001",
@@ -8430,11 +8541,11 @@ export const cities=[
   "underemployment": 1.8800273457377936,
   "durationShare": 0.16,
   "partTimeShare": 0.01979166666666667,
-  "laborScore": 80,
+  "laborScore": 95.65217391304348,
   "affordabilityScore": 36.52173913043478,
   "workerAffordability": 40,
-  "overall": 56.53785837163353,
-  "overallRank": 40
+  "overall": 40.08620689655172,
+  "overallRank": 60
  },
  {
   "rank": 112,
@@ -8490,6 +8601,7 @@ export const cities=[
   "workPopulation": 32396,
   "fullTimeWorkers": 20240,
   "fullTime": 0.6247684899370293,
+  "steadyShare": 0.7649571034430629,
   "prime": 79.70913668588088,
   "primePeriod": "2020–2024",
   "primeTable": "B23001",
@@ -8506,11 +8618,11 @@ export const cities=[
   "underemployment": 2.643598674999146,
   "durationShare": 0.20689655172413793,
   "partTimeShare": 0.027777777777777776,
-  "laborScore": 17.391304347826086,
+  "laborScore": 60.869565217391305,
   "affordabilityScore": 94.78260869565217,
   "workerAffordability": 95.65217391304348,
-  "overall": 41.029864272111254,
-  "overallRank": 65
+  "overall": 95.25862068965517,
+  "overallRank": 1
  },
  {
   "rank": 113,
@@ -8566,6 +8678,7 @@ export const cities=[
   "workPopulation": 33008,
   "fullTimeWorkers": 21995,
   "fullTime": 0.6663536112457586,
+  "steadyShare": 0.7471889119135782,
   "prime": 84.77390521709444,
   "primePeriod": "2020–2024",
   "primeTable": "B23001",
@@ -8582,11 +8695,11 @@ export const cities=[
   "underemployment": 3.0803931809472678,
   "durationShare": 0.17391304347826086,
   "partTimeShare": 0.032426778242677826,
-  "laborScore": 65.21739130434783,
+  "laborScore": 45.21739130434783,
   "affordabilityScore": 22.608695652173914,
   "workerAffordability": 20,
-  "overall": 36.31193712328853,
-  "overallRank": 73
+  "overall": 19.27416302265474,
+  "overallRank": 87
  },
  {
   "rank": 114,
@@ -8643,6 +8756,7 @@ export const cities=[
   "workPopulation": 26545,
   "fullTimeWorkers": 18832,
   "fullTime": 0.7094368054247504,
+  "steadyShare": 0.776609344715246,
   "prime": 83.71562340166031,
   "primePeriod": "2025",
   "primeTable": "C23001",
@@ -8659,11 +8773,11 @@ export const cities=[
   "underemployment": 2.3757134158773323,
   "durationShare": 0.1,
   "partTimeShare": 0.02601456815816858,
-  "laborScore": 82.6086956521739,
+  "laborScore": 14.782608695652174,
   "affordabilityScore": 56.52173913043478,
   "workerAffordability": 61.73913043478261,
-  "overall": 71.23553945086766,
-  "overallRank": 12
+  "overall": 33.857359126881406,
+  "overallRank": 68
  },
  {
   "rank": 115,
@@ -8720,6 +8834,7 @@ export const cities=[
   "workPopulation": 17974,
   "fullTimeWorkers": 10721,
   "fullTime": 0.5964726827639925,
+  "steadyShare": 0.7567586645020117,
   "prime": 74.79287953425884,
   "primePeriod": "2020–2024",
   "primeTable": "B23001",
@@ -8736,11 +8851,11 @@ export const cities=[
   "underemployment": 2.3543545729568245,
   "durationShare": 0.26666666666666666,
   "partTimeShare": 0.02518363064008394,
-  "laborScore": 5.217391304347826,
+  "laborScore": 24.347826086956523,
   "affordabilityScore": 95.65217391304348,
   "workerAffordability": 96.52173913043478,
-  "overall": 23.20791487236518,
-  "overallRank": 95
+  "overall": 67.37911639576569,
+  "overallRank": 23
  },
  {
   "rank": 116,
@@ -8797,6 +8912,7 @@ export const cities=[
   "workPopulation": 14887,
   "fullTimeWorkers": 9169,
   "fullTime": 0.6159064956001881,
+  "steadyShare": 0.6889323014501465,
   "prime": 84.21619438648449,
   "primePeriod": "2020–2024",
   "primeTable": "B23001",
@@ -8813,10 +8929,10 @@ export const cities=[
   "underemployment": 2.280911869977441,
   "durationShare": 0.1,
   "partTimeShare": 0.02383419689119171,
-  "laborScore": 41.73913043478261,
+  "laborScore": 15.652173913043478,
   "affordabilityScore": 11.304347826086957,
   "workerAffordability": 29.565217391304348,
-  "overall": 35.263257430554475,
-  "overallRank": 77
+  "overall": 16.797048386399894,
+  "overallRank": 90
  }
 ];

@@ -41,7 +41,7 @@ export function createMap(cities,ui,select){
  function showTip(i){
   const d=cities[i],p=positions[i]
   if(!p||d===ui.city)return
-  const keys=ui.overall?['overall','laborScore','workerAffordability','workerRatio','price','workerNet']:ui.labor?['laborScore','fullTime','anyWork','prime','unemployment']:['income','price','ratio','share']
+  const keys=ui.overall?['overall','workerAffordability','laborScore','workerRatio','price','workerNet']:ui.labor?['laborScore','steadyShare','unemployment','fullTime']:['income','price','ratio','share']
   tip.innerHTML=`<strong>${d.full}${ui.periodLabel?' · '+ui.periodLabel:''}</strong>`+keys.map(k=>`<div><span>${ui.info[k].short}</span><b style="color:${ui.isScore(k)||k===ui.metric||ui.change?ui.color(d,k):'white'}">${mapValue(d,k)}</b></div>`).join('')
   tip.hidden=false
   const a=tip.offsetWidth/2,b=tip.offsetHeight/2
